@@ -1,0 +1,47 @@
+Tabelle CIE incluse in Lampalux / CIE tables included in Lampalux
+=================================================================
+
+Questa cartella (cie/) contiene due file di dati che NON sono sotto la licenza di
+Lampalux: restano sotto la licenza Creative Commons Attribuzione - Condividi allo
+stesso modo 4.0 Internazionale (CC BY-SA 4.0).
+Testo della licenza (in inglese, il testo che vale):
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The folder cie/ contains two data files that are NOT under Lampalux's licence: they
+remain under the Creative Commons Attribution-ShareAlike 4.0 International licence
+(CC BY-SA 4.0). Licence text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+
+1. cie/cie-s026-melanopica.json
+   Fonte / source: CIE alpha-opic action spectra (CIE S 026:2018, tabella 2), dataset.
+   Autore / creator: CIE - Commission Internationale de l'Eclairage.
+   DOI: 10.25039/CIE.DS.vqqhzp5a  -  https://cie.co.at/node/8083
+   File originale / original file:
+     https://files.cie.co.at/Publications-datasets/CIE_a-opic_action_spectra.csv
+   Modifiche / changes: presa la sola colonna s_mel (funzione di azione melanopica),
+   righe da 380 a 780 nm ogni 5 nm (81 valori) invece che ogni 1 nm; valori copiati
+   senza modifiche, convertiti da CSV a JSON.
+   Only the s_mel column, rows 380-780 nm every 5 nm (81 values) instead of every
+   1 nm; values copied unchanged, converted from CSV to JSON.
+
+2. cie/cie-d65.json
+   Fonte / source: CIE standard illuminant D65, dataset.
+   Autore / creator: CIE - Commission Internationale de l'Eclairage.
+   DOI: 10.25039/CIE.DS.hjfjmt59  -  https://cie.co.at/datatable/cie-standard-illuminant-d65
+   File originale / original file:
+     https://files.cie.co.at/Publications-datasets/CIE_std_illum_D65.csv
+   Modifiche / changes: righe da 380 a 780 nm ogni 5 nm (81 valori) invece che ogni
+   1 nm; valori copiati senza modifiche, convertiti da CSV a JSON.
+   Rows 380-780 nm every 5 nm (81 values) instead of every 1 nm; values copied
+   unchanged, converted from CSV to JSON.
+
+Lampalux usa questi valori per l'indicatore circadiano (rapporto melanopico).
+Gli stessi valori sono anche nel codice del programma (resources\app.asar).
+Lampalux uses these values for the circadian indicator (melanopic ratio). The same
+values are also in the program code (resources\app.asar).
+
+Le altre licenze / other licences:
+  THIRD_PARTY_LICENSES.txt   pacchetti npm inclusi nel programma (anche nella pagina Crediti)
+  LEGGIMI-LGPL.txt           parti LGPL di Chromium (FFmpeg, WebKit/Blink) e dove trovare i sorgenti
+  ..\LICENSE.electron.txt     Electron (MIT)
+  ..\LICENSES.chromium.html   Chromium e le sue terze parti

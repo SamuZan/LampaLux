@@ -1,0 +1,41 @@
+{
+  "descrizione": "Filamenti Polymaker Panchroma. TD e HEX dalla wiki Polymaker (solo i colori con un TD numerico), densità e Vicat dalla scheda tecnica Panchroma V2.1.",
+  "filamenti": [
+    {
+      "id": "polymaker-panchroma-matte-charcoal-black",
+      "brand": "Polymaker",
+      "line": "Panchroma Matte",
+      "type": "PLA",
+      "clarity": "opaque",
+      "colorName": "Charcoal Black",
+      "hex": "#2F2E30",
+      "td": 0.1,
+      "alphaPerMm": null,
+      "tgC": null,
+      "vicatC": 62,
+      "densityGcm3": 1.37,
+      "note": "La scheda Panchroma dà la temperatura di rammollimento Vicat, non la Tg.",
+      "sourceIds": ["polymaker-wiki-hueforge", "polymaker-tds-panchroma"],
+      "verified": true,
+      "checkedOn": "2026-11-03"
+    },
+    {
+      "id": "polymaker-panchroma-matte-army-brown",
+      "brand": "Polymaker",
+      "line": "Panchroma Matte",
+      "type": "PLA",
+      "clarity": "opaque",
+      "colorName": "Army Brown",
+      "hex": "#795A4D",
+      "td": 0.1,
+      "alphaPerMm": null,
+      "tgC": null,
+      "vicatC": 62,
+      "densityGcm3": 1.37,
+      "note": "La scheda Panchroma dà la temperatura di rammollimento Vicat, non la Tg.",
+      "sourceIds": ["polymaker-wiki-hueforge", "polymaker-tds-panchroma"],
+      "verified": true,
+      "checkedOn": "2026-11-03"
+    }
+  ]
+}

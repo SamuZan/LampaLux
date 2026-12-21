@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+package-lock.json
+src/data/generated
+public/THIRD_PARTY_LICENSES.txt
+
+# Documenti scritti a mano: non riformattarli
+*.md
+.playwright-mcp

@@ -1,0 +1,63 @@
+/* Pannello dei risultati (step 6) */
+
+.risultati-elenco {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.risultato-riga {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.risultato-riga dt {
+  color: var(--testo-tenue);
+}
+
+.risultato-riga dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.risultato-colore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.risultato-riquadro {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.risultati-limiti {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+}
+
+/* Grammi per filamento con le zone colore (compito 7.1b). */
+.risultato-filamento {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.risultato-filamento .colore-preview {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--bordo);
+  border-radius: 50%;
+}

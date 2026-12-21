@@ -1,0 +1,29 @@
+﻿Lampalux – file per lo slicer di «bambu-vase-cambi-a-quota»
+
+Slicer: Bambu Studio, OrcaSlicer e derivati
+Sistema multimateriale: Cambio manuale a quota
+
+File da aprire nello slicer:
+  bambu-vase-cambi-a-quota.3mf: Paralume ×1
+
+Filamenti:
+  1. Bambu Lab PLA Basic Jade White (#FFFFFF)
+  2. Bambu Lab PLA Basic Red (#C12E1F)
+  3. Bambu Lab PLA Basic Cobalt Blue (#0056B8)
+  Cambio manuale: la stampante si ferma a ogni quota indicata sotto; cambia la bobina e fai ripartire la stampa.
+
+Impostazioni da controllare nello slicer:
+  Altezza dello strato: 0,20 mm
+  bambu-vase-cambi-a-quota.3mf: vase mode (spirale) attivo, 1 parete, 0 strati di fondo e 0 di coperchio (il paralume resta aperto)
+  Non sono scritte nel file, così lo slicer usa i tuoi profili di stampante e filamento: impostale a mano prima di stampare (in vase mode lo slicer può chiederti di cambiare anche riempimento e supporti: rispondi sì).
+
+Cambi di filamento (quote dal piatto, arrotondate all'altezza dello strato):
+  bambu-vase-cambi-a-quota.3mf: si comincia con Bambu Lab PLA Basic Jade White
+    dallo strato che finisce a 45,20 mm (l'ultimo con il filamento di prima finisce a 45,00 mm): Bambu Lab PLA Basic Red (#C12E1F)
+    dallo strato che finisce a 105,20 mm (l'ultimo con il filamento di prima finisce a 105,00 mm): Bambu Lab PLA Basic Cobalt Blue (#0056B8)
+    Questo formato non li salva: aggiungili a mano nello slicer. Nell'anteprima porta la barra degli strati a ogni quota indicata e aggiungi lì un cambio colore (o una pausa).
+
+Precauzioni:
+  Nello slicer attiva il vase mode (spirale) con 1 parete e 0 strati di fondo e di coperchio. Se te ne dimentichi, il paralume viene stampato pieno: molto più filamento e molte più ore di stampa.
+  I pezzi sono già girati come vanno stampati e appoggiati sul piatto.
+  Prima di stampare guarda l'anteprima a strati dello slicer: colori, quote e impostazioni.

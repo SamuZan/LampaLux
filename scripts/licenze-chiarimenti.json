@@ -1,0 +1,10 @@
+{
+  "suncalc@2.1.1": {
+    "licenses": "BSD-2-Clause",
+    "checksum": "e8881f5d09f1f3c5e0e6ad4c2120521bad1079246a2af84d756af8ab1a53da3c"
+  },
+  "webgl-constants@1.1.1": {
+    "licenses": "MIT",
+    "checksum": "0969fa65680b694452c2c65981df14af5c192da24f2b1f87bdd51d8ed24efcfa"
+  }
+}

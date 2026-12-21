@@ -1,0 +1,193 @@
+/* Step 5 – Stanza. Solo layout e variabili del tema (src/app/app.css): funziona in chiaro e in scuro. */
+
+/* Il titolo <h3> dice già «Tipo di stanza»: la legenda resta solo per i lettori di schermo. */
+.stanza-preset .scelta-legenda {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stanza-superficie {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordo);
+}
+
+.stanza-superficie h4 {
+  margin: 0 0 0.75rem;
+}
+
+.stanza-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.stanza-campo label {
+  font-weight: 600;
+}
+
+.stanza-campo select,
+.stanza-campo input {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+}
+
+.stanza-campo--errore input {
+  border-color: var(--pericolo);
+  border-width: 2px;
+}
+
+.stanza-riga {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stanza-riga select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Tendina del materiale con il link alla fonte accanto, allineato al pulsante. */
+.stanza-materiale {
+  align-items: flex-end;
+}
+
+.stanza-materiale .tendina-colori {
+  flex: 1;
+  min-width: 0;
+}
+
+.stanza-materiale .link-fonte {
+  margin-bottom: 1.6rem;
+}
+
+/* Sottomenu della superficie (ruota dei colori, valori della scheda tecnica). */
+.stanza-sottomenu {
+  margin-bottom: 0.75rem;
+}
+
+.stanza-elenco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stanza-elemento > .richiudibile-corpo {
+  margin-inline: 1rem;
+}
+
+/* Aggiunta rapida dei mobili: un pulsante per tipo, che vanno a capo su smartphone. */
+.stanza-aggiungi {
+  margin: 0.5rem 0 1rem;
+}
+
+.stanza-aggiungi-titolo {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.stanza-aggiungi-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stanza-aggiungi-pulsanti button {
+  min-height: 2.75rem;
+}
+
+.stanza-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.stanza-azioni .stanza-campo {
+  margin-bottom: 0;
+}
+
+.stanza-azioni button,
+.stanza-rimuovi {
+  min-height: 2.75rem;
+}
+
+.stanza-rimuovi {
+  margin: 0.5rem 1rem 1rem;
+  border-color: var(--pericolo);
+  color: var(--pericolo);
+}
+
+.stanza-bussola {
+  display: block;
+  margin: 0.5rem auto 0;
+  max-width: 100%;
+}
+
+.stanza-bussola-cerchio {
+  fill: none;
+  stroke: var(--bordo-campo);
+}
+
+.stanza-bussola-stanza {
+  fill: var(--superficie);
+  stroke: var(--bordo-campo);
+}
+
+.stanza-bussola-parete {
+  stroke: var(--accento);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.stanza-bussola-nord {
+  fill: var(--pericolo);
+}
+
+.stanza-bussola text {
+  fill: var(--testo-tenue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stanza-bussola .stanza-bussola-lettera--nord {
+  fill: var(--pericolo);
+}
+
+/* Ricerca della città su OpenStreetMap: un link che sembra un pulsante (apre una nuova scheda). */
+.stanza-osm {
+  margin: -0.25rem 0 1rem;
+}
+
+.stanza-osm-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.25rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  text-decoration: none;
+}
+
+.stanza-osm-link:focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}

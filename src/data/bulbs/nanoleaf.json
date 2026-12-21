@@ -1,0 +1,111 @@
+{
+  "descrizione": "Lampadine e strisce Nanoleaf. Valori dalle schede EPREL e dalla scheda prodotto Nanoleaf della striscia.",
+  "lampadine": [
+    {
+      "id": "nanoleaf-nl67e200",
+      "brand": "Nanoleaf",
+      "model": "NL67E200",
+      "code": "NL67E200",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": false,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 91,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 110
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "EPREL la dichiara non connessa (connectedLightSource = false), anche se è a colori: nessuna pagina Nanoleaf consultata lo conferma o lo smentisce, quindi si usa il valore EPREL.",
+      "sourceIds": ["eprel-1343226"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "nanoleaf-nl45-0800wt240e27",
+      "brand": "Nanoleaf",
+      "model": "NL45-0800WT240E27",
+      "code": "NL45-0800WT240E27",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 91,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 110
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-296918"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "nanoleaf-nl75k2e00-gu10",
+      "brand": "Nanoleaf",
+      "model": "NL75K2E00",
+      "code": "NL75K2E00",
+      "base": "GU10",
+      "technology": "led",
+      "watt": 5,
+      "lumen": 280,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": 60,
+      "sizeMm": {
+        "d": 50,
+        "h": 58
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-2300633"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "nanoleaf-essentials-lightstrip-2m",
+      "brand": "Nanoleaf",
+      "model": "Essentials Lightstrip Starter Kit 2M",
+      "code": null,
+      "base": "LED_STRIP",
+      "technology": "led",
+      "watt": 23,
+      "lumen": 2000,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": null,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 15,
+        "h": null
+      },
+      "lengthM": 2,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "Valori della scheda per lo starter kit da 2 m: luminosità media 2000 lm (massima 2200 lm), 23 W. Lo spessore e il CRI non sono dichiarati.",
+      "sourceIds": ["nanoleaf-essentials-lightstrip-2m-scheda"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

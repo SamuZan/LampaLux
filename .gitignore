@@ -1,0 +1,28 @@
+# Dipendenze e build
+node_modules/
+dist/
+desktop/dist/
+release/
+coverage/
+
+# File generati (si ricreano con npm run licenses / npm run sources)
+src/data/generated/
+public/THIRD_PARTY_LICENSES.txt
+
+# Variabili d'ambiente e segreti
+.env
+.env.*
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# STL di prova delle revisioni (pesanti, si rigenerano)
+stl-prova/
+
+# Cartella di lavoro del server Playwright MCP (script e istantanee delle prove)
+.playwright-mcp/

@@ -1,0 +1,258 @@
+{
+  "descrizione": "Preset di riflettanza delle superfici della stanza (step 5). riflettanza: frazione 0-1 della luce rimandata, letta dalla fonte (materialeFonte = riga della tabella, tabellaFonte = numero della tabella). superfici: dove si può usare il preset, come nelle tabelle della fonte (soffitti, pareti, pavimenti). colore: solo la tinta dell'anteprima, scelta di Lampalux e non misurata: la luminosità nella scena viene dalla riflettanza (albedoSuperficie in src/render/stanza.ts). I nomi in italiano stanno in src/i18n/it.json, passoStanza.riflettanze.<id>.",
+  "voci": [
+    {
+      "id": "pittura-bianca",
+      "superfici": ["pareti", "soffitto"],
+      "riflettanza": 0.8,
+      "colore": "#f2f0eb",
+      "materialeFonte": "white emulsion on plain plaster",
+      "tabellaFonte": [1, 2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "pannelli-acustici-bianchi",
+      "superfici": ["soffitto"],
+      "riflettanza": 0.7,
+      "colore": "#ecebe6",
+      "materialeFonte": "white emulsion on acoustic tiles",
+      "tabellaFonte": [1],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cemento-pitturato-bianco",
+      "superfici": ["soffitto"],
+      "riflettanza": 0.6,
+      "colore": "#e6e4df",
+      "materialeFonte": "white emulsion on no-fines concrete",
+      "tabellaFonte": [1],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "piastrelle-bianche",
+      "superfici": ["pareti"],
+      "riflettanza": 0.8,
+      "colore": "#f4f4f2",
+      "materialeFonte": "white glazed tiles",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "mattoni-chiari",
+      "superfici": ["pareti"],
+      "riflettanza": 0.7,
+      "colore": "#e8dcc4",
+      "materialeFonte": "white gault brick",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "intonaco-rosa",
+      "superfici": ["pareti"],
+      "riflettanza": 0.65,
+      "colore": "#efd3c8",
+      "materialeFonte": "pink plaster",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cemento-liscio",
+      "superfici": ["pareti"],
+      "riflettanza": 0.4,
+      "colore": "#b9b7b1",
+      "materialeFonte": "smooth Portland cement",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "mattoni-grigio-chiaro",
+      "superfici": ["pareti"],
+      "riflettanza": 0.4,
+      "colore": "#b3b0aa",
+      "materialeFonte": "light-grey brick",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "acciaio-inox",
+      "superfici": ["pareti"],
+      "riflettanza": 0.35,
+      "colore": "#a9adb0",
+      "materialeFonte": "stainless steel",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cemento-grigio-chiaro",
+      "superfici": ["pareti"],
+      "riflettanza": 0.25,
+      "colore": "#9e9c97",
+      "materialeFonte": "light-grey concrete",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cemento-grezzo",
+      "superfici": ["pareti"],
+      "riflettanza": 0.25,
+      "colore": "#a09b92",
+      "materialeFonte": "rough Portland cement",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "rivestimento-legno-chiaro",
+      "superfici": ["pareti"],
+      "riflettanza": 0.25,
+      "colore": "#b98a5e",
+      "materialeFonte": "light-oak & mahogany timber panelling",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "rivestimento-legno-medio",
+      "superfici": ["pareti"],
+      "riflettanza": 0.2,
+      "colore": "#9a6b43",
+      "materialeFonte": "medium-oak & teak timber panelling",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cemento-grigio-scuro",
+      "superfici": ["pareti"],
+      "riflettanza": 0.2,
+      "colore": "#7d7b77",
+      "materialeFonte": "dark-grey concrete",
+      "tabellaFonte": [2],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "massetto-cemento",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.45,
+      "colore": "#bdbab3",
+      "materialeFonte": "cement screed",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "pvc-crema",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.45,
+      "colore": "#e3d6b8",
+      "materialeFonte": "cream PVC tiles",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "moquette-grigio-chiaro",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.45,
+      "colore": "#bcbcb8",
+      "materialeFonte": "light-grey carpet",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "legno-chiaro",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.35,
+      "colore": "#c9a77c",
+      "materialeFonte": "birch, beech & maple timber",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "legno-medio",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.2,
+      "colore": "#9a6b43",
+      "materialeFonte": "medium-oak timber",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "sughero",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.2,
+      "colore": "#a8804f",
+      "materialeFonte": "polished cork tiles",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "legno-scuro",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.1,
+      "colore": "#5e3f28",
+      "materialeFonte": "dark-oak timber",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "cotto",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.1,
+      "colore": "#9c4f36",
+      "materialeFonte": "red or heather-brown quarry tiles",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "moquette-scura",
+      "superfici": ["pavimento"],
+      "riflettanza": 0.1,
+      "colore": "#4f4a45",
+      "materialeFonte": "dark, low-maintenance carpet",
+      "tabellaFonte": [3],
+      "sourceIds": ["iesve-tabelle-riflettanze"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    }
+  ]
+}

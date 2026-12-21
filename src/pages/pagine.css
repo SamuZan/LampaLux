@@ -1,0 +1,327 @@
+/* Pagine informative (Crediti, Fonti, Installa l'app). Usano le variabili di tema di src/app/app.css. */
+
+.pagina-info {
+  min-height: 100svh;
+  background: var(--sfondo);
+}
+
+.pagina-info-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.15rem var(--gutter);
+  border-bottom: 1px solid var(--bordo);
+  background: var(--superficie);
+}
+
+.pagina-info-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accento);
+  text-decoration: none;
+}
+
+.pagina-info-nav a:hover {
+  text-decoration: underline;
+}
+
+.pagina-info-collegamenti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.pagina-info-collegamenti a[aria-current='page'] {
+  color: var(--testo);
+  font-weight: 600;
+}
+
+.pagina-info-contenuto {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 3rem;
+  overflow-wrap: anywhere;
+}
+
+.pagina-info-contenuto h1 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(var(--t-titolo), 3vw + 1rem, var(--t-display));
+}
+
+.pagina-info-contenuto h2 {
+  margin: 2rem 0 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bordo);
+  font-size: var(--t-grande);
+}
+
+.pagina-info-contenuto h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: var(--t-medio);
+}
+
+.pagina-info-contenuto a {
+  color: var(--accento);
+}
+
+.pagina-info-intro {
+  color: var(--testo-tenue);
+}
+
+/* Coppie etichetta/valore */
+.dati {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0;
+}
+
+.dati dt {
+  color: var(--testo-tenue);
+}
+
+.dati dd {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .dati {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .dati dd {
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* Riepilogo numerico della pagina Fonti */
+.riepilogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.riepilogo div {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.riepilogo dt {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.riepilogo dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+/* Ricerca e filtri */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.filtri label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.filtri input,
+.filtri select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+  font-size: 1rem;
+}
+
+/* Schede (pacchetti, riferimenti, fonti) */
+.schede {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scheda {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  scroll-margin-top: 4rem;
+}
+
+.scheda--evidenziata {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 2px var(--accento);
+}
+
+.scheda-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.scheda-testa h3,
+.scheda-testa h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.scheda-versione {
+  font-weight: 400;
+  color: var(--testo-tenue);
+}
+
+.scheda-riga {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+}
+
+.scheda-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+/* Badge di licenza e affidabilità: il testo dice tutto, il colore aiuta a scorrere l'elenco. */
+.badge {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--permissiva,
+.badge--affidabilita-alta {
+  border-color: light-dark(#1f6b3a, #7fd39a);
+  color: light-dark(#1f6b3a, #7fd39a);
+}
+
+.badge--apache {
+  border-color: light-dark(#1d5fa8, #8ab8f0);
+  color: light-dark(#1d5fa8, #8ab8f0);
+}
+
+.badge--mpl {
+  border-color: light-dark(#6345b8, #b9a6ff);
+  color: light-dark(#6345b8, #b9a6ff);
+}
+
+.badge--font {
+  border-color: light-dark(#0f6b69, #6ed6d2);
+  color: light-dark(#0f6b69, #6ed6d2);
+}
+
+.badge--affidabilita-media {
+  border-color: light-dark(#a55300, #ff9e49);
+  color: light-dark(#a55300, #ff9e49);
+}
+
+.badge--altra,
+.badge--affidabilita-bassa {
+  border-color: light-dark(#b32527, #ff7b72);
+  color: light-dark(#b32527, #ff7b72);
+}
+
+.testo-licenza {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem;
+  border-radius: var(--raggio);
+  background: var(--superficie-2);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.elenco-usi {
+  margin: 0.3rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* Link come pulsante (scaricamento delle licenze) */
+.pulsante {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--luce);
+  border-radius: var(--raggio);
+  background: var(--luce);
+  color: var(--su-luce) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Pagina «Installa l'app» (compito 8.1b) */
+.stato-installazione {
+  padding: 0;
+  margin: 0.5rem 0;
+  list-style: none;
+}
+
+.stato-installazione li {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordo);
+  border-left-width: 4px;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.stato-installazione li + li {
+  margin-top: 0.5rem;
+}
+
+.stato-installazione li button {
+  margin-top: 0.4rem;
+}
+
+.stato--ok {
+  border-left-color: var(--successo);
+}
+
+.passi-installazione li {
+  margin: 0.3rem 0;
+}
+
+.spazio-usato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}

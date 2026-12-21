@@ -1,0 +1,57 @@
+{
+  "descrizione": "Lampadine Xiaomi e Yeelight. Valori dalle schede EPREL del modello.",
+  "lampadine": [
+    {
+      "id": "yeelight-ylqpd-0011",
+      "brand": "Yeelight",
+      "model": "YLQPD-0011",
+      "code": "YLQPD-0011",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 110
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1227657"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "xiaomi-mjdpl04yl",
+      "brand": "Xiaomi",
+      "model": "MJDPL04YL",
+      "code": "MJDPL04YL",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9.5,
+      "lumen": 950,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [1700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 55,
+        "h": 120
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-982252"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

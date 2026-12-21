@@ -1,0 +1,268 @@
+/* Step 4 – controllo termico e calibrazione. Solo variabili del tema (src/app/app.css). */
+
+.termico-valori,
+.calibrazione-risultato {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.termico-valori dt,
+.calibrazione-risultato dt {
+  font-weight: 600;
+}
+
+.termico-valori dd,
+.calibrazione-risultato dd {
+  margin: 0.25rem 0 0;
+  font-size: var(--t-medio);
+}
+
+.termico-ok {
+  border-left: 4px solid var(--successo);
+  padding-left: 0.75rem;
+}
+
+.termico-motivo {
+  display: block;
+}
+
+.termico-motivo + .termico-motivo {
+  margin-top: 0.5rem;
+}
+
+.calibrazione-passi {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.calibrazione-passi button[aria-current='step'] {
+  border-color: var(--accento);
+  font-weight: 600;
+}
+
+.calibrazione-contenuto {
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1rem;
+}
+
+.calibrazione-contenuto h4 {
+  margin-top: 0;
+}
+
+.calibrazione-istruzioni li + li {
+  margin-top: 0.4rem;
+}
+
+.calibrazione-tabella {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.calibrazione-tabella legend {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.calibrazione-riga {
+  display: grid;
+  grid-template-columns: 6rem 1fr 1fr;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.calibrazione-gradino {
+  padding-bottom: 0.6rem;
+}
+
+.calibrazione-navigazione {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.calibrazione .campo {
+  margin: 1rem 0 0.75rem;
+  max-width: 24rem;
+}
+
+.calibrazione-tabella .campo {
+  margin: 0;
+}
+
+.materiali-personali ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.materiali-personali li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 0.5rem 0.75rem;
+}
+
+.materiali-personali li.scelto {
+  border-color: var(--accento);
+}
+
+.materiali-personali .colore-preview {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--bordo);
+  flex: none;
+}
+
+.materiale-personale-nome {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 10rem;
+}
+
+@media (max-width: 480px) {
+  .calibrazione-riga {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calibrazione-gradino {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+}
+
+/* Step 4 – più colori: barra delle fasce e loro elenco (compito 7.1b). */
+
+.campo-sistema select {
+  width: 100%;
+}
+
+.fonti-sistema {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.editor-fasce {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin: 1rem 0;
+}
+
+.barra-fasce {
+  position: relative;
+  flex: 0 0 3.5rem;
+  min-height: 16rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  overflow: visible;
+  touch-action: none;
+}
+
+.barra-fascia {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.barra-confine {
+  position: absolute;
+  left: -0.5rem;
+  right: -0.5rem;
+  height: 1.5rem;
+  transform: translateY(50%);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.barra-confine::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--testo);
+  box-shadow: 0 0 0 1px var(--superficie);
+}
+
+.barra-confine:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 0;
+}
+
+.elenco-fasce {
+  flex: 1;
+  min-width: 0;
+}
+
+.lista-fasce {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fascia-riga {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.4rem 0.6rem;
+  min-width: 0;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.fascia-filamento,
+.fascia-azioni {
+  grid-column: 1 / -1;
+}
+
+.fascia-filamento {
+  min-width: 0;
+}
+
+.fascia-filamento select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+}
+
+.fascia-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fascia-riga .colore-preview {
+  width: 1.5rem;
+  height: 1.5rem;
+}

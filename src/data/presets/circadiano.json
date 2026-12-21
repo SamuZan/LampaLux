@@ -1,0 +1,28 @@
+{
+  "descrizione": "Indicatore circadiano (compito 8.4). altezzeOcchi: quote degli occhi (m dal pavimento) dove si calcola l'illuminamento verticale. soglie: valori raccomandati di melanopic EDI (lx) misurati all'occhio sul piano verticale. È un'indicazione, non un consiglio medico. I testi in italiano stanno in src/i18n/it.json, passoSimulazione.circadiano.",
+  "altezzeOcchi": [
+    {
+      "id": "seduti",
+      "altezzaM": 1.2,
+      "sourceIds": ["brown-2022-raccomandazioni-melanopiche"],
+      "verified": false,
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "in_piedi",
+      "altezzaM": 1.6,
+      "sourceIds": ["sonel-en-12464-1-2021-illuminamento-cilindrico"],
+      "verified": false,
+      "checkedOn": "2026-12-13"
+    }
+  ],
+  "soglie": {
+    "seraMassimoLx": 10,
+    "giornoMinimoLx": 250,
+    "sonnoMassimoLx": 1,
+    "oreSeraPrimaDelSonno": 3,
+    "sourceIds": ["brown-2022-raccomandazioni-melanopiche"],
+    "verified": false,
+    "checkedOn": "2026-12-13"
+  }
+}

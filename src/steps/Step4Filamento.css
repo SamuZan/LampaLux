@@ -1,0 +1,211 @@
+.filamento-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--bordo);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: var(--superficie);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.filamento-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filamento-card.scelto {
+  border-color: var(--accento);
+  background-color: color-mix(in srgb, var(--accento) 5%, var(--superficie));
+  box-shadow: 0 0 0 1px var(--accento);
+}
+
+.filamento-scegli {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+}
+
+.filamento-colore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.colore-preview {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--bordo);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.filamento-nome {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.filamento-dati {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.filamento-marca,
+.filamento-linea,
+.filamento-tipo,
+.filamento-limpidezza {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-filamento {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--raggio);
+  font-size: var(--t-piccolo);
+  font-weight: 600;
+}
+
+.scheda-filamento-colore .badge-filamento {
+  position: static;
+}
+
+.badge-verificato {
+  color: var(--successo);
+}
+
+.badge-stimato {
+  color: var(--attenzione);
+}
+
+.badge-personale {
+  color: var(--accento);
+}
+
+.lista-filamenti {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.titolo-trovati {
+  margin: 0 0 0.25rem;
+}
+
+/* Badge, fonte e pulsante «Scheda» sulla stessa riga, sotto il pulsante di scelta. */
+.filamento-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.filamento-azioni .badge-filamento {
+  position: static;
+}
+
+.filamento-azioni .pulsante-secondario {
+  min-height: 2.75rem;
+}
+
+.filamento-dettagli {
+  flex-basis: 100%;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--bordo);
+}
+
+.filamento-scelto {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}
+
+.filamento-scelto .colore-preview {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.scheda-filamento {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--superficie);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.scheda-filamento-colore {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scheda-filamento-dati {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+}
+
+.dato-etichetta {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+  margin-bottom: 0.25rem;
+}
+
+.dato-valore {
+  font-size: 1rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.fonti-dato {
+  grid-column: 1 / -1;
+}
+
+.fonti-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.info-lista {
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.info-lista li {
+  margin-bottom: 0.25rem;
+}

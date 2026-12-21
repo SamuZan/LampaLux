@@ -1,0 +1,58 @@
+{
+  "descrizione": "Lampadine Shelly. Valori dalle schede EPREL; descrizione dalla pagina Shelly quando serve.",
+  "lampadine": [
+    {
+      "id": "shelly-duo-bulb-e27-gen3",
+      "brand": "Shelly",
+      "model": "Shelly Duo Bulb E27 Gen3",
+      "code": "Shelly Duo Bulb E27 Gen3",
+      "base": "E27",
+      "technology": "led",
+      "watt": 8.5,
+      "lumen": 806,
+      "control": "tunable_white",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 110
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "EPREL la dichiara «colour tuneable», ma Shelly la descrive come bianco regolabile 2700–6500 K: si segue il produttore. La pagina indica 800 lm, EPREL 806 lm.",
+      "sourceIds": ["eprel-2726276", "shelly-duo-bulb-e27-gen3-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "shelly-multicolor-bulb-e27-gen3",
+      "brand": "Shelly",
+      "model": "Shelly Multicolor Bulb E27 Gen3",
+      "code": "Shelly Multicolor Bulb E27 Gen3",
+      "base": "E27",
+      "technology": "led",
+      "watt": 8.5,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": null,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 110
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-2726296"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

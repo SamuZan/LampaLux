@@ -1,0 +1,530 @@
+/**
+ * Step 7 – Esporta e stampa.
+ * Tre sezioni: impostazioni di stampa, download dei file, istruzioni nello slicer.
+ */
+import { useState } from 'react';
+import { useApp } from '../store/progetto.ts';
+import { useEsitoGeometria } from '../store/esitoGeometria.ts';
+import { useMappaParalume } from '../render/useMappaParalume.ts';
+import {
+  multimaterialeDopoCambioStampante,
+  SISTEMI_MULTIMATERIALE,
+  FAMIGLIE_3MF,
+} from '../data/multimateriale.ts';
+import { stampantePerId, STAMPANTI, UGELLO_SE_NON_DICHIARATO_MM } from '../data/stampante.ts';
+import { guidaStampa } from '../export/3mf/guida.ts';
+import { scaricaFile } from '../export/scarica.ts';
+import { baseNomeFile } from '../store/fileProgetto.ts';
+import { immagineSalvabile, salvaImmagine, useRealistica } from '../store/realistica.ts';
+import { esportaPezzi, esporta3mf, esportaProgettoCorrente } from '../store/azioniProgetto.ts';
+import {
+  campionaGriglia,
+  intensitaLampada,
+  type DatiFileFotometrico,
+} from '../export/fotometria.ts';
+import { fileIes } from '../export/ies.ts';
+import { fileLdt } from '../export/ldt.ts';
+import { LAMPADINE } from '../data/lampadine.ts';
+import { formatta } from '../i18n/formatta.ts';
+import { formattaNumero } from '../ui/numeri.ts';
+import testi from '../i18n/testi.ts';
+import { GlossaryTerm } from '../ui/GlossaryTerm.tsx';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
+import { Interruttore } from '../ui/Interruttore.tsx';
+import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
+import { Tooltip } from '../ui/Tooltip.tsx';
+import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import { SourceLink } from '../ui/SourceLink.tsx';
+import { Warning } from '../ui/Warning.tsx';
+import { AvvisiGeometria } from './AvvisiGeometria.tsx';
+import { FinestraGuidaStampa } from '../app/FinestraGuidaStampa.tsx';
+
+const mm = (n: number) => formattaNumero(n, 0);
+
+/** Cerca la lampadina nel database per ID; ritorna campi nulli se non trovata. */
+function lampadinaDb(bulbId: string | null) {
+  if (!bulbId) return { model: '', code: '', lumen: null, watt: null };
+  return LAMPADINE.find((b) => b.id === bulbId) ?? { model: '', code: '', lumen: null, watt: null };
+}
+
+export function Step7Export() {
+  const progetto = useApp((s) => s.progetto);
+  const aggiorna = useApp((s) => s.aggiornaSezione);
+  const esportazione = progetto.export;
+  const { stampante, sistemaMultimateriale, slicer, dividiInParti } = esportazione;
+
+  const esiti = useEsitoGeometria();
+  const mappa = useMappaParalume();
+
+  const [scaricando, setScaricando] = useState<Record<string, boolean>>({});
+  const [guida, setGuida] = useState<ReturnType<typeof guidaStampa> | null>(null);
+  const [mostraGuida, setMostraGuida] = useState(false);
+  // Esito dell'ultimo export 3MF: se è riuscito va in cima alla guida, se è fallito sotto il pulsante.
+  const [avvisoGuida, setAvvisoGuida] = useState('');
+  const [errore3mf, setErrore3mf] = useState('');
+  // Esito dell'ultimo export STL e nota del PNG, scritti sotto il pulsante (niente alert).
+  const [esitoStl, setEsitoStl] = useState('');
+  const [notaPng, setNotaPng] = useState('');
+
+  // Isole sospese: bloccano l'STL.
+  const isole = esiti.paralume.errore ? null : (esiti.isole?.numero ?? 0) > 0 ? esiti.isole : null;
+  const bloccatoStl = isole != null;
+
+  // La luce è pronta solo se il gobo ha calcolato la mappa.
+  const luceDisponibile = mappa.ok;
+  // Il motivo vero (lampadina, spenta, materiale…), come nel pannello dei risultati.
+  const motivoSenzaLuce = mappa.ok
+    ? null
+    : testi.passoSimulazione.risultati.luce.motivi[mappa.motivo];
+
+  // ── Stampa ──────────────────────────────────────────────────────
+
+  const cambiaStampante = (id: string) => {
+    aggiorna('export', {
+      stampante: { ...stampante, id },
+      ...multimaterialeDopoCambioStampante(id, {
+        sistemaMultimateriale,
+        slicer,
+      }),
+    });
+  };
+
+  const STAMPANTI_MARCA = [...new Set(STAMPANTI.map((s) => s.marca))].map((marca) => ({
+    marca,
+    stampanti: STAMPANTI.filter((s) => s.marca === marca),
+  }));
+
+  // ── Download: STL ──────────────────────────────────────────────
+
+  const scaricaStl = async () => {
+    if (scaricando.stl) return;
+    setScaricando((p) => ({ ...p, stl: true }));
+    setEsitoStl('');
+    try {
+      setEsitoStl(await esportaPezzi());
+    } finally {
+      setScaricando((p) => ({ ...p, stl: false }));
+    }
+  };
+
+  // ── Download: 3MF ──────────────────────────────────────────────
+
+  const scarica3mf = async () => {
+    if (scaricando.treMf) return;
+    setScaricando((p) => ({ ...p, treMf: true }));
+    setErrore3mf('');
+    try {
+      const { messaggio, guida: g } = await esporta3mf();
+      if (g) {
+        setGuida(g);
+        setAvvisoGuida(messaggio);
+        setMostraGuida(true);
+      } else {
+        setErrore3mf(messaggio);
+      }
+    } finally {
+      setScaricando((p) => ({ ...p, treMf: false }));
+    }
+  };
+
+  // ── Download: IES ──────────────────────────────────────────────
+
+  const scaricaIes = async () => {
+    if (!luceDisponibile || scaricando.ies) return;
+    setScaricando((p) => ({ ...p, ies: true }));
+    try {
+      if (!mappa.ok) return;
+      const luce = intensitaLampada(mappa);
+      const griglia = campionaGriglia(luce);
+      const db = lampadinaDb(progetto.lampadina.bulbId);
+      const ingombro = {
+        x: progetto.paralume.diametroMm,
+        y: progetto.paralume.diametroMm,
+        z: progetto.paralume.altezzaMm,
+      };
+      const dati: DatiFileFotometrico = {
+        nomeProgetto: progetto.meta.nome,
+        lampadina: db.model || db.code || '—',
+        flussoLampadinaLm: db.lumen ?? 0,
+        potenzaW: db.watt,
+        ingombroMm: ingombro,
+        data: new Date(progetto.meta.modificatoIl),
+      };
+      const contenuto = fileIes(griglia, dati);
+      const blob = new Blob([contenuto], { type: 'text/plain' });
+      scaricaFile(blob, `${baseNomeFile(progetto)}.ies`);
+    } finally {
+      setScaricando((p) => ({ ...p, ies: false }));
+    }
+  };
+
+  // ── Download: LDT ──────────────────────────────────────────────
+
+  const scaricaLdt = async () => {
+    if (!luceDisponibile || scaricando.ldt) return;
+    setScaricando((p) => ({ ...p, ldt: true }));
+    try {
+      if (!mappa.ok) return;
+      const luce = intensitaLampada(mappa);
+      const griglia = campionaGriglia(luce);
+      const db = lampadinaDb(progetto.lampadina.bulbId);
+      const ingombro = {
+        x: progetto.paralume.diametroMm,
+        y: progetto.paralume.diametroMm,
+        z: progetto.paralume.altezzaMm,
+      };
+      const dati: DatiFileFotometrico = {
+        nomeProgetto: progetto.meta.nome,
+        lampadina: db.model || db.code || '—',
+        flussoLampadinaLm: db.lumen ?? 0,
+        potenzaW: db.watt,
+        ingombroMm: ingombro,
+        data: new Date(progetto.meta.modificatoIl),
+      };
+      const contenuto = fileLdt(griglia, dati);
+      const blob = new Blob([contenuto], { type: 'text/plain' });
+      scaricaFile(blob, `${baseNomeFile(progetto)}.ldt`);
+    } finally {
+      setScaricando((p) => ({ ...p, ldt: false }));
+    }
+  };
+
+  // ── Download: PNG ──────────────────────────────────────────────
+
+  // Stesso salvataggio del pulsante «Salva immagine (PNG)» sopra l'anteprima (store/realistica):
+  // nello step 7 l'anteprima è sempre la vista veloce. Senza anteprima 3D il pulsante è spento.
+  const pngSalvabile = useRealistica(immagineSalvabile);
+  const scaricaPng = async () => {
+    if (scaricando.png) return;
+    setScaricando((p) => ({ ...p, png: true }));
+    try {
+      const esito = await salvaImmagine();
+      setNotaPng(
+        esito === testi.anteprima.realistica.salvaErrore
+          ? esito
+          : `${esito} ${testi.passoExport.pngNota}`,
+      );
+    } finally {
+      setScaricando((p) => ({ ...p, png: false }));
+    }
+  };
+
+  // ── Download: JSON ─────────────────────────────────────────────
+
+  const scaricaJson = () => {
+    esportaProgettoCorrente();
+  };
+
+  // ── Istruzioni nello slicer ────────────────────────────────────
+
+  const generaGuida = () => {
+    // Usa guidaStampa con i parametri attuali.
+    return guidaStampa({
+      progetto,
+      modo: 'uno',
+      filamenti: [],
+      piatti: [],
+      lunghezzaTuboMm: null,
+      capovolta: progetto.lampada.tipo === 'sospensione' || progetto.lampada.tipo === 'piantana',
+      diviso: dividiInParti,
+      // Il diffusore si stampa se è acceso e la geometria ha trovato posto per la guida.
+      diffusoreStampato:
+        progetto.paralume.diffusore.attivo &&
+        !esiti.paralume.avvisi.includes('diffusore_senza_guida'),
+    });
+  };
+
+  return (
+    <div className="step-export">
+      {/* Titolo step */}
+      <section className="step-intro">
+        <h2>{testi.step.export.titolo}</h2>
+        <p>
+          <TestoConTermini testo={testi.step.export.introduzione} />
+        </p>
+      </section>
+
+      {/* ── Sezione: Stampa ──────────────────────────────────── */}
+      <Richiudibile livello={3} titolo={testi.passoExport.titoloStampa}>
+        <p className="nota">{testi.passoExport.introduzioneStampa}</p>
+
+        {/* Scelta stampante */}
+        <div className="campo-stampante">
+          <label htmlFor="export-stampante">{testi.passoTipo.stampante.etichetta}</label>
+          <select
+            id="export-stampante"
+            value={stampante.id}
+            onChange={(e) => cambiaStampante(e.target.value)}
+          >
+            {STAMPANTI_MARCA.map(({ marca, stampanti }) => (
+              <optgroup key={marca} label={marca}>
+                {stampanti.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.modello.includes(s.marca.split(' ')[0] ?? s.marca)
+                      ? s.modello
+                      : `${s.marca} ${s.modello}`}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+            <option value="personalizzata">{testi.passoTipo.stampante.personalizzata}</option>
+          </select>
+        </div>
+
+        {/* Scheda stampante */}
+        {(() => {
+          const s = stampantePerId(stampante.id);
+          if (!s) return null;
+          return (
+            <p className="scheda-stampante">
+              {formatta(testi.passoTipo.stampante.volume, {
+                x: mm(s.volumeMm.x),
+                y: mm(s.volumeMm.y),
+                z: mm(s.volumeMm.z),
+              })}{' '}
+              {s.ugelloMm === null
+                ? formatta(testi.passoTipo.stampante.ugelloNonDichiarato, {
+                    ugello: formattaNumero(UGELLO_SE_NON_DICHIARATO_MM, 1),
+                  })
+                : formatta(testi.passoTipo.stampante.ugello, {
+                    ugello: formattaNumero(s.ugelloMm, 1),
+                  })}
+              {s.sourceIds.map((fonte) => (
+                <SourceLink key={fonte} id={fonte} />
+              ))}
+            </p>
+          );
+        })()}
+
+        {/* Sistema multimateriale */}
+        <SceltaOpzioni
+          legenda={testi.passoExport.sistemaMultimateriale}
+          valore={sistemaMultimateriale}
+          opzioni={SISTEMI_MULTIMATERIALE.map((sistema) => ({
+            valore: sistema.id,
+            etichetta: sistema.nome,
+            aiuto: sistema.note ?? '',
+          }))}
+          onCambia={(id: string) =>
+            aggiorna('export', {
+              sistemaMultimateriale: id,
+            })
+          }
+          aspetto="schede"
+        />
+
+        {/* Slicer */}
+        <SceltaOpzioni
+          legenda={testi.passoExport.slicer}
+          valore={slicer}
+          opzioni={FAMIGLIE_3MF.map((fam) => ({
+            valore: fam,
+            etichetta:
+              fam === 'bambu_orca' ? 'Bambu Studio / OrcaSlicer' : 'PrusaSlicer / Bambu Studio',
+            aiuto: '',
+          }))}
+          onCambia={(val: 'bambu_orca' | 'prusaslicer' | '3mf_standard') =>
+            aggiorna('export', { slicer: val })
+          }
+          aspetto="compatta"
+        />
+
+        {/* Dividi in parti */}
+        <Interruttore
+          etichetta={testi.passoExport.dividi}
+          attivo={dividiInParti}
+          onCambia={(v: boolean) => aggiorna('export', { dividiInParti: v })}
+          aiuto={testi.passoExport.dividiAiuto}
+        />
+
+        {/* Avvisi di stampabilità */}
+        <AvvisiGeometria parti={['paralume']} />
+      </Richiudibile>
+
+      {/* ── Sezione: Download ──────────────────────────────────── */}
+      <Richiudibile livello={3} titolo={testi.passoExport.titoloDownload}>
+        <p className="nota">{testi.passoExport.introduzioneDownload}</p>
+
+        <div className="export-lista">
+          {/* STL */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.stlNome}</strong> <GlossaryTerm id="stl" />
+              <Tooltip argomento={testi.passoExport.stlAiuto}>{testi.passoExport.stlAiuto}</Tooltip>
+            </div>
+            <button
+              onClick={scaricaStl}
+              disabled={bloccatoStl || scaricando.stl}
+              aria-describedby={bloccatoStl ? 'stl-motivo' : undefined}
+            >
+              {scaricando.stl
+                ? testi.progetto.stlInCorso
+                : bloccatoStl
+                  ? testi.passoExport.stlBloccato
+                  : testi.progetto.esportaStl}
+            </button>
+            {bloccatoStl && (
+              <p id="stl-motivo" className="motivo-scarica">
+                <Warning livello="problema" titolo={testi.passoForma.nonStampabile}>
+                  <TestoConTermini
+                    testo={formatta(testi.geometria.avvisi.isole_sospese, {
+                      dove: 'nel paralume',
+                      quota: '0',
+                    })}
+                  />
+                </Warning>
+              </p>
+            )}
+            {esitoStl && (
+              <p className="motivo-scarica" role="status">
+                {esitoStl}
+              </p>
+            )}
+          </div>
+
+          {/* 3MF */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.treMfNome}</strong> <GlossaryTerm id="3mf" />
+              <Tooltip argomento={testi.passoExport.treMfAiuto}>
+                {testi.passoExport.treMfAiuto}
+              </Tooltip>
+            </div>
+            <button onClick={scarica3mf} disabled={scaricando.treMf}>
+              {scaricando.treMf ? testi.progetto.treMfInCorso : testi.progetto.esporta3mf}
+            </button>
+            {errore3mf && (
+              <p className="motivo-scarica" role="alert">
+                {errore3mf}
+              </p>
+            )}
+          </div>
+
+          {/* IES */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.iesNome}</strong> <GlossaryTerm id="ies" />
+              <Tooltip argomento={testi.passoExport.iesAiuto}>{testi.passoExport.iesAiuto}</Tooltip>
+            </div>
+            <button
+              onClick={scaricaIes}
+              disabled={!luceDisponibile || scaricando.ies}
+              aria-describedby={!luceDisponibile ? 'ies-motivo' : undefined}
+            >
+              {scaricando.ies
+                ? testi.passoExport.iesInCorso
+                : !luceDisponibile
+                  ? testi.passoExport.iesBloccato
+                  : testi.passoExport.iesScarica}
+            </button>
+            {motivoSenzaLuce && (
+              <p id="ies-motivo" className="motivo-scarica">
+                <TestoConTermini testo={motivoSenzaLuce} />
+              </p>
+            )}
+          </div>
+
+          {/* LDT / EULUMDAT */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.ldtNome}</strong> <GlossaryTerm id="eulumdat" />
+              <Tooltip argomento={testi.passoExport.ldtAiuto}>{testi.passoExport.ldtAiuto}</Tooltip>
+            </div>
+            <button
+              onClick={scaricaLdt}
+              disabled={!luceDisponibile || scaricando.ldt}
+              aria-describedby={!luceDisponibile ? 'ldt-motivo' : undefined}
+            >
+              {scaricando.ldt
+                ? testi.passoExport.ldtInCorso
+                : !luceDisponibile
+                  ? testi.passoExport.ldtBloccato
+                  : testi.passoExport.ldtScarica}
+            </button>
+            {motivoSenzaLuce && (
+              <p id="ldt-motivo" className="motivo-scarica">
+                <TestoConTermini testo={motivoSenzaLuce} />
+              </p>
+            )}
+          </div>
+
+          {/* PNG */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.pngNome}</strong> <GlossaryTerm id="png" />
+              <Tooltip argomento={testi.passoExport.pngAiuto}>{testi.passoExport.pngAiuto}</Tooltip>
+            </div>
+            <button onClick={scaricaPng} disabled={!pngSalvabile || scaricando.png}>
+              {scaricando.png ? '…' : testi.passoExport.pngScarica}
+            </button>
+            {notaPng && (
+              <p className="motivo-scarica" role="status">
+                {notaPng}
+              </p>
+            )}
+          </div>
+
+          {/* JSON */}
+          <div className="export-item">
+            <div>
+              <strong>{testi.passoExport.jsonNome}</strong> <GlossaryTerm id="json" />
+              <Tooltip argomento={testi.passoExport.jsonAiuto}>
+                {testi.passoExport.jsonAiuto}
+              </Tooltip>
+            </div>
+            <button onClick={scaricaJson}>{testi.passoExport.jsonScarica}</button>
+          </div>
+        </div>
+      </Richiudibile>
+
+      {/* ── Sezione: Nello slicer ──────────────────────────────── */}
+      <Richiudibile livello={3} titolo={testi.passoExport.titoloSlicer}>
+        <p className="nota">{testi.passoExport.introduzioneSlicer}</p>
+        {(() => {
+          const g = generaGuida();
+          if (!g) return null;
+          return (
+            <div className="slicer-istruzioni">
+              {g.sezioni.map((sez, i) => (
+                <Richiudibile key={i} livello={4} titolo={sez.titolo ?? undefined}>
+                  {sez.righe.map((riga, j) => (
+                    <p key={j} className="nota" style={{ marginLeft: riga.rientro ? '1.5rem' : 0 }}>
+                      <TestoConTermini testo={riga.testo} />
+                    </p>
+                  ))}
+                  {sez.precauzioni && (
+                    <Warning livello="attenzione" titolo={testi.ui.avviso.attenzione}>
+                      {testi.passoExport.vediGuida}
+                    </Warning>
+                  )}
+                </Richiudibile>
+              ))}
+            </div>
+          );
+        })()}
+        <button
+          className="pulsante-primario"
+          onClick={() => {
+            const g = generaGuida();
+            if (g) {
+              setGuida(g);
+              setAvvisoGuida('');
+              setMostraGuida(true);
+            }
+          }}
+        >
+          {testi.passoExport.vediGuida}
+        </button>
+      </Richiudibile>
+
+      {/* Finestra guida stampa */}
+      {mostraGuida && guida && (
+        <FinestraGuidaStampa
+          guida={guida}
+          avviso={avvisoGuida}
+          onChiudi={() => setMostraGuida(false)}
+        />
+      )}
+    </div>
+  );
+}

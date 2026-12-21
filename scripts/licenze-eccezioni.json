@@ -1,0 +1,22 @@
+{
+  "nonDistribuiti": [
+    {
+      "id": "sharp",
+      "nomi": ["sharp"],
+      "prefissi": ["@img/sharp-"],
+      "licenzeAccettate": ["Apache-2.0", "Apache-2.0 AND LGPL-3.0-or-later", "LGPL-3.0-or-later"],
+      "catena": "manifold-3d → @gltf-transform/functions → ndarray-pixels → sharp → @img/sharp-*",
+      "motivo": "Usati solo dallo strumento CAD da riga di comando di manifold-3d, che gira in Node. Il nucleo WASM usato dall'app non li importa, quindi non vengono distribuiti nel bundle del browser. I pacchetti @img/sharp-* contengono il binario libvips (LGPL-3.0-or-later) e cambiano nome secondo il sistema operativo.",
+      "approvatoDa": "utente",
+      "approvatoIl": "2026-10-29",
+      "daVerificare": "Nella revisione R0 controllare che nessun file di sharp o libvips finisca in dist/."
+    }
+  ],
+  "distribuitiNelDesktop": [
+    {
+      "id": "electron",
+      "nomi": ["electron"],
+      "motivo": "Incluso solo nella versione per Windows (guscio desktop, fase 11), non nell'app per il browser. È una devDependency perché electron-builder la vuole lì, ma il suo eseguibile, con Chromium, finisce nel programma installato."
+    }
+  ]
+}

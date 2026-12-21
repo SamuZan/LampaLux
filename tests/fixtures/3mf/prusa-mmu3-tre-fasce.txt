@@ -1,0 +1,22 @@
+﻿Lampalux – file per lo slicer di «prusa-mmu3-tre-fasce»
+
+Slicer: PrusaSlicer
+Sistema multimateriale: MMU3
+
+File da aprire nello slicer:
+  prusa-mmu3-tre-fasce.3mf: Paralume ×1
+
+Filamenti, nell'ordine degli slot (estrusore 1, 2, …):
+  1. Bambu Lab PLA Basic Jade White (#FFFFFF)
+  2. Bambu Lab PLA Basic Red (#C12E1F)
+  3. Bambu Lab PLA Basic Cobalt Blue (#0056B8)
+  Ogni fascia è un volume separato con il suo filamento. Nello slicer controlla che ogni slot abbia la bobina giusta.
+
+Impostazioni da controllare nello slicer:
+  Altezza dello strato: 0,20 mm
+  prusa-mmu3-tre-fasce.3mf: vase mode spento, 2 pareti
+  Sono già scritte nei file: controllale nello slicer prima di stampare.
+
+Precauzioni:
+  I pezzi sono già girati come vanno stampati e appoggiati sul piatto.
+  Prima di stampare guarda l'anteprima a strati dello slicer: colori, quote e impostazioni.

@@ -1,0 +1,97 @@
+/* «Ricrea un'ombra» nello step 2 (compito 8.5b) */
+
+.pannello-ombra {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pannello-ombra p:empty {
+  display: none;
+}
+
+/* Vista 2D della parete: muro, lampada, immagine trascinabile. */
+.vista-parete {
+  margin: 0;
+}
+
+.vista-parete svg {
+  display: block;
+  width: 100%;
+  max-height: 18rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.vista-parete-muro {
+  fill: var(--superficie-2);
+  stroke: var(--bordo);
+  stroke-width: 0.01;
+}
+
+.vista-parete-lampada {
+  fill: none;
+  stroke: var(--accento);
+}
+
+.vista-parete-immagine {
+  cursor: move;
+}
+
+/* Il riquadro col focus da tastiera: anello di focus globale più cornice piena e contrastata. */
+.vista-parete-immagine:focus-visible .vista-parete-cornice {
+  stroke: var(--testo);
+  stroke-dasharray: none;
+}
+
+.vista-parete-cornice {
+  fill: color-mix(in srgb, var(--accento) 12%, transparent);
+  stroke: var(--accento);
+  stroke-dasharray: 0.04 0.02;
+}
+
+.vista-parete-immagine:focus-visible .vista-parete-cornice {
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--accento) 25%, transparent);
+}
+
+.vista-parete-maniglia {
+  fill: var(--accento);
+  cursor: nwse-resize;
+}
+
+/* Anteprima affiancata: immagine, maschera, ombra sulla parete. Su schermi stretti va a capo. */
+.ombra-anteprime {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.ombra-anteprime figure {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ombra-anteprime figcaption {
+  font-size: 0.85rem;
+}
+
+.ombra-tela {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  border: 1px solid var(--bordo);
+  image-rendering: pixelated;
+}
+
+img.ombra-tela {
+  image-rendering: auto;
+}
+
+.ombra-somiglianza {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}

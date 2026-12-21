@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Sorgente dell'immagine di anteprima per i social (og:image, 1200×630 px).
+  La genera `npm run anteprima` (scripts/genera-anteprima.mjs) in public/anteprima-social.png.
+  Colori e caratteri dal sistema visivo «la stanza la sera» (src/app/app.css, src/pages/inizio.css);
+  testi dalla pagina di inizio (src/i18n/it.json, inizio.titoloRiga1/2).
+-->
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque Variable';
+        src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2')
+          format('woff2-variations');
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+      }
+      @font-face {
+        font-family: 'Atkinson Hyperlegible Next Variable';
+        src: url('../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+          format('woff2-variations');
+        font-weight: 200 800;
+      }
+      :root {
+        --notte-vetrina: #16122b;
+        --testo: #efeff9;
+        --testo-tenue: #afacd1;
+        --luce: #ffb547;
+        --alone: 255 181 71;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        align-items: center;
+        gap: 48px;
+        padding: 0 72px;
+        box-sizing: border-box;
+        color: var(--testo);
+        font-family: 'Atkinson Hyperlegible Next Variable', sans-serif;
+        /* Alone con sfumatura «ease» (smoothstep), non lineare. */
+        background:
+          radial-gradient(
+            circle at 82% 52%,
+            rgb(var(--alone) / 0.22) 0%,
+            rgb(var(--alone) / 0.211) 7.5%,
+            rgb(var(--alone) / 0.186) 15%,
+            rgb(var(--alone) / 0.15) 22.5%,
+            rgb(var(--alone) / 0.11) 30%,
+            rgb(var(--alone) / 0.07) 37.5%,
+            rgb(var(--alone) / 0.034) 45%,
+            rgb(var(--alone) / 0.009) 52.5%,
+            rgb(var(--alone) / 0) 60%
+          ),
+          var(--notte-vetrina);
+      }
+      .marchio {
+        margin: 0 0 28px;
+        font-family: 'Bricolage Grotesque Variable', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        font-stretch: 75%;
+        letter-spacing: 0.02em;
+        color: var(--testo-tenue);
+      }
+      h1 {
+        margin: 0;
+        font-family: 'Bricolage Grotesque Variable', sans-serif;
+        font-size: 76px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 span:first-child {
+        font-weight: 800;
+        font-stretch: 75%;
+      }
+      h1 span:last-child {
+        margin-top: 0.12em;
+        font-weight: 300;
+        color: var(--luce);
+        text-shadow:
+          0 0 0.35em rgb(var(--alone) / 0.55),
+          0 0 1.2em rgb(var(--alone) / 0.3);
+      }
+      .sotto {
+        margin: 32px 0 0;
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: var(--testo-tenue);
+        text-wrap: balance;
+      }
+      img {
+        width: 360px;
+        height: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p class="marchio">Lampalux</p>
+      <h1><span>Disegna una lampada.</span> <span>Accendila prima di stamparla.</span></h1>
+      <p class="sotto">Paralumi da stampare in 3D, con la luce simulata nella tua stanza.</p>
+    </div>
+    <img src="../../public/icone/logo.svg" alt="" />
+  </body>
+</html>

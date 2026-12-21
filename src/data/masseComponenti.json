@@ -1,0 +1,37 @@
+{
+  "descrizione": "Masse dei componenti non stampati usate dal controllo di stabilità dello step 1 (src/geometry/stabilita.ts). Lampadina e portalampada sono valori predefiniti di un modello comune, modificabili nello step 1. valore: g per lampadina e portalampada, g/m per il cavo, g/cm³ per la sabbia.",
+  "voci": [
+    {
+      "id": "lampadina",
+      "valore": 40,
+      "unita": "g",
+      "sourceIds": ["philips-led-classic-a60-e27-806-929001243082"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "portalampada",
+      "valore": 52,
+      "unita": "g",
+      "sourceIds": ["kanlux-hldr-e27-02160"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "cavo",
+      "valore": 40,
+      "unita": "g/m",
+      "sourceIds": ["nexans-h03vv-f-2x075"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "sabbia",
+      "valore": 1.555,
+      "unita": "g/cm³",
+      "sourceIds": ["engineeringtoolbox-densita-terra-sabbia"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    }
+  ]
+}

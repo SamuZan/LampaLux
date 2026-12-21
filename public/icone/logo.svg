@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!--
+    Logo di Lampalux: lampada a sospensione con la luce accesa. Fatto in casa per il compito 8.1a.
+    Colori dal tema (src/app/app.css, variante notte): cavo = testo-tenue (#a8a5ca),
+    paralume e alone = luce (#ffb547). Il simbolo sta dentro un cerchio di raggio 230 centrato,
+    così scripts/genera-icone.mjs può ridurlo per l'icona «maskable» senza tagliarlo.
+  -->
+  <path d="M256 36v70" fill="none" stroke="#a8a5ca" stroke-width="14" stroke-linecap="round" />
+  <circle cx="256" cy="336" r="78" fill="#ffb547" opacity="0.28" />
+  <circle cx="256" cy="330" r="40" fill="#fff5e4" />
+  <path
+    d="M206 106h100q14 0 20 13l78 150q8 21-14 21H122q-22 0-14-21l78-150q6-13 20-13z"
+    fill="#ffb547"
+  />
+</svg>

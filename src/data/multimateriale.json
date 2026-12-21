@@ -1,0 +1,221 @@
+{
+  "descrizione": "Sistemi per stampare più filamenti nello stesso pezzo e famiglie di formato 3MF degli slicer. Per ogni stampante il sistema predefinito è il primo compatibile in questo elenco; «manuale_a_quota» vale per tutte. numeroMassimoFilamenti è il massimo dichiarato dal produttore, anche con più unità collegate (null per il cambio manuale: una pausa per ogni cambio).",
+  "famiglieSlicer": [
+    {
+      "id": "bambu_orca",
+      "nome": "Bambu Studio, OrcaSlicer e derivati",
+      "sourceIds": [
+        "orcaslicer-3mf-sorgente",
+        "bambustudio-3mf-sorgente",
+        "3mf-core-spec",
+        "3mf-materials-spec"
+      ],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "prusaslicer",
+      "nome": "PrusaSlicer",
+      "sourceIds": [
+        "prusaslicer-3mf-sorgente",
+        "prusa-help-3mf",
+        "prusa-help-color-change",
+        "3mf-core-spec",
+        "3mf-materials-spec"
+      ],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "3mf_standard",
+      "nome": "3MF standard (Cura e altri slicer)",
+      "sourceIds": ["3mf-core-spec", "3mf-materials-spec"],
+      "verified": false,
+      "checkedOn": "2026-11-06",
+      "note": "Solo la specifica pubblica del 3MF Consortium: nessuno slicer è stato provato con questo formato."
+    }
+  ],
+  "sistemi": [
+    {
+      "id": "bambu-ams-lite",
+      "marca": "Bambu Lab",
+      "nome": "AMS lite",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 4,
+      "stampantiCompatibili": ["bambu-a1-mini", "bambu-a1"],
+      "slicerConsigliato": "Bambu Studio",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["bambu-store-ams-lite", "bambu-wiki-ams-stampanti", "bambu-wiki-intro-ams"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "bambu-ams",
+      "marca": "Bambu Lab",
+      "nome": "AMS (prima generazione)",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 16,
+      "stampantiCompatibili": ["bambu-a1-mini", "bambu-a1"],
+      "slicerConsigliato": "Bambu Studio",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["bambu-wiki-intro-ams", "bambu-wiki-a1-ams-hub", "bambu-wiki-ams-stampanti"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Sulla serie A1 serve l'AMS Hub per la serie A. Per la P2S il wiki elenca solo AMS 2 Pro e AMS HT: non è inclusa."
+    },
+    {
+      "id": "bambu-ams-2-pro",
+      "marca": "Bambu Lab",
+      "nome": "AMS 2 Pro",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 16,
+      "stampantiCompatibili": ["bambu-p2s", "bambu-a1-mini", "bambu-a1"],
+      "slicerConsigliato": "Bambu Studio",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["bambu-store-ams-2-pro", "bambu-wiki-ams-stampanti", "bambu-wiki-a1-ams-hub"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Fino a 4 unità da 4 slot; con gli AMS HT collegati in più si arriva a 20–24 filamenti, a seconda della stampante."
+    },
+    {
+      "id": "prusa-mmu3",
+      "marca": "Prusa Research",
+      "nome": "MMU3",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 5,
+      "stampantiCompatibili": ["prusa-mk4s", "prusa-core-one-plus"],
+      "slicerConsigliato": "PrusaSlicer",
+      "famiglia3mf": "prusaslicer",
+      "sourceIds": ["prusa-mmu3-pagina", "prusa-help-mmu3-compatibilita"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Sulla CORE One L è solo una modifica della comunità: non è inclusa."
+    },
+    {
+      "id": "prusa-xl-multiutensile",
+      "marca": "Prusa Research",
+      "nome": "XL+ a più utensili",
+      "tipo": "cambio_utensile",
+      "numeroMassimoFilamenti": 5,
+      "stampantiCompatibili": ["prusa-xl-plus-cinque-teste"],
+      "slicerConsigliato": "PrusaSlicer",
+      "famiglia3mf": "prusaslicer",
+      "sourceIds": ["prusa-xl-plus-cinque-teste-pagina"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "prusa-indx",
+      "marca": "Prusa Research",
+      "nome": "INDX",
+      "tipo": "cambio_utensile",
+      "numeroMassimoFilamenti": 8,
+      "stampantiCompatibili": ["prusa-core-one-plus", "prusa-core-one-l-plus"],
+      "slicerConsigliato": "PrusaSlicer",
+      "famiglia3mf": "prusaslicer",
+      "sourceIds": ["prusa-indx-8-core-one-l-plus", "prusa-indx-kit-categoria"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Kit da 4 o 8 utensili; il 6 novembre 2026 le spedizioni erano previste dopo febbraio 2027."
+    },
+    {
+      "id": "creality-cfs",
+      "marca": "Creality",
+      "nome": "CFS (Creality Filament System)",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 16,
+      "stampantiCompatibili": ["creality-k2-plus"],
+      "slicerConsigliato": "Creality Print",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["creality-cfs-pagina", "creality-k2-plus-pagina", "creality-print-readme"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "La pagina della CFS indica le stampanti K2 e Hi: la K1C non è inclusa (esiste un kit di adattamento, non verificato)."
+    },
+    {
+      "id": "anycubic-ace-pro",
+      "marca": "Anycubic",
+      "nome": "ACE Pro",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 8,
+      "stampantiCompatibili": ["anycubic-kobra-3-combo"],
+      "slicerConsigliato": "Anycubic Slicer Next",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["anycubic-kobra-3-combo-pagina"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "8 colori con due ACE Pro."
+    },
+    {
+      "id": "elegoo-canvas",
+      "marca": "Elegoo",
+      "nome": "CANVAS",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 4,
+      "stampantiCompatibili": ["elegoo-centauri-carbon"],
+      "slicerConsigliato": "ElegooSlicer",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["elegoo-canvas-pagina", "elegooslicer-readme"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "flashforge-ifs",
+      "marca": "Flashforge",
+      "nome": "IFS (Intelligent Filament System)",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 4,
+      "stampantiCompatibili": ["flashforge-ad5x"],
+      "slicerConsigliato": "Orca-Flashforge",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["flashforge-ad5x-pagina", "orca-flashforge-readme"],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Integrato nella AD5X."
+    },
+    {
+      "id": "snapmaker-u1",
+      "marca": "Snapmaker",
+      "nome": "U1 (4 testine)",
+      "tipo": "cambio_utensile",
+      "numeroMassimoFilamenti": 4,
+      "stampantiCompatibili": ["snapmaker-u1"],
+      "slicerConsigliato": "Snapmaker Orca",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["snapmaker-u1-specifiche"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "qidi-box",
+      "marca": "QIDI Tech",
+      "nome": "QIDI Box",
+      "tipo": "cambio_filamento",
+      "numeroMassimoFilamenti": 16,
+      "stampantiCompatibili": ["qidi-q2"],
+      "slicerConsigliato": "QIDI Studio",
+      "famiglia3mf": "bambu_orca",
+      "sourceIds": ["qidi-box-guida", "qidi-q2-pagina", "qidistudio-readme"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "manuale-a-quota",
+      "marca": null,
+      "nome": "Cambio manuale a quota",
+      "tipo": "manuale_a_quota",
+      "numeroMassimoFilamenti": null,
+      "stampantiCompatibili": "tutte",
+      "slicerConsigliato": null,
+      "famiglia3mf": null,
+      "sourceIds": [
+        "prusa-help-color-change",
+        "prusaslicer-3mf-sorgente",
+        "orcaslicer-3mf-sorgente"
+      ],
+      "verified": true,
+      "checkedOn": "2026-11-06",
+      "note": "Nessun hardware: alla quota del confine la stampante si ferma e si cambia bobina a mano. Slicer e formato sono quelli della stampante (della famiglia del suo sistema automatico, altrimenti 3MF standard)."
+    }
+  ]
+}

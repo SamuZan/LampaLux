@@ -1,0 +1,91 @@
+{
+  "descrizione": "Stanze predefinite dello step 5 (stima interna, metodo nella fonte lampalux-stima-stanze-tipo). Misure in metri, nel sistema di src/render/stanza.ts (origine nell'angolo frontale-sinistro del pavimento). superfici: id dei preset di src/data/presets/riflettanze.json. aperture: si creano con creaApertura (misure iniziali) e si modificano solo i campi indicati; senza posizioneM l'apertura sta al centro della parete. arredi: si creano con creaArredo e si spostano in xM, yM, rotazioneDeg. lampada: posizione iniziale; la quota la calcola posizioneLampada.",
+  "voci": [
+    {
+      "id": "camera",
+      "larghezzaM": 3.5,
+      "profonditaM": 4,
+      "altezzaM": 2.7,
+      "superfici": {
+        "pareti": "pittura-bianca",
+        "soffitto": "pittura-bianca",
+        "pavimento": "legno-chiaro"
+      },
+      "aperture": [
+        { "tipo": "finestra", "parete": "sinistra" },
+        { "tipo": "porta", "parete": "frontale", "posizioneM": 0.3 }
+      ],
+      "arredi": [{ "tipo": "letto", "xM": 2, "yM": 3, "rotazioneDeg": 0 }],
+      "lampada": { "xM": 0.7, "yM": 3.6 },
+      "sourceIds": ["lampalux-stima-stanze-tipo", "dm-sanita-1975-requisiti-abitazioni"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "soggiorno",
+      "larghezzaM": 5,
+      "profonditaM": 4,
+      "altezzaM": 2.7,
+      "superfici": {
+        "pareti": "pittura-bianca",
+        "soffitto": "pittura-bianca",
+        "pavimento": "legno-medio"
+      },
+      "aperture": [
+        { "tipo": "finestra", "parete": "posteriore", "posizioneM": 0.9 },
+        { "tipo": "finestra", "parete": "posteriore", "posizioneM": 2.9 },
+        { "tipo": "porta", "parete": "frontale", "posizioneM": 0.4 }
+      ],
+      "arredi": [
+        { "tipo": "divano", "xM": 2.5, "yM": 0.9, "rotazioneDeg": 0 },
+        { "tipo": "tavolo", "xM": 2.5, "yM": 2.8, "rotazioneDeg": 0 }
+      ],
+      "lampada": { "xM": 1, "yM": 0.6 },
+      "sourceIds": ["lampalux-stima-stanze-tipo", "dm-sanita-1975-requisiti-abitazioni"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "studio",
+      "larghezzaM": 3,
+      "profonditaM": 3,
+      "altezzaM": 2.7,
+      "superfici": {
+        "pareti": "pittura-bianca",
+        "soffitto": "pittura-bianca",
+        "pavimento": "legno-chiaro"
+      },
+      "aperture": [
+        { "tipo": "finestra", "parete": "posteriore" },
+        { "tipo": "porta", "parete": "frontale", "posizioneM": 0.2 }
+      ],
+      "arredi": [{ "tipo": "scrivania", "xM": 1.5, "yM": 2.65, "rotazioneDeg": 0 }],
+      "lampada": { "xM": 0.4, "yM": 2.6 },
+      "sourceIds": ["lampalux-stima-stanze-tipo", "dm-sanita-1975-requisiti-abitazioni"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    },
+    {
+      "id": "corridoio",
+      "larghezzaM": 1.2,
+      "profonditaM": 5,
+      "altezzaM": 2.4,
+      "superfici": {
+        "pareti": "pittura-bianca",
+        "soffitto": "pittura-bianca",
+        "pavimento": "massetto-cemento"
+      },
+      "aperture": [
+        { "tipo": "porta", "parete": "frontale" },
+        { "tipo": "porta", "parete": "posteriore" },
+        { "tipo": "porta", "parete": "sinistra", "posizioneM": 1 },
+        { "tipo": "porta", "parete": "destra", "posizioneM": 1.5 }
+      ],
+      "arredi": [],
+      "lampada": { "xM": 0.6, "yM": 2.5 },
+      "sourceIds": ["lampalux-stima-stanze-tipo", "dm-sanita-1975-requisiti-abitazioni"],
+      "verified": false,
+      "checkedOn": "2026-11-04"
+    }
+  ]
+}

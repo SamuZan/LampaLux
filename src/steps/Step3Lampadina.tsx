@@ -1,0 +1,221 @@
+import { useId, useMemo, useState } from 'react';
+import { LAMPADINE } from '../data/lampadine.ts';
+import type { Lampadina, LampadinaUtente } from '../data/schemaLampadina.ts';
+import testi from '../i18n/testi.ts';
+import { formatta } from '../i18n/formatta.ts';
+import { statoIniziale } from '../store/luce.ts';
+import { useApp } from '../store/progetto.ts';
+import { formattaNumero } from '../ui/numeri.ts';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
+import { Slider } from '../ui/Slider.tsx';
+import { BadgeLampadina } from './BadgeLampadina.tsx';
+import { ControlliLuce } from './ControlliLuce.tsx';
+import {
+  elencoVisibile,
+  etichettaAttacco,
+  filtraLampadine,
+  filtriVuoti,
+  lumenMassimi,
+  lumenVisibili,
+  opzioniFiltro,
+  ORDINE_FILTRI,
+  scegliFiltro,
+  type CampoFiltro,
+  type FiltriLampadine,
+} from './filtriLampadine.ts';
+import { FormLampadina } from './FormLampadina.tsx';
+import { IntestazioneStep } from './IntestazioneStep.tsx';
+import { MenuFiltri } from './MenuFiltri.tsx';
+import { SchedaLampadina } from './SchedaLampadina.tsx';
+import './Step3Lampadina.css';
+
+const t = testi.passoLampadina;
+
+const ETICHETTE_FILTRI: Record<CampoFiltro, string> = {
+  brand: t.filtri.brand,
+  base: t.filtri.base,
+  control: t.filtri.controllo,
+  smart: t.filtri.smart,
+};
+
+function testoOpzione(campo: CampoFiltro, valore: string): string {
+  if (campo === 'control') return t.controlli[valore as Lampadina['control']];
+  if (campo === 'smart') return valore === 'si' ? t.filtri.si : t.filtri.no;
+  if (campo === 'base') return etichettaAttacco(valore as Lampadina['base']);
+  return valore;
+}
+
+/**
+ * Step 3: filtri progressivi in un menu richiudibile, elenco delle lampadine trovate con la scheda
+ * apribile sotto ogni voce, regolazioni della luce della lampadina scelta, form.
+ */
+export function Step3Lampadina() {
+  const stato = useApp((s) => s.progetto.lampadina);
+  const aggiorna = useApp((s) => s.aggiornaSezione);
+  const personalizzate = stato.personalizzate;
+  const prefisso = useId();
+
+  const tutte = useMemo<Lampadina[]>(() => [...personalizzate, ...LAMPADINE], [personalizzate]);
+  const [filtri, setFiltri] = useState<FiltriLampadine>(filtriVuoti);
+  const [menuAperto, setMenuAperto] = useState(true);
+  const [schedaAperta, setSchedaAperta] = useState<string | null>(null);
+  const cambiaLumen = (modifiche: Partial<FiltriLampadine>) =>
+    setFiltri((f) => ({ ...f, ...modifiche }));
+
+  const elenco = useMemo(() => filtraLampadine(tutte, filtri), [tutte, filtri]);
+  // Limite dei cursori: la lampadina più potente fra quelle che passano le tendine.
+  const massimo = lumenMassimi(
+    filtraLampadine(tutte, { ...filtri, lumenMin: 0, lumenMax: Number.POSITIVE_INFINITY }),
+  );
+  const scelta = tutte.find((l) => l.id === stato.bulbId) ?? null;
+
+  // Nuova lampadina: riparte solo lo stato della luce, la geometria della lampada non cambia.
+  // Il menu dei filtri si chiude (si riapre dal suo titolo).
+  const scegli = (l: Lampadina) => {
+    aggiorna('lampadina', statoIniziale(l));
+    setMenuAperto(false);
+  };
+
+  const aggiungi = (l: LampadinaUtente) =>
+    aggiorna('lampadina', { personalizzate: [...personalizzate, l], ...statoIniziale(l) });
+
+  const elimina = (l: Lampadina) => {
+    if (!window.confirm(formatta(t.scheda.confermaElimina, { nome: l.model }))) return;
+    aggiorna('lampadina', {
+      personalizzate: personalizzate.filter((p) => p.id !== l.id),
+      bulbId: null,
+    });
+  };
+
+  return (
+    <section className="step" aria-labelledby="titolo-step-lampadina">
+      <IntestazioneStep id="lampadina" />
+
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={t.elenco.titolo}
+        apertoIniziale
+      >
+        <p className="nota">{t.elenco.introduzione}</p>
+
+        <MenuFiltri
+          campi={ORDINE_FILTRI}
+          scelte={filtri}
+          etichette={ETICHETTE_FILTRI}
+          opzioni={(campo) =>
+            opzioniFiltro(tutte, filtri, campo).map((v) => [v, testoOpzione(campo, v)] as const)
+          }
+          onScegli={(campo, valore) => setFiltri((f) => scegliFiltro(f, campo, valore))}
+          onAzzera={() => setFiltri(filtriVuoti())}
+          aperto={menuAperto}
+          onCambiaAperto={setMenuAperto}
+        >
+          {lumenVisibili(filtri) && (
+            <>
+              <Slider
+                etichetta={t.filtri.lumenMin}
+                etichettaTesto={t.filtri.lumenMin}
+                valore={Math.min(filtri.lumenMin, massimo)}
+                min={0}
+                max={massimo}
+                passo={50}
+                unita="lm"
+                onCambia={(lumenMin) =>
+                  cambiaLumen({ lumenMin, lumenMax: Math.max(lumenMin, filtri.lumenMax) })
+                }
+              />
+              <Slider
+                etichetta={t.filtri.lumenMax}
+                etichettaTesto={t.filtri.lumenMax}
+                valore={Math.min(filtri.lumenMax, massimo)}
+                min={0}
+                max={massimo}
+                passo={50}
+                unita="lm"
+                onCambia={(lumenMax) =>
+                  cambiaLumen({ lumenMax, lumenMin: Math.min(lumenMax, filtri.lumenMin) })
+                }
+              />
+            </>
+          )}
+        </MenuFiltri>
+
+        {!elencoVisibile(filtri) ? (
+          <p className="nota">{t.elenco.primaDeiFiltri}</p>
+        ) : (
+          <>
+            <h4 className="titolo-trovate">{t.elenco.trovate}</h4>
+            <p className="nota" aria-live="polite">
+              {elenco.length === 0
+                ? t.elenco.nessuna
+                : formatta(t.elenco.conteggio, { n: elenco.length })}
+            </p>
+            <ul className="lista-lampadine">
+              {elenco.map((l) => {
+                const nome = `${l.brand} ${l.model}`;
+                const aperta = schedaAperta === l.id;
+                const idScheda = `${prefisso}-scheda-${l.id}`;
+                return (
+                  <li
+                    key={l.id}
+                    className={`lampadina-card${l.id === scelta?.id ? ' scelta' : ''}${aperta ? ' con-scheda' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      className="lampadina-scegli"
+                      aria-pressed={l.id === scelta?.id}
+                      aria-label={formatta(t.elenco.scegli, { nome })}
+                      onClick={() => scegli(l)}
+                    >
+                      <span className="lampadina-marca">{l.brand}</span>
+                      <span className="lampadina-modello">{l.model}</span>
+                      <span className="lampadina-dati">
+                        {formattaNumero(l.lumen, 0)} lm ·{' '}
+                        {formattaNumero(l.watt, l.watt % 1 ? 1 : 0)} W · {etichettaAttacco(l.base)}{' '}
+                        · {t.controlli[l.control]}
+                      </span>
+                    </button>
+                    <div className="lampadina-azioni">
+                      <BadgeLampadina lampadina={l} />
+                      <button
+                        type="button"
+                        className="pulsante-secondario"
+                        aria-expanded={aperta}
+                        aria-controls={idScheda}
+                        aria-label={formatta(t.scheda.apriEtichetta, { nome })}
+                        onClick={() => setSchedaAperta(aperta ? null : l.id)}
+                      >
+                        {t.scheda.apri}
+                      </button>
+                    </div>
+                    <div id={idScheda} hidden={!aperta} className="lampadina-dettagli">
+                      {aperta && <SchedaLampadina lampadina={l} onElimina={() => elimina(l)} />}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </Richiudibile>
+
+      <Richiudibile livello={3} className="gruppo-parametri" titolo={t.luce.titolo} apertoIniziale>
+        {scelta ? (
+          <>
+            <p className="lampadina-scelta">
+              {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
+            </p>
+            <ControlliLuce lampadina={scelta} />
+          </>
+        ) : (
+          <p className="nota">{t.scheda.nessuna}</p>
+        )}
+      </Richiudibile>
+
+      <Richiudibile livello={3} className="gruppo-parametri" titolo={t.form.titolo}>
+        <FormLampadina onAggiungi={aggiungi} />
+      </Richiudibile>
+    </section>
+  );
+}

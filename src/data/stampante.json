@@ -1,0 +1,241 @@
+{
+  "descrizione": "Stampanti 3D tra cui scegliere (volume di stampa e ugello di serie dalle schede dei produttori). La predefinita è la stampante di riferimento del progetto (CONTRIBUTING.md). ugelloMm null = non dichiarato dal produttore.",
+  "predefinita": "bambu-a1",
+  "stampanti": [
+    {
+      "id": "bambu-a1-mini",
+      "marca": "Bambu Lab",
+      "modello": "A1 mini",
+      "volumeMm": {
+        "x": 180,
+        "y": 180,
+        "z": 180
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["bambu-a1-mini-specifiche"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "bambu-a1",
+      "marca": "Bambu Lab",
+      "modello": "A1",
+      "volumeMm": {
+        "x": 256,
+        "y": 256,
+        "z": 256
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["bambu-a1-specifiche"],
+      "verified": true,
+      "checkedOn": "2026-10-30"
+    },
+    {
+      "id": "bambu-p2s",
+      "marca": "Bambu Lab",
+      "modello": "P2S",
+      "volumeMm": {
+        "x": 256,
+        "y": 256,
+        "z": 256
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["bambu-p2s-specifiche"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "prusa-mk4s",
+      "marca": "Prusa Research",
+      "modello": "Original Prusa MK4S",
+      "volumeMm": {
+        "x": 250,
+        "y": 210,
+        "z": 220
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["prusa-mk4s-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "prusa-core-one-plus",
+      "marca": "Prusa Research",
+      "modello": "CORE One+ (Gen 2)",
+      "volumeMm": {
+        "x": 250,
+        "y": 220,
+        "z": 270
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["prusa-core-one-plus-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "prusa-core-one-l-plus",
+      "marca": "Prusa Research",
+      "modello": "CORE One L+",
+      "volumeMm": {
+        "x": 300,
+        "y": 300,
+        "z": 330
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["prusa-core-one-l-plus-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "prusa-xl-plus",
+      "marca": "Prusa Research",
+      "modello": "XL+ Single-Tool",
+      "volumeMm": {
+        "x": 360,
+        "y": 360,
+        "z": 360
+      },
+      "ugelloMm": null,
+      "sourceIds": ["prusa-xl-plus-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31",
+      "note": "La pagina non indica il diametro dell'ugello di serie: l'app usa 0,4 mm e lo segnala."
+    },
+    {
+      "id": "prusa-xl-plus-cinque-teste",
+      "marca": "Prusa Research",
+      "modello": "XL+ Five-Head",
+      "volumeMm": {
+        "x": 360,
+        "y": 360,
+        "z": 360
+      },
+      "ugelloMm": null,
+      "sourceIds": ["prusa-xl-plus-cinque-teste-pagina"],
+      "note": "La pagina non indica il diametro dell'ugello di serie: l'app usa 0,4 mm e lo segnala.",
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "creality-k1c",
+      "marca": "Creality",
+      "modello": "K1C",
+      "volumeMm": {
+        "x": 220,
+        "y": 220,
+        "z": 250
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["creality-k1c-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "creality-k2-plus",
+      "marca": "Creality",
+      "modello": "K2 Plus",
+      "volumeMm": {
+        "x": 350,
+        "y": 350,
+        "z": 350
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["creality-k2-plus-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "elegoo-centauri-carbon",
+      "marca": "Elegoo",
+      "modello": "Centauri Carbon",
+      "volumeMm": {
+        "x": 256,
+        "y": 256,
+        "z": 256
+      },
+      "ugelloMm": null,
+      "sourceIds": ["elegoo-centauri-carbon-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31",
+      "note": "La pagina non indica il diametro dell'ugello di serie: l'app usa 0,4 mm e lo segnala."
+    },
+    {
+      "id": "elegoo-neptune-4-pro",
+      "marca": "Elegoo",
+      "modello": "Neptune 4 Pro",
+      "volumeMm": {
+        "x": 225,
+        "y": 225,
+        "z": 265
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["elegoo-neptune-4-pro-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "flashforge-ad5x",
+      "marca": "Flashforge",
+      "modello": "AD5X",
+      "volumeMm": {
+        "x": 220,
+        "y": 220,
+        "z": 220
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["flashforge-ad5x-pagina"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "anycubic-kobra-3-combo",
+      "marca": "Anycubic",
+      "modello": "Kobra 3 Combo",
+      "volumeMm": {
+        "x": 250,
+        "y": 250,
+        "z": 260
+      },
+      "ugelloMm": null,
+      "sourceIds": ["anycubic-kobra-3-combo-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31",
+      "note": "La pagina non indica il diametro dell'ugello di serie: l'app usa 0,4 mm e lo segnala."
+    },
+    {
+      "id": "snapmaker-u1",
+      "marca": "Snapmaker",
+      "modello": "U1",
+      "volumeMm": {
+        "x": 270,
+        "y": 270,
+        "z": 270
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["snapmaker-u1-specifiche"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "qidi-q2",
+      "marca": "QIDI Tech",
+      "modello": "Q2",
+      "volumeMm": {
+        "x": 270,
+        "y": 270,
+        "z": 256
+      },
+      "ugelloMm": 0.4,
+      "sourceIds": ["qidi-q2-pagina"],
+      "verified": true,
+      "checkedOn": "2026-11-06"
+    }
+  ],
+  "sbalzo": {
+    "id": "sbalzo-massimo",
+    "gradiDallaVerticale": 45,
+    "sourceIds": ["bambu-wiki-overhang"],
+    "verified": false,
+    "checkedOn": "2026-10-30"
+  }
+}

@@ -1,0 +1,3104 @@
+{
+  "app": {
+    "titolo": "Lampalux",
+    "caricamento": "Caricamento…",
+    "nomeBreve": "Lampalux",
+    "descrizione": "Progetta lampade parametriche stampabili in 3D e simula la luce che producono in una stanza, di giorno e di notte."
+  },
+  "progetto": {
+    "nomePredefinito": "Nuovo progetto",
+    "etichettaNome": "Nome del progetto",
+    "menu": "Progetto",
+    "nuovo": "Nuovo progetto",
+    "miei": "I miei progetti",
+    "esporta": "Esporta file progetto (.json)",
+    "importa": "Importa file progetto (.json)",
+    "chiudi": "Chiudi",
+    "apri": "Apri",
+    "elimina": "Elimina",
+    "aperto": "aperto",
+    "nessunSalvato": "Non hai ancora progetti salvati. I progetti si salvano da soli nel browser appena li modifichi.",
+    "modificatoIl": "Modificato il {data}",
+    "confermaElimina": "Eliminare il progetto «{nome}»? L'operazione non si può annullare.",
+    "importato": "Progetto «{nome}» importato.",
+    "erroreApertura": "Non è stato possibile aprire il progetto: i dati salvati non sono validi.",
+    "erroreArchivio": "Non è stato possibile leggere i progetti salvati nel browser.",
+    "notaArchivio": "I progetti restano solo in questo browser. Per spostarli su un altro dispositivo o tenerne una copia, esportali come file.",
+    "stato": {
+      "nuovo": "Non ancora salvato",
+      "modificato": "Modifiche in corso…",
+      "in_corso": "Salvataggio…",
+      "salvato": "Salvato nel browser",
+      "errore": "Salvataggio non riuscito"
+    },
+    "errori": {
+      "json_non_valido": "Il file non è leggibile: non sembra un file di progetto valido.",
+      "formato_sconosciuto": "Questo file non è un progetto Lampalux.",
+      "versione_futura": "Il progetto è stato creato con una versione più recente di Lampalux. Aggiorna l'app per aprirlo.",
+      "dati_non_validi": "Il file è un progetto Lampalux, ma contiene valori non validi.",
+      "file_troppo_grande": "Il file è troppo grande per essere un progetto Lampalux (massimo 64 MB)."
+    },
+    "esportaStl": "Esporta i pezzi (.zip di file .stl)",
+    "stlInCorso": "Preparazione dei file per la stampa…",
+    "esporta3mf": "Esporta per lo slicer (.3mf)",
+    "treMfInCorso": "Preparo i file per lo slicer…",
+    "treMfPronto": "File «{file}» scaricato: {piatti} file .3mf (uno per piatto) e le istruzioni in «istruzioni.txt».",
+    "stlPronto": "File «{file}» scaricato: {pezzi} pezzi da stampare, con l'elenco in «pezzi.txt».",
+    "stlBloccato": "Esportazione bloccata: {dove} il paralume comincerebbe a mezz’aria (il più basso a circa {quota} mm dal piatto) e la stampa fallirebbe. Correggi la forma nello step «Forma» (costole tra i fori più larghe o meno torsione) e riprova.",
+    "puntiIsole": {
+      "uno": "in un punto",
+      "molti": "in {n} punti"
+    },
+    "nonApribile": "non apribile",
+    "motivoNonApribile": {
+      "file_troppo_grande": "Il progetto è troppo grande.",
+      "json_non_valido": "I dati salvati non sono leggibili.",
+      "formato_sconosciuto": "I dati salvati non sono un progetto Lampalux.",
+      "versione_futura": "È stato salvato con una versione più recente di Lampalux: aggiorna l'app per aprirlo.",
+      "dati_non_validi": "I dati salvati contengono valori non validi. Scarica una copia per non perderli."
+    },
+    "scaricaCopia": "Scarica una copia (.json)",
+    "dataSconosciuta": "Data di modifica sconosciuta",
+    "nuovoDaEsempio": "Nuovo da esempio",
+    "copiaLink": "Copia link del progetto",
+    "link": {
+      "titolo": "Link del progetto",
+      "preparazione": "Preparo il link…",
+      "privacy": "Il progetto è scritto dentro il link: non passa dal server di Lampalux, ma chi lo riceve (e l’app con cui lo mandi) lo può vedere.",
+      "etichetta": "Link del progetto",
+      "copia": "Copia link",
+      "condividi": "Condividi link",
+      "copiato": "Link copiato.",
+      "condiviso": "Link pronto da condividere.",
+      "copiaNonRiuscita": "Il browser non ha permesso di copiare: seleziona il link qui sopra e copialo a mano.",
+      "lunghezza": "Lunghezza del link: {n} caratteri.",
+      "troppoLungo": "Il progetto è troppo grande per stare in un link ({n} caratteri, al massimo {max}): le app di messaggistica taglierebbero l’indirizzo. Mandalo come file di progetto ([[json|.json]]).",
+      "esportaJson": "Esporta file progetto (.json)",
+      "chiudi": "Chiudi",
+      "tolti": {
+        "immagine_pattern": "L’immagine del motivo dei fori non è nel link: mandala a parte o usa il file [[json|.json]].",
+        "immagini_livelli": {
+          "uno": "La foto della [[litofania]] non è nel link: mandala a parte o usa il file [[json|.json]].",
+          "molti": "Le {n} immagini della [[litofania]] non sono nel link: mandale a parte o usa il file [[json|.json]]."
+        },
+        "fotometrie": "La distribuzione della luce delle lampadine che hai inserito (file [[ies|IES]] o [[eulumdat|EULUMDAT]]) non è nel link, che sarebbe troppo lungo: restano i dati che hai scritto. Per mandarla usa il file [[json|.json]].",
+        "materiali_calibrati": "I materiali che hai misurato con il campione a gradini non sono nel link, che sarebbe troppo lungo: al loro posto c’è il filamento con cui hai stampato il campione. Per mandarli usa il file [[json|.json]]."
+      },
+      "ricevuto": {
+        "titolo": "Hai aperto il link di un progetto",
+        "nome": "Progetto",
+        "tipo": "Lampada",
+        "nota": "Si apre come progetto nuovo: i tuoi progetti restano come sono.",
+        "mancanti": "Cosa manca",
+        "apri": "Apri come nuovo progetto",
+        "ignora": "Ignora",
+        "erroreTitolo": "Non è stato possibile aprire il link",
+        "tolti": {
+          "immagine_pattern": "L’immagine del motivo dei fori: chiedila a chi ti ha mandato il link. I fori seguono il motivo senza immagine.",
+          "immagini_livelli": {
+            "uno": "La foto della [[litofania]]: chiedila a chi ti ha mandato il link e caricala nello step «Forma».",
+            "molti": "Le {n} immagini della [[litofania]]: chiedile a chi ti ha mandato il link e caricale nello step «Forma»."
+          },
+          "fotometrie": "La distribuzione della luce (file [[ies|IES]] o [[eulumdat|EULUMDAT]]) delle lampadine inserite a mano: restano i loro dati dichiarati.",
+          "materiali_calibrati": "I materiali misurati con il campione a gradini: al loro posto c’è il filamento di partenza."
+        },
+        "errori": {
+          "link_danneggiato": "Il link è incompleto o danneggiato: forse l’app con cui è arrivato lo ha tagliato. Chiedi di mandarti il file di progetto (.json).",
+          "formato_sconosciuto": "Il link non contiene un progetto Lampalux.",
+          "versione_futura": "Il progetto è stato creato con una versione più recente di Lampalux. Aggiorna l’app per aprirlo.",
+          "dati_non_validi": "Il link contiene un progetto Lampalux, ma con valori non validi."
+        }
+      }
+    },
+    "duplicaVariante": "Duplica come variante B",
+    "confronta": "Confronta…"
+  },
+  "wizard": {
+    "navigazione": "Passaggi della procedura",
+    "passo": "Passo {numero} di {totale}",
+    "indietro": "Indietro",
+    "avanti": "Avanti",
+    "segnaposto": "Questo passaggio è in preparazione.",
+    "etichettaStep": "Passo {numero} di {totale}: {nome}",
+    "etichettaStepFatto": "Passo {numero} di {totale}: {nome}, precedente a quello attuale"
+  },
+  "step": {
+    "tipo": {
+      "nome": "Tipo",
+      "titolo": "Che lampada vuoi costruire?",
+      "introduzione": "Scegli se la lampada starà a terra, su una piantana, su un tavolo o appesa al soffitto. Da questa scelta dipendono l'altezza, la base e il modo in cui il paralume si regge. Lampalux controlla anche che la lampada non si ribalti, calcolando il suo [[baricentro|baricentro]]."
+    },
+    "forma": {
+      "nome": "Forma",
+      "titolo": "La forma del paralume",
+      "introduzione": "Disegna il paralume scegliendo il profilo, la sezione, le decorazioni e gli eventuali fori. La forma decide l'aspetto della lampada spenta e le ombre che proietta da accesa: i fori lasciano passare la luce diretta, le pareti la filtrano. Lampalux controlla che si possa stampare con la tua stampante, per esempio che non ci siano [[sbalzo|sbalzi]] troppo inclinati."
+    },
+    "lampadina": {
+      "nome": "Lampadina",
+      "titolo": "La lampadina",
+      "introduzione": "Scegli la lampadina dal database o inseriscine una tua. I suoi [[lumen|lumen]] dicono quanta luce produce e la [[cct|temperatura di colore]] dice se è calda o fredda. Insieme al paralume, sono il punto di partenza di tutta la simulazione."
+    },
+    "materiale": {
+      "nome": "Materiale",
+      "titolo": "Il materiale del paralume",
+      "introduzione": "Scegli il filamento con cui stamperai il paralume. Il colore, lo spessore e la [[trasmissione|trasmissione]] del materiale decidono quanta luce esce e di che colore. Lampalux controlla anche che il calore della lampadina non deformi la plastica, confrontandolo con la sua [[tg|Tg]]."
+    },
+    "stanza": {
+      "nome": "Stanza",
+      "titolo": "La stanza",
+      "introduzione": "Descrivi la stanza in cui metterai la lampada: misure, colori delle pareti, finestre, porte e mobili principali. Le pareti chiare rimandano più luce nella stanza ([[riflettanza|riflettanza]]), e le finestre servono a simulare la luce del giorno."
+    },
+    "simulazione": {
+      "nome": "Simulazione",
+      "titolo": "Luce di giorno e di notte",
+      "introduzione": "Guarda come la lampada illumina la stanza di notte e come entra il sole di giorno, con le ombre proiettate dal paralume. I numeri, come i [[lux|lux]] sul piano del tavolo, sono stime: senza calibrazione del materiale l'errore può arrivare indicativamente al 20–30%."
+    },
+    "export": {
+      "nome": "Esporta",
+      "titolo": "Esporta e stampa",
+      "introduzione": "Scarica i file per stampare il paralume e le altre parti, il progetto da riaprire più tardi e una scheda riassuntiva con l'elenco dei pezzi da comprare. Puoi anche esportare un file [[ies|IES]] con la distribuzione della luce, da usare nei programmi di progettazione dell'illuminazione."
+    }
+  },
+  "anteprima": {
+    "titolo": "Anteprima 3D",
+    "provvisoria": "Anteprima in qualità ridotta: il file per la stampa ha più dettagli.",
+    "vediDiffusore": "Vedi il diffusore",
+    "aiuto": "Trascina per ruotare; tasto destro, Maiusc + trascinamento o due dita per spostare su e giù; rotella o pizzico per lo zoom. Da tastiera: frecce per ruotare, Pag↑ e Pag↓ per spostare, + e − per avvicinare.",
+    "caricamento": "Preparazione dell'anteprima…",
+    "senzaWebgl": "L'anteprima 3D non si può mostrare: su questo computer il programma non riesce a usare la scheda video. Il resto funziona: puoi impostare il progetto, vedere i calcoli ed esportare i file da stampare. Per vedere il 3D prova ad aggiornare il driver della scheda video.",
+    "errore": "L'anteprima 3D si è interrotta per un errore. Ricarica la pagina (il progetto è salvato); se succede ancora, il resto del wizard funziona lo stesso.",
+    "etichettaScena": "Anteprima 3D della lampada, ruotabile",
+    "descrizione": "Lampada {tipo} con paralume alto {altezza} mm e largo {diametro} mm, {stato}.",
+    "aiutoStanza": "Trascina la lampada o un mobile per spostarli nella stanza (tenendoli premuti, la rotella li ruota); trascina altrove per ruotare la vista; tasto destro, Maiusc + trascinamento o due dita per spostarla; rotella o pizzico per lo zoom. Da tastiera: frecce per ruotare, Pag↑ e Pag↓ per spostare, + e − per avvicinare. La luminosità della stanza 3D è indicativa: i lux calcolati si vedono con la heatmap dello step 6.",
+    "etichettaStanza": "Anteprima 3D della stanza con la lampada, ruotabile",
+    "pianta": "Vista dall’alto",
+    "etichettaPianta": "Pianta della stanza vista dall’alto, con la luce della lampada e le ombre",
+    "aiutoPianta": "Pianta vista dall’alto, con la luce e le ombre della lampada. Trascina la lampada o un mobile per spostarli (tenendoli premuti, la rotella li ruota); trascina altrove per spostare la vista; rotella o pizzico per lo zoom. Per tornare alla vista 3D tocca di nuovo «Vista dall’alto».",
+    "descrizioneStanza": "Stanza larga {larghezza} m, profonda {profondita} m e alta {altezza} m. Finestre: {finestre}, porte: {porte}, arredi: {arredi}. Lampada {tipo} a {x} m dalla parete sinistra e a {y} m dalla parete frontale, {stato}.",
+    "tipi": {
+      "terra": "da terra",
+      "piantana": "con piantana",
+      "tavolo": "da tavolo",
+      "sospensione": "a sospensione"
+    },
+    "stato": {
+      "accesa": "accesa",
+      "spenta": "spenta"
+    },
+    "daFuori": "Vista da fuori",
+    "etichettaDaFuori": "La stanza vista da fuori, attraverso {nome}",
+    "aiutoDaFuori": "La stanza vista da fuori, di notte: la finestra si illumina con la luce della lampada. Trascina per girare intorno, rotella o pizzico per lo zoom. Per tornare dentro tocca di nuovo «Vista da fuori».",
+    "nomeApertura": {
+      "finestra": "la finestra sulla parete {parete}",
+      "porta": "la porta sulla parete {parete}"
+    },
+    "realtaAumentata": {
+      "pulsante": "Vedi nella tua stanza",
+      "istruzione": "Inquadra il pavimento muovendo piano il telefono. Quando compare il cerchio bianco, tocca lo schermo per appoggiare la lampada a grandezza reale.",
+      "istruzioneSposta": "Tocca un altro punto del pavimento per spostarla. Girale intorno per vederla da tutti i lati.",
+      "privacy": "La ripresa della fotocamera resta nel telefono: Lampalux non la salva e non la invia.",
+      "esci": "Esci",
+      "errore": "La [[realta-aumentata|realtà aumentata]] non si è avviata: controlla che Chrome possa usare la fotocamera e che sul telefono siano installati i Google Play Services per AR."
+    },
+    "heatmap": {
+      "inCalcolo": "Calcolo dei lux…",
+      "errore": "Il calcolo dei lux non è riuscito: prova a cambiare un valore o a ricaricare la pagina."
+    },
+    "nota": {
+      "apri": "Aiuto per la vista",
+      "chiudi": "Nascondi l’aiuto"
+    },
+    "realistica": {
+      "pulsante": "Realistica",
+      "salva": "Salva immagine (PNG)",
+      "salvato": "Immagine salvata: {nome}",
+      "salvaErrore": "Non sono riuscito a leggere l’immagine dell’anteprima: riprova.",
+      "titolo": "Vista realistica",
+      "titoloPrima": "Vista realistica: ",
+      "termine": "path tracing",
+      "fasi": {
+        "preparazione": "Preparazione della scena…",
+        "calcolo": "Calcolo: {campioni} campioni su {obiettivo}",
+        "pronto": "Pronta: {campioni} campioni. Puoi salvare l’immagine.",
+        "errore": "Il calcolo non è riuscito su questo dispositivo: torna alla vista veloce."
+      },
+      "obiettivo": "Campioni da calcolare",
+      "risoluzione": "Risoluzione dell’immagine",
+      "risoluzioni": {
+        "schermo": "Schermo",
+        "fhd": "Full HD",
+        "qhd": "2K",
+        "uhd": "4K"
+      },
+      "misura": {
+        "pixel": "{larghezza} × {altezza} px",
+        "memoria": "circa {mb} MB di memoria video",
+        "tempo": "100 campioni in {secondi} s",
+        "preparazione": "scena pronta in {secondi} s"
+      },
+      "nota": "Più campioni, meno puntini. Se cambi un valore del progetto si torna alla vista veloce; ruotare la vista fa ripartire il calcolo. Luminosità regolata in automatico.",
+      "nonDisponibile": {
+        "webgl2": "Vista realistica non disponibile: questo browser non ha WebGL2.",
+        "float": "Vista realistica non disponibile: la scheda video non sa disegnare in virgola mobile (EXT_color_buffer_float).",
+        "texture": "Vista realistica non disponibile: la scheda video accetta solo texture piccole.",
+        "memoria": "Vista realistica non disponibile: il dispositivo ha poca memoria (meno di 4 GB)."
+      },
+      "impostazioni": "Campioni, risoluzione e misure",
+      "buio": "Di notte, senza una lampadina accesa, la stanza è buia: scegli la lampadina nello step 3 o passa al giorno nello step 6."
+    }
+  },
+  "unita": {
+    "mm": "mm"
+  },
+  "ui": {
+    "tooltip": {
+      "apri": "Aiuto: {argomento}"
+    },
+    "slider": {
+      "campoNumero": "{etichetta}, valore in {unita}",
+      "campoNumeroSenzaUnita": "{etichetta}, valore",
+      "ripristina": "Ripristina",
+      "ripristinaEtichetta": "Ripristina {etichetta} al valore predefinito ({valore})",
+      "intervallo": "da {min} a {max}"
+    },
+    "avviso": {
+      "attenzione": "Attenzione",
+      "problema": "Problema"
+    },
+    "glossario": {
+      "termineMancante": "Termine non presente nel glossario: {id}"
+    },
+    "editorCurva": {
+      "etichetta": "Forma del profilo",
+      "istruzioni": "Trascina i punti per cambiare la forma. Con la tastiera: frecce sinistra e destra per allargare o stringere, su e giù per spostare il punto in altezza (con Maiusc il passo è più grande), Canc per eliminare il punto.",
+      "punto": "Punto {numero} di {totale}: altezza {altezza} %, larghezza {raggio} %",
+      "aggiungi": "Aggiungi un punto",
+      "elimina": "Elimina il punto selezionato",
+      "ripristina": "Ripristina la forma iniziale",
+      "asseAltezza": "Altezza",
+      "asseLarghezza": "Larghezza",
+      "massimo": "Numero massimo di punti raggiunto ({massimo})."
+    },
+    "immagine": {
+      "scegli": "Scegli un'immagine",
+      "cambia": "Cambia immagine",
+      "rimuovi": "Togli l'immagine",
+      "anteprima": "Immagine scelta",
+      "troppoGrande": "L'immagine è troppo grande (massimo {mb} MB). Riducila e riprova.",
+      "formatoNonValido": "Questo file non è un'immagine. Usa un file JPG, PNG o WebP.",
+      "nota": "L'immagine resta nel progetto, salvata nel browser."
+    },
+    "interruttore": {
+      "attivo": "attivo",
+      "spento": "spento"
+    },
+    "ruotaColori": {
+      "tonalitaSaturazione": "Tonalità e saturazione",
+      "valore": "{tonalita} ({gradi}°), saturazione {saturazione}%",
+      "aiuto": "Trascina sulla ruota, oppure usa le frecce: sinistra e destra cambiano la tonalità, su e giù la saturazione (con Maiusc a passi di 10). Home porta al bianco, Fine al colore pieno.",
+      "luminosita": "Luminosità",
+      "aiutoLuminosita": "Dalla luce spenta (0%) al massimo (100%).",
+      "tonalita": [
+        "rosso",
+        "arancione",
+        "giallo",
+        "verde chiaro",
+        "verde",
+        "verde acqua",
+        "ciano",
+        "azzurro",
+        "blu",
+        "viola",
+        "magenta",
+        "rosa"
+      ]
+    },
+    "filtri": {
+      "titolo": "Filtri",
+      "aiuto": "Scegli un filtro alla volta: il successivo compare dopo. Le opzioni dipendono da quelli già scelti.",
+      "scegli": "Scegli…",
+      "tutti": "Tutti",
+      "azzera": "Azzera i filtri"
+    },
+    "legendaLux": {
+      "titolo": "[[lux|Lux]] per colore",
+      "titoloRiga": "[[lux|Lux]]: inizio di ogni colore",
+      "titoloTesto": "Lux per colore",
+      "etichetta": "Legenda della heatmap: intervalli di lux per colore, dal più buio al più luminoso",
+      "primaFascia": "meno di {a} lx",
+      "fascia": "{da}–{a} lx",
+      "ultimaFascia": "{da} lx e oltre",
+      "fld": {
+        "titolo": "[[fattore-di-luce-diurna|Fattore di luce diurna]] per colore",
+        "titoloRiga": "[[fattore-di-luce-diurna|Fattore di luce diurna]] (%): inizio di ogni colore",
+        "etichetta": "Legenda della heatmap: intervalli del fattore di luce diurna per colore, dal più buio al più luminoso",
+        "primaFascia": "meno di {a}%",
+        "fascia": "{da}–{a}%",
+        "ultimaFascia": "{da}% e oltre"
+      }
+    },
+    "linkEsterno": {
+      "offline": "serve internet per aprire questa pagina"
+    }
+  },
+  "glossario": {
+    "titolo": "Glossario",
+    "apri": "Glossario",
+    "chiudi": "Chiudi il glossario",
+    "tutti": "Tutti i termini",
+    "cerca": "Cerca un termine",
+    "nessunRisultato": "Nessun termine trovato.",
+    "esempio": "Esempio",
+    "correlati": "Vedi anche",
+    "nonTrovato": "Questo termine non è ancora nel glossario.",
+    "temi": "Termini divisi per tema",
+    "categorie": {
+      "luce": "Quantità di luce",
+      "colore": "Colore della luce",
+      "lampadine": "Lampadine e regolazioni",
+      "materiali": "Materiali e trasparenza",
+      "stampa": "Stampa e costruzione",
+      "stanza": "Stanza e luce del giorno",
+      "simulazione": "Simulazione e file della luce",
+      "app": "App e browser"
+    }
+  },
+  "info": {
+    "menu": "Info",
+    "crediti": "Crediti e licenze",
+    "fonti": "Fonti dei dati",
+    "torna": "Torna al progetto",
+    "navigazione": "Pagine informative",
+    "installa": "Installa l'app",
+    "installaOra": "Installa l'app su questo dispositivo",
+    "versioneWindows": "Versione per Windows {versione}"
+  },
+  "crediti": {
+    "titolo": "Crediti e licenze",
+    "intro": "Lampalux è costruita anche con il lavoro di altre persone. Qui trovi chi ha scritto le librerie usate e con quale licenza, come chiedono le licenze open source.",
+    "app": {
+      "versione": "Versione",
+      "commit": "Versione del codice",
+      "dataDati": "Elenco aggiornato il",
+      "licenza": "Licenza dell'app",
+      "licenzaDaDefinire": "Licenza da definire: l'autore non l'ha ancora scelta.",
+      "testoLicenza": "Testo completo della licenza",
+      "nonDisponibile": "non disponibile"
+    },
+    "librerie": {
+      "titolo": "Librerie usate dall'app",
+      "intro": "Elenco generato in automatico dalle dipendenze del progetto. Apri una scheda per leggere il testo completo della licenza.",
+      "cerca": "Cerca per nome, autore o licenza",
+      "filtroLicenza": "Tipo di licenza",
+      "tutte": "Tutte le licenze",
+      "opzioneLicenza": "{licenza} ({n})",
+      "conteggio": "{n} librerie su {totale}",
+      "dirette": "Librerie principali ({n})",
+      "indirette": "Dipendenze indirette ({n})",
+      "indiretteIntro": "Librerie usate dalle librerie principali.",
+      "nessuna": "Nessuna libreria corrisponde alla ricerca.",
+      "autore": "Autore",
+      "repository": "Codice sorgente",
+      "sito": "Sito",
+      "testoLicenza": "Testo della licenza",
+      "notice": "Avviso NOTICE",
+      "senzaTesto": "Il pacchetto non include il testo della licenza: vale la licenza indicata.",
+      "nonDistribuiti": "Installate ma non incluse nell'app ({n})",
+      "nonDistribuitiIntro": "Servono solo a strumenti che girano sul computer di sviluppo e non arrivano nel browser. Sono elencate per trasparenza.",
+      "mancanti": "L'elenco delle licenze non è stato generato. Esegui npm run licenses e ricarica la pagina.",
+      "nonValidi": "L'elenco delle licenze non è valido. Esegui di nuovo npm run licenses."
+    },
+    "strumenti": {
+      "titolo": "Strumenti di sviluppo e dati precalcolati",
+      "nessuno": "Per ora nessuno strumento esterno ha generato dati inclusi nell'app.",
+      "generato": "Cosa ha generato"
+    },
+    "riferimenti": {
+      "titolo": "Progetti di riferimento e ispirazione",
+      "autore": "Autore",
+      "licenza": "Licenza",
+      "nonNoto": "non noto",
+      "link": "Pagina del progetto",
+      "senzaLink": "Indirizzo da verificare",
+      "consultato": "Consultato il {data}",
+      "daVerificare": "Dati da verificare"
+    },
+    "fontIcone": {
+      "titolo": "Font e icone"
+    },
+    "scarica": "Scarica tutte le licenze (.txt)"
+  },
+  "fonti": {
+    "titolo": "Fonti dei dati",
+    "intro": "Ogni numero usato da Lampalux (i lumen di una lampadina, la trasparenza di un filamento, le tabelle del colore, i livelli di luce consigliati) ha una fonte. Qui vedi da dove viene, quando è stato controllato e quanto è affidabile.",
+    "verificato": "Verificato: il dato viene da una scheda tecnica, da una documentazione del produttore o da una tabella ufficiale.",
+    "stimato": "Stimato: il dato viene dalla community, da valori tipici o da un calcolo, e nell'app è segnato come stima.",
+    "legendaAffidabilita": "Affidabilità: alta = dato ufficiale; media = community o valori tipici; bassa = stima.",
+    "riepilogo": {
+      "titolo": "Riepilogo",
+      "fonti": "Fonti registrate",
+      "lampadine": "Lampadine",
+      "filamenti": "Filamenti",
+      "dettaglio": "{totale} ({verificate} verificate, {stimate} stimate)",
+      "controlloPiuVecchio": "Controllo più vecchio",
+      "nessuno": "nessuno"
+    },
+    "elenco": "Elenco delle fonti",
+    "cerca": "Cerca per titolo, editore o dato",
+    "categoria": "Categoria",
+    "tutteCategorie": "Tutte le categorie",
+    "affidabilita": "Affidabilità",
+    "tutteAffidabilita": "Tutte",
+    "conteggio": "{n} fonti su {totale}",
+    "nessuna": "Nessuna fonte corrisponde alla ricerca.",
+    "categorie": {
+      "lampadine": "Lampadine",
+      "filamenti": "Filamenti",
+      "fisica_colore": "Fisica e colore",
+      "sole_cielo": "Sole e cielo",
+      "stanza_luce": "Stanza e livelli di luce",
+      "misure_utente": "Misure dell'utente",
+      "componenti_stampa": "Portalampada, componenti e stampa"
+    },
+    "tipi": {
+      "scheda_tecnica_produttore": "Scheda tecnica del produttore",
+      "documentazione_produttore": "Documentazione del produttore",
+      "database_community": "Database della community",
+      "norma_o_standard": "Norma o standard",
+      "pubblicazione_scientifica": "Pubblicazione scientifica",
+      "tabella_ufficiale": "Tabella ufficiale",
+      "misura_utente": "Misura dell'utente",
+      "stima_interna": "Stima interna"
+    },
+    "livelli": {
+      "alta": "Affidabilità alta",
+      "media": "Affidabilità media",
+      "bassa": "Affidabilità bassa"
+    },
+    "campi": {
+      "editore": "Editore",
+      "link": "Apri la fonte",
+      "consultata": "Consultata il",
+      "tipo": "Tipo",
+      "licenza": "Licenza o termini",
+      "datiUsati": "Dati usati",
+      "note": "Note",
+      "usi": "Voci che la usano: {n}",
+      "nessunUso": "Nessuna voce la usa ancora."
+    },
+    "limiti": {
+      "titolo": "Limiti e precisione",
+      "stime": "Le simulazioni sono stime: senza calibrazione del materiale l'errore può arrivare indicativamente al 20–30%. Non sono calcoli certificati.",
+      "norme": "I livelli di luce consigliati sono valori indicativi e arrotondati: non sostituiscono la norma.",
+      "cambiamenti": "I dati dei produttori possono cambiare nel tempo: la data di consultazione dice quando sono stati controllati.",
+      "segnala": "Se trovi un errore, annota l'id della fonte o della voce, il valore corretto e il link da cui l'hai preso, e segnalalo a chi mantiene il progetto."
+    },
+    "link": "Fonte: {titolo}"
+  },
+  "esempiUi": {
+    "titolo": "Componenti dell'interfaccia: esempi d'uso",
+    "intro": "Pagina di sviluppo con un esempio per ciascun componente di src/ui. Si apre aggiungendo #esempi-ui all'indirizzo, solo con npm run dev.",
+    "torna": "Torna all'app",
+    "slider": {
+      "titolo": "Slider",
+      "altezza": "Altezza del paralume",
+      "altezzaAiuto": "Altezza totale del paralume, dalla base al bordo superiore. Il massimo è l'altezza di stampa della stampante.",
+      "spessore": "Spessore della parete",
+      "spessoreAiuto": "Più la parete è spessa, meno luce passa. Gli spessori multipli del diametro dell'ugello si stampano meglio.",
+      "valoreFinale": "Valore applicato al rilascio: {valore}"
+    },
+    "editorCurva": {
+      "titolo": "EditorCurva (profilo a curva libera)"
+    },
+    "tooltip": {
+      "titolo": "Tooltip",
+      "etichetta": "Distanza minima dalla lampadina",
+      "testo": "Spazio libero tra il vetro della lampadina e la parete del paralume, per far circolare l'aria."
+    },
+    "glossaryTerm": {
+      "titolo": "GlossaryTerm",
+      "frasePrima": "I",
+      "fraseMezzo": "indicano quanta luce emette la lampadina in tutto; i",
+      "fraseDopo": "quanta ne arriva sul tavolo. Il",
+      "fraseFine": "rende la parete uniforme.",
+      "mancante": "Un id inesistente viene mostrato come testo normale:",
+      "parolaMancante": "termine sconosciuto"
+    },
+    "sourceLink": {
+      "titolo": "SourceLink",
+      "frase": "Un dato preso da una fonte ha accanto l'icona che apre la pagina Fonti già posizionata sulla fonte:"
+    },
+    "warning": {
+      "titolo": "Warning",
+      "attenzioneTitolo": "Parete sottile",
+      "attenzioneTesto": "Esempio di avviso giallo: la scelta è possibile, ma conviene controllarla.",
+      "problemaTitolo": "Combinazione rischiosa",
+      "problemaTesto": "Esempio di avviso rosso: la scelta così com'è crea un problema da risolvere."
+    }
+  },
+  "geometria": {
+    "profili": {
+      "cilindro": "Cilindro",
+      "cono": "Cono",
+      "sfera": "Sfera",
+      "botte": "Botte",
+      "clessidra": "Clessidra",
+      "spline": "Curva libera"
+    },
+    "sezioni": {
+      "cerchio": "Cerchio",
+      "poligono": "Poligono",
+      "stella": "Stella",
+      "superellisse": "Superellisse"
+    },
+    "parametri": {
+      "rapportoAlto": {
+        "etichetta": "Larghezza in alto",
+        "aiuto": "Quanto è largo il paralume in alto rispetto alla base. Sotto 1 si stringe verso l'alto, sopra 1 si allarga a imbuto."
+      },
+      "lati": {
+        "etichetta": "Lati",
+        "aiuto": "Numero di lati del poligono regolare. Deve essere almeno 3."
+      },
+      "punte": {
+        "etichetta": "Punte",
+        "aiuto": "Numero di punte della stella. Deve essere almeno 3."
+      },
+      "passoMm": {
+        "etichetta": "Distanza tra i fori",
+        "aiuto": "Distanza tra i centri di due fori vicini. Più è piccola, più i fori sono fitti e piccoli."
+      },
+      "costolaMinimaMm": {
+        "etichetta": "Costola minima",
+        "aiuto": "Larghezza minima della parete piena tra due fori della sagoma: le parti più sottili vengono ingrossate. Sotto 0,8 mm (due passate dell'ugello) la stampa diventa fragile."
+      },
+      "larghezzaPontiMm": {
+        "etichetta": "Larghezza dei ponti",
+        "aiuto": "Quanto sono larghi i ponti che tengono unite le parti staccate. Più larghi sono più robusti, ma si vedono di più nell'ombra."
+      },
+      "costolaMm": {
+        "etichetta": "Materiale tra i fori",
+        "aiuto": "Larghezza minima della parete che resta tra due fori. Sotto 0,8 mm (due passate dell'ugello) la stampa diventa fragile."
+      },
+      "margineMm": {
+        "etichetta": "Bordo pieno",
+        "aiuto": "Fascia senza fori in basso e in alto: rende il paralume più robusto e lascia spazio all'attacco."
+      },
+      "celle": {
+        "etichetta": "Numero di celle",
+        "aiuto": "Quante celle irregolari ci sono su tutto il paralume. Più celle = fori più piccoli."
+      },
+      "seme": {
+        "etichetta": "Variante del disegno",
+        "aiuto": "Ogni numero dà una disposizione diversa delle celle. Lo stesso numero dà sempre lo stesso disegno."
+      },
+      "bracci": {
+        "etichetta": "Bracci",
+        "aiuto": "Quante file di fori salgono a spirale intorno al paralume."
+      },
+      "giri": {
+        "etichetta": "Giri",
+        "aiuto": "Quanti giri compie ogni braccio dal basso all'alto. Con un valore negativo la spirale gira nell'altro verso; con 0 le file sono verticali."
+      },
+      "ripetizioni": {
+        "etichetta": "Ripetizioni",
+        "aiuto": "Quante volte l'immagine si ripete lungo il giro del paralume."
+      },
+      "spessoreCrocieraMm": {
+        "etichetta": "Spessore della crociera",
+        "aiuto": "Quanto è spessa la crociera che regge il portalampada. Più spessa è più rigida."
+      },
+      "razze": {
+        "etichetta": "Razze",
+        "aiuto": "Quanti bracci collegano il centro alla parete. Tra un braccio e l'altro passa l'aria che raffredda la lampadina."
+      },
+      "larghezzaRazzaMm": {
+        "etichetta": "Larghezza delle razze",
+        "aiuto": "Larghezza di ogni braccio della crociera."
+      },
+      "spessoreInsertoMm": {
+        "etichetta": "Spessore della piastra dell'inserto",
+        "aiuto": "La piastra dell'inserto su cui appoggia il retro del disco LED. Più spessa è più rigida."
+      },
+      "pareteTascaMm": {
+        "etichetta": "Parete intorno al disco",
+        "aiuto": "Quanto è spesso il bordo che tiene il disco LED nella sua sede. Almeno tre passate dell'ugello (1,2 mm)."
+      },
+      "spazioAriaMm": {
+        "etichetta": "Aria intorno all'inserto",
+        "aiuto": "Spazio consigliato tra l'inserto e la parete del paralume, da cui esce l'aria calda. Se il paralume è più stretto compare un avviso."
+      },
+      "numeroViti": {
+        "etichetta": "Numero di viti",
+        "aiuto": "Quante viti fissano il disco. Si usa solo se la scheda del kit non lo dice."
+      },
+      "interasseVitiMm": {
+        "etichetta": "Distanza tra le viti",
+        "aiuto": "Distanza tra i centri di due fori opposti, misurata sul disco. Si usa solo se la scheda del kit non la dice."
+      },
+      "diametroViteMm": {
+        "etichetta": "Diametro dei fori delle viti",
+        "aiuto": "Foro passante per le viti del disco. Si usa solo se la scheda del kit non lo dice."
+      },
+      "svasaturaMm": {
+        "etichetta": "Svasatura dei fori",
+        "aiuto": "Diametro della testa svasata della vite, sul retro dell'inserto. 0 = foro dritto."
+      },
+      "diametroPiastrinaMm": {
+        "etichetta": "Diametro della piastrina d'acciaio",
+        "aiuto": "La piastrina su cui si attaccano i magneti del disco, incassata nell'inserto. Misurala, oppure usa una rondella larga d'acciaio con il foro per il tubetto."
+      },
+      "spessorePiastrinaMm": {
+        "etichetta": "Spessore della piastrina d'acciaio",
+        "aiuto": "Profondità della sede della piastrina: misurala con un calibro."
+      },
+      "pareteVanoMm": {
+        "etichetta": "Parete del vano del driver",
+        "aiuto": "Spessore delle pareti del coperchio che chiude il driver dietro il disco."
+      },
+      "larghezzaAnelloMm": {
+        "etichetta": "Anello intorno al foro",
+        "aiuto": "Quanto materiale c'è tra il foro del portalampada e l'inizio delle razze."
+      },
+      "giocoMm": {
+        "etichetta": "Gioco del foro",
+        "aiuto": "Spazio in più nei fori e negli incastri, perché le stampanti fanno i fori un po' più piccoli. Se il tubetto, la ghiera o un incastro non entrano, aumentalo."
+      },
+      "diametroColonnaMm": {
+        "etichetta": "Diametro della colonna",
+        "aiuto": "La colonna al centro su cui si incolla la striscia LED."
+      },
+      "altezzaColonnaMm": {
+        "etichetta": "Altezza della colonna",
+        "aiuto": "Quanto è alta la colonna della striscia LED. Non supera l'altezza del paralume."
+      },
+      "strisce": {
+        "etichetta": "Numero di strisce",
+        "aiuto": "Quante strisce LED verticali si incollano intorno alla colonna, ognuna nella sua scanalatura."
+      },
+      "larghezzaStrisciaMm": {
+        "etichetta": "Larghezza della striscia",
+        "aiuto": "Le larghezze più comuni delle strisce LED sono 8, 10 e 12 mm: misura la tua."
+      },
+      "diametroPassacavoMm": {
+        "etichetta": "Diametro del passacavo",
+        "aiuto": "Foro e canale per far passare il cavo (nella colonna LED, nello stelo e sotto la base). Misura il cavo e aggiungi un po' di spazio."
+      },
+      "lunghezzaIncastroMm": {
+        "etichetta": "Lunghezza degli incastri",
+        "aiuto": "Quanto entra un segmento dello stelo nell'altro, o lo stelo nella base. Più lungo è più stabile."
+      },
+      "passoFilettoMm": {
+        "etichetta": "Passo del filetto",
+        "aiuto": "Distanza tra due giri del filetto degli incastri. Un passo grande si stampa meglio e si avvita più in fretta."
+      },
+      "diametroIncassoMm": {
+        "etichetta": "Diametro dell'incasso del dado",
+        "aiuto": "Sotto la base da tavolo c'è un incasso per il dado e la rondella del tubetto: misurali e lascia un po' di spazio."
+      },
+      "profonditaIncassoMm": {
+        "etichetta": "Profondità dell'incasso del dado",
+        "aiuto": "Quanto è profondo l'incasso per il dado sotto la base da tavolo."
+      },
+      "spessorePareteBaseMm": {
+        "etichetta": "Pareti della zavorra",
+        "aiuto": "Spessore delle pareti intorno alla cavità per la sabbia, e dello zoccolo intorno al paralume."
+      },
+      "apertura": {
+        "etichetta": "Apertura in basso e in alto",
+        "aiuto": "Quanto sono larghe le aperture del globo rispetto alla sua parte più larga. Servono per la lampadina e per far uscire il calore."
+      },
+      "estremi": {
+        "etichetta": "Larghezza alle estremità",
+        "aiuto": "Quanto è larga la botte in basso e in alto rispetto alla pancia. A 1 diventa un cilindro."
+      },
+      "vita": {
+        "etichetta": "Larghezza al centro",
+        "aiuto": "Quanto è stretta la clessidra a metà altezza rispetto alle estremità. A 1 diventa un cilindro."
+      },
+      "rientranza": {
+        "etichetta": "Profondità delle rientranze",
+        "aiuto": "Quanto rientrano gli spazi tra le punte. Valori bassi fanno punte lunghe e sottili, valori vicini a 1 una stella quasi rotonda."
+      },
+      "esponente": {
+        "etichetta": "Squadratura",
+        "aiuto": "A 2 la forma è un'ellisse; aumentando diventa sempre più simile a un rettangolo con gli angoli arrotondati."
+      },
+      "proporzione": {
+        "etichetta": "Proporzione",
+        "aiuto": "Larghezza nella direzione corta rispetto a quella lunga. A 1 la forma è simmetrica."
+      },
+      "gradi": {
+        "etichetta": "Rotazione totale",
+        "aiuto": "Di quanto gira il bordo alto rispetto alla base. Si nota con sezioni non rotonde o insieme ad altre decorazioni."
+      },
+      "ampiezza": {
+        "etichetta": "Ampiezza delle onde",
+        "aiuto": "Quanto escono e rientrano le onde rispetto alla parete."
+      },
+      "onde": {
+        "etichetta": "Numero di onde in altezza",
+        "aiuto": "Quante onde complete ci sono dalla base al bordo alto."
+      },
+      "lobi": {
+        "etichetta": "Numero di onde nel giro",
+        "aiuto": "Quante onde ci sono girando intorno al paralume: il bordo prende una forma a petali."
+      },
+      "numero": {
+        "etichetta": "Numero di nervature",
+        "aiuto": "Quante costole in rilievo ci sono intorno al paralume."
+      },
+      "sporgenza": {
+        "etichetta": "Sporgenza delle nervature",
+        "aiuto": "Quanto escono le nervature dalla parete."
+      },
+      "altezzaParalumeMm": {
+        "etichetta": "Altezza del paralume",
+        "aiuto": "Dalla base al bordo alto. Se supera l'altezza della stampante scelta, il paralume viene diviso in parti da incastrare."
+      },
+      "diametroParalumeMm": {
+        "etichetta": "Larghezza massima",
+        "aiuto": "Il diametro nel punto più largo del paralume. Profilo e sezione decidono come cambia lungo l'altezza."
+      },
+      "spessoreParetiMm": {
+        "etichetta": "Spessore della parete",
+        "aiuto": "Più la parete è spessa, più è robusta e meno luce passa. Va a multipli dell'ugello scelto, che si stampano meglio: si parte da due linee."
+      },
+      "profonditaRilievoMm": {
+        "etichetta": "Profondità del rilievo",
+        "aiuto": "Spessore aggiunto nelle zone scure dell'immagine. Più è profondo, più l'immagine è contrastata quando la lampada è accesa."
+      },
+      "distanzaMinimaMm": {
+        "etichetta": "Distanza minima dalla lampadina",
+        "aiuto": "Spazio libero tra la lampadina e la parete, per non scaldare troppo la plastica."
+      },
+      "densitaBasso": {
+        "etichetta": "Quantità di fori in basso",
+        "aiuto": "Quanti fori ci sono vicino alla base: 0 nessuno, 1 il massimo."
+      },
+      "densitaAlto": {
+        "etichetta": "Quantità di fori in alto",
+        "aiuto": "Quanti fori ci sono vicino al bordo alto. Con valori diversi da quelli in basso i fori sfumano lungo l'altezza."
+      },
+      "diametroBaseMm": {
+        "etichetta": "Larghezza della base",
+        "aiuto": "Più la base è larga, più la lampada è stabile. Non può superare il piatto della stampante scelta."
+      },
+      "altezzaBaseMm": {
+        "etichetta": "Altezza della base",
+        "aiuto": "Una base più alta è più pesante e più stabile, ma usa più filamento."
+      },
+      "altezzaSteloMm": {
+        "etichetta": "Altezza dello stelo",
+        "aiuto": "Dalla base al paralume. Lo stelo stampato è diviso in segmenti che si avvitano o si incastrano."
+      },
+      "diametroSteloMm": {
+        "etichetta": "Diametro dello stelo",
+        "aiuto": "Uno stelo più spesso è più robusto e lascia più spazio al cavo."
+      },
+      "lunghezzaCavoMm": {
+        "etichetta": "Lunghezza del cavo",
+        "aiuto": "Distanza tra il soffitto e il paralume."
+      },
+      "diametroDiffusoreMm": {
+        "etichetta": "Diametro del diffusore",
+        "aiuto": "Diametro esterno del cilindro che copre la lampadina. Più è largo, più la luce si spande e meno il diffusore si scalda; deve stare dentro il paralume con un po' di spazio."
+      },
+      "altezzaDiffusoreMm": {
+        "etichetta": "Altezza del diffusore",
+        "aiuto": "Altezza totale del diffusore, chiusura compresa, dal bordo che entra nella guida."
+      },
+      "spessoreDiffusoreMm": {
+        "etichetta": "Spessore del diffusore",
+        "aiuto": "Parete del diffusore. Più è sottile, più luce passa; almeno due linee dell'ugello, una sola se lo stampi in vase mode."
+      },
+      "giocoDiffusoreMm": {
+        "etichetta": "Gioco del diffusore",
+        "aiuto": "Spazio per lato tra il bordo del diffusore e la guida. Se il diffusore non entra aumentalo, se balla riducilo. Il dentino scatta sempre di 0,2 mm oltre il gioco."
+      }
+    },
+    "unita": {
+      "mm": "mm",
+      "gradi": "°",
+      "rapporto": "×",
+      "numero": ""
+    },
+    "avvisi": {
+      "profilo_non_disponibile": "Questo profilo non è ancora disponibile: per ora viene mostrato un cilindro.",
+      "sezione_non_disponibile": "Questa sezione non è ancora disponibile: per ora viene usato un cerchio.",
+      "modificatore_non_disponibile": "Alcune decorazioni non sono ancora disponibili e non vengono applicate.",
+      "pattern_non_disponibile": "Questo disegno di fori non è disponibile: il paralume è generato senza fori.",
+      "pattern_ignorato_vase_mode": "In [[vase-mode|vase mode]] la parete è una sola passata continua: i fori non si possono stampare e non vengono applicati.",
+      "rilievo_ignorato_vase_mode": "In [[vase-mode|vase mode]] lo spessore della parete è sempre lo stesso: il rilievo non viene applicato.",
+      "immagine_mancante": "Manca l'immagine: carica un'immagine in scala di grigi (o, per il rilievo, scrivi un testo) per vedere il risultato.",
+      "immagine_non_leggibile": "Non è stato possibile leggere l'immagine. Prova con un file PNG o JPG.",
+      "font_non_disponibile": "Il font scelto non si è caricato: il testo del rilievo è scritto con un font generico.",
+      "nessun_foro": "Con queste impostazioni non c'è spazio per nessun foro: aumenta la densità o riduci il bordo pieno.",
+      "spessore_limitato": "In alcune zone la parete è quasi orizzontale: lì lo spessore è stato limitato.",
+      "attacco_ignorato_vase_mode": "In vase mode il paralume è stampato pieno, senza attacco: stampa la crociera a parte oppure scegli la parete con spessore.",
+      "attacco_non_entra": "Il paralume è troppo stretto per l'attacco: allarga la base (o la cima, per una sospensione) oppure riduci colonna o passacavo. Il paralume è generato senza attacco.",
+      "fissaggio_non_disponibile": "Questo portalampada non ha la ghiera: l'attacco usa il tubetto filettato M10×1.",
+      "modulo_mancante": "Per l'inserto del kit LED piatto scegli nello step 3 un kit (attacco «Kit LED piatto»): le misure del disco vengono dalla sua scheda. Il paralume è generato senza attacco.",
+      "aerazione_stretta": "Tra l'inserto del kit LED e la parete resta poca aria: il calore del disco esce peggio. Allarga il paralume vicino all'attacco o riduci lo spazio d'aria richiesto.",
+      "vano_driver_non_entra": "Il vano del driver è più largo della tasca del disco: non resta tutto dietro il disco e, con la luce verso l'interno, non passa dal foro dell'anello. Controlla le misure del driver.",
+      "coperchio_sporge": "Con la luce verso l'interno del paralume il retro dell'inserto guarda fuori: il coperchio del driver passa dal foro dell'anello e sporge dal paralume. Su un tavolo, a terra o su una piantana può toccare la base: fai uscire la luce dall'altro lato (step 2, attacco) oppure controlla che sotto ci sia spazio.",
+      "base_alzata": "La base era troppo bassa per l'incastro, il dado o il cavo: è stata alzata quanto basta.",
+      "stelo_troppo_sottile": "Lo stelo è troppo sottile per un incastro con il passacavo: allargalo, riduci il passacavo o usa un tubo commerciale. Lo stelo non è stato generato.",
+      "sbalzi": "Alcune superfici pendono più di 45° verso il basso: senza supporti potrebbero venire male. Attiva i supporti nello slicer o cambia la forma.",
+      "isole_sospese": "Stampandolo strato per strato, {dove} il paralume comincerebbe a mezz’aria ([[isola-sospesa|isole sospese]]), il più basso a circa {quota} mm dal piatto: la stampa fallirebbe, quindi il file STL non si può esportare. Di solito succede quando le costole tra i fori sono troppo sottili, soprattutto con una torsione forte. Allarga la costola tra i fori, riduci la torsione o usa più celle.",
+      "parete_troppo_sottile": "La parete è più sottile di due passate dell'ugello (0,8 mm): potrebbe stamparsi con dei buchi.",
+      "non_entra_nel_piatto": "Una parte non entra nel piatto della stampante scelta ({x} × {y} × {z} mm): riduci le misure, attiva la divisione in pezzi oppure scegli un'altra stampante nello step 1.",
+      "paralume_da_dividere": "Il paralume non entra intero nel piatto: all'export verrà diviso in pezzi da incollare, con le linguette di giunzione.",
+      "paralume_diviso": "Il paralume è stato diviso in pezzi che entrano nel piatto: incollali con le linguette di giunzione.",
+      "giunzioni_omesse": "Il paralume è troppo stretto per le linguette di giunzione: i pezzi vanno incollati di testa.",
+      "attacco_ignorato_modello": "Il modello importato non riceve l'attacco del portalampada: prevedi tu nel modello come fissarlo, oppure usa la lampada a sospensione con un portalampada a ghiera.",
+      "modello_non_entra": "Il modello importato non entra nel piatto della stampante scelta ({x} × {y} × {z} mm) e non si può dividere in automatico: riducilo o dividilo nel programma con cui l'hai fatto.",
+      "diffusore_senza_guida": "Il diffusore non ha dove incastrarsi, quindi non viene generato. Serve l'attacco stampato con il paralume (non in vase mode, non con un modello importato), con spazio tra il centro (portalampada, colonna o inserto) e la parete per la guida ad anello; con il kit LED piatto la luce deve uscire verso l'interno del paralume. Cambia il diametro del diffusore o allarga il paralume.",
+      "diffusore_vicino_paralume": "Tra il diffusore e la parete del paralume restano meno di 3 linee: possono toccarsi. Riduci il diametro del diffusore o allarga il paralume.",
+      "diffusore_non_passa": "Il diffusore non passa dall'apertura del paralume, quindi non si può montare dopo la stampa: il paralume si stringe sopra la guida. Riduci il diametro del diffusore o allarga l'apertura.",
+      "diffusore_sporge": "Il diffusore è più alto del paralume e sporge dall'apertura. Se non è voluto, abbassalo.",
+      "diffusore_troppo_sottile": "La parete del diffusore è più sottile di quanto l'ugello riesce a stampare (due linee, una sola in vase mode). Aumenta lo spessore.",
+      "diffusore_vicino_lampadina": "Il diffusore è più vicino alla lampadina della distanza minima scelta per la parete (step 2, attacco): può scaldarsi troppo. Allarga il diffusore, alzalo o lascialo aperto in cima.",
+      "cupola_troppo_bassa": "Il diffusore è troppo basso per la cupola a 45° (serve almeno il raggio più la guida): viene chiuso con un disco piatto. Alzalo o riduci il diametro."
+    },
+    "errori": {
+      "misure_non_valide": "Le misure del paralume non sono valide: altezza, diametro e spessore devono essere maggiori di zero.",
+      "parete_troppo_spessa": "La parete è troppo spessa per questa forma: in qualche punto il paralume si chiuderebbe. Riduci lo spessore o allarga il paralume.",
+      "mesh_non_manifold": "La forma ottenuta non è un solido chiuso e non si potrebbe stampare. Prova a cambiare i parametri.",
+      "interno": "Non è stato possibile calcolare la forma per un errore interno.",
+      "forma_autointersecante": "Con questi valori la forma si sovrappone a sé stessa e non si potrebbe stampare. Riduci l'ampiezza delle decorazioni o cambia la sezione."
+    },
+    "pattern": {
+      "nessuno": "Nessun foro",
+      "griglia": "Griglia",
+      "esagoni": "Nido d'ape",
+      "voronoi": "Celle irregolari (Voronoi)",
+      "spirale": "Spirale",
+      "immagine": "Da immagine"
+    },
+    "parti": {
+      "base": "Base",
+      "coperchio_zavorra": "Coperchio della zavorra",
+      "zoccolo": "Zoccolo",
+      "segmento_stelo": "Segmento dello stelo",
+      "segmento_stelo_alto": "Segmento in cima allo stelo",
+      "adattatore_tubo": "Adattatore per il tubo",
+      "inserto_modulo": "Inserto del kit LED",
+      "coperchio_driver": "Coperchio del vano del driver",
+      "diffusore": "Diffusore"
+    },
+    "modificatori": {
+      "torsione": "Torsione",
+      "onde_verticali": "Onde in altezza",
+      "onde_orizzontali": "Onde nel giro",
+      "nervature": "Nervature"
+    }
+  },
+  "esportazione": {
+    "paralume": "Paralume",
+    "pezzoParalume": "Paralume fascia {banda} settore {settore}",
+    "nomeElenco": "pezzi.txt",
+    "elencoTitolo": "Lampalux – pezzi da stampare per «{nome}»",
+    "elencoRiga": "{file}: {nome} (quantità: {quantita})",
+    "tubo": "Tubo commerciale: taglialo lungo {mm} mm.",
+    "orientamento": "I file sono già girati come vanno stampati: appoggiali sul piatto così come sono."
+  },
+  "esportazioneKit": {
+    "sezioneKit": "Kit LED piatto",
+    "kit": "Kit: {marca} {modello}, codice {codice}.",
+    "codiceNonDichiarato": "non dichiarato",
+    "ceProduttore": "[[marcatura-ce|Marcatura CE]] dichiarata dal produttore: vale per il kit, non per la lampada che costruisci.",
+    "ceUtente": "[[marcatura-ce|Marcatura CE]]: l'hai indicata tu, Lampalux non l'ha controllata. Vale comunque solo per il kit, non per la lampada che costruisci.",
+    "sezioneComprare": "Da comprare per il kit",
+    "compraKit": "Il kit {marca} {modello} (codice {codice}).",
+    "viti": "{n} viti per i fori da ⌀ {foro} mm (gambo un po' più sottile del foro), lunghe almeno quanto la piastra dell'inserto ({piastra} mm) più il bordo del disco: misura il disco prima di comprarle.",
+    "vitiSvasate": "Teste svasate fino a ⌀ {testa} mm, perché i fori dell'inserto sono svasati sul retro.",
+    "piastrina": "Una piastrina d'acciaio (va bene una rondella larga) di ⌀ {d} mm e {s} mm di spessore, se non è nel kit: controlla con una calamita che ci si attacchi.",
+    "biadesivo": "Biadesivo per fissare il disco: meglio quello indicato nelle istruzioni del kit.",
+    "tubetto": "Un tubetto filettato M10×1 con il suo dado, per fermare l'inserto sull'anello del paralume (oppure colla).",
+    "colla": "Colla per fissare il coperchio del driver sul retro dell'inserto.",
+    "sezioneStampa": "Stampa dell'inserto del kit",
+    "materialeOk": "Materiale: va bene quello del paralume ({nome}): secondo il controllo termico (stima) il disco non lo deforma.",
+    "materialeCaldo": "Materiale: il disco scalda più di quanto regge {nome}. Stampa l'inserto e, se c'è, il coperchio del driver in PETG o, meglio, ASA: nello slicer assegna a questi oggetti il filamento giusto.",
+    "materialeSconosciuto": "Materiale: scegli il filamento nello step 4 per sapere se regge il calore del disco; nel dubbio usa PETG o ASA.",
+    "impostazioni": "Stampa senza supporti, così come è nel file: retro dell'inserto e fondo del coperchio sul piatto. Usa almeno 3 pareti: il bordo intorno al disco è sottile.",
+    "sezioneMontaggio": "Montaggio del kit",
+    "passi": {
+      "piastrina": "Incolla la piastrina d'acciaio nella sua sede, sulla faccia dell'inserto dove va il disco.",
+      "driver": "Metti il driver nel vano sul retro dell'inserto, fai uscire il cavo dal foro del coperchio e fissa il coperchio con la colla.",
+      "viti": "Appoggia il disco nella tasca e fissalo con le viti.",
+      "magneti": "Appoggia il disco nella tasca: i magneti lo tengono sulla piastrina.",
+      "clip": "Premi il disco nella tasca finché le alette scattano sul bordo.",
+      "adesivo": "Incolla il disco nella tasca con il biadesivo.",
+      "inserto": "Appoggia l'inserto all'anello del paralume dal lato interno, con il disco rivolto {verso}, e fermalo con il tubetto e il dado (o con la colla).",
+      "cavo": "Fai passare il cavo dal passacavo e collega il kit come dicono le sue istruzioni.",
+      "versi": {
+        "basso": "verso il basso",
+        "alto": "verso l'alto"
+      }
+    },
+    "senzaInserto": "L'attacco dello step 2 non è «Kit LED piatto»: Lampalux non stampa la sede del disco, prevedi tu come fissarlo.",
+    "rete": "Collega il kit alla rete elettrica solo come dicono le sue istruzioni, oppure fallo fare a una persona competente. Non coprire il [[driver-led|driver]] se la scheda del kit non lo consente."
+  },
+  "esportazioneDiffusore": {
+    "sezioneStampa": "Stampa del diffusore",
+    "filamento": "Filamento: {nome}.",
+    "filamentoNonScelto": "Filamento: non ancora scelto (step 4). Meglio uno traslucido.",
+    "comeParalume": " (lo stesso del paralume)",
+    "vaseMode": "Stampalo in [[vase-mode|vase mode]] (spirale), una parete sola, senza fondo né coperchio, col bordo dell'incastro sul piatto. Nel 3MF sta su un piatto suo, con la spirale già impostata; nello zip degli STL è il tubo con la parete vera, che si stampa anche normalmente con una parete.",
+    "bordoSulPiatto": "Stampalo senza supporti, così come è nel file: col bordo dell'incastro sul piatto.",
+    "discoSulPiatto": "Stampalo senza supporti, così come è nel file: col disco di chiusura sul piatto.",
+    "sezioneMontaggio": "Montaggio del diffusore",
+    "passi": {
+      "lampadina": "Prima monta la lampadina (o il kit): con il diffusore al suo posto non ci si arriva più.",
+      "infila": "Infila il diffusore nel paralume dall'apertura opposta all'attacco, con il bordo dell'incastro verso la [[guida-di-incastro|guida]].",
+      "scatto": "Appoggia il bordo nella scanalatura della guida e premi fino allo scatto: il dentino entra nel suo incavo.",
+      "pressione": "Appoggia il bordo nella scanalatura della guida e premi fino in fondo: lo tiene l'attrito.",
+      "baionetta": "Appoggia e ruota: infila i due denti nelle scanalature della guida, spingi fino in fondo e ruota di 30° in senso antiorario, guardando il diffusore dalla parte della chiusura (l'estremità lontana dall'attacco).",
+      "togliPressione": "Per toglierlo tira con decisione, senza torcerlo.",
+      "togliBaionetta": "Per toglierlo ruota di 30° nel verso opposto e tira."
+    }
+  },
+  "esportazione3mf": {
+    "nomeIstruzioni": "istruzioni.txt",
+    "titolo": "Lampalux – file per lo slicer di «{nome}»",
+    "slicer": "Slicer: {slicer}",
+    "sistema": "Sistema multimateriale: {sistema}",
+    "piuPiatti": "I pezzi non entrano in un piatto solo: ci sono {n} file, uno per piatto.",
+    "file": "{file}: {pezzi}",
+    "pezzo": "{nome} ×{quantita}",
+    "fuoriMisura": "Attenzione: in questo file c'è un pezzo più grande del piatto. Attiva «dividi in parti» oppure stampalo con una stampante più grande.",
+    "nomeVolume": "{pezzo} – fascia {fascia}",
+    "filamentoNonScelto": "Filamento non scelto",
+    "filamenti": "Filamenti",
+    "filamentiSlot": "Filamenti, nell'ordine degli slot (estrusore 1, 2, …)",
+    "filamento": "{n}. {nome} ({hex})",
+    "notaVolumi": "Ogni fascia è un volume separato con il suo filamento. Nello slicer controlla che ogni slot abbia la bobina giusta.",
+    "notaManuale": "Cambio manuale: la stampante si ferma a ogni quota indicata sotto; cambia la bobina e fai ripartire la stampa.",
+    "notaVaseZone": "In vase mode lo slicer non stampa a spirale un oggetto con più volumi: le fasce diventano cambi di filamento alle quote indicate sotto.",
+    "impostazioni": "Impostazioni da controllare nello slicer",
+    "strato": "Altezza dello strato: {mm} mm",
+    "vaseMode": "{file}: vase mode (spirale) attivo, 1 parete, 0 strati di fondo e 0 di coperchio (il paralume resta aperto)",
+    "pareti": "{file}: vase mode spento, {n} pareti",
+    "impostazioniNelFile": "Sono già scritte nei file: controllale nello slicer prima di stampare.",
+    "impostazioniAManoSlicer": "Non sono scritte nel file, così lo slicer usa i tuoi profili di stampante e filamento: impostale a mano prima di stampare (in vase mode lo slicer può chiederti di cambiare anche riempimento e supporti: rispondi sì).",
+    "impostazioniAMano": "Questo formato non le salva: impostale a mano nello slicer.",
+    "cambiFile": "{file}: si comincia con {inizio}",
+    "cambio": "dallo strato che finisce a {quota} mm (l'ultimo con il filamento di prima finisce a {fine} mm): {nome} ({hex})",
+    "cambiNelFile": "Sono già inseriti nel file come cambi colore: controllali nell'anteprima dello slicer.",
+    "cambiAMano": "Questo formato non li salva: aggiungili a mano nello slicer. Nell'anteprima porta la barra degli strati a ogni quota indicata e aggiungi lì un cambio colore (o una pausa).",
+    "orientamento": "I pezzi sono già girati come vanno stampati e appoggiati sul piatto.",
+    "controlla": "Prima di stampare guarda l'anteprima a strati dello slicer: colori, quote e impostazioni.",
+    "sezioneFile": "File da aprire nello slicer",
+    "sezioneCambi": "Cambi di filamento (quote dal piatto, arrotondate all'altezza dello strato)",
+    "sezionePrecauzioni": "Precauzioni",
+    "finestraTitolo": "Come stampare «{nome}»",
+    "finestraIntro": "Le stesse istruzioni sono nel file «istruzioni.txt» dentro lo ZIP scaricato.",
+    "chiudi": "Chiudi"
+  },
+  "precauzioni": {
+    "etichetta": "Per la stampa",
+    "vaseMode": "Nello [[slicer|slicer]] attiva il [[vase-mode|vase mode]] (spirale) con 1 parete e 0 strati di fondo e di coperchio. Se te ne dimentichi, il paralume viene stampato pieno: molto più filamento e molte più ore di stampa.",
+    "piatto": "Il piatto della stampante scelta misura {x} × {y} × {z} mm. Un paralume più grande va diviso in pezzi da incollare: puoi farlo quando esporti.",
+    "sbalzi": "Le pareti inclinate più di {gradi}° dalla verticale sono [[sbalzo|sbalzi]] e senza supporti si stampano male: se ce ne sono, lo vedi negli avvisi in cima allo step.",
+    "fori": "Il bordo superiore di ogni foro si stampa sopra il vuoto: con fori larghi può incurvarsi un po'. Prima di stampare guarda l'anteprima a strati dello [[slicer|slicer]].",
+    "spessore": "Con l'ugello da {ugello} mm questo spessore corrisponde a circa {linee} linee affiancate: nello [[slicer|slicer]] imposta abbastanza pareti da riempirlo.",
+    "capovolto": "Con l'attacco in alto il paralume si stampa capovolto, con l'attacco appoggiato sul piatto: i file esportati sono già girati così.",
+    "pezzi": "Il paralume è diviso in pezzi: si uniscono con le linguette e vanno incollati dopo la stampa."
+  },
+  "passoTipo": {
+    "tipi": {
+      "legenda": "Tipo di lampada",
+      "terra": {
+        "nome": "Da terra",
+        "descrizione": "Il paralume appoggia direttamente sul pavimento, su un piccolo zoccolo."
+      },
+      "piantana": {
+        "nome": "Con piantana",
+        "descrizione": "Il paralume sta in cima a uno stelo, sopra una base pesante."
+      },
+      "tavolo": {
+        "nome": "Da tavolo",
+        "descrizione": "Il paralume appoggia su una base bassa, da mettere su un mobile."
+      },
+      "sospensione": {
+        "nome": "A sospensione",
+        "descrizione": "Il paralume pende dal soffitto, appeso al cavo."
+      }
+    },
+    "base": {
+      "titolo": "Base",
+      "forma": "Forma della base",
+      "forme": {
+        "rotonda": "Rotonda",
+        "quadrata": "Quadrata"
+      },
+      "zavorra": "Zavorra",
+      "zavorre": {
+        "nessuna": "Nessuna",
+        "cavita_sabbia": "Cavità da riempire di sabbia"
+      },
+      "aiutoZavorra": "Una cavità chiusa da un coperchio, da riempire di sabbia o pallini per rendere la lampada più stabile."
+    },
+    "stelo": {
+      "titolo": "Stelo",
+      "tipo": "Come è fatto lo stelo",
+      "tipi": {
+        "segmenti_filetto": "Segmenti stampati che si avvitano",
+        "segmenti_baionetta": "Segmenti stampati a incastro (baionetta)",
+        "tubo_commerciale": "Tubo comprato (metallo o legno)"
+      }
+    },
+    "sospensione": {
+      "titolo": "Sospensione"
+    },
+    "stabilita": {
+      "titolo": "Stabilità",
+      "introduzione": "Lampalux stima il [[baricentro|baricentro]] della lampada montata (filamento, lampadina, portalampada, cavo e sabbia della zavorra) e quanto la puoi inclinare prima che si ribalti.",
+      "nonServe": "Una lampada a sospensione è appesa: non serve il controllo di stabilità.",
+      "mancano": {
+        "materiale": "Scegli un materiale nello step 4: serve il suo peso per calcolare la stabilità.",
+        "densita": "Il materiale scelto (o quello di una zona) non ha una densità dichiarata: senza non si può calcolare il peso.",
+        "geometria": "Calcolo della forma in corso…"
+      },
+      "angoloEtichetta": "[[angolo-ribaltamento|Angolo di ribaltamento]]",
+      "peso": "Peso stimato della lampada",
+      "valoreG": "{valore} g",
+      "valoreGradi": "{valore}°",
+      "valoreMm": "{valore} mm",
+      "altezzaBaricentro": "Altezza del baricentro",
+      "livelli": {
+        "stabile": "Stabile: regge un'inclinazione di almeno {soglia}°.",
+        "attenzione": "Poco stabile: sotto {soglia}° una spinta o un pavimento irregolare possono farla cadere.",
+        "problema": "Instabile: sotto {soglia}° cade molto facilmente."
+      },
+      "titoloAvviso": "Rischio di ribaltamento",
+      "suggerimenti": {
+        "diametro": "Allarga la base ad almeno {diametro} mm.",
+        "diametroNonBasta": "Nemmeno una base da {diametro} mm basta: aggiungi la zavorra, abbassa lo stelo o alleggerisci il paralume.",
+        "zavorra": "Oppure scegli la zavorra «Cavità da riempire di sabbia».",
+        "sabbia": "Metti almeno {grammi} g di sabbia asciutta nella cavità (ne contiene circa {capacita} g).",
+        "sabbiaNonBasta": "Anche piena (circa {capacita} g di sabbia) la cavità non basta.",
+        "terra": "Allarga il fondo del paralume o abbassalo: lo zoccolo segue la sua forma."
+      },
+      "sabbiaPiena": "Il calcolo considera la cavità piena di sabbia asciutta (circa {capacita} g).",
+      "masse": "Pesi usati nel calcolo",
+      "massaLampadina": "Peso della lampadina",
+      "massaLampadinaAiuto": "Predefinito: una lampadina LED A60 E27 comune. Se puoi, pesa la tua con una bilancia da cucina.",
+      "massaPortalampada": "Peso del portalampada",
+      "massaPortalampadaAiuto": "Predefinito: un portalampada E27 nudo. Con ghiera o raccordo pesa di più: se puoi, pesalo.",
+      "riempimento": "[[riempimento|Riempimento]] della base",
+      "riempimentoAiuto": "Quanta plastica c'è nella base (o nello zoccolo) rispetto a un pezzo pieno. Per un valore preciso: grammi della base stimati dallo slicer ÷ grammi della base piena ({pieni} g) × 100. Il predefinito è prudente: una base più leggera è meno stabile.",
+      "fonteCavo": "Cavo H03VV-F 2 × 0,75 mm² dal portalampada al pavimento.",
+      "nota": "Stima: il peso vero dipende dalle impostazioni dello slicer. Pavimento piano, lampada ferma, nessuna spinta del cavo."
+    },
+    "costruzione": "Misure avanzate",
+    "costruzioneIntro": "Misure di incastri e passaggi. Di solito vanno bene così; regolale dopo una stampa di prova.",
+    "stampante": {
+      "titolo": "La tua stampante",
+      "introduzione": "Lampalux controlla che ogni pezzo entri nel piatto della tua stampante e, se serve, divide il paralume e lo stelo in parti da unire.",
+      "etichetta": "Stampante",
+      "personalizzata": "Altra stampante (misure a mano)",
+      "volume": "Volume di stampa {x} × {y} × {z} mm,",
+      "ugello": "ugello di serie {ugello} mm.",
+      "ugelloNonDichiarato": "ugello di serie non dichiarato dal produttore: si considera {ugello} mm, il più diffuso.",
+      "personalizzataNota": "Copia le misure dalla scheda della tua stampante: larghezza, profondità e altezza utili del volume di stampa, e il diametro dell'ugello montato.",
+      "assi": {
+        "x": "Larghezza del piatto (X)",
+        "y": "Profondità del piatto (Y)",
+        "z": "Altezza di stampa (Z)",
+        "ugello": "Diametro dell'ugello"
+      },
+      "aiutoAsse": "La misura utile dichiarata dal produttore, di solito chiamata «build volume».",
+      "aiutoUgello": "Il diametro dell'ugello montato: serve per lo spessore minimo delle pareti (due linee)."
+    }
+  },
+  "passoForma": {
+    "misure": "Misure",
+    "profilo": {
+      "titolo": "Profilo",
+      "legenda": "Come cambia la larghezza lungo l'altezza",
+      "curva": "Trascina i punti per disegnare il profilo."
+    },
+    "sezione": {
+      "titolo": "Sezione",
+      "legenda": "Forma vista dall'alto"
+    },
+    "decorazioni": {
+      "titolo": "Decorazioni",
+      "intro": "Attiva una o più decorazioni: si applicano alla parete esterna, una dopo l'altra."
+    },
+    "fori": {
+      "titolo": "Fori",
+      "legenda": "Disegno dei fori",
+      "immagine": "Immagine per i fori",
+      "aiutoImmagine": "Dove l'immagine è scura ci saranno fori più grandi.",
+      "ombra": {
+        "opzione": "Ricrea un'ombra",
+        "introduzione": "Scegli un'immagine e la parete su cui vuoi vederla: Lampalux calcola i fori del paralume che, di notte, la disegnano con la luce della lampada. È una [[proiezione|proiezione]]: ogni foro manda luce in un punto della parete.",
+        "inCalcolo": "Calcolo dei fori…",
+        "errore": "Non è stato possibile calcolare i fori: riprova cambiando un'impostazione.",
+        "immagine": {
+          "titolo": "1. Immagine",
+          "etichetta": "Immagine da proiettare",
+          "consigli": "Funzionano meglio le sagome nette con poco dettaglio, chiare su fondo scuro: una foglia, un animale, una scritta grande. Le parti chiare diventano luce sulla parete, quelle scure ombra. Foto, sfumature e linee sottili si perdono nella [[penombra|penombra]]."
+        },
+        "parete": {
+          "titolo": "2. Dove cade l'ombra",
+          "legenda": "Parete",
+          "pareti": {
+            "frontale": "Frontale",
+            "destra": "Destra",
+            "posteriore": "Di fondo",
+            "sinistra": "Sinistra"
+          },
+          "vista": "Parete {parete} vista dall'interno della stanza: il cerchio è la lampada, il riquadro è l'immagine.",
+          "istruzioni": "Trascina l'immagine per spostarla e il quadratino nell'angolo in basso a destra per cambiarne la grandezza. Da tastiera: frecce per spostarla (con Maiusc a passi di 1 cm), + e − per allargarla o stringerla.",
+          "rettangolo": "Immagine sulla parete, centro a {u} m da sinistra e a {v} m dal pavimento, larga {larghezza} m. Frecce per spostarla, + e − per la grandezza.",
+          "centroU": "Centro, da sinistra",
+          "centroV": "Centro, dal pavimento",
+          "larghezza": "Larghezza dell'immagine",
+          "aiutoLarghezza": "L'altezza segue le proporzioni dell'immagine.",
+          "distanza": "Distanza lampada–parete",
+          "aiutoDistanza": "Sposta la lampada avanti o indietro, perpendicolarmente alla parete. La posizione della lampada si cambia anche nello step 5.",
+          "distanzaParalume": "Distanza media dalla lampadina: {paralume} mm al paralume, {parete} m alla parete (l'immagine è circa {volte} volte più grande dei fori)."
+        },
+        "regolazioni": {
+          "titolo": "3. Soglia e costole",
+          "soglia": "Soglia",
+          "aiutoSoglia": "Le parti dell'immagine più chiare della soglia diventano fori. Alzala per avere meno fori e un disegno più sottile.",
+          "ponti": "Aggiungi i ponti",
+          "aiutoPonti": "Le parti di parete circondate dai fori (come l'interno di una «O») resterebbero staccate: i ponti le collegano al resto. Spegnili solo per vedere l'immagine senza."
+        },
+        "anteprima": {
+          "titolo": "4. Anteprima",
+          "bersaglio": "Immagine",
+          "maschera": "Fori sul paralume sviluppato",
+          "legendaMaschera": "Chiaro: fori. Scuro: parete piena. Rosso: [[ponte|ponti]] aggiunti. Il paralume è aperto e disteso, dal bordo alto (sopra) al bordo basso.",
+          "altMaschera": "Paralume sviluppato con i fori calcolati: {ponti} ponti aggiunti.",
+          "ombra": "Ombra simulata sulla parete, di notte",
+          "altOmbra": "Parete {parete} di notte, illuminata dalla lampada attraverso il paralume.",
+          "somiglianza": "Somiglianza con l'immagine: {percentuale}%",
+          "notaSomiglianza": "Indicativa: confronta il disegno della luce sulla parete con l'immagine, non la luminosità. La parete mostra solo la luce diretta della lampada; i rimbalzi nella stanza schiariscono un po' le ombre.",
+          "attesa": "L'ombra simulata compare quando il paralume con i nuovi fori è pronto.",
+          "contrasto": "Contrasto atteso fra luce e ombra: fino a {contrasto}:1."
+        },
+        "avvisi": {
+          "titolo": "5. Avvisi",
+          "nessuno": "Nessun avviso: l'ombra si può ricreare con queste impostazioni.",
+          "ombra_immagine_mancante": {
+            "titolo": "Manca l'immagine",
+            "testo": "Carica l'immagine al punto 1 per calcolare i fori."
+          },
+          "ombra_margini": {
+            "titolo": "Nessuno spazio per i fori",
+            "testo": "Il bordo pieno in alto e in basso occupa tutto il paralume: riduci il «Bordo pieno»."
+          },
+          "ombra_fuori_parete": {
+            "titolo": "Immagine fuori dalla luce",
+            "testo": "Nessun raggio della lampada che attraversa il paralume arriva sull'immagine: spostala davanti alla lampada o scegli un'altra parete."
+          },
+          "ombra_nessun_foro": {
+            "titolo": "Nessun foro",
+            "testo": "Con questa immagine e questa soglia non resta nessun foro: abbassa la soglia o usa un'immagine con parti più chiare."
+          },
+          "ombra_penombra": {
+            "titolo": "Penombra larga",
+            "testo": "Con questa lampadina la [[penombra|penombra]] sulla parete è larga circa {penombra} mm e cambia il {persi}% della parte chiara dell'immagine. Per un'ombra più netta usa una lampadina più piccola (per esempio G9 o a filamento), un paralume più largo o un'immagine con meno dettagli. Allontanare la parete non aiuta: la penombra cresce insieme all'immagine."
+          },
+          "ombra_lampadina_sconosciuta": {
+            "titolo": "Penombra non stimata",
+            "testo": "Per la lampadina scelta non si conosce il diametro: la [[penombra|penombra]] non è stata calcolata e l'ombra vera può essere più sfocata."
+          },
+          "ombra_ponti": {
+            "titolo": "Ponti aggiunti",
+            "testo": "Aggiunti {ponti} [[ponte|ponti]] per tenere unite le parti di parete che sarebbero rimaste staccate: nell'anteprima sono in rosso e nell'ombra fanno sottili righe scure."
+          },
+          "ombra_isole": {
+            "titolo": "Parti staccate",
+            "testo": "{isole} parti di parete restano staccate dal resto e cadrebbero durante la stampa: accendi «Aggiungi i ponti»."
+          },
+          "ombra_oltre_bordo": {
+            "titolo": "Immagine oltre il bordo del paralume",
+            "testo": "Una parte dell'immagine cade oltre il bordo alto o basso del paralume: lì la luce esce dall'apertura senza passare dai fori, e quella parte resta illuminata e senza disegno. Abbassa o rimpicciolisci l'immagine, allontana la lampada dalla parete o usa un paralume più alto."
+          },
+          "contrasto": {
+            "titolo": "Contrasto basso",
+            "testo": "La parete piena lascia passare molta luce: tra luce e ombra c'è al massimo {contrasto}:1 e il disegno si vedrà poco. Scegli un filamento più scuro o meno trasparente (step 4) o una parete più spessa (sezione «Parete» qui sotto)."
+          },
+          "vicina": {
+            "titolo": "Parete troppo vicina",
+            "testo": "Un angolo dell'immagine è a {angolo}° dalla perpendicolare tra lampada e parete: lì la luce arriva debole e il disegno esce scuro e stirato. Allontana la lampada dalla parete o rimpicciolisci l'immagine."
+          },
+          "lontana": {
+            "titolo": "Parete troppo lontana",
+            "testo": "Rispetto al paralume la parete è lontana: l'immagine usa solo circa {fori} fori in larghezza e il disegno diventa una griglia di pochi punti. Avvicina la lampada alla parete, ingrandisci l'immagine o riduci la «Distanza tra i fori»."
+          }
+        }
+      }
+    },
+    "parete": {
+      "titolo": "Parete",
+      "legenda": "Come si stampa la parete",
+      "modalita": {
+        "spessore": {
+          "nome": "Parete con spessore",
+          "descrizione": "Scegli tu lo spessore della parete; si possono aggiungere fori, rilievo e attacco integrato."
+        },
+        "vase_mode": {
+          "nome": "Parete singola continua",
+          "descrizione": "Una sola linea a spirale, molto regolare. Niente fori, rilievo o attacco integrato."
+        }
+      },
+      "ugello": {
+        "legenda": "Ugello con cui stamperai",
+        "opzione": "{ugello} mm",
+        "diSerie": "{ugello} mm (di serie)",
+        "nota": "Lo spessore qui sotto va a multipli dell'ugello: ogni passo è una linea in più. Prima di scegliere un ugello diverso da quello di serie controlla che esista per la tua stampante e ricordati di montarlo."
+      },
+      "rilievo": "Rilievo da un'immagine (litofania)",
+      "aiutoRilievo": "La parete diventa più spessa dove l'immagine è scura: a lampada accesa l'immagine si vede in controluce.",
+      "livelli": {
+        "titolo": "Immagini e testi del rilievo",
+        "aggiungiImmagine": "Aggiungi un'immagine",
+        "aggiungiTesto": "Aggiungi un testo",
+        "testoNuovo": "Testo",
+        "immagine": "Immagine {n}",
+        "testo": "Testo «{testo}»",
+        "visibile": "Mostra",
+        "nascosto": "Nascondi",
+        "duplica": "Duplica",
+        "elimina": "Elimina",
+        "suUno": "Porta sopra",
+        "giuUno": "Porta sotto",
+        "posizioneU": "Posizione lungo il giro",
+        "posizioneV": "Altezza dal basso",
+        "larghezza": "Larghezza",
+        "altezza": "Altezza",
+        "proporzioniBloccate": "Mantieni le proporzioni",
+        "rotazione": "Rotazione",
+        "contenuto": "Testo da scrivere",
+        "font": "Carattere",
+        "fonts": {
+          "atkinson": "Atkinson Hyperlegible Next",
+          "bricolage": "Bricolage Grotesque"
+        },
+        "dimensione": "Altezza delle lettere",
+        "grassetto": "Grassetto",
+        "allineamento": "Allineamento",
+        "allineamenti": {
+          "sinistra": "A sinistra",
+          "centro": "Al centro",
+          "destra": "A destra"
+        },
+        "interlinea": "Distanza tra le righe",
+        "cucitura": "Cucitura: qui il giro si chiude",
+        "notaCucitura": "Il rettangolo è il paralume aperto e steso, con le misure vere. I bordi tratteggiati a sinistra e a destra sono la [[cucitura]]: ciò che esce da un lato continua dall'altro.",
+        "anteprima": "Sotto vedi l'anteprima della [[litofania]] in scala di grigi: dove è più scuro la parete è più spessa e in controluce appare più scura. La forma 3D si aggiorna quando lasci il livello.",
+        "istruzioni": "Trascina un livello per spostarlo, un angolo per cambiarne la misura (con Maiusc le proporzioni restano uguali) e il pallino in alto per ruotarlo. Con la tastiera, sul livello scelto: frecce per spostarlo, + e − per ingrandirlo o rimpicciolirlo, [ e ] per ruotarlo (con Maiusc il passo è più grande), Canc per eliminarlo, Esc per lasciarlo. Con le dita: pizzica per ingrandire, gira due dita per ruotare.",
+        "tela": "Paralume sviluppato: {giro} × {altezza} mm",
+        "livelloSulDisegno": "{nome}: centro a {u} mm lungo il giro e {v} mm dal basso, {larghezza} × {altezza} mm, ruotato di {rotazione}°",
+        "nascostoSulDisegno": "{nome} (nascosto)",
+        "statoNascosto": "nascosto",
+        "elenco": "Livelli (quello in cima all'elenco sta sopra)",
+        "vuoto": "Non ci sono ancora immagini né testi: aggiungine uno.",
+        "selezionato": "Modifica: {nome}",
+        "nessunoSelezionato": "Tocca un livello sul disegno o nell'elenco per modificarlo.",
+        "seleziona": "Scegli {nome}",
+        "testoVuoto": "Testo vuoto",
+        "lucchettoChiuso": "Proporzioni bloccate: tocca per sbloccarle",
+        "lucchettoAperto": "Proporzioni libere: tocca per bloccarle",
+        "aiutoPosizioneU": "Distanza del centro dalla cucitura, misurata lungo il giro del paralume.",
+        "aiutoMisure": "Misure del riquadro sul paralume. Con il lucchetto chiuso larghezza e altezza cambiano insieme e, nei testi, cambia anche l'altezza delle lettere.",
+        "aiutoTesto": "Ogni riga va a capo dove premi Invio. Il riquadro si adatta al testo.",
+        "esiti": {
+          "troppi_livelli": "Puoi avere al massimo {massimo} immagini e testi.",
+          "immagini_troppo_pesanti": "Le immagini insieme sono troppo pesanti: togline una o usane di più piccole."
+        }
+      },
+      "notaVase": "La parete singola si stampa con la modalità [[vase-mode|vase mode]] dello slicer: il file contiene la forma piena e la parete la crea lo slicer."
+    },
+    "stampa": {
+      "titolo": "Come lo stamperai?",
+      "introduzione": "Scegli per prima cosa come stamperai il paralume: da questa scelta dipende cosa puoi aggiungere nelle sezioni qui sotto.",
+      "conSpessore": "Con la parete con spessore puoi aggiungere fori, rilievo da un’immagine e l’attacco per il portalampada stampato insieme al paralume.",
+      "conVase": "In [[vase-mode|vase mode]] la parete è una sola passata continua: fori, rilievo e attacco integrato non si possono stampare e qui sotto non compaiono. Se li avevi già impostati restano salvati e tornano quando scegli di nuovo la parete con spessore. Il portalampada va fissato con una crociera stampata a parte."
+    },
+    "attacco": {
+      "titolo": "Attacco della lampadina",
+      "integrato": "Attacco stampato insieme al paralume",
+      "aiutoIntegrato": "Una crociera dentro il paralume che regge il portalampada. Se lo togli, dovrai fissare il portalampada in un altro modo.",
+      "tipo": "Attacco della lampadina",
+      "tipi": {
+        "E27": "E27 (attacco grande)",
+        "E14": "E14 (attacco piccolo)",
+        "GU10": "GU10 (faretto)",
+        "G9": "G9 (capsula)",
+        "LED_STRIP": "Striscia LED",
+        "MODULO_LED": "Kit LED piatto"
+      },
+      "fissaggio": "Come si fissa il portalampada",
+      "fissaggi": {
+        "raccordo": "Tubetto filettato con due dadi",
+        "ghiera": "Ghiera del portalampada"
+      },
+      "posizione": "Dove sta l'attacco",
+      "posizioni": {
+        "basso": "In basso (luce verso l'alto)",
+        "alto": "In alto (luce verso il basso)"
+      },
+      "passacavo": "Passaggio per il cavo",
+      "aerazione": "Fori per far uscire il calore",
+      "aiutoAerazione": "La crociera è fatta di razze invece che di un disco pieno: l'aria calda sale tra una razza e l'altra.",
+      "avanzate": "Misure dell'attacco",
+      "kit": {
+        "titolo": "Inserto del kit LED",
+        "introduzione": "L'inserto è un pezzo stampato a parte che regge il disco di {nome} e si appoggia all'anello del paralume. Le misure del disco vengono dalla scheda del [[modulo-led|kit]] (step 3).",
+        "luce": "Da che parte esce la luce",
+        "luci": {
+          "interno": "Verso l'interno del paralume",
+          "basso": "Verso il basso",
+          "alto": "Verso l'alto"
+        },
+        "aiutoLuce": "Il disco emette da una faccia sola. Verso l'interno la luce passa attraverso il paralume; verso l'esterno esce dal foro dell'anello e il paralume si illumina meno.",
+        "piastrina": "Piastrina d'acciaio",
+        "piastrinaNelKit": "La scheda dice che la piastrina è compresa nel kit: misurala e copia qui le misure.",
+        "piastrinaDaComprare": "La scheda non dice che la piastrina è compresa nel kit: va comprata (una rondella larga d'acciaio va bene, se una calamita ci si attacca). Le misure qui sotto sono di progetto: correggile con quelle della tua.",
+        "coperchio": "Coperchio del vano del driver",
+        "driverIntegrato": "Il [[driver-led|driver]] è integrato nel disco: non serve il coperchio del vano.",
+        "titoloTemperatura": "L'inserto può deformarsi",
+        "senzaMateriale": "Il controllo della temperatura del disco compare quando scegli il materiale nello step 4.",
+        "temperaturaOk": "Temperatura del disco: con il materiale scelto nello step 4 l'inserto non dovrebbe deformarsi (stima)."
+      }
+    },
+    "diffusore": {
+      "titolo": "Diffusore",
+      "introduzione": "Il [[diffusore|diffusore]] è un cilindro stampato a parte che copre la lampadina: sparge la luce, così dai fori del paralume non si vede la lampadina accesa. Si incastra su una [[guida-di-incastro|guida ad anello]] stampata con l'attacco.",
+      "attivo": "Aggiungi un diffusore",
+      "aiutoAttivo": "Spento, la luce va dalla lampadina al paralume senza ostacoli.",
+      "senzaAttacco": "Il diffusore si incastra sulla guida dell'attacco stampato con il paralume: attiva prima «Attacco stampato insieme al paralume» qui sopra.",
+      "chiusura": "Estremità lontana dall'attacco",
+      "chiusure": {
+        "aperto": "Aperta",
+        "disco": "Chiusa da un disco piatto",
+        "cupola": "Chiusa da una cupola a punta"
+      },
+      "aiutoChiusura": "Aperta, il calore esce e una parte della luce passa senza attraversare il diffusore. Chiusa, tutta la luce lo attraversa, ma il calore resta dentro.",
+      "incastro": "Come si incastra",
+      "incastri": {
+        "pressione": "A pressione",
+        "baionetta": "A baionetta (appoggia e ruota)"
+      },
+      "aiutoIncastro": "A pressione il bordo entra nella scanalatura della guida. A baionetta due denti entrano nelle scanalature e si bloccano con un giro di 30°: tiene meglio se il diffusore pende, con l'attacco in alto.",
+      "dentino": "Dentino che scatta",
+      "aiutoDentino": "Un piccolo rilievo sul bordo scatta nell'incavo della guida e tiene fermo il diffusore. Senza dentino lo tiene solo l'attrito.",
+      "appesoSenzaDentino": "Con l'attacco in alto il diffusore pende dalla guida e senza dentino lo tiene solo l'attrito: può cadere. Attiva il dentino o scegli la baionetta.",
+      "vaseMode": "Così com'è (aperto, a pressione, senza dentino) il diffusore si può stampare in [[vase-mode|vase mode]]: una parete sola e continua, che lascia passare la luce in modo uniforme.",
+      "toccaLampadina": "Il diffusore tocca la lampadina o la attraversa (la lampadina sta a metà altezza del paralume): allargalo, accorcialo o scegli una lampadina più piccola.",
+      "senzaMisureLampadina": "La lampadina scelta non dichiara le misure: la distanza tra la lampadina e il diffusore non si può controllare.",
+      "filamento": "Il filamento del diffusore si sceglie nello step 4: meglio uno traslucido."
+    },
+    "avvisi": "Controlli sulla forma",
+    "calcolo": "Errore nel calcolo della forma",
+    "nonStampabile": "Così il paralume non si può stampare",
+    "modello": {
+      "titolo": "Modello da un altro programma",
+      "introduzione": "Hai già disegnato il paralume con un altro programma (Fusion, Blender, Tinkercad…)? Carica il file .stl: prende il posto della forma di Lampalux. Le misure si intendono in millimetri e il modello deve essere chiuso, come per qualsiasi stampa.",
+      "carica": "Carica un file .stl",
+      "lettura": "Lettura del modello…",
+      "caricato": "Modello «{nome}»: {triangoli} triangoli, alto {altezza} mm e largo {diametro} mm.",
+      "notaCaricato": "Le altre impostazioni della forma restano salvate: tornano se togli il modello. L'attacco del portalampada non si aggiunge al modello e non si divide in pezzi in automatico.",
+      "sostituisci": "Carica un altro file",
+      "togli": "Usa la forma di Lampalux",
+      "errori": {
+        "file_troppo_grande": "Il file è troppo grande (massimo 100 MB).",
+        "formato_sconosciuto": "Il file non sembra un STL.",
+        "dati_incompleti": "Il file STL è incompleto o rovinato.",
+        "troppi_triangoli": "Il modello ha più di un milione di triangoli: semplificalo (decimate) nel programma con cui l'hai fatto.",
+        "modello_vuoto": "Il file non contiene un modello.",
+        "modello_non_chiuso": "Il modello ha buchi o facce aperte: riparalo (per esempio con la funzione di riparazione dello slicer) e riprova.",
+        "interno": "Non è stato possibile leggere il file."
+      }
+    }
+  },
+  "passoLampadina": {
+    "elenco": {
+      "titolo": "Lampadine del database",
+      "introduzione": "Lampadine vere, con i valori presi dalle schede tecniche ufficiali. Scegline una per vederne la scheda e regolarne la luce.",
+      "conteggio": "{n} lampadine",
+      "nessuna": "Nessuna lampadina con questi filtri.",
+      "scegli": "Scegli {nome}",
+      "trovate": "Lampadine trovate",
+      "primaDeiFiltri": "Scegli un produttore, oppure «Tutti», per vedere le lampadine."
+    },
+    "filtri": {
+      "brand": "Produttore",
+      "base": "Attacco",
+      "controllo": "Tipo di controllo",
+      "smart": "Smart (connessa)",
+      "si": "Sì",
+      "no": "No",
+      "lumenMin": "Flusso minimo",
+      "lumenMax": "Flusso massimo"
+    },
+    "controlli": {
+      "fixed": "Non dimmerabile",
+      "dimmable": "Dimmerabile",
+      "dim_to_warm": "Dim to warm",
+      "tunable_white": "Bianco regolabile",
+      "rgb": "Colori (RGB)",
+      "rgbw": "Colori + bianco (RGBW)",
+      "rgbcct": "Colori + bianco regolabile"
+    },
+    "tecnologie": {
+      "led": "LED",
+      "led_filament": "LED a filamento",
+      "halogen": "Alogena",
+      "incandescent": "A incandescenza"
+    },
+    "badge": {
+      "verificata": "Verificata",
+      "daVerificare": "Da verificare",
+      "utente": "Inserita da te"
+    },
+    "scheda": {
+      "titolo": "Scheda della lampadina",
+      "nessuna": "Scegli una lampadina dall'elenco o aggiungine una tua.",
+      "campi": {
+        "marca": "Produttore",
+        "modello": "Modello",
+        "codice": "Codice",
+        "attacco": "Attacco",
+        "tecnologia": "Tecnologia",
+        "potenza": "Potenza",
+        "flusso": "[[lumen|Flusso luminoso]]",
+        "efficienza": "Efficienza",
+        "controllo": "Controllo",
+        "smart": "Smart",
+        "cct": "[[cct|Temperatura di colore]]",
+        "cri": "[[cri|Resa cromatica (CRI)]]",
+        "fascio": "[[angolo-del-fascio|Angolo del fascio]]",
+        "ingombro": "Ingombro",
+        "lunghezza": "Lunghezza della striscia",
+        "temperatura": "Temperatura massima dichiarata",
+        "controllata": "Dati controllati il",
+        "fonti": "Fonti",
+        "note": "Note",
+        "distribuzione": "Distribuzione della luce",
+        "inserita": "Inserita il",
+        "disco": "Disco del [[modulo-led|kit]]",
+        "fissaggio": "Fissaggio",
+        "driver": "[[driver-led|Driver]]",
+        "alimentazione": "Alimentazione",
+        "ce": "[[marcatura-ce|Marcatura CE]] dichiarata dal produttore",
+        "ceUtente": "[[marcatura-ce|Marcatura CE]] sul kit"
+      },
+      "kit": {
+        "disco": "⌀ {d} mm, spessore {s} mm",
+        "viti": "viti: {fori} fori, distanza tra i fori opposti {interasse}, fori ⌀ {foro}",
+        "magneti": "magneti (quanti: {numero}; ⌀: {d}); piastrina d'acciaio {piastrina}",
+        "piastrina": {
+          "si": "compresa nel kit",
+          "no": "non compresa nel kit",
+          "nonDichiarata": "non dichiarata"
+        },
+        "driverEsterno": "esterno, scatola {l} × {w} × {h} mm, cavo {cavo}",
+        "bassaTensione": "[[bassa-tensione|bassa tensione]], {volt} V",
+        "ceSi": "Sì",
+        "ceUtenteSi": "Sì, secondo te (Lampalux non lo può controllare)",
+        "ceUtenteNo": "No, o non lo sai",
+        "avvisoTitolo": "Prima di montare e collegare il kit",
+        "avviso": [
+          "La [[marcatura-ce|marcatura CE]] riguarda il kit così come lo vende il produttore, non la lampada che costruisci tu.",
+          "Collega il kit alla rete elettrica solo come dicono le sue istruzioni, oppure fallo fare a una persona competente.",
+          "Non coprire il [[driver-led|driver]] e non chiuderlo in un vano se la scheda del kit non lo consente."
+        ],
+        "limiti": {
+          "titolo": "Le istruzioni del kit non permettono questo uso",
+          "nonCoprire": "Le istruzioni dicono di non coprire il kit e di lasciar circolare l’aria: dentro il paralume (e il diffusore, se c’è) il kit è coperto.",
+          "nonSuSuperficiInfiammabili": "Le istruzioni dicono che il kit non va montato su superfici normalmente infiammabili: l’inserto stampato (PLA, PETG, ASA…) è plastica e brucia.",
+          "distanza": "Le istruzioni chiedono almeno {m} m tra il kit e gli oggetti che illumina: paralume e diffusore sono molto più vicini.",
+          "conclusione": "Lampalux non può dire che la lampada sia sicura così. Prima di costruirla chiedi al produttore se il kit si può usare in questo modo, oppure scegli un kit le cui istruzioni lo permettono.",
+          "fonte": "Dalle istruzioni del kit:"
+        }
+      },
+      "si": "Sì",
+      "no": "No",
+      "nonDichiarato": "non dichiarato",
+      "ingombro": "⌀ {d} mm, altezza {h} mm",
+      "ingombroSoloD": "⌀ {d} mm",
+      "ingombroStriscia": "larghezza {d} mm",
+      "intervallo": "da {min} a {max} K",
+      "distribuzioneFile": "misurata, dal file {nome}",
+      "distribuzioneStimata": "stimata: nessun file [[ies|IES]] o [[eulumdat|EULUMDAT]]",
+      "utente": "Dati inseriti da te: non sono controllati con una scheda tecnica.",
+      "elimina": "Elimina questa lampadina",
+      "confermaElimina": "Eliminare la lampadina «{nome}» da questo progetto?",
+      "apri": "Scheda",
+      "apriEtichetta": "Scheda di {nome}"
+    },
+    "form": {
+      "titolo": "Aggiungi lampadina",
+      "introduzione": "Copia i valori dalla confezione o dalla scheda tecnica; i campi con * sono obbligatori. Se il produttore offre il file [[ies|IES]] o [[eulumdat|EULUMDAT]], caricalo per primo: compila flusso, potenza e fascio.",
+      "campi": {
+        "brand": {
+          "etichetta": "Produttore *",
+          "aiuto": "Il marchio scritto sulla confezione.",
+          "errore": "Scrivi il produttore."
+        },
+        "model": {
+          "etichetta": "Modello *",
+          "aiuto": "Il nome del prodotto.",
+          "errore": "Scrivi il modello."
+        },
+        "code": {
+          "etichetta": "Codice",
+          "aiuto": "Il codice del prodotto o l'EAN, se vuoi ritrovarlo.",
+          "errore": "Codice non valido."
+        },
+        "base": {
+          "etichetta": "Attacco *",
+          "aiuto": "Il tipo di attacco, come nello step 2.",
+          "errore": "Scegli l'attacco."
+        },
+        "technology": {
+          "etichetta": "Tecnologia *",
+          "aiuto": "LED, LED a filamento, alogena o a incandescenza.",
+          "errore": "Scegli la tecnologia."
+        },
+        "control": {
+          "etichetta": "Tipo di controllo *",
+          "aiuto": "Come si regola la luce: solo accesa/spenta, dimmerabile, bianco regolabile o a colori.",
+          "errore": "Scegli il tipo di controllo."
+        },
+        "smart": {
+          "etichetta": "Smart (connessa)",
+          "aiuto": "Si comanda da app o assistente vocale (Wi‑Fi, Zigbee, Bluetooth, Thread).",
+          "errore": ""
+        },
+        "watt": {
+          "etichetta": "Potenza *",
+          "aiuto": "La potenza assorbita, in watt.",
+          "errore": "Potenza: un numero maggiore di zero.",
+          "unita": "W"
+        },
+        "lumen": {
+          "etichetta": "Flusso luminoso *",
+          "aiuto": "La luce totale emessa, in [[lumen|lumen]].",
+          "errore": "Flusso: un numero maggiore di zero.",
+          "unita": "lm"
+        },
+        "cctK": {
+          "etichetta": "Temperatura di colore",
+          "aiuto": "La [[cct|temperatura di colore]] in kelvin (es. 2700). Obbligatoria per le lampadine non dimmerabili o dimmerabili.",
+          "errore": "Temperatura di colore: un numero intero tra 1000 e 20000 K.",
+          "unita": "K"
+        },
+        "cctMin": {
+          "etichetta": "Temperatura minima *",
+          "aiuto": "L'estremo più caldo dell'intervallo dichiarato, in kelvin.",
+          "errore": "Intervallo: numeri interi tra 1000 e 20000 K, con il minimo più basso del massimo.",
+          "unita": "K"
+        },
+        "cctMax": {
+          "etichetta": "Temperatura massima *",
+          "aiuto": "L'estremo più freddo dell'intervallo dichiarato, in kelvin.",
+          "errore": "Intervallo: numeri interi tra 1000 e 20000 K, con il minimo più basso del massimo.",
+          "unita": "K"
+        },
+        "cri": {
+          "etichetta": "Resa cromatica (CRI)",
+          "aiuto": "L'indice [[cri|CRI]] o Ra, da 0 a 100 («≥ 80» si scrive 80).",
+          "errore": "CRI: un numero da 0 a 100."
+        },
+        "beamAngleDeg": {
+          "etichetta": "Angolo del fascio",
+          "aiuto": "L'[[angolo-del-fascio|angolo del fascio]] in gradi, per i faretti.",
+          "errore": "Angolo del fascio: da 1 a 360 gradi.",
+          "unita": "°"
+        },
+        "diametro": {
+          "etichetta": "Diametro",
+          "aiuto": "Il diametro massimo, in mm (per le strisce: la larghezza).",
+          "errore": "Diametro: un numero maggiore di zero (serve anche se indichi l'altezza).",
+          "unita": "mm"
+        },
+        "altezza": {
+          "etichetta": "Altezza",
+          "aiuto": "L'altezza con l'attacco, in mm.",
+          "errore": "Altezza: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "lengthM": {
+          "etichetta": "Lunghezza della striscia *",
+          "aiuto": "Per le strisce LED: la lunghezza a cui si riferisce il flusso, in metri.",
+          "errore": "Lunghezza: un numero maggiore di zero.",
+          "unita": "m"
+        },
+        "discoD": {
+          "etichetta": "Diametro del disco *",
+          "aiuto": "Il diametro del disco con i LED, in mm: serve a stampare la sua sede.",
+          "errore": "Diametro del disco: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "discoSpessore": {
+          "etichetta": "Spessore del disco *",
+          "aiuto": "Lo spessore del disco in mm, magneti e driver sul disco compresi.",
+          "errore": "Spessore: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "fissaggio": {
+          "etichetta": "Come si fissa *",
+          "aiuto": "Con viti, magneti, clip o biadesivo: lo dicono le istruzioni del kit.",
+          "errore": "Scegli come si fissa."
+        },
+        "viteFori": {
+          "etichetta": "Numero di fori",
+          "aiuto": "Quanti fori per le viti ha il disco. Lascia vuoto se non lo sai.",
+          "errore": "Numero di fori: un numero intero maggiore di zero."
+        },
+        "viteInterasse": {
+          "etichetta": "Distanza tra i fori",
+          "aiuto": "La distanza tra i centri di due fori opposti, in mm.",
+          "errore": "Distanza tra i fori: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "viteDiametro": {
+          "etichetta": "Diametro dei fori",
+          "aiuto": "Il diametro dei fori per le viti, in mm.",
+          "errore": "Diametro dei fori: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "magnetiNumero": {
+          "etichetta": "Numero di magneti",
+          "aiuto": "Quanti magneti ha il disco. Lascia vuoto se non lo sai.",
+          "errore": "Numero di magneti: un numero intero maggiore di zero."
+        },
+        "magnetiDiametro": {
+          "etichetta": "Diametro dei magneti",
+          "aiuto": "Il diametro di un magnete, in mm.",
+          "errore": "Diametro dei magneti: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "piastrina": {
+          "etichetta": "Piastrina d'acciaio nel kit",
+          "aiuto": "Se il kit comprende la piastrina d'acciaio su cui si attaccano i magneti.",
+          "errore": ""
+        },
+        "driver": {
+          "etichetta": "Driver *",
+          "aiuto": "Il [[driver-led|driver]] è sul disco (integrato) oppure in una scatola a parte (esterno).",
+          "errore": "Scegli dove sta il driver."
+        },
+        "driverL": {
+          "etichetta": "Lunghezza del driver *",
+          "aiuto": "La misura più lunga della scatola del driver, in mm.",
+          "errore": "Lunghezza del driver: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "driverW": {
+          "etichetta": "Larghezza del driver *",
+          "aiuto": "La larghezza della scatola del driver, in mm.",
+          "errore": "Larghezza del driver: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "driverH": {
+          "etichetta": "Altezza del driver *",
+          "aiuto": "L'altezza della scatola del driver, in mm.",
+          "errore": "Altezza del driver: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "cavo": {
+          "etichetta": "Cavo tra driver e disco",
+          "aiuto": "La lunghezza del cavo tra driver e disco, in mm. Lascia vuoto se non lo sai.",
+          "errore": "Cavo: un numero maggiore di zero.",
+          "unita": "mm"
+        },
+        "alimentazione": {
+          "etichetta": "Alimentazione *",
+          "aiuto": "Il disco si collega alla rete a 230 V oppure riceve [[bassa-tensione|bassa tensione]] da un driver o alimentatore.",
+          "errore": "Scegli l'alimentazione."
+        },
+        "volt": {
+          "etichetta": "Tensione del disco *",
+          "aiuto": "La tensione che arriva al disco, in volt (es. 12 o 24).",
+          "errore": "Tensione: un numero maggiore di zero, al massimo 120 V.",
+          "unita": "V"
+        },
+        "ce": {
+          "etichetta": "Marcatura CE sul kit",
+          "aiuto": "Accendi se il kit porta la [[marcatura-ce|marcatura CE]]. È quello che dici tu: Lampalux non lo può controllare.",
+          "errore": ""
+        }
+      },
+      "modulo": {
+        "titolo": "Kit LED piatto",
+        "descrizione": "Le misure del [[modulo-led|modulo]] servono a stampare la sua sede nel paralume: copiale dalla scheda o dalle istruzioni del kit. Una lampadina inserita da te resta «non verificata».",
+        "fissaggi": {
+          "viti": "Viti",
+          "magneti": "Magneti",
+          "clip": "Clip",
+          "adesivo": "Biadesivo"
+        },
+        "driver": {
+          "integrato": "Integrato nel disco",
+          "esterno": "Esterno, in una scatola a parte"
+        },
+        "alimentazioni": {
+          "rete_230V": "Rete a 230 V",
+          "bassa_tensione": "Bassa tensione"
+        },
+        "piastrina": {
+          "": "Non lo so",
+          "si": "Sì",
+          "no": "No"
+        }
+      },
+      "salva": "Aggiungi e scegli",
+      "svuota": "Svuota il form",
+      "errori": "Controlla i campi segnalati.",
+      "aggiunta": "Lampadina «{nome}» aggiunta e scelta."
+    },
+    "fotometria": {
+      "titolo": "Distribuzione della luce (file IES o EULUMDAT)",
+      "descrizione": "Se il produttore offre un file .ies o .ldt, caricalo: Lampalux userà la distribuzione della luce misurata invece di una stima.",
+      "carica": "Carica file .ies o .ldt",
+      "errori": {
+        "file_troppo_grande": "Il file è troppo grande per essere un file fotometrico (massimo 2 MB).",
+        "formato_sconosciuto": "Il file non sembra un file IES o EULUMDAT.",
+        "dati_incompleti": "Il file è incompleto: mancano dei valori.",
+        "numero_non_valido": "Il file contiene un valore non leggibile.",
+        "tipo_non_supportato": "Questo file usa una fotometria di tipo A o B, pensata per i proiettori: è supportato solo il tipo C, quello delle lampade.",
+        "angoli_non_validi": "Gli angoli di misura del file non sono validi.",
+        "dati_non_validi": "Il file contiene valori non validi."
+      },
+      "avvisi": {
+        "tilt_esterno_ignorato": "Il file rimanda a un file di inclinazione separato, che non è stato letto. Per le lampadine non cambia nulla.",
+        "valori_negativi_azzerati": "Alcune intensità negative (rumore di misura) sono state portate a zero.",
+        "fattore_conversione_ignorato": "Il file indica un fattore di conversione diverso da 1, che non è stato applicato: controlla che il flusso calcolato sia corretto.",
+        "piu_set_lampade": "Il file descrive più equipaggiamenti di lampade: è stato usato il primo.",
+        "flusso_diverso": "Il flusso calcolato dalla distribuzione differisce di oltre il 10% da quello dichiarato nel file: il file potrebbe essere incoerente."
+      },
+      "rimuovi": "Togli il file",
+      "caricato": "File {nome}: {flusso} lm calcolati dalla distribuzione."
+    },
+    "luce": {
+      "titolo": "Regola la luce",
+      "acceso": "Accesa",
+      "intensita": "Intensità",
+      "aiutoIntensita": "Luminosità della lampadina, dallo spento (0%) al massimo dichiarato (100%).",
+      "cctTesto": "Temperatura di colore",
+      "aiutoCct": "La [[cct|temperatura di colore]] va da {min} K (luce calda) a {max} K (luce fredda): l'intervallo dichiarato dalla lampadina.",
+      "fissa": "Questa lampadina non è [[dimmerabile|dimmerabile]]: si può solo accendere e spegnere.",
+      "dimToWarm": "Lampadina [[dim-to-warm|dim to warm]]: abbassando l'intensità la luce diventa più calda, fino a {min} K.",
+      "colore": "Colore della luce",
+      "bianco": "Dal colore al bianco",
+      "aiutoBianco": "0% = solo il colore scelto, 100% = solo luce bianca.",
+      "preset": {
+        "titolo": "Predefiniti rapidi",
+        "aiuto": "Impostano intensità e temperatura di colore per l'uso scelto, con luce bianca. Puoi poi ritoccare i valori.",
+        "lettura": "Lettura",
+        "relax": "Relax",
+        "cena": "Cena",
+        "notte": "Notte"
+      },
+      "risultato": "Luce stimata: {lumen} lm",
+      "risultatoCct": "Luce stimata: {lumen} lm a {cct} K",
+      "spenta": "Lampadina spenta.",
+      "avvisoColore": {
+        "titolo": "colore saturo, molta meno luce",
+        "testo": "Con questo colore la lampadina emette circa il {percento}% dei [[lumen|lumen]] dichiarati, che si riferiscono alla luce bianca: l'occhio è poco sensibile al blu e al rosso saturi. È una stima basata sulla luminanza dei colori sRGB."
+      },
+      "lampadinaScelta": "Lampadina scelta: {nome}"
+    }
+  },
+  "passoMateriale": {
+    "elenco": {
+      "titolo": "Filamenti del database",
+      "introduzione": "Filamenti veri, con i valori presi dai database ufficiali. Scegline uno per vederne la scheda e usare i suoi valori fisici.",
+      "conteggio": "{n} filamenti",
+      "nessuna": "Nessun filamento con questi filtri.",
+      "trovati": "Filamenti trovati",
+      "primaDeiFiltri": "Scegli un produttore, oppure «Tutti», per vedere i filamenti.",
+      "scelto": "Filamento scelto: {nome}"
+    },
+    "filtri": {
+      "brand": "Produttore",
+      "tipo": "Tipo",
+      "limpidezza": "Limpidezza",
+      "opaque": "Opaco",
+      "translucent": "Traslucido",
+      "transparent": "Trasparente"
+    },
+    "badge": {
+      "verificata": "Verificato",
+      "stimato": "TD stimato",
+      "daCalibrare": "Da calibrare",
+      "personale": "Misura tua"
+    },
+    "scheda": {
+      "titoloPersonale": "Scheda del materiale calibrato",
+      "nome": "Nome",
+      "marca": "Produttore",
+      "linea": "Linea",
+      "tipo": "Tipo",
+      "limpidezza": "Limpidezza",
+      "td": "[[td|TD]]",
+      "tdEquivalente": "[[td|TD]] equivalente",
+      "alpha": "[[alpha|α]] luminoso",
+      "densita": "[[densita|Densità]]",
+      "tg": "[[tg|Tg]]",
+      "vicat": "[[vicat|Vicat]]",
+      "calibratoIl": "Calibrato il",
+      "fonti": "Fonti",
+      "valoreTd": "{valore} mm",
+      "valoreTdStimato": "{valore} mm (stima: mediana di {n} filamenti dello stesso tipo e limpidezza)",
+      "valoreAlpha": "{valore} 1/mm",
+      "valoreDensita": "{valore} g/cm³",
+      "valoreTemperatura": "{valore} °C",
+      "senzaTd": "Per questo tipo di filamento non c'è nessun [[td|TD]] dichiarato: per sapere quanta luce passa serve la calibrazione qui sotto.",
+      "apri": "Scheda",
+      "apriEtichetta": "Scheda di {nome}",
+      "scegli": "Scegli {nome}"
+    },
+    "info": {
+      "titolo": "Proprietà fisiche",
+      "descrizione": "I valori della luce sono calcolati da Lampalux a partire dai dati del filamento: sono stime basate su un modello, non misure. La calibrazione li sostituisce con valori misurati da te.",
+      "alpha": "[[alpha|α]] luminoso: quanto in fretta la luce si attenua attraversando la plastica, calcolato sugli spessori del campione di calibrazione (da 0,4 a 2 mm). Valori più bassi vogliono dire più luce che passa.",
+      "td": "[[td|TD]] (Transmission Distance, dal programma HueForge): lo spessore oltre il quale la luce praticamente non passa più. Lampalux lo usa per calcolare α.",
+      "densita": "[[densita|Densità]] del filamento, in g/cm³: serve per calcolare il peso del paralume.",
+      "tg": "[[tg|Tg]] (temperatura di transizione vetrosa): sopra questa temperatura la plastica si ammorbidisce e si deforma. Serve per il controllo termico.",
+      "vicat": "[[vicat|Vicat]]: la temperatura a cui un ago con la punta di 1 mm², spinto con una forza fissa, affonda di 1 mm nella plastica. È un altro modo di misurare la resistenza al calore."
+    },
+    "calibrazione": {
+      "titolo": "Calibra il tuo filamento",
+      "introduzione": "I valori del database sono stime (circa ±20–30%). Con un campione a gradini e il [[luxmetro|luxmetro]] del telefono misuri quanta luce passa davvero attraverso il tuo filamento: servono una stampa breve e una decina di minuti.",
+      "passi": {
+        "stampa": "1. Stampa il campione",
+        "preparazione": "2. Prepara la misura",
+        "misura": "3. Misura",
+        "risultato": "4. Risultato"
+      },
+      "avanti": "Avanti",
+      "indietro": "Indietro",
+      "campione": "Il campione è una fila di {n} piastrine piene, larghe {larghezza} mm e profonde {profondita} mm, spesse {spessori} mm. È lungo {lunghezza} mm.",
+      "scarica": "Scarica il campione (STL)",
+      "istruzioniStampa": [
+        "Usa lo stesso filamento e la stessa [[altezza-strato|altezza dello strato]] che userai per il paralume.",
+        "Nello slicer imposta il riempimento al 100%: ogni gradino deve essere pieno, senza vuoti.",
+        "Stampa il campione appoggiato sul piatto, così com’è. Non usare la stiratura (ironing): cambia la superficie.",
+        "Se hai un calibro, misura lo spessore vero di ogni gradino e correggilo nella tabella del passo 3."
+      ],
+      "impostazioni": "Altezza dello strato, riempimento, numero di pareti e orientamento cambiano la [[trasmissione|trasmissione]]: un campione vale per le impostazioni con cui l’hai stampato. Il [[vase-mode|vase mode]] è il caso più prevedibile, perché la parete è una sola linea.",
+      "istruzioniPreparazione": [
+        "Installa sullo smartphone un’app luxmetro (ce ne sono molte gratuite): misura i [[lux|lux]] con il sensore di luce del telefono.",
+        "Trova il sensore: di solito è vicino alla fotocamera frontale. Coprilo con un dito: se il valore crolla, è quello giusto.",
+        "Oscura la stanza: l’unica luce deve essere quella della lampada di prova.",
+        "Usa una lampada con una lampadina LED, puntata verso il basso, a 20–40 cm dal tavolo.",
+        "Appoggia il telefono sul tavolo, schermo in su, sotto la lampada. Aspetta un paio di minuti che la lampadina si stabilizzi.",
+        "Da qui in poi non spostare né la lampada né il telefono, e non metterti tra la lampada e il telefono."
+      ],
+      "istruzioniMisura": [
+        "Senza campione, scrivi i lux che mostra l’app: è il riferimento.",
+        "Appoggia il gradino più sottile ben piatto sul sensore, in modo che lo copra tutto, e scrivi i lux.",
+        "Ripeti con gli altri gradini, dal più sottile al più spesso.",
+        "Alla fine rimisura il riferimento: se è cambiato molto, qualcosa si è spostato e conviene ripetere."
+      ],
+      "oscilla": "Se il valore oscilla, scrivi un valore medio.",
+      "tabella": "Misure",
+      "riferimento": "Senza campione (riferimento)",
+      "gradino": "Gradino {i}",
+      "spessore": "Spessore (mm)",
+      "lux": "Lux",
+      "numeroNonValido": "Scrivi un numero.",
+      "serveFilamento": "Prima scegli dal database il filamento con cui hai stampato il campione: il suo colore serve a distribuire il risultato sui colori della luce, la sua [[tg|Tg]] al controllo termico.",
+      "filamentoBase": "Filamento del campione: {nome}",
+      "alpha": "[[alpha|α]] misurato",
+      "td": "[[td|TD]] equivalente",
+      "confronto": "Stima del database",
+      "confrontoAssente": "Il database non ha una stima per questo filamento.",
+      "perdite": "A spessore zero passerebbe il {valore}% della luce: è la parte persa sulle superfici e per la diffusione, che non dipende dallo spessore.",
+      "coerenti": "Le misure sono coerenti tra loro.",
+      "errori": {
+        "riferimento_mancante": "Scrivi i lux senza campione.",
+        "pochi_gradini": "Servono le misure di almeno due gradini di spessore diverso.",
+        "trasmissione_crescente": "Con i gradini più spessi passa più luce che con quelli sottili: controlla l’ordine dei gradini e ripeti le misure."
+      },
+      "avvisi": {
+        "lux_bassi": "Alcune letture sono sotto {n} lux: a valori così bassi il telefono è poco preciso. Avvicina la lampada e ripeti tutte le misure.",
+        "sopra_riferimento": "Un gradino ha più lux del riferimento: probabilmente la lampada o il telefono si sono spostati. Ripeti il riferimento.",
+        "retta_imprecisa": "Le misure non seguono bene la legge di [[beer-lambert|Beer-Lambert]]: ripeti le letture che sembrano fuori posto.",
+        "td_non_trovato": "Le misure non corrispondono a nessun [[td|TD]] plausibile per il colore di questo filamento: il risultato è applicato uguale a tutti i colori della luce."
+      },
+      "nome": "Nome del materiale",
+      "nomePredefinito": "{filamento} calibrato",
+      "salva": "Salva come materiale personale",
+      "salvato": "Salvato e scelto per questo progetto.",
+      "precisione": "Anche dopo la calibrazione il risultato è una stima: il luxmetro del telefono non è uno strumento certificato."
+    },
+    "personali": {
+      "titolo": "I tuoi materiali calibrati",
+      "nessuno": "Non hai ancora materiali calibrati.",
+      "dettagli": "α {alpha} 1/mm · calibrato il {data}",
+      "usa": "Usa",
+      "inUso": "In uso",
+      "elimina": "Elimina",
+      "eliminaNome": "Elimina {nome}"
+    },
+    "diffusore": {
+      "titolo": "Filamento del diffusore",
+      "introduzione": "Il [[diffusore|diffusore]] (step 2) si stampa a parte e può avere un filamento suo. Meglio uno traslucido: lascia passare la luce e la sparge. Con uno trasparente dai fori si vede ancora la lampadina, con uno opaco la luce si spegne.",
+      "etichetta": "Filamento del diffusore",
+      "comeParalume": "Lo stesso del paralume",
+      "consigliati": "Consigliati: traslucidi",
+      "opaco": "Hai scelto un filamento opaco: il diffusore lascerà passare poca luce. Per spargere la luce scegli un filamento traslucido.",
+      "trasparente": "Hai scelto un filamento trasparente: la luce passa, ma dai fori del paralume si vedrà ancora la lampadina.",
+      "senzaTd": "Per questo filamento il database non ha il [[td|TD]] (oggi nessun traslucido ce l'ha): la luce in uscita si calcola dopo averlo calibrato con il campione a gradini, qui sotto in «Calibra il tuo filamento», e scelto dai tuoi materiali calibrati."
+    },
+    "termico": {
+      "titolo": "Controllo termico",
+      "manca": {
+        "lampadina": "Scegli una lampadina nello step 3 per controllare il calore.",
+        "materiale": "Scegli un materiale per controllare il calore."
+      },
+      "temperatura": "Parete più vicina alla lampadina",
+      "tg": "[[tg|Tg]] del materiale",
+      "tgStimata": "stima: mediana dei filamenti {tipo} del database",
+      "tgIgnota": "non nota",
+      "ipotesi": "Stima prudente: {potenza} W trasformati tutti in calore, parete a {distanza} mm dal centro della lampadina, {aerazione}, stanza a {ambiente} °C.",
+      "aerazioneSi": "con aerazione",
+      "aerazioneNo": "senza aerazione",
+      "senzaDiametro": "La lampadina non dichiara il diametro: la distanza è contata dal suo centro.",
+      "diffusoreTocca": "Il [[diffusore|diffusore]] tocca la lampadina o la attraversa: così non si può montare e si scalderebbe a contatto. Il suo controllo del calore non si fa finché non c'è spazio: nello step 2 allargalo, accorcialo o scegli una lampadina più piccola.",
+      "diffusoreSenzaDistanza": "La lampadina non dichiara le misure, quindi la distanza dal [[diffusore|diffusore]] non si può calcolare: il controllo del diffusore non è stato fatto.",
+      "stimaModulo": " (stima prudente di Lampalux: la scheda non dichiara la temperatura)",
+      "livelli": {
+        "ok": "Temperatura sicura",
+        "attenzione": "Fai attenzione al calore",
+        "problema": "Il paralume può deformarsi",
+        "sconosciuto": "Controllo incompleto"
+      },
+      "motivi": {
+        "ok": "La parete resta sotto la Tg con un margine di almeno {margine} °C.",
+        "parete_sopra_tg": "La parete supera la Tg del materiale e si ammorbidirebbe. Non stampare il paralume così: usa una lampadina LED meno potente, allontana la parete dalla lampadina (step 2) o scegli un materiale con Tg più alta.",
+        "parete_vicina_tg": "La parete arriva a meno di {margine} °C dalla Tg: aggiungi l’aerazione o allontana la parete dalla lampadina (step 2).",
+        "tecnologia_calda": "Le lampadine alogene e a incandescenza hanno superfici molto calde: per un paralume stampato usa una lampadina LED.",
+        "lampadina_sopra_tg": "Il produttore dichiara che la lampadina arriva a {temperatura} °C, più della Tg del materiale: non deve mai toccare il paralume.",
+        "tg_sconosciuta": "Per questo materiale e per il suo tipo non c’è una Tg con fonte: il confronto non si può fare.",
+        "modulo_sopra_tg": "Il disco del [[modulo-led|kit LED]] arriva a circa {modulo} °C{stima} e tocca l’inserto, che si stampa con questo materiale: è più della Tg e l’inserto si deformerebbe. Stampa l’inserto con un materiale dalla Tg più alta (PETG o, meglio, ASA) e tieni l’aerazione dell’attacco (step 2).",
+        "modulo_vicino_tg": "Il disco del [[modulo-led|kit LED]] arriva a circa {modulo} °C{stima} e tocca l’inserto: è a meno di {margine} °C dalla Tg del materiale. Meglio stampare l’inserto in PETG o ASA e tenere l’aerazione.",
+        "driver_vano_chiuso": "Il [[driver-led|driver]] del kit sta in un vano chiuso dell’inserto, dove l’aria non circola: controlla la temperatura ammessa nella scheda del driver.",
+        "diffusore_sopra_tg": "Il diffusore, più vicino alla lampadina del paralume, arriva a circa {diffusore} °C: è più della Tg del suo materiale e si deformerebbe. Allontanalo dalla lampadina (diametro più grande), lascialo aperto in cima con l’aerazione, usa una lampadina LED meno potente o un materiale con Tg più alta.",
+        "diffusore_vicino_tg": "Il diffusore arriva a circa {diffusore} °C, a meno di {margine} °C dalla Tg del suo materiale: meglio allargarlo o lasciarlo aperto in cima con l’aerazione.",
+        "tg_diffusore_sconosciuta": "Per il materiale del diffusore e per il suo tipo non c’è una Tg con fonte: il controllo del diffusore non si può fare."
+      },
+      "limiti": "È una stima semplificata, non una prova di sicurezza. Dopo la prima accensione lunga, controlla con la mano che il paralume non sia caldo."
+    },
+    "zone": {
+      "titolo": "Più colori",
+      "introduzione": "Con un [[sistema-multimateriale|sistema multimateriale]] o con il [[cambio-colore-a-quota|cambio colore a quota]] il paralume si stampa a fasce orizzontali di filamenti diversi, dal basso verso l'alto.",
+      "sistema": "Sistema per più colori",
+      "fino": "{nome} – fino a {n} filamenti",
+      "manuale": "{nome} – pausa e cambio di bobina a mano",
+      "nessunFilamento": "Scegli prima un filamento qui sopra: sarà il colore di partenza delle fasce.",
+      "attiva": "Paralume a fasce di colore",
+      "aiutoAttiva": "Spento, tutto il paralume è del filamento scelto qui sopra.",
+      "barra": "Fasce del paralume, dal basso verso l'alto",
+      "confine": "Confine tra la fascia {sotto} e la fascia {sopra}",
+      "valoreConfine": "{mm} mm dal basso",
+      "aiutoBarra": "Trascina i confini sulla barra, oppure selezionali e usa le frecce su e giù (Pagina su e giù per passi più lunghi).",
+      "fascia": "Fascia {n}",
+      "fasciaBasso": "Fascia {n} (in basso)",
+      "fasciaAlto": "Fascia {n} (in alto)",
+      "quote": "da {da} a {a} mm",
+      "filamento": "Filamento della fascia {n}",
+      "dividi": "Dividi",
+      "dividiEtichetta": "Dividi a metà la fascia {n}",
+      "elimina": "Elimina",
+      "eliminaEtichetta": "Elimina la fascia {n}",
+      "aggiungi": "Aggiungi una fascia in cima",
+      "personali": "I tuoi materiali calibrati",
+      "avvisi": {
+        "troppiFilamenti": "Le fasce usano {n} filamenti diversi, ma {sistema} ne gestisce al massimo {massimo}. Usa meno filamenti o scegli un altro sistema.",
+        "pause": "Con il [[cambio-colore-a-quota|cambio colore a quota]] la stampa si ferma {n} volte per cambiare la bobina a mano, a queste altezze dal basso del paralume: {quote}.",
+        "pausa": "Con il [[cambio-colore-a-quota|cambio colore a quota]] la stampa si ferma una volta per cambiare la bobina a mano, a {quote} dal basso del paralume.",
+        "tipiDiversi": "Nella stessa stampa ci sono filamenti di tipo diverso. Temperature di stampa e adesione tra materiali diversi possono non andare d'accordo: prima di stampare controlla le schede dei produttori e le impostazioni dello [[slicer|slicer]].",
+        "tipoFilamento": "{nome}: {tipo}",
+        "tg": ", [[tg|Tg]] {valore} °C",
+        "sbalzo": "A {quote} dal basso il filamento cambia dove la parete è a [[sbalzo|sbalzo]]: il cambio di colore lì può lasciare segni o staccarsi. Sposta il confine dove la parete è più verticale.",
+        "titolo": "Fasce di colore"
+      }
+    }
+  },
+  "passoStanza": {
+    "unita": {
+      "metri": "m",
+      "gradi": "°",
+      "percento": "%"
+    },
+    "preset": {
+      "legenda": "Tipo di stanza",
+      "aiuto": "Un punto di partenza con misure, finestre, porte e mobili tipici. Poi puoi cambiare tutto.",
+      "avviso": "Scegliere un tipo di stanza sostituisce misure, superfici, finestre, porte e mobili. La posizione geografica resta com’è.",
+      "nota": "Misure indicative stimate da Lampalux a partire dai minimi di legge per le abitazioni.",
+      "camera": {
+        "nome": "Camera da letto",
+        "descrizione": "3,5 × 4 m, con letto matrimoniale e una finestra."
+      },
+      "soggiorno": {
+        "nome": "Soggiorno",
+        "descrizione": "5 × 4 m, con divano, tavolo e due finestre."
+      },
+      "studio": {
+        "nome": "Studio",
+        "descrizione": "3 × 3 m, con scrivania sotto la finestra."
+      },
+      "corridoio": {
+        "nome": "Corridoio",
+        "descrizione": "1,2 × 5 m, alto 2,4 m, con quattro porte e senza finestre."
+      }
+    },
+    "misure": {
+      "titolo": "Misure della stanza",
+      "larghezza": {
+        "etichetta": "Larghezza",
+        "aiuto": "Distanza tra la parete sinistra e la parete destra, misurata sul pavimento."
+      },
+      "profondita": {
+        "etichetta": "Profondità",
+        "aiuto": "Distanza tra la parete frontale (quella più vicina a te nell’anteprima) e la parete di fondo."
+      },
+      "altezza": {
+        "etichetta": "Altezza",
+        "aiuto": "Distanza tra il pavimento e il soffitto."
+      }
+    },
+    "superfici": {
+      "titolo": "Colori e superfici",
+      "introduzione": "Scegli il materiale di pareti, soffitto e pavimento: Lampalux usa la sua [[riflettanza|riflettanza]], cioè quanta luce rimanda nella stanza. Puoi anche scegliere un colore e una riflettanza a mano.",
+      "pareti": "Pareti",
+      "soffitto": "Soffitto",
+      "pavimento": "Pavimento",
+      "materiale": "Materiale di {superficie}",
+      "personalizzato": "Personalizzato (valori scritti a mano)",
+      "colore": "Colore di {superficie}",
+      "aiutoColore": "Serve solo per l’aspetto nell’anteprima: quanto è chiara la superficie lo decide la riflettanza.",
+      "ruota": "Ruota dei colori",
+      "schedaTecnica": {
+        "lrv": {
+          "titolo": "LRV dalla scheda tecnica",
+          "introduzione": "Sulla scheda tecnica della pittura cerca il [[lrv|fattore di riflessione della luce]] (LRV, in tedesco HBW), da 0 a 100. Lampalux usa LRV ÷ 100 come riflettanza.",
+          "etichetta": "LRV di {superficie}",
+          "aiuto": "Da 0 (nero) a 100 (bianco ideale), come lo riporta la scheda tecnica. Per esempio 85 diventa una riflettanza di 0,85.",
+          "nonValido": "Scrivi un numero da 0 a 100, per esempio 84,5."
+        },
+        "hex": {
+          "titolo": "Colore HEX",
+          "introduzione": "Se la scheda tecnica o il sito del produttore riporta il [[colore-hex|colore HEX]] della pittura, scrivilo qui: cambia l’aspetto nell’anteprima.",
+          "etichetta": "Colore HEX di {superficie}",
+          "aiuto": "Sei cifre esadecimali, con o senza #, per esempio #F4F1E8. Cambia solo l’aspetto nell’anteprima, non la riflettanza.",
+          "nonValido": "Scrivi un colore HEX di 6 cifre, per esempio #F4F1E8."
+        }
+      },
+      "riflettanza": {
+        "etichetta": "[[riflettanza|Riflettanza]] di {superficie}",
+        "etichettaTesto": "Riflettanza di {superficie}",
+        "aiuto": "Da 0 (assorbe tutta la luce) a 1 (la rimanda tutta). Una parete bianca è circa 0,8, un pavimento di legno scuro circa 0,1."
+      },
+      "valoreTabella": "Riflettanza {valore} da una tabella di valori tipici"
+    },
+    "riflettanze": {
+      "pittura-bianca": "Pittura bianca su intonaco",
+      "pannelli-acustici-bianchi": "Pannelli acustici bianchi",
+      "cemento-pitturato-bianco": "Cemento pitturato di bianco",
+      "piastrelle-bianche": "Piastrelle bianche lucide",
+      "mattoni-chiari": "Mattoni chiari",
+      "intonaco-rosa": "Intonaco rosa",
+      "cemento-liscio": "Cemento liscio",
+      "mattoni-grigio-chiaro": "Mattoni grigio chiaro",
+      "acciaio-inox": "Acciaio inox",
+      "cemento-grigio-chiaro": "Cemento grigio chiaro",
+      "cemento-grezzo": "Cemento grezzo",
+      "rivestimento-legno-chiaro": "Rivestimento in legno chiaro (rovere chiaro, mogano)",
+      "rivestimento-legno-medio": "Rivestimento in legno medio (rovere, teak)",
+      "cemento-grigio-scuro": "Cemento grigio scuro",
+      "massetto-cemento": "Massetto di cemento",
+      "pvc-crema": "Piastrelle in PVC color crema",
+      "moquette-grigio-chiaro": "Moquette grigio chiaro",
+      "legno-chiaro": "Legno chiaro (betulla, faggio, acero)",
+      "legno-medio": "Legno medio (rovere)",
+      "sughero": "Sughero lucidato",
+      "legno-scuro": "Legno scuro (rovere scuro)",
+      "cotto": "Cotto o piastrelle rosso-brune",
+      "moquette-scura": "Moquette scura"
+    },
+    "aperture": {
+      "titolo": "Finestre e porte",
+      "introduzione": "Aggiungi le finestre e le porte della stanza. La posizione si misura dal bordo sinistro della parete, guardandola da dentro la stanza.",
+      "nessuna": "Nessuna finestra o porta. La stanza è chiusa.",
+      "aggiungiFinestra": "Aggiungi finestra",
+      "aggiungiPorta": "Aggiungi porta",
+      "rimuovi": "Rimuovi",
+      "rimuoviEtichetta": "Rimuovi {nome}",
+      "nomeApertura": "{tipo} {numero} – parete {parete}",
+      "tipi": {
+        "finestra": "Finestra",
+        "porta": "Porta"
+      },
+      "parete": "Parete",
+      "pareti": {
+        "frontale": "frontale",
+        "destra": "destra",
+        "posteriore": "di fondo",
+        "sinistra": "sinistra"
+      },
+      "posizione": {
+        "etichetta": "Posizione",
+        "aiuto": "Distanza del bordo sinistro dall’angolo sinistro della parete, guardandola da dentro la stanza."
+      },
+      "larghezza": {
+        "etichetta": "Larghezza",
+        "aiuto": "Larghezza del vano della finestra o della porta."
+      },
+      "altezza": {
+        "etichetta": "Altezza",
+        "aiuto": "Altezza del vano della finestra o della porta."
+      },
+      "altezzaDalPavimento": {
+        "etichetta": "Altezza dal pavimento",
+        "aiuto": "Distanza tra il pavimento e il bordo inferiore della finestra. Le porte partono sempre dal pavimento."
+      },
+      "vetro": {
+        "legenda": "Vetro",
+        "nessuno": "Nessun vetro",
+        "singolo": "Singolo",
+        "doppio": "Doppio",
+        "triplo": "Triplo",
+        "spiegazione": "Che differenza c’è: [[vetro-singolo|vetro singolo]], [[vetro-doppio|vetro doppio]], [[vetro-triplo|vetro triplo]]."
+      },
+      "oscurante": {
+        "legenda": "Oscurante",
+        "spiegazione": "Un [[oscurante|oscurante]] è una tenda o una tapparella davanti alla finestra.",
+        "nessuno": "Nessuno",
+        "tenda": "Tenda",
+        "tapparella": "Tapparella",
+        "apertura": {
+          "etichetta": "Quanto è aperto",
+          "aiuto": "100% = tutto aperto, 0% = tutto chiuso. La tenda si chiude dai lati verso il centro, la tapparella scende dall’alto."
+        }
+      },
+      "aperta": {
+        "etichetta": "Porta aperta",
+        "aiuto": "Una porta aperta lascia passare la luce verso la stanza accanto."
+      },
+      "sovrapposte": {
+        "titolo": "Aperture sovrapposte",
+        "testo": "{a} e {b} si sovrappongono sulla stessa parete. Spostane una o riducine le misure."
+      }
+    },
+    "arredi": {
+      "titolo": "Mobili",
+      "introduzione": "Aggiungi i mobili principali come semplici blocchi: fanno ombra e la lampada da tavolo ci si può appoggiare sopra.",
+      "nessuno": "Nessun mobile.",
+      "tipoNuovo": "Aggiungi un mobile",
+      "aggiungiTipo": "+ {tipo}",
+      "aggiungiEtichetta": "Aggiungi {tipo}",
+      "suggerimento": "Il mobile nuovo compare al centro della stanza: trascinalo nell’anteprima (tenendolo premuto, la rotella lo ruota) o regola le misure qui sotto.",
+      "rimuovi": "Rimuovi",
+      "rimuoviEtichetta": "Rimuovi {nome}",
+      "nomeArredo": "{tipo} {numero}",
+      "tipi": {
+        "tavolo": "Tavolo",
+        "scrivania": "Scrivania",
+        "divano": "Divano",
+        "letto": "Letto",
+        "poltrona": "Poltrona",
+        "sedia": "Sedia",
+        "armadio": "Armadio",
+        "mobile_basso": "Mobile basso",
+        "televisione": "Televisione",
+        "blocco": "Blocco generico"
+      },
+      "x": {
+        "etichetta": "Distanza dalla parete sinistra",
+        "aiuto": "Distanza del centro del mobile dalla parete sinistra."
+      },
+      "y": {
+        "etichetta": "Distanza dalla parete frontale",
+        "aiuto": "Distanza del centro del mobile dalla parete frontale."
+      },
+      "rotazione": {
+        "etichetta": "Rotazione",
+        "aiuto": "Rotazione del mobile intorno al suo centro, in senso antiorario vista dall’alto. Nell’anteprima: tieni premuto il mobile e usa la rotella del mouse."
+      },
+      "larghezza": {
+        "etichetta": "Larghezza",
+        "aiuto": "Lato del mobile che, senza rotazione, va da sinistra a destra."
+      },
+      "profondita": {
+        "etichetta": "Profondità",
+        "aiuto": "Lato del mobile che, senza rotazione, va dalla parete frontale a quella di fondo."
+      },
+      "altezza": {
+        "etichetta": "Altezza",
+        "aiuto": "Altezza del mobile, cioè del piano su cui si può appoggiare la lampada."
+      }
+    },
+    "lampada": {
+      "titolo": "Posizione della lampada",
+      "introduzione": "Puoi spostare la lampada con questi campi oppure trascinarla direttamente nell’anteprima 3D.",
+      "x": {
+        "etichetta": "Distanza dalla parete sinistra",
+        "aiuto": "Distanza del centro della lampada dalla parete sinistra."
+      },
+      "y": {
+        "etichetta": "Distanza dalla parete frontale",
+        "aiuto": "Distanza del centro della lampada dalla parete frontale."
+      },
+      "rotazione": {
+        "etichetta": "Rotazione",
+        "aiuto": "Rotazione della lampada intorno al suo asse verticale."
+      },
+      "quota": "La lampada appoggia a {valore} m dal pavimento.",
+      "quotaSoffitto": "La lampada è appesa al soffitto, a {valore} m dal pavimento.",
+      "luce": {
+        "titolo": "Luce della lampada",
+        "introduzione": "Le stesse regolazioni dello step «Lampadina»: accensione, intensità, temperatura di colore e colore. La luce nell’anteprima della stanza cambia subito.",
+        "nessuna": "Non hai ancora scelto una lampadina: sceglila nello step «Lampadina» per regolarne la luce.",
+        "vaiAllaLampadina": "Vai allo step «Lampadina»"
+      }
+    },
+    "geo": {
+      "titolo": "Luogo e orientamento",
+      "introduzione": "Servono per la simulazione del giorno: dicono da dove arriva il sole. Lampalux da sola non manda nulla su internet: scrivi tu i dati, oppure cercali su OpenStreetMap con il pulsante qui sotto.",
+      "osm": {
+        "apri": "Cerca «{citta}» su OpenStreetMap",
+        "apriEtichetta": "Cerca {citta} su OpenStreetMap (si apre in una nuova scheda)",
+        "nota": "Si apre il sito openstreetmap.org in una nuova scheda, e il nome della città arriva a OpenStreetMap. Scegli il risultato giusto, poi copia l’indirizzo della pagina (la barra in alto del browser) e incollalo qui sotto: Lampalux ne legge latitudine e longitudine.",
+        "incolla": {
+          "etichetta": "Indirizzo della pagina di OpenStreetMap",
+          "aiuto": "L’indirizzo contiene il punto della mappa, per esempio …#map=12/41.8933/12.4829: Lampalux usa quei due numeri come latitudine e longitudine. Se hai messo un segnaposto (mlat e mlon), vale quello."
+        },
+        "lette": "Coordinate lette: latitudine {lat}, longitudine {lon}.",
+        "nonValido": "In questo indirizzo non trovo le coordinate: deve essere una pagina di openstreetmap.org con «#map=» oppure con «mlat=» e «mlon=»."
+      },
+      "citta": {
+        "etichetta": "Città",
+        "aiuto": "Solo un promemoria per te: per i calcoli servono latitudine e longitudine."
+      },
+      "latitudine": {
+        "etichetta": "Latitudine",
+        "aiuto": "In gradi, positiva a nord dell’equatore (Roma è circa 41,9). Lascia vuoto se non la conosci."
+      },
+      "longitudine": {
+        "etichetta": "Longitudine",
+        "aiuto": "In gradi, positiva a est di Greenwich (Roma è circa 12,5). Lascia vuoto se non la conosci."
+      },
+      "campoVuoto": "Non indicata",
+      "orientamento": {
+        "etichetta": "[[orientamento|Orientamento]] della parete frontale",
+        "etichettaTesto": "Orientamento della parete frontale",
+        "aiuto": "La direzione verso cui guarda la parete frontale, verso l’esterno, misurata dal nord in senso orario: 0° = nord, 90° = est, 180° = sud, 270° = ovest."
+      },
+      "bussola": {
+        "etichetta": "Bussola: la parete frontale guarda verso {direzione} ({gradi}°)",
+        "legenda": "La bussola è disposta come la vista dall’alto: la parete frontale è la linea spessa in basso. Mentre questa sezione è aperta, nell’anteprima della stanza la parete frontale ha un contorno luminoso e una freccia rossa sul pavimento indica il nord.",
+        "nord": "N",
+        "est": "E",
+        "sud": "S",
+        "ovest": "O",
+        "direzioni": {
+          "n": "nord",
+          "ne": "nord-est",
+          "e": "est",
+          "se": "sud-est",
+          "s": "sud",
+          "so": "sud-ovest",
+          "o": "ovest",
+          "no": "nord-ovest"
+        }
+      },
+      "numeroNonValido": "Scrivi un numero, per esempio 41,9."
+    }
+  },
+  "passoSimulazione": {
+    "risultati": {
+      "titolo": "Risultati",
+      "introduzione": "Stime calcolate dal modello fisico di Lampalux con la lampadina, la forma e il materiale scelti. Si aggiornano da sole quando cambi qualcosa negli step precedenti.",
+      "campoNonValido": "Numero non valido",
+      "luce": {
+        "titolo": "Luce",
+        "emessi": "[[lumen|Lumen]] emessi dalla lampadina",
+        "uscita": "[[lumen|Lumen]] in uscita dal paralume",
+        "perdita": "Luce persa nel paralume",
+        "perditaTotale": "Luce persa in tutto",
+        "persoDiffusore": "Perso nel [[diffusore|diffusore]]",
+        "persoParalume": "Perso nel paralume",
+        "valorePerso": "{lm} lm ({percento} %)",
+        "luminanzaDiffusore": "[[luminanza|Luminanza]] media del diffusore (vista dai fori)",
+        "luminanzaMedia": "[[luminanza|Luminanza]] media del paralume",
+        "luminanzaMassima": "[[luminanza|Luminanza]] nel punto più luminoso",
+        "calcolo": "Calcolo della luce del paralume…",
+        "colore": "Colore della luce in uscita",
+        "cct": "[[cct|CCT]] circa {valore} K",
+        "duv": "[[duv|Δuv]] {valore}",
+        "fuoriGamut": "Il colore è più saturo di quanto lo schermo sappia mostrare: il riquadro è approssimato.",
+        "valoreLm": "{valore} lm",
+        "valorePercento": "{valore}%",
+        "valoreCdM2": "{valore} cd/m²",
+        "motivi": {
+          "lampadina": "Scegli una lampadina nello step 3 per vedere i risultati della luce.",
+          "spenta": "La lampadina è spenta: accendila nello step 3.",
+          "materiale": "Scegli un filamento nello step 4 per calcolare la luce in uscita.",
+          "senza_td": "Per il filamento scelto non c'è nessun [[td|TD]]: fai la calibrazione nello step 4 per calcolare la luce in uscita.",
+          "senza_td_diffusore": "Per il filamento del [[diffusore|diffusore]] non c'è nessun [[td|TD]]: calibralo nello step 4 (e sceglilo dai tuoi materiali calibrati) o scegline un altro per calcolare la luce in uscita.",
+          "geometria": "La forma del paralume è in calcolo: i risultati compaiono quando l'anteprima è pronta.",
+          "modello_importato": "Per i modelli importati la luce in uscita non si calcola ancora."
+        },
+        "limitiTitolo": "Semplificazioni del calcolo",
+        "limiti": {
+          "posizione": "La lampadina è considerata al centro del paralume, sull'asse.",
+          "modulo": "La luce del [[modulo-led|kit LED]] parte dal centro del disco, ma il disco è largo {d} mm: le ombre e i disegni dei fori sulle pareti saranno più sfumati di come li vedi nella simulazione (la [[penombra|penombra]] è più larga che con una lampadina)."
+        }
+      },
+      "energia": {
+        "titolo": "Consumo",
+        "watt": "Potenza dichiarata",
+        "valoreW": "{valore} W",
+        "ore": "Ore d'uso al giorno",
+        "oreAiuto": "Quante ore al giorno, in media, la lampada resta accesa.",
+        "kwh": "Energia in un anno",
+        "valoreKwh": "{valore} kWh",
+        "prezzo": "Prezzo dell'energia (€/kWh)",
+        "costo": "Costo in un anno",
+        "valoreEuro": "{valore} €",
+        "senzaPrezzo": "Inserisci il prezzo dell'energia della tua bolletta per vedere il costo.",
+        "nota": "Calcolato alla potenza piena dichiarata: con la luce abbassata il consumo è minore."
+      },
+      "filamento": {
+        "titolo": "Filamento",
+        "densita": "[[densita|Densità]]",
+        "valoreDensita": "{valore} g/cm³",
+        "paralume": "Paralume",
+        "supporto": "Base e stelo, al massimo",
+        "valoreG": "{valore} g",
+        "prezzo": "Prezzo del filamento (€/kg)",
+        "costoParalume": "Costo del paralume",
+        "costoSupporto": "Costo di base e stelo, al massimo",
+        "valoreEuro": "{valore} €",
+        "senzaPrezzo": "Inserisci il prezzo della bobina per vedere il costo.",
+        "notaSupporto": "Base e stelo sono contati pieni al 100%: con il riempimento scelto nello slicer pesano meno.",
+        "notaVase": "In [[vase-mode|vase mode]]: una sola linea di parete, senza il fondo.",
+        "senzaMateriale": "Scegli un filamento nello step 4 per vedere grammi e costo.",
+        "senzaDensita": "Il filamento scelto non dichiara la densità: grammi e costo non si possono calcolare.",
+        "inCalcolo": "In calcolo…",
+        "perFilamento": "Paralume per filamento",
+        "valoreGEuro": "{grammi} g · {euro} €",
+        "senzaDensitaFilamento": "densità non dichiarata",
+        "notaSpurgo": "Con {sistema} a ogni cambio di filamento la stampante spurga del materiale (anche in una [[torre-di-spurgo|torre di spurgo]]): quanto ne spreca dipende dallo [[slicer|slicer]] e dalle sue impostazioni, e qui non è contato."
+      }
+    },
+    "luceStanza": {
+      "titolo": "Luce nella stanza",
+      "introduzione": {
+        "notte": "Quanta luce porta la lampada nella stanza, punto per punto, con la luce che rimbalza su pareti, soffitto e pavimento.",
+        "giorno": "Quanta luce arriva su pavimento, piano di lavoro e pareti dalla lampada e dalla luce del giorno, punto per punto, con la luce che rimbalza su pareti, soffitto e pavimento."
+      },
+      "heatmap": {
+        "etichetta": "Mostra la [[heatmap|heatmap]] dei lux",
+        "etichettaTesto": "Mostra la heatmap dei lux",
+        "aiuto": {
+          "notte": "Colora pareti e pavimento (o il piano di lavoro) secondo i lux che ricevono. La scala è fissa: lo stesso colore vuol dire sempre gli stessi lux.",
+          "giorno": "Colora pareti e pavimento (o il piano di lavoro) secondo i lux o il fattore di luce diurna. Di giorno la scala va da 100 a 20 000 lx: la luce del giorno è molto più forte di quella di una lampada. Le scale sono fisse: lo stesso colore vuol dire sempre lo stesso valore."
+        },
+        "grandezza": {
+          "legenda": "La heatmap mostra",
+          "termine": "Di giorno la heatmap può mostrare i lux o il [[fattore-di-luce-diurna|fattore di luce diurna]]",
+          "lux": "Lux",
+          "fld": "Fattore di luce diurna"
+        }
+      },
+      "superficie": {
+        "legenda": "Heatmap su",
+        "stanza": "Pareti e pavimento",
+        "pianoLavoro": "Piano di lavoro"
+      },
+      "pianoLavoro": {
+        "etichetta": "Altezza del piano di lavoro",
+        "aiuto": "Altezza del piano su cui si calcolano i lux, per esempio il tavolo o la scrivania: 0,75 m è l’altezza di un tavolo comune."
+      },
+      "calcolo": "Calcolo dei lux…",
+      "errore": "Il calcolo dei lux non è riuscito: prova a cambiare un valore o a ricaricare la pagina.",
+      "riepilogo": {
+        "titolo": {
+          "notte": "Lux nella stanza",
+          "giorno": "Lux nella stanza (lampada + giorno)"
+        },
+        "superficie": "Superficie",
+        "medio": "Medio",
+        "minimo": "Minimo",
+        "massimo": "Massimo",
+        "uniformita": "[[uniformita|Uniformità]]",
+        "uniformitaTesto": "Uniformità",
+        "pavimento": "Pavimento",
+        "pianoLavoro": "Piano di lavoro ({altezza} m)",
+        "pareti": "Pareti",
+        "valoreLux": "{valore} lx",
+        "nessunValore": "—"
+      },
+      "perdite": {
+        "titolo": "Luce che esce dalla stanza",
+        "finestre": "Dalle finestre",
+        "porte": "Dalle porte aperte",
+        "valore": "{lumen} lm ({percento}% della luce del paralume)",
+        "nota": "I [[vetro-doppio|vetri]] rimandano dentro una parte della luce ([[riflesso-vetro|riflesso]]); tende e tapparelle non sono ancora considerate.",
+        "giorno": "Luce del giorno che riesce da finestre e porte",
+        "valoreGiorno": "{lumen} lm ({percento}% di quella entrata, {entrati} lm)"
+      },
+      "vistaDaFuori": {
+        "legenda": "Vista da fuori",
+        "nessuna": "Vista normale (da dentro)",
+        "apertura": "{nome}"
+      },
+      "separati": {
+        "titolo": "Lux medi: lampada e luce del giorno",
+        "superficie": "Superficie",
+        "lampada": "Lampada",
+        "giorno": "Luce del giorno",
+        "totale": "Totale"
+      },
+      "livelli": {
+        "titolo": "Confronto con i livelli indicativi",
+        "legenda": "Attività",
+        "attivita": {
+          "lettura": "Lettura",
+          "scrivania": "Scrivania",
+          "soggiorno": "Soggiorno (luce generale)",
+          "cucina": "Cucina (luce generale)",
+          "corridoio": "Corridoio e ingresso"
+        },
+        "intervallo": "Livello indicativo: {min}–{max} lx sul {superficie}",
+        "superficie": {
+          "piano_lavoro": "piano di lavoro",
+          "pavimento": "pavimento"
+        },
+        "esito": {
+          "sotto": "In media {medio} lx sul {superficie}: sotto il livello indicativo.",
+          "dentro": "In media {medio} lx sul {superficie}: dentro il livello indicativo.",
+          "sopra": "In media {medio} lx sul {superficie}: sopra il livello indicativo."
+        },
+        "nessunValore": "Non ci sono lux da confrontare su questa superficie.",
+        "nota": "Valori indicativi, non sostituiscono la norma (la UNI EN 12464-1 riguarda i luoghi di lavoro). Si confrontano i [[lux|lux]] medi della tabella qui sopra."
+      }
+    },
+    "giorno": {
+      "titolo": "Giorno",
+      "introduzione": "Quanta luce entra da finestre e porte, dal cielo e dal sole, a un'ora e in un giorno scelti. Con la lampada accesa i lux sono la somma delle due luci.",
+      "modalita": {
+        "legenda": "Simula",
+        "notte": "Notte",
+        "giorno": "Giorno"
+      },
+      "data": {
+        "etichetta": "Giorno dell'anno",
+        "aiuto": "Il sole è più alto d'estate e più basso d'inverno: la luce che entra cambia molto."
+      },
+      "ora": {
+        "etichetta": "Ora",
+        "etichettaTesto": "Ora del giorno",
+        "aiuto": "Ora del dispositivo su cui usi l'app: se la stanza è in un altro fuso orario, scegli l'ora come se fossi lì.",
+        "valore": "{ore}:{minuti}",
+        "unita": "min",
+        "fuso": "Ora del dispositivo (fuso {fuso}).",
+        "fusoSconosciuto": "Ora del dispositivo.",
+        "inesistente": "Quel giorno l'orologio salta quest'ora (inizio dell'ora legale): il sole è calcolato all'istante del salto.",
+        "doppia": "Quel giorno l'orologio segna quest'ora due volte (fine dell'ora legale): il sole è calcolato la prima volta, ancora con l'ora legale."
+      },
+      "animazione": {
+        "avvia": "Avvia l'animazione dell'ora",
+        "ferma": "Ferma l'animazione",
+        "velocita": "Velocità",
+        "velocitaValore": "{minuti} min al secondo"
+      },
+      "cielo": {
+        "legenda": "Cielo ([[cielo-cie|modello CIE]])",
+        "legendaTesto": "Cielo",
+        "sereno": "Sereno",
+        "coperto": "Coperto",
+        "aiuto": "Con il cielo sereno entra anche il sole diretto; con il cielo coperto solo la luce del cielo."
+      },
+      "lampada": {
+        "etichettaTesto": "Lampada accesa di giorno",
+        "aiuto": "Spenta, i lux sono solo quelli della luce del giorno."
+      },
+      "senzaLuogo": "Per la luce del giorno serve il luogo della stanza (step 5, «Dove si trova»). Senza, si calcola solo il [[fattore-di-luce-diurna|fattore di luce diurna]].",
+      "notteFuori": "Il sole è sotto l'orizzonte: fuori è buio.",
+      "fld": {
+        "titolo": "[[fattore-di-luce-diurna|Fattore di luce diurna]] sul piano di lavoro",
+        "titoloTesto": "Fattore di luce diurna sul piano di lavoro",
+        "medio": "Medio",
+        "minimo": "Minimo",
+        "valore": "{valore}%",
+        "nota": "Non dipende dall'ora né dal cielo scelto: si calcola sempre con il cielo coperto CIE."
+      },
+      "fuori": {
+        "titolo": "Fuori, su un piano libero",
+        "valore": "{valore} lx"
+      },
+      "soglia": {
+        "titolo": "Pavimento sopra i livelli indicativi",
+        "valore": "{percento}% del pavimento sopra {lux} lx",
+        "nota": "Soglia: il minimo del livello «{attivita}» scelto in «Luce nella stanza», con lampada e luce del giorno insieme. Valori indicativi, non sostituiscono la norma."
+      },
+      "sole": {
+        "alba": "Alba",
+        "tramonto": "Tramonto",
+        "nessuno": "Oggi il sole non sorge o non tramonta",
+        "orario": "{ore}:{minuti}",
+        "sullaLampada": "Ore di sole diretto sulla lampada (cielo sereno)",
+        "intervallo": "dalle {da} alle {a}",
+        "maiSullaLampada": "Il sole diretto non arriva sulla lampada in questo giorno"
+      },
+      "video": {
+        "titolo": "Registra video",
+        "introduzione": "Un video della giornata, dall'alba al tramonto, ripreso dall'anteprima così come la vedi (inquadratura, heatmap, lampada). Il file è in formato [[webm|WebM]] e si scarica alla fine.",
+        "intervallo": "Dalle {da} alle {a} del giorno scelto.",
+        "durata": "Durata",
+        "durataValore": "{secondi} s",
+        "risoluzione": "Risoluzione",
+        "risoluzioneBreve": "{lato}p",
+        "risoluzioneValore": "{lato}p ({larghezza} × {altezza})",
+        "notaRisoluzione": "Le proporzioni sono quelle dell'anteprima. Le risoluzioni alte fanno file più grandi e su computer lenti possono far perdere fotogrammi.",
+        "avvia": "Registra video",
+        "annulla": "Annulla la registrazione",
+        "inCorso": "Registrazione in corso: {ora}",
+        "fatto": "Video registrato: lo scaricamento è partito.",
+        "motivi": {
+          "registratore": "Questo browser non sa registrare video (manca MediaRecorder). Prova con Chrome, Edge o Firefox.",
+          "tela": "Questo browser non sa riprendere l'anteprima 3D (manca captureStream). Prova con Chrome, Edge o Firefox.",
+          "webm": "Questo browser non sa registrare video in formato [[webm|WebM]]. Prova con Chrome, Edge o Firefox.",
+          "luogo": "Per sapere quando sorge e tramonta il sole serve il luogo della stanza (step 5, «Dove si trova»).",
+          "realistica": "Si registra solo la vista veloce: torna alla vista veloce dell'anteprima.",
+          "anteprima": "L'anteprima 3D non è ancora pronta."
+        },
+        "errori": {
+          "annullato": "Registrazione annullata: nessun file scaricato.",
+          "vistaCambiata": "La vista dell'anteprima è cambiata durante la registrazione: riprova senza cambiarla.",
+          "registratore": "Il browser ha interrotto la registrazione. Riprova, magari con una risoluzione più bassa."
+        }
+      }
+    },
+    "circadiano": {
+      "titolo": "Luce e ritmo circadiano",
+      "introduzione": "Quanto la luce stimola il [[ritmo-circadiano|ritmo circadiano]]: [[melanopic-edi|melanopic EDI]] all’altezza degli occhi, guardando in orizzontale verso il punto più luminoso (di solito la lampada). È il caso più stimolante: girati altrove, la luce all’occhio è di meno.",
+      "rapporto": "[[melanopic-der|Rapporto melanopico]] della luce della lampada",
+      "valoreRapporto": "{valore} (luce del giorno = 1)",
+      "tabella": {
+        "titolo": "All’altezza degli occhi",
+        "posizione": "Posizione",
+        "verticale": "[[illuminamento-verticale|Illuminamento verticale]] medio",
+        "ediMedio": "Melanopic EDI medio",
+        "ediMassimo": "Massimo",
+        "valoreLux": "{valore} lx",
+        "nessunValore": "—"
+      },
+      "posizioni": {
+        "seduti": "Seduti ({altezza} m)",
+        "in_piedi": "In piedi ({altezza} m)"
+      },
+      "giudizio": {
+        "adatta_sera": "Adatta alla sera",
+        "stimolante": "Stimolante"
+      },
+      "esitoSera": "Da seduti, in media {valore} lx di melanopic EDI.",
+      "esitoGiorno": {
+        "sopra": "Da seduti, in media {valore} lx di melanopic EDI: sopra la soglia consigliata per il giorno.",
+        "sotto": "Da seduti, in media {valore} lx di melanopic EDI: sotto la soglia consigliata per il giorno."
+      },
+      "soglie": "Soglie, misurate all’occhio sul piano verticale: la sera, da almeno {ore} ore prima di dormire, al massimo {sera} lx; di giorno almeno {giorno} lx; dove si dorme al massimo {sonno} lx.",
+      "consiglio": {
+        "adatta_sera": "Va bene per le ore prima di dormire. Di giorno invece agli occhi serve molta più luce: meglio stare vicino alla finestra.",
+        "stimolante": "Dopo il tramonto abbassa la [[cct|temperatura di colore]] (luce più calda) o la luminosità, oppure scegli un paralume che mandi meno luce verso gli occhi.",
+        "giorno": "Di giorno la luce naturale aiuta a restare svegli e a dormire meglio la sera: la sera, invece, abbassa la [[cct|temperatura di colore]] e la luminosità."
+      },
+      "notaGiorno": "Di giorno nel calcolo c’è anche la luce del cielo e del sole, contata come luce del giorno D65 (rapporto melanopico 1).",
+      "nonMedico": "È un’indicazione basata su raccomandazioni per adulti sani, non un consiglio medico. Per problemi di sonno rivolgiti a un medico.",
+      "limiti": "Stima: per tutta la luce della lampada, anche quella riflessa dalle pareti (considerate grigie), si usa lo spettro medio uscito dal paralume; persone e arredi non sono nella stanza.",
+      "calcolo": "Calcolo in corso…",
+      "senzaLuce": "Non ci sono valori: serve la luce della lampada nella stanza."
+    }
+  },
+  "passoExport": {
+    "titoloStampa": "Stampa",
+    "introduzioneStampa": "Scegli la stampante, il sistema multimateriale e lo slicer. Queste impostazioni influenzano i file che scarichi qui sotto.",
+    "titoloDownload": "Download",
+    "introduzioneDownload": "Scarica i file per stampare, per esportare la luce calcolata e per salvare il progetto.",
+    "titoloSlicer": "Nello slicer",
+    "introduzioneSlicer": "Istruzioni rapide da seguire nello slicer quando apri i file .3mf.",
+    "sistemaMultimateriale": "Sistema multimateriale",
+    "slicer": "Slicer",
+    "dividi": "Dividi in parti",
+    "dividiEtichetta": "Diviso",
+    "dividiAiuto": "Se attivo, il paralume viene esportato in più pezzi con linguette di unione. Utile se il paralume non sta sul piatto della stampante.",
+    "stlNome": "Pezzi STL",
+    "stlAiuto": "File STL con tutti i pezzi del paralume e delle parti da stampare. ZIP con un file STL per pezzo. Richiede che la geometria sia valida (nessuna isola sospesa).",
+    "stlBloccato": "Bloccato",
+    "treMfNome": "File 3MF",
+    "treMfAiuto": "File 3MF pronto per lo slicer scelto. Include i colori e le istruzioni di stampa.",
+    "iesNome": "File IES",
+    "iesAiuto": "File IES (ANSI/IES LM-63-2002) con la distribuzione della luce calcolata. Da importare nei software di progettazione dell'illuminazione.",
+    "iesBloccato": "Non disponibile",
+    "iesScarica": "Scarica IES",
+    "iesInCorso": "Preparazione…",
+    "ldtNome": "File LDT",
+    "ldtAiuto": "File LDT (EULUMDAT) con la distribuzione della luce calcolata. Standard europeo per lo scambio di dati fotometrici.",
+    "ldtBloccato": "Non disponibile",
+    "ldtScarica": "Scarica LDT",
+    "ldtInCorso": "Preparazione…",
+    "pngNome": "Anteprima (PNG)",
+    "pngAiuto": "Anteprima PNG della vista veloce. Per un render realistico, usa il pulsante sopra l'anteprima nello step Simulazione.",
+    "pngNota": "Questa è un'anteprima della vista veloce, non il render realistico.",
+    "pngScarica": "Scarica PNG",
+    "jsonNome": "Progetto JSON",
+    "jsonAiuto": "File JSON con tutto il progetto corrente. Da riaprire in Lampalux su un altro browser o dispositivo.",
+    "jsonScarica": "Scarica JSON",
+    "vediGuida": "Vedi guida completa"
+  },
+  "tema": {
+    "scuro": "Tema scuro",
+    "aiuto": "Passa dal tema chiaro a quello scuro e viceversa. La scelta resta salvata in questo browser."
+  },
+  "lingua": {
+    "codice": "IT",
+    "nome": "Italiano",
+    "passaA": "Passa all'italiano: la pagina si ricarica, il progetto resta salvato."
+  },
+  "galleria": {
+    "titolo": "Nuovo da esempio",
+    "intro": "Scegli un esempio: diventa un progetto nuovo, tuo, che puoi cambiare come vuoi. L’esempio originale resta com’è.",
+    "usa": "Usa questo esempio",
+    "nomi": {
+      "cilindro-voronoi": "Cilindro Voronoi",
+      "cono-torsione": "Cono con torsione",
+      "sfera-esagoni": "Sfera a esagoni",
+      "clessidra-onde": "Clessidra a onde in due colori",
+      "litofania": "Litofania notturna",
+      "piantana-segmenti": "Piantana a segmenti"
+    },
+    "descrizioni": {
+      "cilindro-voronoi": "Lampada da tavolo cilindrica con fori a celle irregolari (Voronoi) che disegnano macchie di luce sulle pareti. Lampadina a luce calda, PLA bianco.",
+      "cono-torsione": "Lampada da terra a cono con otto facce ruotate di 90° dalla base al bordo: gli spigoli girano come una spirale. Lampadina a bianco regolabile, PETG bianco.",
+      "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta, con l’attacco in alto appoggiato sul piatto.",
+      "clessidra-onde": "Clessidra da tavolo con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
+      "litofania": "[[litofania|Litofania]] da tavolo: un paesaggio notturno con la luna e la scritta «Buonanotte» appaiono quando la lampada è accesa. Immagine disegnata da Lampalux, nessuna foto.",
+      "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base con lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare."
+    }
+  },
+  "inizio": {
+    "titoloRiga1": "Disegna una lampada.",
+    "titoloRiga2": "Accendila prima di stamparla.",
+    "sottotitolo": "Lampalux crea paralumi da stampare in 3D e ti mostra come illuminano la tua stanza, di giorno e di notte, prima ancora di scaldare la stampante.",
+    "nuovo": "Crea un nuovo progetto",
+    "riprendi": "Riprendi «{nome}»",
+    "esempi": "Esempi da cui partire",
+    "esempio": "Esempio {numero} di {totale}",
+    "mostra": "Mostra «{nome}» nella vetrina",
+    "usaEsempio": "Parti da questo esempio",
+    "accensione": "Sto accendendo la lampada…",
+    "senza3d": "Questo browser non mostra la lampada in 3D: qui vedi la sua sagoma.",
+    "scena": "Lampada di esempio «{nome}», accesa in una stanza buia.",
+    "torna": "Lampalux, torna alla pagina di inizio",
+    "funzioni": {
+      "titolo": "Cosa puoi fare con Lampalux",
+      "intro": "Non solo la forma: Lampalux ti dice come sarà la luce prima che la stampante parta.",
+      "voci": [
+        {
+          "titolo": "La luce nella tua stanza, calcolata",
+          "testo": "Disegni la stanza con finestre e mobili e Lampalux calcola i [[lux|lux]] punto per punto, con la luce che rimbalza su pareti e soffitto. Li vedi come [[heatmap|heatmap]] sul pavimento e sul tavolo."
+        },
+        {
+          "titolo": "Litofanie",
+          "testo": "Un’immagine diventa rilievo nella parete del paralume: spento sembra liscio, acceso mostra il disegno: è una [[litofania|litofania]]."
+        },
+        {
+          "titolo": "Giorno e notte",
+          "testo": "Il sole entra dalle finestre all’ora e nel giorno che scegli; di notte i fori del paralume proiettano le loro ombre sulle pareti, come un [[gobo|gobo]]. Per un’immagine come una foto c’è la resa con il [[path-tracing|path tracing]]."
+        },
+        {
+          "titolo": "Lampadine vere",
+          "testo": "Un database di lampadine Philips, IKEA, Ledvance, Govee, Nanoleaf e altre, con [[lumen|lumen]] e [[cct|temperatura di colore]], ciascuna con la sua fonte. Anche dimmerabili e a colori."
+        },
+        {
+          "titolo": "Filamenti e luce che passa",
+          "testo": "Scegli il filamento per marca e colore: Lampalux stima quanta luce attraversa la parete dalla [[trasmissione|trasmissione]] del materiale, e puoi calibrarla stampando un piccolo campione."
+        },
+        {
+          "titolo": "Più colori, un solo paralume",
+          "testo": "Fasce di colori diversi, esportate in [[3mf|3MF]] per un [[sistema-multimateriale|sistema multimateriale]] o con il [[cambio-colore-a-quota|cambio colore a quota]]."
+        },
+        {
+          "titolo": "Pensata per la tua stampante",
+          "testo": "Se il paralume non entra nel piatto lo divide in pezzi da incastrare; controlla [[sbalzo|sbalzi]], [[isola-sospesa|isole sospese]] e che la lampada non si ribalti."
+        },
+        {
+          "titolo": "File per chi progetta la luce",
+          "testo": "Esporta la distribuzione della luce della tua lampada in [[ies|IES]] o [[eulumdat|EULUMDAT]], da usare nei programmi di calcolo illuminotecnico."
+        }
+      ]
+    },
+    "progetti": {
+      "titolo": "I tuoi progetti",
+      "nota": "Sono salvati in questo browser. Scegline uno per continuare da dove eri rimasto.",
+      "vuoto": "Non hai ancora progetti salvati. Crea un nuovo progetto o parti da uno degli esempi.",
+      "importa": "Apri un file di progetto",
+      "importaAiuto": "Un file .json esportato da Lampalux, anche da un altro browser o computer."
+    },
+    "percorso": {
+      "titolo": "Dal disegno alla stampa",
+      "intro": "Sette passi, in quest’ordine. Puoi tornare indietro quando vuoi: il progetto si salva da solo.",
+      "passi": {
+        "tipo": "Da tavolo, da terra, su piantana o appesa al soffitto.",
+        "forma": "Profilo, decorazioni e fori del paralume.",
+        "lampadina": "Quanta luce fa e di che colore.",
+        "materiale": "Il filamento e quanta luce lascia passare.",
+        "stanza": "Misure, pareti, finestre e mobili.",
+        "simulazione": "Come illumina la stanza, di giorno e di notte.",
+        "export": "I file per lo slicer e i pezzi da comprare."
+      }
+    }
+  },
+  "pwa": {
+    "aggiornamento": {
+      "titolo": "Nuova versione di Lampalux disponibile",
+      "dettaglio": "Il progetto aperto viene salvato prima di aggiornare.",
+      "nonSalvato": "Il progetto non è stato salvato, quindi l'app non si è aggiornata: le modifiche sarebbero andate perse. Esporta il progetto in un file .json (menu Progetto) e riprova.",
+      "aggiorna": "Aggiorna",
+      "piuTardi": "Più tardi"
+    },
+    "offline": "Offline: le modifiche restano salvate in questo browser",
+    "offlineBreve": "Offline",
+    "offlinePronto": "Lampalux è pronta a funzionare senza internet.",
+    "offlineDettaglio": ": le modifiche restano salvate in questo browser"
+  },
+  "installa": {
+    "titolo": "Installa l'app",
+    "intro": "Lampalux è un'[[app-installabile|app installabile]]: puoi aggiungerla al PC o allo smartphone come un programma, con la sua icona e la sua finestra, senza scaricare nulla da negozi di app. Una volta aperta almeno una volta funziona anche [[offline|offline]].",
+    "stato": {
+      "titolo": "Stato su questo dispositivo",
+      "installata": "Lampalux è installata e sta girando nella sua finestra.",
+      "pronta": "Il browser è pronto: premi «Installa l'app» qui sotto o nel menu Info.",
+      "installaOra": "Installa l'app",
+      "nonInstallabile": "Questo browser non ha proposto l'installazione. Può darsi che l'app sia già installata, che il browser non la supporti (Firefox, Safari su PC) o che serva prima usarla qualche minuto: in ogni caso puoi seguire i passi qui sotto, e il sito funziona comunque.",
+      "offlinePronto": "I file dell'app sono nella memoria del browser: funziona senza internet.",
+      "offlineNonPronto": "I file dell'app non sono ancora tutti nella memoria del browser: tienila aperta con la rete attiva per qualche secondo. In sviluppo (npm run dev) la modalità offline è spenta."
+    },
+    "comeInstallare": "Come si installa",
+    "pc": {
+      "titolo": "Chrome o Edge su PC (Windows, macOS, Linux)",
+      "passi": [
+        "Apri Lampalux in Chrome o Edge.",
+        "Nella barra dell'indirizzo, a destra, compare un'icona di installazione (uno schermo con una freccia). Fai clic.",
+        "Se non la vedi: menu ⋮ (Chrome) o … (Edge) → «Trasmetti, salva e condividi» o «App» → «Installa Lampalux».",
+        "Conferma con «Installa». L'app si apre nella sua finestra e trovi l'icona nel menu Start, nel Launchpad o tra le applicazioni."
+      ]
+    },
+    "android": {
+      "titolo": "Chrome su Android",
+      "passi": [
+        "Apri Lampalux in Chrome.",
+        "Tocca il menu ⋮ in alto a destra.",
+        "Tocca «Aggiungi alla schermata Home» o «Installa app», poi «Installa».",
+        "L'icona compare nella schermata Home e nell'elenco delle app, e Lampalux si apre a schermo intero."
+      ]
+    },
+    "ios": {
+      "titolo": "iPhone e iPad (Safari)",
+      "passi": [
+        "Apri Lampalux in Safari (gli altri browser su iOS non possono installare app).",
+        "Tocca il pulsante Condividi (il quadrato con la freccia verso l'alto).",
+        "Scorri e tocca «Aggiungi alla schermata Home», poi «Aggiungi»."
+      ],
+      "limiti": "Limiti di iOS: Safari non propone l'installazione da solo, quindi il pulsante «Installa l'app» non compare mai e serve il percorso qui sopra. I progetti e i file dell'app stanno nella [[memoria-del-browser|memoria del browser]]: iOS può cancellarli se l'app non viene aperta per alcune settimane. Scarica i progetti a cui tieni come file (menu Progetto → Esporta)."
+    },
+    "offline": {
+      "titolo": "Cosa funziona senza internet",
+      "intro": "Dopo la prima apertura con la rete, tutto quello che fa Lampalux gira sul tuo dispositivo e funziona [[offline|offline]]:",
+      "funziona": [
+        "progettare la lampada, l'anteprima 3D e la simulazione della luce;",
+        "salvare, riaprire, esportare e importare i progetti;",
+        "scaricare STL, 3MF, IES e la scheda di stampa;",
+        "glossario, crediti e fonti dei dati."
+      ],
+      "nonFunziona": "Non funzionano solo i link verso altri siti (schede delle fonti, OpenStreetMap): sono segnati con «serve internet per aprire questa pagina». L'app non scarica mai nulla da server di terzi, nemmeno con la rete.",
+      "aggiornamenti": "Quando esce una nuova versione, con la rete attiva compare l'avviso «Nuova versione disponibile»: si aggiorna solo quando premi «Aggiorna», e il progetto aperto viene salvato prima."
+    },
+    "spazio": {
+      "titolo": "Spazio usato",
+      "usato": "{usato} di {quota} disponibili",
+      "dettaglio": "Comprende i progetti salvati, i file dell'app e le immagini delle litofanie, nella [[memoria-del-browser|memoria del browser]].",
+      "protetto": "Dati protetti: il browser ha promesso di non cancellarli quando lo spazio scarseggia.",
+      "nonProtetto": "Dati non protetti: il browser potrebbe cancellarli se il disco si riempie. Chrome li protegge da solo dopo l'installazione o un uso frequente; nel frattempo scarica i progetti importanti come file (menu Progetto → Esporta).",
+      "sconosciuto": "Il browser non dice se i dati sono protetti.",
+      "nonDisponibile": "Questo browser non espone lo spazio usato.",
+      "aggiorna": "Ricalcola"
+    }
+  },
+  "confronto": {
+    "nomeVariante": "{nome} – B",
+    "errori": {
+      "non_trovato": "Il progetto da confrontare non c'è più nell'archivio o non si può aprire.",
+      "stesso_progetto": "Scegli un progetto diverso da quello aperto.",
+      "calcolo": "Il calcolo non è riuscito. Riprova; se succede ancora, scarica il progetto come file e segnalalo.",
+      "archivio": "Non è stato possibile leggere o scrivere i progetti salvati in questo browser."
+    },
+    "gruppi": {
+      "paralume": "Paralume",
+      "notte": "Stanza di notte",
+      "giorno": "Stanza di giorno",
+      "stampa": "Stampa",
+      "costi": "Costi"
+    },
+    "versi": {
+      "meglio": "Meglio",
+      "peggio": "Peggio",
+      "neutro": "Diverso",
+      "praticamente_uguali": "Praticamente uguali",
+      "non_confrontabile": "Non confrontabile"
+    },
+    "grandezze": {
+      "paralume.lumenLampadina": "[[lumen|Lumen]] emessi dalla lampadina",
+      "paralume.lumenUscita": "[[lumen|Lumen]] in uscita dal paralume",
+      "paralume.perdita": "Luce persa nel paralume",
+      "paralume.luminanzaMedia": "[[luminanza|Luminanza]] media del paralume",
+      "paralume.luminanzaMassima": "[[abbagliamento|Abbagliamento]]: [[luminanza|luminanza]] nel punto più luminoso",
+      "paralume.cct": "Temperatura di colore ([[cct|CCT]])",
+      "paralume.colore": "Colore della luce",
+      "notte.pavimento": "[[lux|Lux]] medi sul pavimento",
+      "notte.pianoLavoro": "[[lux|Lux]] medi sul piano di lavoro",
+      "notte.uniformita": "[[uniformita|Uniformità]] sul piano di lavoro",
+      "notte.pareti": "[[lux|Lux]] medi sulle pareti",
+      "notte.persiAperture": "[[lumen|Lumen]] persi da finestre e porte",
+      "giorno.pianoLavoro": "[[lux|Lux]] medi sul piano di lavoro (lampada + giorno)",
+      "giorno.pianoLavoroGiorno": "[[lux|Lux]] medi sul piano di lavoro dalla sola luce del giorno",
+      "giorno.fattoreLuceDiurna": "[[fattore-di-luce-diurna|Fattore di luce diurna]] medio",
+      "stampa.pezzi": "Pezzi del paralume da stampare",
+      "stampa.avvisi": "Avvisi di stampa",
+      "stampa.entraNelPiatto": "Il paralume entra nel piatto",
+      "stampa.sbalzi": "Superfici a [[sbalzo|sbalzo]]",
+      "stampa.isole": "[[isola-sospesa|Isole sospese]]",
+      "stampa.angoloRibaltamento": "[[angolo-ribaltamento|Angolo di ribaltamento]]",
+      "stampa.stabilita": "Stabilità",
+      "stampa.massaTotale": "Peso della lampada montata",
+      "stampa.temperaturaParete": "Temperatura della parete vicino alla lampadina",
+      "stampa.termico": "Controllo termico",
+      "costi.grammiParalume": "Filamento del paralume",
+      "costi.grammiFilamento": "Filamento: {filamento}",
+      "costi.grammiSupporto": "Filamento di base e stelo (pieni al 100%)",
+      "costi.costoParalume": "Costo del filamento del paralume",
+      "costi.costoSupporto": "Costo del filamento di base e stelo",
+      "costi.watt": "Potenza della lampadina",
+      "costi.kwhAnno": "Consumo in un anno",
+      "costi.costoEnergiaAnno": "Costo dell'energia in un anno"
+    },
+    "valoriCategorie": {
+      "si": "sì",
+      "no": "no",
+      "stabile": "stabile",
+      "attenzione": "attenzione",
+      "problema": "problema",
+      "ok": "ok",
+      "sconosciuto": "non si sa"
+    },
+    "sezioni": {
+      "lampada": "Tipo di lampada",
+      "paralume": "Forma del paralume",
+      "lampadina": "Lampadina",
+      "materiale": "Materiale",
+      "stanza": "Stanza",
+      "simulazione": "Simulazione",
+      "export": "Stampa ed export"
+    },
+    "campi": {
+      "lampada.tipo": "Tipo di lampada",
+      "lampada.base.forma": "Forma della base",
+      "lampada.base.diametroMm": "Diametro della base",
+      "lampada.base.altezzaMm": "Altezza della base",
+      "lampada.base.zavorra": "Zavorra della base",
+      "lampada.piantana.altezzaSteloMm": "Altezza dello stelo",
+      "lampada.piantana.diametroSteloMm": "Diametro dello stelo",
+      "lampada.piantana.stelo": "Tipo di stelo",
+      "lampada.sospensione.lunghezzaCavoMm": "Lunghezza del cavo",
+      "lampada.parametri": "Altre misure della lampada",
+      "lampada.stabilita.massaLampadinaG": "Peso della lampadina",
+      "lampada.stabilita.massaPortalampadaG": "Peso del portalampada",
+      "lampada.stabilita.riempimentoBasePercento": "Riempimento della base",
+      "paralume.altezzaMm": "Altezza del paralume",
+      "paralume.diametroMm": "Diametro del paralume",
+      "paralume.profilo.tipo": "Profilo",
+      "paralume.profilo.parametri": "Misure del profilo",
+      "paralume.profilo.puntiControllo": "Curva libera del profilo",
+      "paralume.sezione.tipo": "Sezione",
+      "paralume.sezione.parametri": "Misure della sezione",
+      "paralume.modificatori": "Decorazioni",
+      "paralume.pattern.tipo": "Pattern di fori",
+      "paralume.pattern.parametri": "Misure del pattern",
+      "paralume.pattern.densitaBasso": "Densità dei fori in basso",
+      "paralume.pattern.densitaAlto": "Densità dei fori in alto",
+      "paralume.pattern.immagineDataUrl": "Immagine del pattern",
+      "paralume.pattern.ombra": "Ricrea l'ombra",
+      "paralume.parete.modalita": "Tipo di parete",
+      "paralume.parete.spessoreMm": "Spessore della parete",
+      "paralume.parete.rilievo.attivo": "Rilievo (litofania)",
+      "paralume.parete.rilievo.profonditaMm": "Profondità del rilievo",
+      "paralume.parete.rilievo.livelli": "Livelli del rilievo",
+      "paralume.attacco.tipo": "Attacco della lampadina",
+      "paralume.attacco.integrato": "Portalampada integrato",
+      "paralume.attacco.fissaggio": "Fissaggio del portalampada",
+      "paralume.attacco.posizione": "Posizione dell'attacco",
+      "paralume.attacco.luce": "Verso della luce del kit LED",
+      "paralume.attacco.parametri": "Misure dell'attacco",
+      "paralume.attacco.passacavo": "Passacavo",
+      "paralume.attacco.aerazione": "Fori di aerazione",
+      "paralume.attacco.distanzaMinimaMm": "Distanza minima lampadina–parete",
+      "paralume.diffusore.attivo": "Diffusore",
+      "paralume.diffusore.diametroMm": "Diametro del diffusore",
+      "paralume.diffusore.altezzaMm": "Altezza del diffusore",
+      "paralume.diffusore.spessoreMm": "Spessore del diffusore",
+      "paralume.diffusore.chiusura": "Chiusura del diffusore",
+      "paralume.diffusore.giocoMm": "Gioco del diffusore",
+      "paralume.diffusore.incastro": "Incastro del diffusore",
+      "paralume.diffusore.dentino": "Dentino del diffusore",
+      "paralume.diffusore.filamentoId": "Filamento del diffusore",
+      "paralume.modello": "Modello importato",
+      "lampadina.bulbId": "Lampadina",
+      "lampadina.acceso": "Lampadina accesa",
+      "lampadina.intensita": "Intensità",
+      "lampadina.cctK": "Temperatura di colore scelta",
+      "lampadina.colore": "Colore della lampadina",
+      "lampadina.bianco": "Quota di bianco",
+      "lampadina.preset": "Atmosfera",
+      "lampadina.personalizzate": "Lampadine aggiunte da te",
+      "materiale.filamentId": "Filamento",
+      "materiale.zone": "Zone colore",
+      "materiale.stampa.altezzaStratoMm": "Altezza dello strato",
+      "materiale.stampa.pareti": "Numero di pareti",
+      "materiale.personalizzati": "Materiali calibrati",
+      "stanza.preset": "Tipo di stanza",
+      "stanza.larghezzaM": "Larghezza della stanza",
+      "stanza.profonditaM": "Profondità della stanza",
+      "stanza.altezzaM": "Altezza della stanza",
+      "stanza.superfici.pareti": "Pareti",
+      "stanza.superfici.soffitto": "Soffitto",
+      "stanza.superfici.pavimento": "Pavimento",
+      "stanza.aperture": "Finestre e porte",
+      "stanza.arredi": "Arredi",
+      "stanza.lampada.xM": "Posizione della lampada (da sinistra)",
+      "stanza.lampada.yM": "Posizione della lampada (dal fondo)",
+      "stanza.lampada.zM": "Altezza della lampada",
+      "stanza.lampada.rotazioneDeg": "Rotazione della lampada",
+      "stanza.geo.citta": "Città",
+      "stanza.geo.latitudine": "Latitudine",
+      "stanza.geo.longitudine": "Longitudine",
+      "stanza.geo.orientamentoNordDeg": "Orientamento rispetto al nord",
+      "simulazione.data": "Giorno della simulazione",
+      "simulazione.minutiDelGiorno": "Ora della simulazione",
+      "simulazione.cielo": "Cielo",
+      "simulazione.altezzaPianoLavoroM": "Altezza del piano di lavoro",
+      "simulazione.costi.oreUsoGiorno": "Ore di uso al giorno",
+      "simulazione.costi.prezzoEnergiaEuroKwh": "Prezzo dell'energia",
+      "simulazione.costi.prezzoFilamentoEuroKg": "Prezzo del filamento",
+      "export.dividiInParti": "Dividere il paralume se non entra",
+      "export.stampante": "Stampante",
+      "export.sistemaMultimateriale": "Sistema multimateriale",
+      "export.slicer": "Slicer",
+      "export.impostazioniBambuStudio": "Impostazioni per Bambu Studio"
+    },
+    "vista": {
+      "titolo": "Confronto A/B",
+      "introduzione": "A è il progetto aperto, B una sua [[variante|variante]] o un altro progetto salvato. I numeri sono calcolati per entrambi con le stesse regole.",
+      "nomi": {
+        "a": "A",
+        "b": "B"
+      },
+      "progetto": "{quale}: {nome}",
+      "scelta": {
+        "titolo": "Con quale progetto vuoi confrontare «{nome}»?",
+        "varianti": "Varianti di questo progetto",
+        "altri": "Altri progetti salvati",
+        "vuoto": "Non ci sono altri progetti salvati. Usa «Duplica come variante B» nel menu Progetto per crearne una copia da modificare.",
+        "scegli": "Confronta",
+        "caricamento": "Lettura dei progetti salvati…",
+        "nessunB": "Scegli il progetto B da confrontare con quello aperto."
+      },
+      "anteprime": {
+        "titolo": "Anteprime",
+        "aiuto": "Trascina per ruotare: le due lampade si muovono insieme. Rotella o due dita per avvicinarti.",
+        "mostrato": "Progetto mostrato",
+        "attesa": "Anteprima in preparazione…",
+        "mancante": "Anteprima non disponibile: la forma non si è potuta calcolare."
+      },
+      "avanzamento": "Calcolo di {quale}: {fatti} di {totali}",
+      "pronto": "Risultati di A e B pronti.",
+      "risultati": "Risultati",
+      "colonne": {
+        "grandezza": "Grandezza",
+        "a": "A",
+        "b": "B",
+        "differenza": "Differenza"
+      },
+      "nascondiUguali": "Nascondi le righe praticamente uguali",
+      "nascondiUgualiAiuto": "Toglie le righe in cui A e B differiscono meno del 5% (o sono identiche): restano solo quelle che cambiano davvero.",
+      "tutteUguali": "In questo gruppo A e B sono praticamente uguali.",
+      "nota": "Sotto il 5% le differenze non contano: le stime dell'app hanno un'[[incertezza|incertezza]] del 20–30%.",
+      "icone": {
+        "meglio": "▲",
+        "peggio": "▼",
+        "neutro": "≠",
+        "praticamente_uguali": "=",
+        "non_confrontabile": "–"
+      },
+      "verso": "B rispetto ad A: {verso}",
+      "mancante": "—",
+      "motivoNonCalcolato": "Non calcolato per {quale}.",
+      "differenzaPercento": "{differenza} ({percentuale}%)",
+      "cosaCambia": "Cosa cambia",
+      "nessunaDifferenza": "I due progetti hanno gli stessi parametri.",
+      "valori": {
+        "si": "sì",
+        "no": "no",
+        "nessuno": "nessuno",
+        "immagine": "immagine",
+        "immagineDiversa": "immagine diversa",
+        "modello": "{nomeFile} ({triangoli} triangoli)",
+        "elementi": "{n} elementi",
+        "elemento": "1 elemento",
+        "cambiato": "cambiato",
+        "freccia": "{a} → {b}"
+      },
+      "pulsanti": {
+        "modificaB": "Modifica B",
+        "scambia": "Scambia A e B",
+        "tieniA": "Tieni A",
+        "tieniB": "Tieni B",
+        "chiudi": "Chiudi il confronto",
+        "scegliAltro": "Scegli un altro B",
+        "riprova": "Riprova"
+      },
+      "conferma": {
+        "titolo": "Tenere «{nome}»?",
+        "testo": "Verrà cancellato «{nome}»: non si può annullare.",
+        "cancella": "Cancella «{nome}»",
+        "annulla": "Annulla",
+        "cambiato": "Il confronto è cambiato nel frattempo: non è stato cancellato niente.",
+        "errore": "Non è stato possibile cancellare il progetto. Riprova."
+      },
+      "modificaB": {
+        "testo": "Stai modificando B, «{nome}».",
+        "torna": "Torna al confronto"
+      },
+      "errori": {
+        "operazione": "L'operazione non è riuscita: i progetti salvati non si sono potuti leggere o scrivere."
+      }
+    }
+  }
+}

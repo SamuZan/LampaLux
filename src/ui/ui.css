@@ -1,0 +1,1241 @@
+/* Stili dei componenti riutilizzabili di src/ui. Usano le variabili di tema di src/app/app.css. */
+
+/* «Attenzione» è arancio e non giallo: il giallo è il colore principale dell'interfaccia. */
+:root {
+  --attenzione-sfondo: light-dark(#ffefe2, #362111);
+  --attenzione-bordo: light-dark(#d67300, #ff9e49);
+  --problema-sfondo: light-dark(#fde4e1, #3a1715);
+  --problema-bordo: light-dark(#d84743, #ff7b72);
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────────────── */
+
+.tooltip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.tooltip-pulsante {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--testo-tenue);
+}
+
+/* Area di tocco più grande senza ingrandire l'icona. */
+.tooltip-pulsante::before {
+  content: '';
+  position: absolute;
+  /* Area di tocco di 44 px intorno all'icona da 24 px (WCAG 2.5.5). */
+  inset: -0.625rem;
+}
+
+.tooltip-riquadro {
+  display: block;
+  position: fixed;
+  z-index: 50;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--testo);
+  color: var(--sfondo);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  box-shadow: 0 6px 18px rgb(var(--ombra) / 0.2);
+}
+
+/* ── Warning ─────────────────────────────────────────────────────────── */
+
+.avviso {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: var(--raggio);
+  color: var(--testo);
+}
+
+.avviso--attenzione {
+  border-color: var(--attenzione-bordo);
+  background: var(--attenzione-sfondo);
+}
+
+.avviso--problema {
+  border-color: var(--problema-bordo);
+  background: var(--problema-sfondo);
+}
+
+.avviso-icona {
+  flex: none;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.avviso-testo {
+  min-width: 0;
+}
+
+.avviso-testo p {
+  margin: 0;
+}
+
+.avviso-titolo {
+  font-weight: 600;
+}
+
+.avviso-livello {
+  font-weight: 700;
+}
+
+/* ── GlossaryTerm ────────────────────────────────────────────────────── */
+
+.termine-glossario {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px dotted currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--accento);
+  font: inherit;
+  text-align: inherit;
+}
+
+.termine-glossario:hover:not(:disabled) {
+  background: none;
+  border-bottom-style: solid;
+}
+
+/* ── Slider ──────────────────────────────────────────────────────────── */
+
+.slider {
+  margin: 1rem 0;
+}
+
+.slider--disabilitato {
+  opacity: 0.6;
+}
+
+.slider-intestazione {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.slider-etichetta {
+  font-weight: 600;
+}
+
+.slider-controlli {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slider-controlli input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accento);
+}
+
+.slider-numero {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.slider-numero:focus-within {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.slider-numero input {
+  width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: none;
+  background: transparent;
+  text-align: right;
+  outline: none;
+}
+
+.slider-unita {
+  padding-right: 0.5rem;
+  color: var(--testo-tenue);
+  font-size: 0.9rem;
+}
+
+.slider-piede {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--testo-tenue);
+}
+
+.slider-ripristina {
+  min-height: 2.75rem;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* ── Pannello glossario ──────────────────────────────────────────────── */
+
+.pannello-glossario {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  border: 1px solid var(--bordo);
+  background: var(--superficie);
+  color: var(--testo);
+  box-shadow: 0 0 32px rgb(var(--ombra) / 0.25);
+  /* Smartphone: foglio dal basso. */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 70svh;
+  border-radius: calc(var(--raggio) * 2) calc(var(--raggio) * 2) 0 0;
+}
+
+@media (min-width: 900px) {
+  .pannello-glossario {
+    top: 0;
+    left: auto;
+    width: min(24rem, 90vw);
+    max-height: none;
+    border-radius: 0;
+  }
+}
+
+.pannello-glossario-testata {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pannello-glossario-testata h2 {
+  margin: 0;
+  font-size: var(--t-grande);
+}
+
+.pannello-glossario h3 {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: var(--testo-tenue);
+}
+
+.pannello-glossario p {
+  margin: 0.35rem 0;
+}
+
+.pannello-glossario-correlati,
+.pannello-glossario-elenco ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pannello-glossario-elenco ul {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pannello-glossario-elenco ul button {
+  width: 100%;
+  border-color: transparent;
+  text-align: left;
+}
+
+.pannello-glossario-elenco input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--sfondo);
+}
+
+.pannello-glossario-tutti {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+}
+
+/* ── Pagina degli esempi (solo sviluppo) ─────────────────────────────── */
+
+.esempi-ui {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 3rem;
+}
+
+.esempi-ui section {
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--bordo);
+}
+
+/* ── SourceLink ──────────────────────────────────────────────────────── */
+
+.link-fonte {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: 0.2rem;
+  border-radius: 50%;
+  color: var(--testo-tenue);
+  vertical-align: middle;
+}
+
+.link-fonte:hover {
+  color: var(--accento);
+  background: var(--superficie-2);
+}
+
+/* ── Richiudibile ────────────────────────────────────────────────────── */
+
+/*
+ * Pulsante con una freccia che ruota; il corpo si apre animando l'altezza da 0 a «auto» con il
+ * trucco della griglia (0fr → 1fr), che funziona in tutti i browser. Da chiuso il contenuto è
+ * nascosto (visibility) solo a fine animazione. Richiudibile.tsx aspetta la fine della transizione di grid-template-rows.
+ */
+.richiudibile {
+  margin-top: 0.4rem;
+}
+
+.richiudibile-titolo {
+  margin: 0;
+}
+
+/* Variante «gruppo»: riquadro con il titolo in colore testo (es. opzioni avanzate). */
+.richiudibile.gruppo {
+  margin-top: 1rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.richiudibile.gruppo > .richiudibile-pulsante {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--testo);
+}
+
+.richiudibile-pulsante {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--accento);
+}
+
+/* Testo del pulsante su una riga sola; se la sezione è più stretta finisce con «…». */
+.richiudibile-testo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.richiudibile-pulsante:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}
+
+.richiudibile-pulsante::before {
+  content: '';
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline: 0.15em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 220ms ease;
+}
+
+.richiudibile-pulsante[aria-expanded='true']::before {
+  transform: rotate(45deg);
+}
+
+/* Nelle sezioni a riquadro la freccia va in fondo alla riga: il titolo parte dallo stesso bordo
+   del contenuto della sezione, così ci sono meno linee di allineamento. */
+.richiudibile:is(.gruppo, .gruppo-parametri) > .richiudibile-pulsante::before,
+.richiudibile:is(.gruppo, .gruppo-parametri)
+  > .richiudibile-titolo
+  > .richiudibile-pulsante::before {
+  order: 1;
+  margin-inline-start: auto;
+}
+
+.richiudibile-corpo {
+  display: grid;
+  /* Colonna larga quanto la sezione, non quanto il contenuto più largo (tendine, testi lunghi):
+     altrimenti su schermi stretti la pagina scorre di lato. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms ease,
+    opacity 220ms ease,
+    visibility 0s 220ms;
+}
+
+.richiudibile--aperto > .richiudibile-corpo {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 220ms ease,
+    opacity 220ms ease,
+    visibility 0s;
+}
+
+.richiudibile-contenuto {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A pannello aperto e fermo niente taglio: bordi di focus e menu possono uscire. */
+.richiudibile--aperto.richiudibile--fermo > .richiudibile-corpo > .richiudibile-contenuto {
+  overflow: visible;
+}
+
+/* Sezione di uno step: il titolo è un h3 e il pannello ha il bordo dei gruppi di parametri. */
+.gruppo-parametri.richiudibile {
+  padding-block: 0.25rem;
+}
+
+.gruppo-parametri > .richiudibile-titolo {
+  margin: 0;
+  font-size: var(--t-medio);
+}
+
+.gruppo-parametri > .richiudibile-titolo > .richiudibile-pulsante {
+  min-height: 3rem;
+  font-size: inherit;
+  font-family: var(--carattere-titoli);
+  font-weight: 650;
+  color: var(--testo);
+}
+
+.gruppo-parametri > .richiudibile-corpo > .richiudibile-contenuto > :last-child {
+  margin-bottom: 0.75rem;
+}
+
+/* Temi del glossario: titolo del gruppo nel colore della luce, senza maiuscolo forzato. */
+.pannello-glossario .pannello-glossario-tema {
+  margin: 1.1rem 0 0.15rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--bordo);
+  font-size: var(--t-piccolo);
+  font-weight: 700;
+  color: var(--accento);
+}
+
+/* Area di tocco di 44 px intorno all'icona della fonte. */
+.link-fonte::before {
+  content: '';
+  position: absolute;
+  inset: -0.7rem;
+}
+
+/* ── EditorCurva ─────────────────────────────────────────────────────── */
+
+.editor-curva {
+  margin: 1rem 0;
+}
+
+.editor-curva-etichetta {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.editor-curva-disegno {
+  display: block;
+  max-width: 100%;
+  margin: 0.5rem auto;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  /* Il trascinamento con il dito non deve far scorrere la pagina. */
+  touch-action: none;
+  user-select: none;
+}
+
+.editor-curva-sagoma {
+  fill: var(--accento);
+  fill-opacity: 0.12;
+  stroke: none;
+}
+
+.editor-curva-asse,
+.editor-curva-piatto {
+  stroke: var(--testo-tenue);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.editor-curva-asse {
+  stroke-dasharray: 4 4;
+}
+
+.editor-curva-linea {
+  fill: none;
+  stroke: var(--accento);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.editor-curva-presa {
+  fill: transparent;
+  cursor: grab;
+}
+
+.editor-curva-punto {
+  fill: var(--superficie);
+  stroke: var(--accento);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  cursor: grab;
+}
+
+.editor-curva-punto--selezionato {
+  fill: var(--accento);
+}
+
+.editor-curva-punto:focus-visible {
+  outline: none;
+  stroke: var(--testo);
+  stroke-width: 4;
+}
+
+.editor-curva-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ── EditorLivelli (litofania) ───────────────────────────────────────── */
+
+.editor-livelli {
+  margin: 1rem 0;
+}
+
+.editor-livelli-titolo,
+.editor-livelli-sottotitolo {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.editor-livelli-tela {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0.5rem auto;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie-2);
+}
+
+/* L'anteprima è la mappa dei grigi: stessi colori in tema chiaro e scuro. */
+.editor-livelli-anteprima {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  image-rendering: auto;
+}
+
+.editor-livelli-disegno {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Trascinare, pizzicare e ruotare con le dita non deve far scorrere la pagina. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.editor-livelli-bordo {
+  fill: none;
+  stroke: var(--testo-tenue);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.editor-livelli-cucitura {
+  stroke: #d23c3a;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.editor-livelli-livello {
+  fill: transparent;
+  stroke: rgb(30 40 70 / 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  cursor: move;
+}
+
+.editor-livelli-livello--nascosto {
+  stroke: rgb(30 40 70 / 0.3);
+  fill: rgb(30 40 70 / 0.06);
+}
+
+.editor-livelli-livello--scelto {
+  stroke: var(--luce);
+  stroke-width: 2;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 1px #000000);
+}
+
+.editor-livelli-livello:focus {
+  outline: none;
+}
+
+.editor-livelli-livello:focus-visible {
+  stroke: var(--su-luce);
+  stroke-width: 3;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 2px var(--luce));
+}
+
+.editor-livelli-asta {
+  stroke: var(--luce);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #000000);
+}
+
+.editor-livelli-presa {
+  fill: transparent;
+}
+
+.editor-livelli-maniglia {
+  fill: #ffffff;
+  stroke: var(--su-luce);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.editor-livelli-maniglia-scala {
+  cursor: nwse-resize;
+}
+
+.editor-livelli-maniglia-ruota {
+  cursor: grab;
+}
+
+.editor-livelli-maniglia-ruota .editor-livelli-maniglia {
+  fill: var(--luce);
+}
+
+.editor-livelli-aggiungi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.editor-livelli-aggiungi .carica-immagine {
+  flex: 1 1 14rem;
+}
+
+.editor-livelli-elenco {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.editor-livelli-voce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.editor-livelli-voce--scelta {
+  border-color: var(--accento);
+  box-shadow: inset 3px 0 0 var(--accento);
+}
+
+.editor-livelli-nome {
+  flex: 1 1 10rem;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.editor-livelli-comandi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.editor-livelli-proprieta {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.editor-livelli-campo {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+.editor-livelli-campo label {
+  font-weight: 600;
+}
+
+.editor-livelli-campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.editor-livelli-misure {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editor-livelli-misure-campi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.editor-livelli-lucchetto {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.editor-livelli-lucchetto[aria-pressed='true'] {
+  color: var(--accento);
+  border-color: var(--accento);
+}
+
+/* ── SceltaOpzioni ───────────────────────────────────────────────────── */
+
+.scelta {
+  margin: 0.75rem 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.scelta-legenda {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.scelta-opzioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.scelta-opzione {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.scelta-opzione:hover {
+  background: var(--superficie-2);
+}
+
+/* La scelta attiva si riconosce dal bordo spesso e dal pallino pieno, non solo dal colore. */
+.scelta-opzione:has(input:checked) {
+  border-color: var(--accento);
+  box-shadow: inset 0 0 0 1px var(--accento);
+  background: color-mix(in srgb, var(--luce) 9%, var(--superficie));
+}
+
+.scelta-opzione:has(input:focus-visible) {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.scelta-opzione input {
+  margin: 0.2rem 0 0;
+  accent-color: var(--accento);
+}
+
+.scelta-opzione input:focus-visible {
+  outline: none;
+}
+
+.scelta-illustrazione {
+  flex: none;
+  display: flex;
+  color: var(--testo-tenue);
+}
+
+.scelta-illustrazione svg {
+  width: 3rem;
+  height: 4rem;
+}
+
+.scelta-opzione:has(input:checked) .scelta-illustrazione {
+  color: var(--testo);
+}
+
+.scelta-testo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.scelta-descrizione {
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+  line-height: 1.4;
+}
+
+.scelta--schede .scelta-opzioni {
+  display: grid;
+  /* Abbastanza larghe per illustrazione + testo: sotto i 15rem le descrizioni andavano a capo a
+     ogni parola. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.scelta--compatta .scelta-opzione {
+  align-items: center;
+}
+
+.scelta--compatta .scelta-opzione input {
+  margin: 0;
+}
+
+/* ── Interruttore ────────────────────────────────────────────────────── */
+
+.interruttore {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.interruttore-casella {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--bordo-campo);
+  border-radius: 999px;
+  background: var(--superficie-2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.interruttore-casella::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: var(--testo-tenue);
+  transform: translateY(-50%);
+  transition: left 0.15s;
+}
+
+/* Area di tocco di 44 px. */
+.interruttore-casella::after {
+  content: '';
+  position: absolute;
+  inset: -0.625rem -0.25rem;
+}
+
+/* Bordo nel colore d'accento: di giorno il giallo sul bianco non arriva a 3:1 (WCAG 1.4.11). */
+.interruttore-casella:checked {
+  border-color: var(--accento);
+  background: var(--luce);
+}
+
+.interruttore-casella:checked::before {
+  left: calc(100% - 1.25rem);
+  background: var(--su-luce);
+}
+
+.interruttore-casella:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.interruttore-casella:disabled + .interruttore-etichetta {
+  color: var(--testo-tenue);
+}
+
+.interruttore-etichetta {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interruttore-casella,
+  .interruttore-casella::before {
+    transition: none;
+  }
+}
+
+/* ── CaricaImmagine ──────────────────────────────────────────────────── */
+
+.carica-immagine {
+  margin: 0.75rem 0;
+}
+
+.carica-immagine-etichetta {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.carica-immagine-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carica-immagine-miniatura {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.carica-immagine-errore {
+  margin: 0.4rem 0 0;
+  color: var(--pericolo);
+}
+
+/* Ruota dei colori (ColorWheel). I colori della ruota sono i colori stessi, non quelli del tema. */
+
+.ruota-colori {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ruota-colori-riga {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.ruota {
+  position: relative;
+  width: min(100%, 14rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--bordo);
+  border-radius: 50%;
+  /* Bianco al centro (saturazione 0), tonalità in giro dall'alto in senso orario. */
+  background:
+    radial-gradient(circle closest-side, hsl(0 0% 100%), hsl(0 0% 100% / 0)),
+    conic-gradient(
+      hsl(0 100% 50%),
+      hsl(60 100% 50%),
+      hsl(120 100% 50%),
+      hsl(180 100% 50%),
+      hsl(240 100% 50%),
+      hsl(300 100% 50%),
+      hsl(360 100% 50%)
+    );
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ruota-cursore {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  transform: translate(-50%, -50%);
+  border: 3px solid hsl(0 0% 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px hsl(0 0% 0%),
+    0 1px 4px hsl(0 0% 0% / 0.5);
+}
+
+.ruota-cursore:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 3px;
+}
+
+.ruota-campione {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.ruota-colori--disabilitata .ruota {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Scelta di un file: il campo file vero resta per tastiera e lettori di schermo; si vede l'etichetta-pulsante. */
+.input-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pulsante-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.input-file:focus-visible + .pulsante-file {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+/* Tendina con un campione di colore per voce (TendinaColori.tsx). */
+.tendina-colori {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.tendina-colori-etichetta {
+  font-weight: 600;
+}
+
+.tendina-colori-pulsante {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tendina-colori-pulsante:focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+/* Il valore resta su una riga (testo del pulsante): se non ci sta finisce con «…» e non allarga la
+   colonna (contain: niente larghezza minima dal testo, quindi niente scorrimento laterale). */
+.tendina-colori-testo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  contain: inline-size;
+}
+
+.tendina-colori-freccia {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.tendina-colori-pulsante[aria-expanded='true'] .tendina-colori-freccia {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.tendina-colori-elenco {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  box-shadow: 0 6px 20px rgb(var(--ombra) / 0.25);
+}
+
+.tendina-colori-elenco[hidden] {
+  display: none;
+}
+
+.tendina-colori-voce {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.tendina-colori-voce--attiva {
+  background: color-mix(in srgb, var(--accento) 16%, transparent);
+}
+
+.tendina-colori-voce[aria-selected='true'] {
+  font-weight: 600;
+}
+
+.tendina-colori-campione {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: 50%;
+}
+
+/* «Personalizzato» senza colore: campione a righe. */
+.tendina-colori-campione--vuoto {
+  background: repeating-linear-gradient(45deg, var(--bordo) 0 3px, transparent 3px 6px);
+}
+
+/* Legenda della heatmap dei lux (LegendaLux.tsx) */
+.legenda-lux {
+  margin: 0;
+  font-size: var(--t-piccolo);
+}
+
+.legenda-lux__titolo {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.legenda-lux__fasce {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda-lux__fascia {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1.25;
+}
+
+.legenda-lux__colore {
+  flex: none;
+  width: 1.1rem;
+  height: 0.8rem;
+  /* Bordo con contrasto ≥ 3:1 su entrambi i temi: il viola della prima fascia e il giallo
+     dell'ultima, da soli, quasi spariscono sullo sfondo scuro e su quello chiaro (R5). */
+  border: 1px solid var(--bordo-campo);
+  border-radius: 2px;
+}
+
+.legenda-lux--riga .legenda-lux__fasce {
+  flex-direction: row;
+  gap: 0;
+}
+
+/* Ogni colore è largo almeno quanto il suo numero (di giorno arrivano a 20000): niente numeri
+   attaccati (7.0a). */
+.legenda-lux--riga .legenda-lux__fascia {
+  flex: 0 0 auto;
+  min-width: 1.6rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.1rem;
+  padding-right: 0.25rem;
+  font-size: 0.7rem;
+}
+
+.legenda-lux--riga .legenda-lux__fascia:not(:last-child) .legenda-lux__colore {
+  margin-right: -0.25rem;
+}
+
+.legenda-lux--riga .legenda-lux__colore {
+  width: auto;
+  height: 0.7rem;
+  border-radius: 0;
+}
+
+.legenda-lux__inizio {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Link esterno senza rete: la nota dice che serve internet (src/ui/LinkEsterno.tsx). */
+.link-esterno-offline {
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+}

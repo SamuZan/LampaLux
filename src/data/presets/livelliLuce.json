@@ -1,0 +1,45 @@
+{
+  "descrizione": "Livelli indicativi di illuminamento in casa (step 6), arrotondati da una guida pubblica che li riassume: non sono la norma UNI EN 12464-1 e non la sostituiscono. intervalloLux: lux consigliati (minimo e massimo); superficie: dove si confrontano i lux medi del calcolo (piano_lavoro = piano di lavoro dello step 6, pavimento). I nomi in italiano stanno in src/i18n/it.json, passoSimulazione.luceStanza.livelli.attivita.<id>.",
+  "voci": [
+    {
+      "id": "lettura",
+      "intervalloLux": { "min": 300, "max": 500 },
+      "superficie": "piano_lavoro",
+      "sourceIds": ["edilizia-com-lux-in-casa"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "scrivania",
+      "intervalloLux": { "min": 300, "max": 500 },
+      "superficie": "piano_lavoro",
+      "sourceIds": ["edilizia-com-lux-in-casa"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "soggiorno",
+      "intervalloLux": { "min": 100, "max": 200 },
+      "superficie": "piano_lavoro",
+      "sourceIds": ["edilizia-com-lux-in-casa"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "cucina",
+      "intervalloLux": { "min": 200, "max": 300 },
+      "superficie": "piano_lavoro",
+      "sourceIds": ["edilizia-com-lux-in-casa"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    },
+    {
+      "id": "corridoio",
+      "intervalloLux": { "min": 100, "max": 150 },
+      "superficie": "pavimento",
+      "sourceIds": ["edilizia-com-lux-in-casa"],
+      "verified": false,
+      "checkedOn": "2026-11-06"
+    }
+  ]
+}

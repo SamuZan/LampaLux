@@ -1,0 +1,3104 @@
+{
+  "app": {
+    "titolo": "Lampalux",
+    "caricamento": "Loading…",
+    "nomeBreve": "Lampalux",
+    "descrizione": "Design parametric 3D-printable lamps and simulate the light they cast in a room, by day and by night."
+  },
+  "progetto": {
+    "nomePredefinito": "New project",
+    "etichettaNome": "Project name",
+    "menu": "Project",
+    "nuovo": "New project",
+    "miei": "My projects",
+    "esporta": "Export project file (.json)",
+    "importa": "Import project file (.json)",
+    "chiudi": "Close",
+    "apri": "Open",
+    "elimina": "Delete",
+    "aperto": "open",
+    "nessunSalvato": "You have no saved projects yet. Projects save themselves in the browser as soon as you change them.",
+    "modificatoIl": "Modified on {data}",
+    "confermaElimina": "Delete the project “{nome}”? This cannot be undone.",
+    "importato": "Project “{nome}” imported.",
+    "erroreApertura": "The project could not be opened: the saved data is not valid.",
+    "erroreArchivio": "The projects saved in the browser could not be read.",
+    "notaArchivio": "Projects stay only in this browser. To move them to another device or keep a copy, export them as a file.",
+    "stato": {
+      "nuovo": "Not saved yet",
+      "modificato": "Changes pending…",
+      "in_corso": "Saving…",
+      "salvato": "Saved in the browser",
+      "errore": "Saving failed"
+    },
+    "errori": {
+      "json_non_valido": "The file cannot be read: it does not look like a valid project file.",
+      "formato_sconosciuto": "This file is not a Lampalux project.",
+      "versione_futura": "The project was created with a newer version of Lampalux. Update the app to open it.",
+      "dati_non_validi": "The file is a Lampalux project, but it contains invalid values.",
+      "file_troppo_grande": "The file is too large to be a Lampalux project (64 MB at most)."
+    },
+    "esportaStl": "Export the parts (.zip of .stl files)",
+    "stlInCorso": "Preparing the files for printing…",
+    "esporta3mf": "Export for the slicer (.3mf)",
+    "treMfInCorso": "Preparing the files for the slicer…",
+    "treMfPronto": "File “{file}” downloaded: {piatti} .3mf files (one per plate) and the instructions in “instructions.txt”.",
+    "stlPronto": "File “{file}” downloaded: {pezzi} parts to print, listed in “parts.txt”.",
+    "stlBloccato": "Export blocked: {dove} the shade would start in mid-air (the lowest about {quota} mm above the plate) and the print would fail. Fix the shape in the “Shape” step (wider ribs between the holes or less twist) and try again.",
+    "puntiIsole": {
+      "uno": "in one spot",
+      "molti": "in {n} spots"
+    },
+    "nonApribile": "cannot be opened",
+    "motivoNonApribile": {
+      "file_troppo_grande": "The project is too large.",
+      "json_non_valido": "The saved data cannot be read.",
+      "formato_sconosciuto": "The saved data is not a Lampalux project.",
+      "versione_futura": "It was saved with a newer version of Lampalux: update the app to open it.",
+      "dati_non_validi": "The saved data contains invalid values. Download a copy so you don't lose it."
+    },
+    "scaricaCopia": "Download a copy (.json)",
+    "dataSconosciuta": "Modification date unknown",
+    "nuovoDaEsempio": "New from example",
+    "copiaLink": "Copy project link",
+    "link": {
+      "titolo": "Project link",
+      "preparazione": "Preparing the link…",
+      "privacy": "The project is written inside the link: it does not go through the Lampalux server, but whoever receives it (and the app you send it with) can see it.",
+      "etichetta": "Project link",
+      "copia": "Copy link",
+      "condividi": "Share link",
+      "copiato": "Link copied.",
+      "condiviso": "Link ready to share.",
+      "copiaNonRiuscita": "The browser did not allow copying: select the link above and copy it by hand.",
+      "lunghezza": "Link length: {n} characters.",
+      "troppoLungo": "The project is too large to fit in a link ({n} characters, {max} at most): messaging apps would cut the address. Send it as a project file ([[json|.json]]).",
+      "esportaJson": "Export project file (.json)",
+      "chiudi": "Close",
+      "tolti": {
+        "immagine_pattern": "The image of the hole pattern is not in the link: send it separately or use the [[json|.json]] file.",
+        "immagini_livelli": {
+          "uno": "The [[litofania|lithophane]] photo is not in the link: send it separately or use the [[json|.json]] file.",
+          "molti": "The {n} [[litofania|lithophane]] images are not in the link: send them separately or use the [[json|.json]] file."
+        },
+        "fotometrie": "The light distribution of the bulbs you entered ([[ies|IES]] or [[eulumdat|EULUMDAT]] file) is not in the link, which would be too long: the data you typed is kept. To send it, use the [[json|.json]] file.",
+        "materiali_calibrati": "The materials you measured with the step sample are not in the link, which would be too long: in their place is the filament you printed the sample with. To send them, use the [[json|.json]] file."
+      },
+      "ricevuto": {
+        "titolo": "You opened a project link",
+        "nome": "Project",
+        "tipo": "Lamp",
+        "nota": "It opens as a new project: your projects stay as they are.",
+        "mancanti": "What is missing",
+        "apri": "Open as a new project",
+        "ignora": "Ignore",
+        "erroreTitolo": "The link could not be opened",
+        "tolti": {
+          "immagine_pattern": "The image of the hole pattern: ask whoever sent you the link. The holes follow the pattern without the image.",
+          "immagini_livelli": {
+            "uno": "The [[litofania|lithophane]] photo: ask whoever sent you the link for it and upload it in the “Shape” step.",
+            "molti": "The {n} [[litofania|lithophane]] images: ask whoever sent you the link for them and upload them in the “Shape” step."
+          },
+          "fotometrie": "The light distribution ([[ies|IES]] or [[eulumdat|EULUMDAT]] file) of the bulbs entered by hand: their declared data is kept.",
+          "materiali_calibrati": "The materials measured with the step sample: in their place is the starting filament."
+        },
+        "errori": {
+          "link_danneggiato": "The link is incomplete or damaged: perhaps the app it came through cut it. Ask for the project file (.json) instead.",
+          "formato_sconosciuto": "The link does not contain a Lampalux project.",
+          "versione_futura": "The project was created with a newer version of Lampalux. Update the app to open it.",
+          "dati_non_validi": "The link contains a Lampalux project, but with invalid values."
+        }
+      }
+    },
+    "duplicaVariante": "Duplicate as variant B",
+    "confronta": "Compare…"
+  },
+  "wizard": {
+    "navigazione": "Steps of the procedure",
+    "passo": "Step {numero} of {totale}",
+    "indietro": "Back",
+    "avanti": "Next",
+    "segnaposto": "This step is being prepared.",
+    "etichettaStep": "Step {numero} of {totale}: {nome}",
+    "etichettaStepFatto": "Step {numero} of {totale}: {nome}, before the current one"
+  },
+  "step": {
+    "tipo": {
+      "nome": "Type",
+      "titolo": "What lamp do you want to build?",
+      "introduzione": "Choose whether the lamp will stand on the floor, on a stand, on a table or hang from the ceiling. This choice sets the height, the base and how the shade is held. Lampalux also checks that the lamp will not tip over by calculating its [[baricentro|centre of gravity]]."
+    },
+    "forma": {
+      "nome": "Shape",
+      "titolo": "The shape of the shade",
+      "introduzione": "Draw the shade by choosing the profile, the cross-section, the decorations and any holes. The shape decides how the lamp looks when off and the shadows it casts when on: holes let direct light through, walls filter it. Lampalux checks that it can be printed on your printer, for example that there are no [[sbalzo|overhangs]] that are too steep."
+    },
+    "lampadina": {
+      "nome": "Bulb",
+      "titolo": "The bulb",
+      "introduzione": "Choose the bulb from the database or enter your own. Its [[lumen|lumens]] tell you how much light it produces and the [[cct|colour temperature]] tells you whether it is warm or cool. Together with the shade, they are the starting point of the whole simulation."
+    },
+    "materiale": {
+      "nome": "Material",
+      "titolo": "The shade material",
+      "introduzione": "Choose the filament you will print the shade with. The colour, the thickness and the [[trasmissione|transmission]] of the material decide how much light comes out and in what colour. Lampalux also checks that the bulb's heat will not deform the plastic, comparing it with its [[tg|Tg]]."
+    },
+    "stanza": {
+      "nome": "Room",
+      "titolo": "The room",
+      "introduzione": "Describe the room where you will put the lamp: size, wall colours, windows, doors and main furniture. Light walls send more light back into the room ([[riflettanza|reflectance]]), and the windows are used to simulate daylight."
+    },
+    "simulazione": {
+      "nome": "Simulation",
+      "titolo": "Light by day and by night",
+      "introduzione": "See how the lamp lights the room at night and how the sun comes in by day, with the shadows cast by the shade. The numbers, such as the [[lux|lux]] on the table top, are estimates: without material calibration the error can be roughly 20–30%."
+    },
+    "export": {
+      "nome": "Export",
+      "titolo": "Export and print",
+      "introduzione": "Download the files to print the shade and the other parts, the project to reopen later and a summary sheet with the list of parts to buy. You can also export an [[ies|IES]] file with the light distribution, for use in lighting design software."
+    }
+  },
+  "anteprima": {
+    "titolo": "3D preview",
+    "provvisoria": "Reduced-quality preview: the print file has more detail.",
+    "vediDiffusore": "Show the diffuser",
+    "aiuto": "Drag to rotate; right button, Shift + drag or two fingers to move up and down; wheel or pinch to zoom. With the keyboard: arrows to rotate, PgUp and PgDn to move, + and − to zoom in.",
+    "caricamento": "Preparing the preview…",
+    "senzaWebgl": "The 3D preview cannot be shown: on this computer the program cannot use the graphics card. Everything else works: you can set up the project, see the calculations and export the files to print. To see the 3D, try updating the graphics card driver.",
+    "errore": "The 3D preview stopped because of an error. Reload the page (the project is saved); if it happens again, the rest of the wizard still works.",
+    "etichettaScena": "3D preview of the lamp, rotatable",
+    "descrizione": "{tipo} lamp with a shade {altezza} mm tall and {diametro} mm wide, {stato}.",
+    "aiutoStanza": "Drag the lamp or a piece of furniture to move it in the room (while holding it, the wheel rotates it); drag elsewhere to rotate the view; right button, Shift + drag or two fingers to move it; wheel or pinch to zoom. With the keyboard: arrows to rotate, PgUp and PgDn to move, + and − to zoom in. The brightness of the 3D room is indicative: the calculated lux are shown by the heatmap in step 6.",
+    "etichettaStanza": "3D preview of the room with the lamp, rotatable",
+    "pianta": "Top view",
+    "etichettaPianta": "Floor plan of the room seen from above, with the lamp's light and shadows",
+    "aiutoPianta": "Floor plan seen from above, with the lamp's light and shadows. Drag the lamp or a piece of furniture to move it (while holding it, the wheel rotates it); drag elsewhere to move the view; wheel or pinch to zoom. To go back to the 3D view tap “Top view” again.",
+    "descrizioneStanza": "Room {larghezza} m wide, {profondita} m deep and {altezza} m high. Windows: {finestre}, doors: {porte}, furniture: {arredi}. {tipo} lamp {x} m from the left wall and {y} m from the front wall, {stato}.",
+    "tipi": {
+      "terra": "Floor",
+      "piantana": "Stand-mounted",
+      "tavolo": "Table",
+      "sospensione": "Pendant"
+    },
+    "stato": {
+      "accesa": "on",
+      "spenta": "off"
+    },
+    "daFuori": "View from outside",
+    "etichettaDaFuori": "The room seen from outside, through {nome}",
+    "aiutoDaFuori": "The room seen from outside, at night: the window lights up with the lamp's light. Drag to go around, wheel or pinch to zoom. To go back inside tap “View from outside” again.",
+    "nomeApertura": {
+      "finestra": "the window on the {parete} wall",
+      "porta": "the door on the {parete} wall"
+    },
+    "realtaAumentata": {
+      "pulsante": "See it in your room",
+      "istruzione": "Frame the floor by moving the phone slowly. When the white circle appears, tap the screen to place the lamp at real size.",
+      "istruzioneSposta": "Tap another spot on the floor to move it. Walk around it to see it from all sides.",
+      "privacy": "The camera feed stays on the phone: Lampalux does not save it or send it.",
+      "esci": "Exit",
+      "errore": "[[realta-aumentata|Augmented reality]] did not start: check that Chrome may use the camera and that Google Play Services for AR is installed on the phone."
+    },
+    "heatmap": {
+      "inCalcolo": "Calculating lux…",
+      "errore": "The lux calculation failed: try changing a value or reloading the page."
+    },
+    "nota": {
+      "apri": "Help for the view",
+      "chiudi": "Hide the help"
+    },
+    "realistica": {
+      "pulsante": "Realistic",
+      "salva": "Save image (PNG)",
+      "salvato": "Image saved: {nome}",
+      "salvaErrore": "I could not read the preview image: try again.",
+      "titolo": "Realistic view",
+      "titoloPrima": "Realistic view: ",
+      "termine": "path tracing",
+      "fasi": {
+        "preparazione": "Preparing the scene…",
+        "calcolo": "Calculating: {campioni} samples of {obiettivo}",
+        "pronto": "Ready: {campioni} samples. You can save the image.",
+        "errore": "The calculation failed on this device: go back to the fast view."
+      },
+      "obiettivo": "Samples to calculate",
+      "risoluzione": "Image resolution",
+      "risoluzioni": {
+        "schermo": "Screen",
+        "fhd": "Full HD",
+        "qhd": "2K",
+        "uhd": "4K"
+      },
+      "misura": {
+        "pixel": "{larghezza} × {altezza} px",
+        "memoria": "about {mb} MB of video memory",
+        "tempo": "100 samples in {secondi} s",
+        "preparazione": "scene ready in {secondi} s"
+      },
+      "nota": "More samples, fewer dots. If you change a project value you go back to the fast view; rotating the view restarts the calculation. Brightness is adjusted automatically.",
+      "nonDisponibile": {
+        "webgl2": "Realistic view not available: this browser has no WebGL2.",
+        "float": "Realistic view not available: the graphics card cannot draw in floating point (EXT_color_buffer_float).",
+        "texture": "Realistic view not available: the graphics card only accepts small textures.",
+        "memoria": "Realistic view not available: the device has little memory (less than 4 GB)."
+      },
+      "impostazioni": "Samples, resolution and measurements",
+      "buio": "At night, without a bulb switched on, the room is dark: choose the bulb in step 3 or switch to daytime in step 6."
+    }
+  },
+  "unita": {
+    "mm": "mm"
+  },
+  "ui": {
+    "tooltip": {
+      "apri": "Help: {argomento}"
+    },
+    "slider": {
+      "campoNumero": "{etichetta}, value in {unita}",
+      "campoNumeroSenzaUnita": "{etichetta}, value",
+      "ripristina": "Reset",
+      "ripristinaEtichetta": "Reset {etichetta} to the default value ({valore})",
+      "intervallo": "from {min} to {max}"
+    },
+    "avviso": {
+      "attenzione": "Warning",
+      "problema": "Problem"
+    },
+    "glossario": {
+      "termineMancante": "Term not in the glossary: {id}"
+    },
+    "editorCurva": {
+      "etichetta": "Profile shape",
+      "istruzioni": "Drag the points to change the shape. With the keyboard: left and right arrows to widen or narrow, up and down to move the point in height (with Shift the step is bigger), Delete to remove the point.",
+      "punto": "Point {numero} of {totale}: height {altezza} %, width {raggio} %",
+      "aggiungi": "Add a point",
+      "elimina": "Delete the selected point",
+      "ripristina": "Reset the initial shape",
+      "asseAltezza": "Height",
+      "asseLarghezza": "Width",
+      "massimo": "Maximum number of points reached ({massimo})."
+    },
+    "immagine": {
+      "scegli": "Choose an image",
+      "cambia": "Change image",
+      "rimuovi": "Remove the image",
+      "anteprima": "Chosen image",
+      "troppoGrande": "The image is too large ({mb} MB at most). Make it smaller and try again.",
+      "formatoNonValido": "This file is not an image. Use a JPG, PNG or WebP file.",
+      "nota": "The image stays in the project, saved in the browser."
+    },
+    "interruttore": {
+      "attivo": "on",
+      "spento": "off"
+    },
+    "ruotaColori": {
+      "tonalitaSaturazione": "Hue and saturation",
+      "valore": "{tonalita} ({gradi}°), saturation {saturazione}%",
+      "aiuto": "Drag on the wheel, or use the arrows: left and right change the hue, up and down the saturation (with Shift in steps of 10). Home goes to white, End to the full colour.",
+      "luminosita": "Brightness",
+      "aiutoLuminosita": "From light off (0%) to maximum (100%).",
+      "tonalita": [
+        "red",
+        "orange",
+        "yellow",
+        "light green",
+        "green",
+        "aquamarine",
+        "cyan",
+        "sky blue",
+        "blue",
+        "violet",
+        "magenta",
+        "pink"
+      ]
+    },
+    "filtri": {
+      "titolo": "Filters",
+      "aiuto": "Choose one filter at a time: the next one appears afterwards. The options depend on the ones already chosen.",
+      "scegli": "Choose…",
+      "tutti": "All",
+      "azzera": "Clear filters"
+    },
+    "legendaLux": {
+      "titolo": "[[lux|Lux]] by colour",
+      "titoloRiga": "[[lux|Lux]]: start of each colour",
+      "titoloTesto": "Lux by colour",
+      "etichetta": "Heatmap legend: lux ranges by colour, from darkest to brightest",
+      "primaFascia": "less than {a} lx",
+      "fascia": "{da}–{a} lx",
+      "ultimaFascia": "{da} lx and above",
+      "fld": {
+        "titolo": "[[fattore-di-luce-diurna|Daylight factor]] by colour",
+        "titoloRiga": "[[fattore-di-luce-diurna|Daylight factor]] (%): start of each colour",
+        "etichetta": "Heatmap legend: daylight factor ranges by colour, from darkest to brightest",
+        "primaFascia": "less than {a}%",
+        "fascia": "{da}–{a}%",
+        "ultimaFascia": "{da}% and above"
+      }
+    },
+    "linkEsterno": {
+      "offline": "you need internet to open this page"
+    }
+  },
+  "glossario": {
+    "titolo": "Glossary",
+    "apri": "Glossary",
+    "chiudi": "Close the glossary",
+    "tutti": "All terms",
+    "cerca": "Search for a term",
+    "nessunRisultato": "No terms found.",
+    "esempio": "Example",
+    "correlati": "See also",
+    "nonTrovato": "This term is not in the glossary yet.",
+    "temi": "Terms grouped by topic",
+    "categorie": {
+      "luce": "Amount of light",
+      "colore": "Colour of light",
+      "lampadine": "Bulbs and controls",
+      "materiali": "Materials and translucency",
+      "stampa": "Printing and building",
+      "stanza": "Room and daylight",
+      "simulazione": "Simulation and light files",
+      "app": "App and browser"
+    }
+  },
+  "info": {
+    "menu": "Info",
+    "crediti": "Credits and licences",
+    "fonti": "Data sources",
+    "torna": "Back to the project",
+    "navigazione": "Information pages",
+    "installa": "Install the app",
+    "installaOra": "Install the app on this device",
+    "versioneWindows": "Windows version {versione}"
+  },
+  "crediti": {
+    "titolo": "Credits and licences",
+    "intro": "Lampalux is also built on other people's work. Here you can find who wrote the libraries used and under which licence, as open source licences require.",
+    "app": {
+      "versione": "Version",
+      "commit": "Code version",
+      "dataDati": "List updated on",
+      "licenza": "App licence",
+      "licenzaDaDefinire": "Licence to be decided: the author has not chosen it yet.",
+      "testoLicenza": "Full text of the licence",
+      "nonDisponibile": "not available"
+    },
+    "librerie": {
+      "titolo": "Libraries used by the app",
+      "intro": "List generated automatically from the project's dependencies. Open an entry to read the full licence text.",
+      "cerca": "Search by name, author or licence",
+      "filtroLicenza": "Licence type",
+      "tutte": "All licences",
+      "opzioneLicenza": "{licenza} ({n})",
+      "conteggio": "{n} libraries of {totale}",
+      "dirette": "Main libraries ({n})",
+      "indirette": "Indirect dependencies ({n})",
+      "indiretteIntro": "Libraries used by the main libraries.",
+      "nessuna": "No library matches the search.",
+      "autore": "Author",
+      "repository": "Source code",
+      "sito": "Website",
+      "testoLicenza": "Licence text",
+      "notice": "NOTICE file",
+      "senzaTesto": "The package does not include the licence text: the stated licence applies.",
+      "nonDistribuiti": "Installed but not included in the app ({n})",
+      "nonDistribuitiIntro": "They are only needed by tools that run on the development computer and never reach the browser. They are listed for transparency.",
+      "mancanti": "The licence list has not been generated. Run npm run licenses and reload the page.",
+      "nonValidi": "The licence list is not valid. Run npm run licenses again."
+    },
+    "strumenti": {
+      "titolo": "Development tools and precomputed data",
+      "nessuno": "So far no external tool has generated data included in the app.",
+      "generato": "What it generated"
+    },
+    "riferimenti": {
+      "titolo": "Reference projects and inspiration",
+      "autore": "Author",
+      "licenza": "Licence",
+      "nonNoto": "unknown",
+      "link": "Project page",
+      "senzaLink": "Address to be checked",
+      "consultato": "Consulted on {data}",
+      "daVerificare": "Data to be checked"
+    },
+    "fontIcone": {
+      "titolo": "Fonts and icons"
+    },
+    "scarica": "Download all licences (.txt)"
+  },
+  "fonti": {
+    "titolo": "Data sources",
+    "intro": "Every number Lampalux uses (a bulb's lumens, a filament's translucency, the colour tables, the recommended light levels) has a source. Here you can see where it comes from, when it was checked and how reliable it is.",
+    "verificato": "Verified: the value comes from a datasheet, manufacturer documentation or an official table.",
+    "stimato": "Estimated: the value comes from the community, from typical values or from a calculation, and is marked as an estimate in the app.",
+    "legendaAffidabilita": "Reliability: high = official data; medium = community or typical values; low = estimate.",
+    "riepilogo": {
+      "titolo": "Summary",
+      "fonti": "Registered sources",
+      "lampadine": "Bulbs",
+      "filamenti": "Filaments",
+      "dettaglio": "{totale} ({verificate} verified, {stimate} estimated)",
+      "controlloPiuVecchio": "Oldest check",
+      "nessuno": "none"
+    },
+    "elenco": "List of sources",
+    "cerca": "Search by title, publisher or data",
+    "categoria": "Category",
+    "tutteCategorie": "All categories",
+    "affidabilita": "Reliability",
+    "tutteAffidabilita": "All",
+    "conteggio": "{n} sources of {totale}",
+    "nessuna": "No source matches the search.",
+    "categorie": {
+      "lampadine": "Bulbs",
+      "filamenti": "Filaments",
+      "fisica_colore": "Physics and colour",
+      "sole_cielo": "Sun and sky",
+      "stanza_luce": "Room and light levels",
+      "misure_utente": "User measurements",
+      "componenti_stampa": "Lamp holders, components and printing"
+    },
+    "tipi": {
+      "scheda_tecnica_produttore": "Manufacturer datasheet",
+      "documentazione_produttore": "Manufacturer documentation",
+      "database_community": "Community database",
+      "norma_o_standard": "Norm or standard",
+      "pubblicazione_scientifica": "Scientific publication",
+      "tabella_ufficiale": "Official table",
+      "misura_utente": "User measurement",
+      "stima_interna": "Internal estimate"
+    },
+    "livelli": {
+      "alta": "High reliability",
+      "media": "Medium reliability",
+      "bassa": "Low reliability"
+    },
+    "campi": {
+      "editore": "Publisher",
+      "link": "Open the source",
+      "consultata": "Consulted on",
+      "tipo": "Type",
+      "licenza": "Licence or terms",
+      "datiUsati": "Data used",
+      "note": "Notes",
+      "usi": "Entries that use it: {n}",
+      "nessunUso": "No entry uses it yet."
+    },
+    "limiti": {
+      "titolo": "Limits and accuracy",
+      "stime": "The simulations are estimates: without material calibration the error can be roughly 20–30%. They are not certified calculations.",
+      "norme": "The recommended light levels are indicative, rounded values: they do not replace the standard.",
+      "cambiamenti": "Manufacturers' data can change over time: the consultation date tells you when it was checked.",
+      "segnala": "If you find an error, note the id of the source or entry, the correct value and the link you took it from, and report it to whoever maintains the project."
+    },
+    "link": "Source: {titolo}"
+  },
+  "esempiUi": {
+    "titolo": "Interface components: usage examples",
+    "intro": "Development page with one example for each component in src/ui. It opens by adding #esempi-ui to the address, only with npm run dev.",
+    "torna": "Back to the app",
+    "slider": {
+      "titolo": "Slider",
+      "altezza": "Shade height",
+      "altezzaAiuto": "Total height of the shade, from the base to the top edge. The maximum is the printer's build height.",
+      "spessore": "Wall thickness",
+      "spessoreAiuto": "The thicker the wall, the less light gets through. Thicknesses that are multiples of the nozzle diameter print better.",
+      "valoreFinale": "Value applied on release: {valore}"
+    },
+    "editorCurva": {
+      "titolo": "EditorCurva (free-curve profile)"
+    },
+    "tooltip": {
+      "titolo": "Tooltip",
+      "etichetta": "Minimum distance from the bulb",
+      "testo": "Free space between the bulb glass and the shade wall, to let air circulate."
+    },
+    "glossaryTerm": {
+      "titolo": "GlossaryTerm",
+      "frasePrima": "",
+      "fraseMezzo": "tell you how much light the bulb emits in total;",
+      "fraseDopo": "how much reaches the table. The",
+      "fraseFine": "makes the wall even.",
+      "mancante": "A non-existent id is shown as plain text:",
+      "parolaMancante": "unknown term"
+    },
+    "sourceLink": {
+      "titolo": "SourceLink",
+      "frase": "A value taken from a source has an icon next to it that opens the Sources page already scrolled to that source:"
+    },
+    "warning": {
+      "titolo": "Warning",
+      "attenzioneTitolo": "Thin wall",
+      "attenzioneTesto": "Example of a yellow warning: the choice is possible, but worth checking.",
+      "problemaTitolo": "Risky combination",
+      "problemaTesto": "Example of a red warning: the choice as it stands creates a problem to solve."
+    }
+  },
+  "geometria": {
+    "profili": {
+      "cilindro": "Cylinder",
+      "cono": "Cone",
+      "sfera": "Sphere",
+      "botte": "Barrel",
+      "clessidra": "Hourglass",
+      "spline": "Free curve"
+    },
+    "sezioni": {
+      "cerchio": "Circle",
+      "poligono": "Polygon",
+      "stella": "Star",
+      "superellisse": "Superellipse"
+    },
+    "parametri": {
+      "rapportoAlto": {
+        "etichetta": "Width at the top",
+        "aiuto": "How wide the shade is at the top compared with the base. Below 1 it narrows towards the top, above 1 it flares out like a funnel."
+      },
+      "lati": {
+        "etichetta": "Sides",
+        "aiuto": "Number of sides of the regular polygon. It must be at least 3."
+      },
+      "punte": {
+        "etichetta": "Points",
+        "aiuto": "Number of points of the star. It must be at least 3."
+      },
+      "passoMm": {
+        "etichetta": "Distance between holes",
+        "aiuto": "Distance between the centres of two neighbouring holes. The smaller it is, the denser and smaller the holes."
+      },
+      "costolaMinimaMm": {
+        "etichetta": "Minimum rib",
+        "aiuto": "Minimum width of solid wall between two holes of the cut-out: thinner parts are thickened. Below 0.8 mm (two nozzle passes) the print becomes fragile."
+      },
+      "larghezzaPontiMm": {
+        "etichetta": "Bridge width",
+        "aiuto": "How wide the bridges holding the detached parts together are. Wider ones are sturdier, but more visible in the shadow."
+      },
+      "costolaMm": {
+        "etichetta": "Material between holes",
+        "aiuto": "Minimum width of the wall left between two holes. Below 0.8 mm (two nozzle passes) the print becomes fragile."
+      },
+      "margineMm": {
+        "etichetta": "Solid border",
+        "aiuto": "Band without holes at the bottom and top: it makes the shade sturdier and leaves room for the mount."
+      },
+      "celle": {
+        "etichetta": "Number of cells",
+        "aiuto": "How many irregular cells there are over the whole shade. More cells = smaller holes."
+      },
+      "seme": {
+        "etichetta": "Pattern variant",
+        "aiuto": "Each number gives a different arrangement of the cells. The same number always gives the same pattern."
+      },
+      "bracci": {
+        "etichetta": "Arms",
+        "aiuto": "How many rows of holes spiral up around the shade."
+      },
+      "giri": {
+        "etichetta": "Turns",
+        "aiuto": "How many turns each arm makes from bottom to top. With a negative value the spiral turns the other way; with 0 the rows are vertical."
+      },
+      "ripetizioni": {
+        "etichetta": "Repetitions",
+        "aiuto": "How many times the image repeats around the shade."
+      },
+      "spessoreCrocieraMm": {
+        "etichetta": "Spider thickness",
+        "aiuto": "How thick the spider holding the lamp holder is. Thicker is stiffer."
+      },
+      "razze": {
+        "etichetta": "Spokes",
+        "aiuto": "How many arms connect the centre to the wall. The air that cools the bulb passes between the arms."
+      },
+      "larghezzaRazzaMm": {
+        "etichetta": "Spoke width",
+        "aiuto": "Width of each arm of the spider."
+      },
+      "spessoreInsertoMm": {
+        "etichetta": "Insert plate thickness",
+        "aiuto": "The insert plate the back of the LED disc rests on. Thicker is stiffer."
+      },
+      "pareteTascaMm": {
+        "etichetta": "Wall around the disc",
+        "aiuto": "How thick the rim holding the LED disc in its seat is. At least three nozzle passes (1.2 mm)."
+      },
+      "spazioAriaMm": {
+        "etichetta": "Air around the insert",
+        "aiuto": "Recommended space between the insert and the shade wall, where the hot air escapes. If the shade is narrower, a warning appears."
+      },
+      "numeroViti": {
+        "etichetta": "Number of screws",
+        "aiuto": "How many screws hold the disc. Used only if the kit's datasheet does not say."
+      },
+      "interasseVitiMm": {
+        "etichetta": "Distance between screws",
+        "aiuto": "Distance between the centres of two opposite holes, measured on the disc. Used only if the kit's datasheet does not say."
+      },
+      "diametroViteMm": {
+        "etichetta": "Screw hole diameter",
+        "aiuto": "Through hole for the disc screws. Used only if the kit's datasheet does not say."
+      },
+      "svasaturaMm": {
+        "etichetta": "Hole countersink",
+        "aiuto": "Diameter of the countersunk screw head, on the back of the insert. 0 = straight hole."
+      },
+      "diametroPiastrinaMm": {
+        "etichetta": "Steel plate diameter",
+        "aiuto": "The plate the disc's magnets stick to, recessed into the insert. Measure it, or use a wide steel washer with a hole for the threaded tube."
+      },
+      "spessorePiastrinaMm": {
+        "etichetta": "Steel plate thickness",
+        "aiuto": "Depth of the plate's seat: measure it with a caliper."
+      },
+      "pareteVanoMm": {
+        "etichetta": "Driver compartment wall",
+        "aiuto": "Thickness of the walls of the cover that encloses the driver behind the disc."
+      },
+      "larghezzaAnelloMm": {
+        "etichetta": "Ring around the hole",
+        "aiuto": "How much material there is between the lamp holder hole and the start of the spokes."
+      },
+      "giocoMm": {
+        "etichetta": "Hole clearance",
+        "aiuto": "Extra space in holes and joints, because printers make holes slightly smaller. If the threaded tube, the ring nut or a joint does not fit, increase it."
+      },
+      "diametroColonnaMm": {
+        "etichetta": "Column diameter",
+        "aiuto": "The central column the LED strip is glued to."
+      },
+      "altezzaColonnaMm": {
+        "etichetta": "Column height",
+        "aiuto": "How tall the LED strip column is. It does not exceed the shade height."
+      },
+      "strisce": {
+        "etichetta": "Number of strips",
+        "aiuto": "How many vertical LED strips are glued around the column, each in its own groove."
+      },
+      "larghezzaStrisciaMm": {
+        "etichetta": "Strip width",
+        "aiuto": "The most common LED strip widths are 8, 10 and 12 mm: measure yours."
+      },
+      "diametroPassacavoMm": {
+        "etichetta": "Cable passage diameter",
+        "aiuto": "Hole and channel for the cable (in the LED column, in the stem and under the base). Measure the cable and add a little space."
+      },
+      "lunghezzaIncastroMm": {
+        "etichetta": "Joint length",
+        "aiuto": "How far one stem segment goes into the next, or the stem into the base. Longer is more stable."
+      },
+      "passoFilettoMm": {
+        "etichetta": "Thread pitch",
+        "aiuto": "Distance between two turns of the joint thread. A large pitch prints better and screws in faster."
+      },
+      "diametroIncassoMm": {
+        "etichetta": "Nut recess diameter",
+        "aiuto": "Under the table base there is a recess for the nut and washer of the threaded tube: measure them and leave a little space."
+      },
+      "profonditaIncassoMm": {
+        "etichetta": "Nut recess depth",
+        "aiuto": "How deep the nut recess under the table base is."
+      },
+      "spessorePareteBaseMm": {
+        "etichetta": "Ballast walls",
+        "aiuto": "Thickness of the walls around the sand cavity, and of the socket around the shade."
+      },
+      "apertura": {
+        "etichetta": "Opening at bottom and top",
+        "aiuto": "How wide the globe's openings are compared with its widest part. They are needed for the bulb and to let the heat out."
+      },
+      "estremi": {
+        "etichetta": "Width at the ends",
+        "aiuto": "How wide the barrel is at the bottom and top compared with its belly. At 1 it becomes a cylinder."
+      },
+      "vita": {
+        "etichetta": "Width at the middle",
+        "aiuto": "How narrow the hourglass is at mid-height compared with its ends. At 1 it becomes a cylinder."
+      },
+      "rientranza": {
+        "etichetta": "Indent depth",
+        "aiuto": "How far the spaces between the points go in. Low values make long thin points, values close to 1 an almost round star."
+      },
+      "esponente": {
+        "etichetta": "Squareness",
+        "aiuto": "At 2 the shape is an ellipse; as it increases it looks more and more like a rectangle with rounded corners."
+      },
+      "proporzione": {
+        "etichetta": "Proportion",
+        "aiuto": "Width in the short direction compared with the long one. At 1 the shape is symmetrical."
+      },
+      "gradi": {
+        "etichetta": "Total rotation",
+        "aiuto": "How far the top edge turns relative to the base. It shows with non-round sections or together with other decorations."
+      },
+      "ampiezza": {
+        "etichetta": "Wave amplitude",
+        "aiuto": "How far the waves stick out and go in relative to the wall."
+      },
+      "onde": {
+        "etichetta": "Number of waves in height",
+        "aiuto": "How many complete waves there are from the base to the top edge."
+      },
+      "lobi": {
+        "etichetta": "Number of waves around",
+        "aiuto": "How many waves there are going around the shade: the rim takes a petal shape."
+      },
+      "numero": {
+        "etichetta": "Number of ribs",
+        "aiuto": "How many raised ribs there are around the shade."
+      },
+      "sporgenza": {
+        "etichetta": "Rib depth",
+        "aiuto": "How far the ribs stick out of the wall."
+      },
+      "altezzaParalumeMm": {
+        "etichetta": "Shade height",
+        "aiuto": "From the base to the top edge. If it exceeds the chosen printer's height, the shade is split into parts that fit together."
+      },
+      "diametroParalumeMm": {
+        "etichetta": "Maximum width",
+        "aiuto": "The diameter at the widest point of the shade. Profile and section decide how it changes along the height."
+      },
+      "spessoreParetiMm": {
+        "etichetta": "Wall thickness",
+        "aiuto": "The thicker the wall, the sturdier it is and the less light gets through. Use multiples of the chosen nozzle, which print better: start from two lines."
+      },
+      "profonditaRilievoMm": {
+        "etichetta": "Relief depth",
+        "aiuto": "Thickness added in the dark areas of the image. The deeper it is, the more contrast the image has when the lamp is on."
+      },
+      "distanzaMinimaMm": {
+        "etichetta": "Minimum distance from the bulb",
+        "aiuto": "Free space between the bulb and the wall, so the plastic does not get too hot."
+      },
+      "densitaBasso": {
+        "etichetta": "Amount of holes at the bottom",
+        "aiuto": "How many holes there are near the base: 0 none, 1 the maximum."
+      },
+      "densitaAlto": {
+        "etichetta": "Amount of holes at the top",
+        "aiuto": "How many holes there are near the top edge. With values different from the bottom ones, the holes fade along the height."
+      },
+      "diametroBaseMm": {
+        "etichetta": "Base width",
+        "aiuto": "The wider the base, the more stable the lamp. It cannot exceed the chosen printer's plate."
+      },
+      "altezzaBaseMm": {
+        "etichetta": "Base height",
+        "aiuto": "A taller base is heavier and more stable, but uses more filament."
+      },
+      "altezzaSteloMm": {
+        "etichetta": "Stem height",
+        "aiuto": "From the base to the shade. The printed stem is split into segments that screw or slot together."
+      },
+      "diametroSteloMm": {
+        "etichetta": "Stem diameter",
+        "aiuto": "A thicker stem is sturdier and leaves more room for the cable."
+      },
+      "lunghezzaCavoMm": {
+        "etichetta": "Cable length",
+        "aiuto": "Distance between the ceiling and the shade."
+      },
+      "diametroDiffusoreMm": {
+        "etichetta": "Diffuser diameter",
+        "aiuto": "Outer diameter of the cylinder covering the bulb. The wider it is, the more the light spreads and the less the diffuser heats up; it must fit inside the shade with a little space."
+      },
+      "altezzaDiffusoreMm": {
+        "etichetta": "Diffuser height",
+        "aiuto": "Total height of the diffuser, closure included, from the rim that goes into the guide."
+      },
+      "spessoreDiffusoreMm": {
+        "etichetta": "Diffuser thickness",
+        "aiuto": "Diffuser wall. The thinner it is, the more light gets through; at least two nozzle lines, just one if you print it in vase mode."
+      },
+      "giocoDiffusoreMm": {
+        "etichetta": "Diffuser clearance",
+        "aiuto": "Space on each side between the diffuser rim and the guide. If the diffuser does not fit, increase it; if it wobbles, reduce it. The tab always snaps 0.2 mm beyond the clearance."
+      }
+    },
+    "unita": {
+      "mm": "mm",
+      "gradi": "°",
+      "rapporto": "×",
+      "numero": ""
+    },
+    "avvisi": {
+      "profilo_non_disponibile": "This profile is not available yet: a cylinder is shown for now.",
+      "sezione_non_disponibile": "This section is not available yet: a circle is used for now.",
+      "modificatore_non_disponibile": "Some decorations are not available yet and are not applied.",
+      "pattern_non_disponibile": "This hole pattern is not available: the shade is generated without holes.",
+      "pattern_ignorato_vase_mode": "In [[vase-mode|vase mode]] the wall is a single continuous pass: holes cannot be printed and are not applied.",
+      "rilievo_ignorato_vase_mode": "In [[vase-mode|vase mode]] the wall thickness is always the same: the relief is not applied.",
+      "immagine_mancante": "The image is missing: upload a greyscale image (or, for the relief, type a text) to see the result.",
+      "immagine_non_leggibile": "The image could not be read. Try a PNG or JPG file.",
+      "font_non_disponibile": "The chosen font did not load: the relief text is written with a generic font.",
+      "nessun_foro": "With these settings there is no room for any hole: increase the density or reduce the solid border.",
+      "spessore_limitato": "In some areas the wall is almost horizontal: there the thickness has been limited.",
+      "attacco_ignorato_vase_mode": "In vase mode the shade is printed solid, without a mount: print the spider separately or choose the wall with thickness.",
+      "attacco_non_entra": "The shade is too narrow for the mount: widen the base (or the top, for a pendant) or reduce the column or cable passage. The shade is generated without a mount.",
+      "fissaggio_non_disponibile": "This lamp holder has no ring nut: the mount uses the M10×1 threaded tube.",
+      "modulo_mancante": "For the flat LED kit insert, choose a kit in step 3 (“Flat LED kit” fitting): the disc dimensions come from its datasheet. The shade is generated without a mount.",
+      "aerazione_stretta": "Little air is left between the LED kit insert and the wall: the disc's heat escapes less well. Widen the shade near the mount or reduce the required air gap.",
+      "vano_driver_non_entra": "The driver compartment is wider than the disc pocket: it does not stay entirely behind the disc and, with the light facing inwards, it does not pass through the ring hole. Check the driver dimensions.",
+      "coperchio_sporge": "With the light facing the inside of the shade, the back of the insert faces outwards: the driver cover passes through the ring hole and sticks out of the shade. On a table, on the floor or on a stand it may touch the base: make the light come out the other side (step 2, mount) or check there is room underneath.",
+      "base_alzata": "The base was too low for the joint, the nut or the cable: it has been raised just enough.",
+      "stelo_troppo_sottile": "The stem is too thin for a joint with the cable passage: widen it, reduce the cable passage or use a commercial tube. The stem has not been generated.",
+      "sbalzi": "Some surfaces slope down more than 45°: without supports they may come out badly. Enable supports in the slicer or change the shape.",
+      "isole_sospese": "Printed layer by layer, {dove} the shade would start in mid-air ([[isola-sospesa|floating islands]]), the lowest about {quota} mm above the plate: the print would fail, so the STL file cannot be exported. It usually happens when the ribs between the holes are too thin, especially with a strong twist. Widen the rib between the holes, reduce the twist or use more cells.",
+      "parete_troppo_sottile": "The wall is thinner than two nozzle passes (0.8 mm): it may print with holes.",
+      "non_entra_nel_piatto": "A part does not fit on the chosen printer's plate ({x} × {y} × {z} mm): reduce the dimensions, enable splitting into parts or choose another printer in step 1.",
+      "paralume_da_dividere": "The shade does not fit on the plate in one piece: on export it will be split into parts to glue, with joining tabs.",
+      "paralume_diviso": "The shade has been split into parts that fit on the plate: glue them with the joining tabs.",
+      "giunzioni_omesse": "The shade is too narrow for the joining tabs: the parts must be butt-glued.",
+      "attacco_ignorato_modello": "The imported model does not get the lamp holder mount: plan in your model how to fix it, or use the pendant lamp with a ring-nut lamp holder.",
+      "modello_non_entra": "The imported model does not fit on the chosen printer's plate ({x} × {y} × {z} mm) and cannot be split automatically: shrink it or split it in the program you made it with.",
+      "diffusore_senza_guida": "The diffuser has nowhere to fit, so it is not generated. It needs the mount printed with the shade (not in vase mode, not with an imported model), with room between the centre (lamp holder, column or insert) and the wall for the ring guide; with the flat LED kit the light must come out towards the inside of the shade. Change the diffuser diameter or widen the shade.",
+      "diffusore_vicino_paralume": "Fewer than 3 lines are left between the diffuser and the shade wall: they may touch. Reduce the diffuser diameter or widen the shade.",
+      "diffusore_non_passa": "The diffuser does not pass through the shade opening, so it cannot be fitted after printing: the shade narrows above the guide. Reduce the diffuser diameter or widen the opening.",
+      "diffusore_sporge": "The diffuser is taller than the shade and sticks out of the opening. If this is not intended, lower it.",
+      "diffusore_troppo_sottile": "The diffuser wall is thinner than the nozzle can print (two lines, just one in vase mode). Increase the thickness.",
+      "diffusore_vicino_lampadina": "The diffuser is closer to the bulb than the minimum distance chosen for the wall (step 2, mount): it may get too hot. Widen the diffuser, raise it or leave it open at the top.",
+      "cupola_troppo_bassa": "The diffuser is too low for the 45° dome (it needs at least the radius plus the guide): it is closed with a flat disc. Raise it or reduce the diameter."
+    },
+    "errori": {
+      "misure_non_valide": "The shade dimensions are not valid: height, diameter and thickness must be greater than zero.",
+      "parete_troppo_spessa": "The wall is too thick for this shape: at some point the shade would close up. Reduce the thickness or widen the shade.",
+      "mesh_non_manifold": "The resulting shape is not a closed solid and could not be printed. Try changing the parameters.",
+      "interno": "The shape could not be calculated because of an internal error.",
+      "forma_autointersecante": "With these values the shape overlaps itself and could not be printed. Reduce the amplitude of the decorations or change the section."
+    },
+    "pattern": {
+      "nessuno": "No holes",
+      "griglia": "Grid",
+      "esagoni": "Honeycomb",
+      "voronoi": "Irregular cells (Voronoi)",
+      "spirale": "Spiral",
+      "immagine": "From image"
+    },
+    "parti": {
+      "base": "Base",
+      "coperchio_zavorra": "Ballast cover",
+      "zoccolo": "Socket",
+      "segmento_stelo": "Stem segment",
+      "segmento_stelo_alto": "Top stem segment",
+      "adattatore_tubo": "Tube adapter",
+      "inserto_modulo": "LED kit insert",
+      "coperchio_driver": "Driver compartment cover",
+      "diffusore": "Diffuser"
+    },
+    "modificatori": {
+      "torsione": "Twist",
+      "onde_verticali": "Waves in height",
+      "onde_orizzontali": "Waves around",
+      "nervature": "Ribs"
+    }
+  },
+  "esportazione": {
+    "paralume": "Shade",
+    "pezzoParalume": "Shade band {banda} sector {settore}",
+    "nomeElenco": "parts.txt",
+    "elencoTitolo": "Lampalux – parts to print for “{nome}”",
+    "elencoRiga": "{file}: {nome} (quantity: {quantita})",
+    "tubo": "Commercial tube: cut it to {mm} mm.",
+    "orientamento": "The files are already turned the way they should be printed: put them on the plate as they are."
+  },
+  "esportazioneKit": {
+    "sezioneKit": "Flat LED kit",
+    "kit": "Kit: {marca} {modello}, code {codice}.",
+    "codiceNonDichiarato": "not declared",
+    "ceProduttore": "[[marcatura-ce|CE marking]] declared by the manufacturer: it applies to the kit, not to the lamp you build.",
+    "ceUtente": "[[marcatura-ce|CE marking]]: you entered it yourself, Lampalux has not checked it. In any case it applies only to the kit, not to the lamp you build.",
+    "sezioneComprare": "To buy for the kit",
+    "compraKit": "The {marca} {modello} kit (code {codice}).",
+    "viti": "{n} screws for the ⌀ {foro} mm holes (shank slightly thinner than the hole), at least as long as the insert plate ({piastra} mm) plus the disc rim: measure the disc before buying them.",
+    "vitiSvasate": "Countersunk heads up to ⌀ {testa} mm, because the insert holes are countersunk on the back.",
+    "piastrina": "A steel plate (a wide washer is fine) of ⌀ {d} mm and {s} mm thick, if it is not in the kit: check with a magnet that it sticks.",
+    "biadesivo": "Double-sided tape to fix the disc: preferably the one named in the kit's instructions.",
+    "tubetto": "An M10×1 threaded tube with its nut, to hold the insert on the shade ring (or glue).",
+    "colla": "Glue to fix the driver cover on the back of the insert.",
+    "sezioneStampa": "Printing the kit insert",
+    "materialeOk": "Material: the shade's one is fine ({nome}): according to the thermal check (estimate) the disc does not deform it.",
+    "materialeCaldo": "Material: the disc gets hotter than {nome} can take. Print the insert and, if present, the driver cover in PETG or, better, ASA: in the slicer assign the right filament to these objects.",
+    "materialeSconosciuto": "Material: choose the filament in step 4 to find out whether it can take the disc's heat; if in doubt use PETG or ASA.",
+    "impostazioni": "Print without supports, as it is in the file: back of the insert and bottom of the cover on the plate. Use at least 3 walls: the rim around the disc is thin.",
+    "sezioneMontaggio": "Assembling the kit",
+    "passi": {
+      "piastrina": "Glue the steel plate into its seat, on the face of the insert where the disc goes.",
+      "driver": "Put the driver in the compartment on the back of the insert, bring the cable out through the cover hole and fix the cover with glue.",
+      "viti": "Place the disc in the pocket and fix it with the screws.",
+      "magneti": "Place the disc in the pocket: the magnets hold it on the plate.",
+      "clip": "Press the disc into the pocket until the tabs snap over the rim.",
+      "adesivo": "Stick the disc into the pocket with the double-sided tape.",
+      "inserto": "Place the insert against the shade ring from the inside, with the disc facing {verso}, and hold it with the threaded tube and nut (or with glue).",
+      "cavo": "Pass the cable through the cable passage and connect the kit as its instructions say.",
+      "versi": {
+        "basso": "downwards",
+        "alto": "upwards"
+      }
+    },
+    "senzaInserto": "The mount in step 2 is not “Flat LED kit”: Lampalux does not print the disc seat, so plan yourself how to fix it.",
+    "rete": "Connect the kit to the mains only as its instructions say, or have a competent person do it. Do not cover the [[driver-led|driver]] if the kit's datasheet does not allow it."
+  },
+  "esportazioneDiffusore": {
+    "sezioneStampa": "Printing the diffuser",
+    "filamento": "Filament: {nome}.",
+    "filamentoNonScelto": "Filament: not chosen yet (step 4). A translucent one is best.",
+    "comeParalume": " (the same as the shade)",
+    "vaseMode": "Print it in [[vase-mode|vase mode]] (spiral), a single wall, without bottom or top, with the joint rim on the plate. In the 3MF it is on a plate of its own, with the spiral already set; in the STL zip it is the tube with the real wall, which can also be printed normally with one wall.",
+    "bordoSulPiatto": "Print it without supports, as it is in the file: with the joint rim on the plate.",
+    "discoSulPiatto": "Print it without supports, as it is in the file: with the closing disc on the plate.",
+    "sezioneMontaggio": "Fitting the diffuser",
+    "passi": {
+      "lampadina": "Fit the bulb (or the kit) first: with the diffuser in place you can no longer reach it.",
+      "infila": "Slide the diffuser into the shade from the opening opposite the mount, with the joint rim towards the [[guida-di-incastro|guide]].",
+      "scatto": "Place the rim in the guide's groove and press until it clicks: the tab goes into its notch.",
+      "pressione": "Place the rim in the guide's groove and press all the way: friction holds it.",
+      "baionetta": "Place and turn: slide the two teeth into the guide's grooves, push all the way and turn 30° anticlockwise, looking at the diffuser from the closed end (the end far from the mount).",
+      "togliPressione": "To remove it, pull firmly without twisting it.",
+      "togliBaionetta": "To remove it, turn 30° the other way and pull."
+    }
+  },
+  "esportazione3mf": {
+    "nomeIstruzioni": "instructions.txt",
+    "titolo": "Lampalux – slicer files for “{nome}”",
+    "slicer": "Slicer: {slicer}",
+    "sistema": "Multi-material system: {sistema}",
+    "piuPiatti": "The parts do not fit on a single plate: there are {n} files, one per plate.",
+    "file": "{file}: {pezzi}",
+    "pezzo": "{nome} ×{quantita}",
+    "fuoriMisura": "Warning: this file contains a part larger than the plate. Enable “split into parts” or print it on a larger printer.",
+    "nomeVolume": "{pezzo} – band {fascia}",
+    "filamentoNonScelto": "Filament not chosen",
+    "filamenti": "Filaments",
+    "filamentiSlot": "Filaments, in slot order (extruder 1, 2, …)",
+    "filamento": "{n}. {nome} ({hex})",
+    "notaVolumi": "Each band is a separate volume with its own filament. In the slicer check that each slot has the right spool.",
+    "notaManuale": "Manual change: the printer stops at each height listed below; change the spool and restart the print.",
+    "notaVaseZone": "In vase mode the slicer does not spiral-print an object with several volumes: the bands become filament changes at the heights listed below.",
+    "impostazioni": "Settings to check in the slicer",
+    "strato": "Layer height: {mm} mm",
+    "vaseMode": "{file}: vase mode (spiral) on, 1 wall, 0 bottom and 0 top layers (the shade stays open)",
+    "pareti": "{file}: vase mode off, {n} walls",
+    "impostazioniNelFile": "They are already written in the files: check them in the slicer before printing.",
+    "impostazioniAManoSlicer": "They are not written in the file, so the slicer uses your printer and filament profiles: set them by hand before printing (in vase mode the slicer may ask you to change infill and supports too: answer yes).",
+    "impostazioniAMano": "This format does not save them: set them by hand in the slicer.",
+    "cambiFile": "{file}: starts with {inizio}",
+    "cambio": "from the layer ending at {quota} mm (the last one with the previous filament ends at {fine} mm): {nome} ({hex})",
+    "cambiNelFile": "They are already in the file as colour changes: check them in the slicer preview.",
+    "cambiAMano": "This format does not save them: add them by hand in the slicer. In the preview move the layer slider to each height listed and add a colour change (or a pause) there.",
+    "orientamento": "The parts are already turned the way they should be printed and placed on the plate.",
+    "controlla": "Before printing look at the slicer's layer preview: colours, heights and settings.",
+    "sezioneFile": "Files to open in the slicer",
+    "sezioneCambi": "Filament changes (heights from the plate, rounded to the layer height)",
+    "sezionePrecauzioni": "Precautions",
+    "finestraTitolo": "How to print “{nome}”",
+    "finestraIntro": "The same instructions are in the file “instructions.txt” inside the downloaded ZIP.",
+    "chiudi": "Close"
+  },
+  "precauzioni": {
+    "etichetta": "For printing",
+    "vaseMode": "In the [[slicer|slicer]] turn on [[vase-mode|vase mode]] (spiral) with 1 wall and 0 bottom and top layers. If you forget, the shade is printed solid: much more filament and many more hours of printing.",
+    "piatto": "The chosen printer's plate measures {x} × {y} × {z} mm. A larger shade must be split into parts to glue: you can do this when you export.",
+    "sbalzi": "Walls tilted more than {gradi}° from vertical are [[sbalzo|overhangs]] and print badly without supports: if there are any, you will see them in the warnings at the top of the step.",
+    "fori": "The top edge of each hole is printed over empty space: with wide holes it may sag a little. Before printing look at the [[slicer|slicer]]'s layer preview.",
+    "spessore": "With the {ugello} mm nozzle this thickness corresponds to about {linee} lines side by side: in the [[slicer|slicer]] set enough walls to fill it.",
+    "capovolto": "With the mount at the top the shade is printed upside down, with the mount resting on the plate: the exported files are already turned this way.",
+    "pezzi": "The shade is split into parts: they join with the tabs and must be glued after printing."
+  },
+  "passoTipo": {
+    "tipi": {
+      "legenda": "Lamp type",
+      "terra": {
+        "nome": "Floor",
+        "descrizione": "The shade rests directly on the floor, on a small socket."
+      },
+      "piantana": {
+        "nome": "With stand",
+        "descrizione": "The shade sits on top of a stem, above a heavy base."
+      },
+      "tavolo": {
+        "nome": "Table",
+        "descrizione": "The shade rests on a low base, to put on a piece of furniture."
+      },
+      "sospensione": {
+        "nome": "Pendant",
+        "descrizione": "The shade hangs from the ceiling by its cable."
+      }
+    },
+    "base": {
+      "titolo": "Base",
+      "forma": "Base shape",
+      "forme": {
+        "rotonda": "Round",
+        "quadrata": "Square"
+      },
+      "zavorra": "Ballast",
+      "zavorre": {
+        "nessuna": "None",
+        "cavita_sabbia": "Cavity to fill with sand"
+      },
+      "aiutoZavorra": "A cavity closed by a cover, to fill with sand or pellets to make the lamp more stable."
+    },
+    "stelo": {
+      "titolo": "Stem",
+      "tipo": "How the stem is made",
+      "tipi": {
+        "segmenti_filetto": "Printed segments that screw together",
+        "segmenti_baionetta": "Printed segments that slot together (bayonet)",
+        "tubo_commerciale": "Bought tube (metal or wood)"
+      }
+    },
+    "sospensione": {
+      "titolo": "Suspension"
+    },
+    "stabilita": {
+      "titolo": "Stability",
+      "introduzione": "Lampalux estimates the [[baricentro|centre of gravity]] of the assembled lamp (filament, bulb, lamp holder, cable and ballast sand) and how far you can tilt it before it tips over.",
+      "nonServe": "A pendant lamp hangs: no stability check is needed.",
+      "mancano": {
+        "materiale": "Choose a material in step 4: its weight is needed to calculate stability.",
+        "densita": "The chosen material (or that of a zone) has no declared density: without it the weight cannot be calculated.",
+        "geometria": "Calculating the shape…"
+      },
+      "angoloEtichetta": "[[angolo-ribaltamento|Tipping angle]]",
+      "peso": "Estimated lamp weight",
+      "valoreG": "{valore} g",
+      "valoreGradi": "{valore}°",
+      "valoreMm": "{valore} mm",
+      "altezzaBaricentro": "Height of the centre of gravity",
+      "livelli": {
+        "stabile": "Stable: it withstands a tilt of at least {soglia}°.",
+        "attenzione": "Not very stable: below {soglia}° a push or an uneven floor can knock it over.",
+        "problema": "Unstable: below {soglia}° it falls over very easily."
+      },
+      "titoloAvviso": "Risk of tipping over",
+      "suggerimenti": {
+        "diametro": "Widen the base to at least {diametro} mm.",
+        "diametroNonBasta": "Even a {diametro} mm base is not enough: add ballast, lower the stem or lighten the shade.",
+        "zavorra": "Or choose the “Cavity to fill with sand” ballast.",
+        "sabbia": "Put at least {grammi} g of dry sand in the cavity (it holds about {capacita} g).",
+        "sabbiaNonBasta": "Even full (about {capacita} g of sand) the cavity is not enough.",
+        "terra": "Widen the bottom of the shade or lower it: the socket follows its shape."
+      },
+      "sabbiaPiena": "The calculation assumes the cavity is full of dry sand (about {capacita} g).",
+      "masse": "Weights used in the calculation",
+      "massaLampadina": "Bulb weight",
+      "massaLampadinaAiuto": "Default: a common A60 E27 LED bulb. If you can, weigh yours with a kitchen scale.",
+      "massaPortalampada": "Lamp holder weight",
+      "massaPortalampadaAiuto": "Default: a bare E27 lamp holder. With a ring nut or fitting it weighs more: if you can, weigh it.",
+      "riempimento": "Base [[riempimento|infill]]",
+      "riempimentoAiuto": "How much plastic there is in the base (or socket) compared with a solid part. For a precise value: grams of the base estimated by the slicer ÷ grams of the solid base ({pieni} g) × 100. The default is cautious: a lighter base is less stable.",
+      "fonteCavo": "H03VV-F 2 × 0.75 mm² cable from the lamp holder to the floor.",
+      "nota": "Estimate: the real weight depends on the slicer settings. Flat floor, lamp still, no pull from the cable."
+    },
+    "costruzione": "Advanced dimensions",
+    "costruzioneIntro": "Dimensions of joints and passages. They are usually fine as they are; adjust them after a test print.",
+    "stampante": {
+      "titolo": "Your printer",
+      "introduzione": "Lampalux checks that every part fits on your printer's plate and, if needed, splits the shade and the stem into parts to join.",
+      "etichetta": "Printer",
+      "personalizzata": "Other printer (dimensions by hand)",
+      "volume": "Build volume {x} × {y} × {z} mm,",
+      "ugello": "stock nozzle {ugello} mm.",
+      "ugelloNonDichiarato": "stock nozzle not declared by the manufacturer: {ugello} mm, the most common, is assumed.",
+      "personalizzataNota": "Copy the dimensions from your printer's datasheet: usable width, depth and height of the build volume, and the diameter of the fitted nozzle.",
+      "assi": {
+        "x": "Plate width (X)",
+        "y": "Plate depth (Y)",
+        "z": "Build height (Z)",
+        "ugello": "Nozzle diameter"
+      },
+      "aiutoAsse": "The usable dimension declared by the manufacturer, usually called “build volume”.",
+      "aiutoUgello": "The diameter of the fitted nozzle: it is needed for the minimum wall thickness (two lines)."
+    }
+  },
+  "passoForma": {
+    "misure": "Dimensions",
+    "profilo": {
+      "titolo": "Profile",
+      "legenda": "How the width changes along the height",
+      "curva": "Drag the points to draw the profile."
+    },
+    "sezione": {
+      "titolo": "Section",
+      "legenda": "Shape seen from above"
+    },
+    "decorazioni": {
+      "titolo": "Decorations",
+      "intro": "Turn on one or more decorations: they are applied to the outer wall, one after the other."
+    },
+    "fori": {
+      "titolo": "Holes",
+      "legenda": "Hole pattern",
+      "immagine": "Image for the holes",
+      "aiutoImmagine": "Where the image is dark there will be bigger holes.",
+      "ombra": {
+        "opzione": "Recreate a shadow",
+        "introduzione": "Choose an image and the wall where you want to see it: Lampalux calculates the shade holes that, at night, draw it with the lamp's light. It is a [[proiezione|projection]]: each hole sends light to one point on the wall.",
+        "inCalcolo": "Calculating the holes…",
+        "errore": "The holes could not be calculated: try again after changing a setting.",
+        "immagine": {
+          "titolo": "1. Image",
+          "etichetta": "Image to project",
+          "consigli": "Sharp silhouettes with little detail work best, light on a dark background: a leaf, an animal, a large lettering. Light parts become light on the wall, dark parts shadow. Photos, gradients and thin lines get lost in the [[penombra|penumbra]]."
+        },
+        "parete": {
+          "titolo": "2. Where the shadow falls",
+          "legenda": "Wall",
+          "pareti": {
+            "frontale": "Front",
+            "destra": "Right",
+            "posteriore": "Back",
+            "sinistra": "Left"
+          },
+          "vista": "{parete} wall seen from inside the room: the circle is the lamp, the frame is the image.",
+          "istruzioni": "Drag the image to move it and the small square in the bottom right corner to resize it. With the keyboard: arrows to move it (with Shift in steps of 1 cm), + and − to enlarge or shrink it.",
+          "rettangolo": "Image on the wall, centre {u} m from the left and {v} m from the floor, {larghezza} m wide. Arrows to move it, + and − for the size.",
+          "centroU": "Centre, from the left",
+          "centroV": "Centre, from the floor",
+          "larghezza": "Image width",
+          "aiutoLarghezza": "The height follows the image's proportions.",
+          "distanza": "Lamp–wall distance",
+          "aiutoDistanza": "Moves the lamp forwards or backwards, perpendicular to the wall. The lamp position can also be changed in step 5.",
+          "distanzaParalume": "Average distance from the bulb: {paralume} mm to the shade, {parete} m to the wall (the image is about {volte} times larger than the holes)."
+        },
+        "regolazioni": {
+          "titolo": "3. Threshold and ribs",
+          "soglia": "Threshold",
+          "aiutoSoglia": "The parts of the image lighter than the threshold become holes. Raise it for fewer holes and a thinner pattern.",
+          "ponti": "Add bridges",
+          "aiutoPonti": "Parts of the wall surrounded by holes (like the inside of an “O”) would stay detached: the bridges connect them to the rest. Turn them off only to see the image without them."
+        },
+        "anteprima": {
+          "titolo": "4. Preview",
+          "bersaglio": "Image",
+          "maschera": "Holes on the unrolled shade",
+          "legendaMaschera": "Light: holes. Dark: solid wall. Red: added [[ponte|bridges]]. The shade is opened out flat, from the top edge (above) to the bottom edge.",
+          "altMaschera": "Unrolled shade with the calculated holes: {ponti} bridges added.",
+          "ombra": "Simulated shadow on the wall, at night",
+          "altOmbra": "{parete} wall at night, lit by the lamp through the shade.",
+          "somiglianza": "Similarity to the image: {percentuale}%",
+          "notaSomiglianza": "Indicative: it compares the pattern of light on the wall with the image, not the brightness. The wall shows only the lamp's direct light; bounces in the room lighten the shadows a little.",
+          "attesa": "The simulated shadow appears when the shade with the new holes is ready.",
+          "contrasto": "Expected contrast between light and shadow: up to {contrasto}:1."
+        },
+        "avvisi": {
+          "titolo": "5. Warnings",
+          "nessuno": "No warnings: the shadow can be recreated with these settings.",
+          "ombra_immagine_mancante": {
+            "titolo": "The image is missing",
+            "testo": "Upload the image in point 1 to calculate the holes."
+          },
+          "ombra_margini": {
+            "titolo": "No room for holes",
+            "testo": "The solid border at the top and bottom takes up the whole shade: reduce the “Solid border”."
+          },
+          "ombra_fuori_parete": {
+            "titolo": "Image outside the light",
+            "testo": "No lamp ray passing through the shade reaches the image: move it in front of the lamp or choose another wall."
+          },
+          "ombra_nessun_foro": {
+            "titolo": "No holes",
+            "testo": "With this image and this threshold no hole is left: lower the threshold or use an image with lighter parts."
+          },
+          "ombra_penombra": {
+            "titolo": "Wide penumbra",
+            "testo": "With this bulb the [[penombra|penumbra]] on the wall is about {penombra} mm wide and changes {persi}% of the light part of the image. For a sharper shadow use a smaller bulb (for example G9 or filament), a wider shade or an image with less detail. Moving the wall away does not help: the penumbra grows together with the image."
+          },
+          "ombra_lampadina_sconosciuta": {
+            "titolo": "Penumbra not estimated",
+            "testo": "The diameter of the chosen bulb is not known: the [[penombra|penumbra]] has not been calculated and the real shadow may be blurrier."
+          },
+          "ombra_ponti": {
+            "titolo": "Bridges added",
+            "testo": "{ponti} [[ponte|bridges]] added to hold together the parts of the wall that would have stayed detached: in the preview they are red and in the shadow they make thin dark lines."
+          },
+          "ombra_isole": {
+            "titolo": "Detached parts",
+            "testo": "{isole} parts of the wall stay detached from the rest and would fall during printing: turn on “Add bridges”."
+          },
+          "ombra_oltre_bordo": {
+            "titolo": "Image beyond the shade edge",
+            "testo": "Part of the image falls beyond the top or bottom edge of the shade: there the light comes out of the opening without passing through the holes, and that part stays lit without a pattern. Lower or shrink the image, move the lamp away from the wall or use a taller shade."
+          },
+          "contrasto": {
+            "titolo": "Low contrast",
+            "testo": "The solid wall lets a lot of light through: between light and shadow there is at most {contrasto}:1 and the pattern will hardly show. Choose a darker or less translucent filament (step 4) or a thicker wall (“Wall” section below)."
+          },
+          "vicina": {
+            "titolo": "Wall too close",
+            "testo": "A corner of the image is {angolo}° from the perpendicular between lamp and wall: there the light arrives weak and the pattern comes out dark and stretched. Move the lamp away from the wall or shrink the image."
+          },
+          "lontana": {
+            "titolo": "Wall too far",
+            "testo": "Compared with the shade the wall is far away: the image uses only about {fori} holes across and the pattern becomes a grid of a few dots. Move the lamp closer to the wall, enlarge the image or reduce the “Distance between holes”."
+          }
+        }
+      }
+    },
+    "parete": {
+      "titolo": "Wall",
+      "legenda": "How the wall is printed",
+      "modalita": {
+        "spessore": {
+          "nome": "Wall with thickness",
+          "descrizione": "You choose the wall thickness; holes, relief and an integrated mount can be added."
+        },
+        "vase_mode": {
+          "nome": "Single continuous wall",
+          "descrizione": "A single spiral line, very even. No holes, relief or integrated mount."
+        }
+      },
+      "ugello": {
+        "legenda": "Nozzle you will print with",
+        "opzione": "{ugello} mm",
+        "diSerie": "{ugello} mm (stock)",
+        "nota": "The thickness below goes in multiples of the nozzle: each step is one more line. Before choosing a nozzle other than the stock one, check that it exists for your printer and remember to fit it."
+      },
+      "rilievo": "Relief from an image (lithophane)",
+      "aiutoRilievo": "The wall gets thicker where the image is dark: with the lamp on, the image shows against the light.",
+      "livelli": {
+        "titolo": "Relief images and texts",
+        "aggiungiImmagine": "Add an image",
+        "aggiungiTesto": "Add a text",
+        "testoNuovo": "Text",
+        "immagine": "Image {n}",
+        "testo": "Text “{testo}”",
+        "visibile": "Show",
+        "nascosto": "Hide",
+        "duplica": "Duplicate",
+        "elimina": "Delete",
+        "suUno": "Bring forward",
+        "giuUno": "Send backward",
+        "posizioneU": "Position around",
+        "posizioneV": "Height from the bottom",
+        "larghezza": "Width",
+        "altezza": "Height",
+        "proporzioniBloccate": "Keep proportions",
+        "rotazione": "Rotation",
+        "contenuto": "Text to write",
+        "font": "Typeface",
+        "fonts": {
+          "atkinson": "Atkinson Hyperlegible Next",
+          "bricolage": "Bricolage Grotesque"
+        },
+        "dimensione": "Letter height",
+        "grassetto": "Bold",
+        "allineamento": "Alignment",
+        "allineamenti": {
+          "sinistra": "Left",
+          "centro": "Centre",
+          "destra": "Right"
+        },
+        "interlinea": "Line spacing",
+        "cucitura": "Seam: the loop closes here",
+        "notaCucitura": "The rectangle is the shade opened out flat, at true size. The dashed edges on the left and right are the [[cucitura|seam]]: whatever goes off one side continues on the other.",
+        "anteprima": "Below is the greyscale preview of the [[litofania|lithophane]]: where it is darker the wall is thicker and looks darker against the light. The 3D shape updates when you leave the layer.",
+        "istruzioni": "Drag a layer to move it, a corner to resize it (with Shift the proportions stay the same) and the dot at the top to rotate it. With the keyboard, on the chosen layer: arrows to move it, + and − to enlarge or shrink it, [ and ] to rotate it (with Shift the step is bigger), Delete to remove it, Esc to leave it. With your fingers: pinch to enlarge, twist two fingers to rotate.",
+        "tela": "Unrolled shade: {giro} × {altezza} mm",
+        "livelloSulDisegno": "{nome}: centre {u} mm around and {v} mm from the bottom, {larghezza} × {altezza} mm, rotated {rotazione}°",
+        "nascostoSulDisegno": "{nome} (hidden)",
+        "statoNascosto": "hidden",
+        "elenco": "Layers (the one at the top of the list is on top)",
+        "vuoto": "There are no images or texts yet: add one.",
+        "selezionato": "Editing: {nome}",
+        "nessunoSelezionato": "Tap a layer on the drawing or in the list to edit it.",
+        "seleziona": "Choose {nome}",
+        "testoVuoto": "Empty text",
+        "lucchettoChiuso": "Proportions locked: tap to unlock them",
+        "lucchettoAperto": "Proportions free: tap to lock them",
+        "aiutoPosizioneU": "Distance of the centre from the seam, measured around the shade.",
+        "aiutoMisure": "Dimensions of the frame on the shade. With the padlock closed, width and height change together and, for texts, the letter height changes too.",
+        "aiutoTesto": "Each line breaks where you press Enter. The frame adapts to the text.",
+        "esiti": {
+          "troppi_livelli": "You can have at most {massimo} images and texts.",
+          "immagini_troppo_pesanti": "The images together are too heavy: remove one or use smaller ones."
+        }
+      },
+      "notaVase": "The single wall is printed with the slicer's [[vase-mode|vase mode]]: the file contains the solid shape and the slicer creates the wall."
+    },
+    "stampa": {
+      "titolo": "How will you print it?",
+      "introduzione": "First choose how you will print the shade: what you can add in the sections below depends on this choice.",
+      "conSpessore": "With the wall with thickness you can add holes, a relief from an image and the lamp holder mount printed together with the shade.",
+      "conVase": "In [[vase-mode|vase mode]] the wall is a single continuous pass: holes, relief and integrated mount cannot be printed and do not appear below. If you had already set them, they stay saved and come back when you choose the wall with thickness again. The lamp holder must be fixed with a spider printed separately."
+    },
+    "attacco": {
+      "titolo": "Bulb mount",
+      "integrato": "Mount printed together with the shade",
+      "aiutoIntegrato": "A spider inside the shade that holds the lamp holder. If you remove it, you will have to fix the lamp holder another way.",
+      "tipo": "Bulb fitting",
+      "tipi": {
+        "E27": "E27 (large base)",
+        "E14": "E14 (small base)",
+        "GU10": "GU10 (spotlight)",
+        "G9": "G9 (capsule)",
+        "LED_STRIP": "LED strip",
+        "MODULO_LED": "Flat LED kit"
+      },
+      "fissaggio": "How the lamp holder is fixed",
+      "fissaggi": {
+        "raccordo": "Threaded tube with two nuts",
+        "ghiera": "Lamp holder ring nut"
+      },
+      "posizione": "Where the mount is",
+      "posizioni": {
+        "basso": "At the bottom (light upwards)",
+        "alto": "At the top (light downwards)"
+      },
+      "passacavo": "Cable passage",
+      "aerazione": "Holes to let the heat out",
+      "aiutoAerazione": "The spider is made of spokes instead of a solid disc: the hot air rises between the spokes.",
+      "avanzate": "Mount dimensions",
+      "kit": {
+        "titolo": "LED kit insert",
+        "introduzione": "The insert is a part printed separately that holds the {nome} disc and rests on the shade ring. The disc dimensions come from the [[modulo-led|kit]] datasheet (step 3).",
+        "luce": "Which side the light comes out",
+        "luci": {
+          "interno": "Towards the inside of the shade",
+          "basso": "Downwards",
+          "alto": "Upwards"
+        },
+        "aiutoLuce": "The disc emits from one face only. Towards the inside, the light passes through the shade; towards the outside it comes out of the ring hole and the shade glows less.",
+        "piastrina": "Steel plate",
+        "piastrinaNelKit": "The datasheet says the plate is included in the kit: measure it and copy the dimensions here.",
+        "piastrinaDaComprare": "The datasheet does not say the plate is included in the kit: it must be bought (a wide steel washer is fine, if a magnet sticks to it). The dimensions below are design values: correct them with those of yours.",
+        "coperchio": "Driver compartment cover",
+        "driverIntegrato": "The [[driver-led|driver]] is built into the disc: the compartment cover is not needed.",
+        "titoloTemperatura": "The insert may deform",
+        "senzaMateriale": "The disc temperature check appears when you choose the material in step 4.",
+        "temperaturaOk": "Disc temperature: with the material chosen in step 4 the insert should not deform (estimate)."
+      }
+    },
+    "diffusore": {
+      "titolo": "Diffuser",
+      "introduzione": "The [[diffusore|diffuser]] is a cylinder printed separately that covers the bulb: it spreads the light, so the lit bulb cannot be seen through the shade holes. It fits on a [[guida-di-incastro|ring guide]] printed with the mount.",
+      "attivo": "Add a diffuser",
+      "aiutoAttivo": "When off, the light goes from the bulb to the shade unobstructed.",
+      "senzaAttacco": "The diffuser fits on the guide of the mount printed with the shade: first turn on “Mount printed together with the shade” above.",
+      "chiusura": "End far from the mount",
+      "chiusure": {
+        "aperto": "Open",
+        "disco": "Closed by a flat disc",
+        "cupola": "Closed by a pointed dome"
+      },
+      "aiutoChiusura": "Open, the heat escapes and part of the light passes without going through the diffuser. Closed, all the light goes through it, but the heat stays inside.",
+      "incastro": "How it fits",
+      "incastri": {
+        "pressione": "Press fit",
+        "baionetta": "Bayonet (place and turn)"
+      },
+      "aiutoIncastro": "With a press fit the rim goes into the guide's groove. With a bayonet two teeth go into the grooves and lock with a 30° turn: it holds better if the diffuser hangs, with the mount at the top.",
+      "dentino": "Snap tab",
+      "aiutoDentino": "A small bump on the rim snaps into the guide's notch and holds the diffuser in place. Without the tab only friction holds it.",
+      "appesoSenzaDentino": "With the mount at the top the diffuser hangs from the guide and without the tab only friction holds it: it may fall. Turn on the tab or choose the bayonet.",
+      "vaseMode": "As it is (open, press fit, no tab) the diffuser can be printed in [[vase-mode|vase mode]]: a single continuous wall that lets the light through evenly.",
+      "toccaLampadina": "The diffuser touches the bulb or goes through it (the bulb is at mid-height of the shade): widen it, shorten it or choose a smaller bulb.",
+      "senzaMisureLampadina": "The chosen bulb does not declare its dimensions: the distance between the bulb and the diffuser cannot be checked.",
+      "filamento": "The diffuser filament is chosen in step 4: a translucent one is best."
+    },
+    "avvisi": "Shape checks",
+    "calcolo": "Error calculating the shape",
+    "nonStampabile": "Like this the shade cannot be printed",
+    "modello": {
+      "titolo": "Model from another program",
+      "introduzione": "Have you already designed the shade in another program (Fusion, Blender, Tinkercad…)? Upload the .stl file: it replaces the Lampalux shape. Dimensions are taken as millimetres and the model must be closed, as for any print.",
+      "carica": "Upload an .stl file",
+      "lettura": "Reading the model…",
+      "caricato": "Model “{nome}”: {triangoli} triangles, {altezza} mm tall and {diametro} mm wide.",
+      "notaCaricato": "The other shape settings stay saved: they come back if you remove the model. The lamp holder mount is not added to the model, and the model is not split into parts automatically.",
+      "sostituisci": "Upload another file",
+      "togli": "Use the Lampalux shape",
+      "errori": {
+        "file_troppo_grande": "The file is too large (100 MB at most).",
+        "formato_sconosciuto": "The file does not look like an STL.",
+        "dati_incompleti": "The STL file is incomplete or damaged.",
+        "troppi_triangoli": "The model has more than a million triangles: simplify it (decimate) in the program you made it with.",
+        "modello_vuoto": "The file does not contain a model.",
+        "modello_non_chiuso": "The model has holes or open faces: repair it (for example with the slicer's repair function) and try again.",
+        "interno": "The file could not be read."
+      }
+    }
+  },
+  "passoLampadina": {
+    "elenco": {
+      "titolo": "Bulbs in the database",
+      "introduzione": "Real bulbs, with values taken from the official datasheets. Choose one to see its datasheet and adjust its light.",
+      "conteggio": "{n} bulbs",
+      "nessuna": "No bulbs with these filters.",
+      "scegli": "Choose {nome}",
+      "trovate": "Bulbs found",
+      "primaDeiFiltri": "Choose a manufacturer, or “All”, to see the bulbs."
+    },
+    "filtri": {
+      "brand": "Manufacturer",
+      "base": "Fitting",
+      "controllo": "Control type",
+      "smart": "Smart (connected)",
+      "si": "Yes",
+      "no": "No",
+      "lumenMin": "Minimum flux",
+      "lumenMax": "Maximum flux"
+    },
+    "controlli": {
+      "fixed": "Not dimmable",
+      "dimmable": "Dimmable",
+      "dim_to_warm": "Dim to warm",
+      "tunable_white": "Tunable white",
+      "rgb": "Colours (RGB)",
+      "rgbw": "Colours + white (RGBW)",
+      "rgbcct": "Colours + tunable white"
+    },
+    "tecnologie": {
+      "led": "LED",
+      "led_filament": "LED filament",
+      "halogen": "Halogen",
+      "incandescent": "Incandescent"
+    },
+    "badge": {
+      "verificata": "Verified",
+      "daVerificare": "To be checked",
+      "utente": "Entered by you"
+    },
+    "scheda": {
+      "titolo": "Bulb datasheet",
+      "nessuna": "Choose a bulb from the list or add your own.",
+      "campi": {
+        "marca": "Manufacturer",
+        "modello": "Model",
+        "codice": "Code",
+        "attacco": "Fitting",
+        "tecnologia": "Technology",
+        "potenza": "Power",
+        "flusso": "[[lumen|Luminous flux]]",
+        "efficienza": "Efficacy",
+        "controllo": "Control",
+        "smart": "Smart",
+        "cct": "[[cct|Colour temperature]]",
+        "cri": "[[cri|Colour rendering (CRI)]]",
+        "fascio": "[[angolo-del-fascio|Beam angle]]",
+        "ingombro": "Size",
+        "lunghezza": "Strip length",
+        "temperatura": "Declared maximum temperature",
+        "controllata": "Data checked on",
+        "fonti": "Sources",
+        "note": "Notes",
+        "distribuzione": "Light distribution",
+        "inserita": "Entered on",
+        "disco": "[[modulo-led|Kit]] disc",
+        "fissaggio": "Fixing",
+        "driver": "[[driver-led|Driver]]",
+        "alimentazione": "Power supply",
+        "ce": "[[marcatura-ce|CE marking]] declared by the manufacturer",
+        "ceUtente": "[[marcatura-ce|CE marking]] on the kit"
+      },
+      "kit": {
+        "disco": "⌀ {d} mm, thickness {s} mm",
+        "viti": "screws: {fori} holes, distance between opposite holes {interasse}, holes ⌀ {foro}",
+        "magneti": "magnets (how many: {numero}; ⌀: {d}); steel plate {piastrina}",
+        "piastrina": {
+          "si": "included in the kit",
+          "no": "not included in the kit",
+          "nonDichiarata": "not declared"
+        },
+        "driverEsterno": "external, box {l} × {w} × {h} mm, cable {cavo}",
+        "bassaTensione": "[[bassa-tensione|low voltage]], {volt} V",
+        "ceSi": "Yes",
+        "ceUtenteSi": "Yes, according to you (Lampalux cannot check it)",
+        "ceUtenteNo": "No, or you don't know",
+        "avvisoTitolo": "Before fitting and connecting the kit",
+        "avviso": [
+          "The [[marcatura-ce|CE marking]] covers the kit as the manufacturer sells it, not the lamp you build.",
+          "Connect the kit to the mains only as its instructions say, or have a competent person do it.",
+          "Do not cover the [[driver-led|driver]] or enclose it in a compartment if the kit's datasheet does not allow it."
+        ],
+        "limiti": {
+          "titolo": "The kit's instructions do not allow this use",
+          "nonCoprire": "The instructions say not to cover the kit and to let air circulate: inside the shade (and the diffuser, if present) the kit is covered.",
+          "nonSuSuperficiInfiammabili": "The instructions say the kit must not be mounted on normally flammable surfaces: the printed insert (PLA, PETG, ASA…) is plastic and burns.",
+          "distanza": "The instructions require at least {m} m between the kit and the objects it lights: shade and diffuser are much closer.",
+          "conclusione": "Lampalux cannot say the lamp is safe like this. Before building it, ask the manufacturer whether the kit can be used this way, or choose a kit whose instructions allow it.",
+          "fonte": "From the kit's instructions:"
+        }
+      },
+      "si": "Yes",
+      "no": "No",
+      "nonDichiarato": "not declared",
+      "ingombro": "⌀ {d} mm, height {h} mm",
+      "ingombroSoloD": "⌀ {d} mm",
+      "ingombroStriscia": "width {d} mm",
+      "intervallo": "from {min} to {max} K",
+      "distribuzioneFile": "measured, from the file {nome}",
+      "distribuzioneStimata": "estimated: no [[ies|IES]] or [[eulumdat|EULUMDAT]] file",
+      "utente": "Data entered by you: it has not been checked against a datasheet.",
+      "elimina": "Delete this bulb",
+      "confermaElimina": "Delete the bulb “{nome}” from this project?",
+      "apri": "Datasheet",
+      "apriEtichetta": "Datasheet of {nome}"
+    },
+    "form": {
+      "titolo": "Add a bulb",
+      "introduzione": "Copy the values from the packaging or the datasheet; fields with * are required. If the manufacturer offers an [[ies|IES]] or [[eulumdat|EULUMDAT]] file, upload it first: it fills in flux, power and beam.",
+      "campi": {
+        "brand": {
+          "etichetta": "Manufacturer *",
+          "aiuto": "The brand written on the packaging.",
+          "errore": "Enter the manufacturer."
+        },
+        "model": {
+          "etichetta": "Model *",
+          "aiuto": "The product name.",
+          "errore": "Enter the model."
+        },
+        "code": {
+          "etichetta": "Code",
+          "aiuto": "The product code or EAN, if you want to find it again.",
+          "errore": "Invalid code."
+        },
+        "base": {
+          "etichetta": "Fitting *",
+          "aiuto": "The fitting type, as in step 2.",
+          "errore": "Choose the fitting."
+        },
+        "technology": {
+          "etichetta": "Technology *",
+          "aiuto": "LED, LED filament, halogen or incandescent.",
+          "errore": "Choose the technology."
+        },
+        "control": {
+          "etichetta": "Control type *",
+          "aiuto": "How the light is adjusted: on/off only, dimmable, tunable white or colour.",
+          "errore": "Choose the control type."
+        },
+        "smart": {
+          "etichetta": "Smart (connected)",
+          "aiuto": "Controlled from an app or voice assistant (Wi‑Fi, Zigbee, Bluetooth, Thread).",
+          "errore": ""
+        },
+        "watt": {
+          "etichetta": "Power *",
+          "aiuto": "The power drawn, in watts.",
+          "errore": "Power: a number greater than zero.",
+          "unita": "W"
+        },
+        "lumen": {
+          "etichetta": "Luminous flux *",
+          "aiuto": "The total light emitted, in [[lumen|lumens]].",
+          "errore": "Flux: a number greater than zero.",
+          "unita": "lm"
+        },
+        "cctK": {
+          "etichetta": "Colour temperature",
+          "aiuto": "The [[cct|colour temperature]] in kelvin (e.g. 2700). Required for non-dimmable or dimmable bulbs.",
+          "errore": "Colour temperature: a whole number between 1000 and 20000 K.",
+          "unita": "K"
+        },
+        "cctMin": {
+          "etichetta": "Minimum temperature *",
+          "aiuto": "The warmest end of the declared range, in kelvin.",
+          "errore": "Range: whole numbers between 1000 and 20000 K, with the minimum lower than the maximum.",
+          "unita": "K"
+        },
+        "cctMax": {
+          "etichetta": "Maximum temperature *",
+          "aiuto": "The coolest end of the declared range, in kelvin.",
+          "errore": "Range: whole numbers between 1000 and 20000 K, with the minimum lower than the maximum.",
+          "unita": "K"
+        },
+        "cri": {
+          "etichetta": "Colour rendering (CRI)",
+          "aiuto": "The [[cri|CRI]] or Ra index, from 0 to 100 (write “≥ 80” as 80).",
+          "errore": "CRI: a number from 0 to 100."
+        },
+        "beamAngleDeg": {
+          "etichetta": "Beam angle",
+          "aiuto": "The [[angolo-del-fascio|beam angle]] in degrees, for spotlights.",
+          "errore": "Beam angle: from 1 to 360 degrees.",
+          "unita": "°"
+        },
+        "diametro": {
+          "etichetta": "Diameter",
+          "aiuto": "The maximum diameter, in mm (for strips: the width).",
+          "errore": "Diameter: a number greater than zero (needed also if you enter the height).",
+          "unita": "mm"
+        },
+        "altezza": {
+          "etichetta": "Height",
+          "aiuto": "The height including the base, in mm.",
+          "errore": "Height: a number greater than zero.",
+          "unita": "mm"
+        },
+        "lengthM": {
+          "etichetta": "Strip length *",
+          "aiuto": "For LED strips: the length the flux refers to, in metres.",
+          "errore": "Length: a number greater than zero.",
+          "unita": "m"
+        },
+        "discoD": {
+          "etichetta": "Disc diameter *",
+          "aiuto": "The diameter of the LED disc, in mm: it is needed to print its seat.",
+          "errore": "Disc diameter: a number greater than zero.",
+          "unita": "mm"
+        },
+        "discoSpessore": {
+          "etichetta": "Disc thickness *",
+          "aiuto": "The disc thickness in mm, including magnets and driver on the disc.",
+          "errore": "Thickness: a number greater than zero.",
+          "unita": "mm"
+        },
+        "fissaggio": {
+          "etichetta": "How it is fixed *",
+          "aiuto": "With screws, magnets, clips or double-sided tape: the kit's instructions say which.",
+          "errore": "Choose how it is fixed."
+        },
+        "viteFori": {
+          "etichetta": "Number of holes",
+          "aiuto": "How many screw holes the disc has. Leave empty if you don't know.",
+          "errore": "Number of holes: a whole number greater than zero."
+        },
+        "viteInterasse": {
+          "etichetta": "Distance between holes",
+          "aiuto": "The distance between the centres of two opposite holes, in mm.",
+          "errore": "Distance between holes: a number greater than zero.",
+          "unita": "mm"
+        },
+        "viteDiametro": {
+          "etichetta": "Hole diameter",
+          "aiuto": "The diameter of the screw holes, in mm.",
+          "errore": "Hole diameter: a number greater than zero.",
+          "unita": "mm"
+        },
+        "magnetiNumero": {
+          "etichetta": "Number of magnets",
+          "aiuto": "How many magnets the disc has. Leave empty if you don't know.",
+          "errore": "Number of magnets: a whole number greater than zero."
+        },
+        "magnetiDiametro": {
+          "etichetta": "Magnet diameter",
+          "aiuto": "The diameter of one magnet, in mm.",
+          "errore": "Magnet diameter: a number greater than zero.",
+          "unita": "mm"
+        },
+        "piastrina": {
+          "etichetta": "Steel plate in the kit",
+          "aiuto": "Whether the kit includes the steel plate the magnets stick to.",
+          "errore": ""
+        },
+        "driver": {
+          "etichetta": "Driver *",
+          "aiuto": "The [[driver-led|driver]] is on the disc (integrated) or in a separate box (external).",
+          "errore": "Choose where the driver is."
+        },
+        "driverL": {
+          "etichetta": "Driver length *",
+          "aiuto": "The longest dimension of the driver box, in mm.",
+          "errore": "Driver length: a number greater than zero.",
+          "unita": "mm"
+        },
+        "driverW": {
+          "etichetta": "Driver width *",
+          "aiuto": "The width of the driver box, in mm.",
+          "errore": "Driver width: a number greater than zero.",
+          "unita": "mm"
+        },
+        "driverH": {
+          "etichetta": "Driver height *",
+          "aiuto": "The height of the driver box, in mm.",
+          "errore": "Driver height: a number greater than zero.",
+          "unita": "mm"
+        },
+        "cavo": {
+          "etichetta": "Cable between driver and disc",
+          "aiuto": "The length of the cable between driver and disc, in mm. Leave empty if you don't know.",
+          "errore": "Cable: a number greater than zero.",
+          "unita": "mm"
+        },
+        "alimentazione": {
+          "etichetta": "Power supply *",
+          "aiuto": "The disc connects to the 230 V mains or receives [[bassa-tensione|low voltage]] from a driver or power supply.",
+          "errore": "Choose the power supply."
+        },
+        "volt": {
+          "etichetta": "Disc voltage *",
+          "aiuto": "The voltage that reaches the disc, in volts (e.g. 12 or 24).",
+          "errore": "Voltage: a number greater than zero, at most 120 V.",
+          "unita": "V"
+        },
+        "ce": {
+          "etichetta": "CE marking on the kit",
+          "aiuto": "Turn on if the kit carries the [[marcatura-ce|CE marking]]. This is what you state: Lampalux cannot check it.",
+          "errore": ""
+        }
+      },
+      "modulo": {
+        "titolo": "Flat LED kit",
+        "descrizione": "The [[modulo-led|module]] dimensions are needed to print its seat in the shade: copy them from the kit's datasheet or instructions. A bulb you enter stays “not verified”.",
+        "fissaggi": {
+          "viti": "Screws",
+          "magneti": "Magnets",
+          "clip": "Clips",
+          "adesivo": "Double-sided tape"
+        },
+        "driver": {
+          "integrato": "Built into the disc",
+          "esterno": "External, in a separate box"
+        },
+        "alimentazioni": {
+          "rete_230V": "230 V mains",
+          "bassa_tensione": "Low voltage"
+        },
+        "piastrina": {
+          "": "I don't know",
+          "si": "Yes",
+          "no": "No"
+        }
+      },
+      "salva": "Add and choose",
+      "svuota": "Clear the form",
+      "errori": "Check the highlighted fields.",
+      "aggiunta": "Bulb “{nome}” added and chosen."
+    },
+    "fotometria": {
+      "titolo": "Light distribution (IES or EULUMDAT file)",
+      "descrizione": "If the manufacturer offers an .ies or .ldt file, upload it: Lampalux will use the measured light distribution instead of an estimate.",
+      "carica": "Upload .ies or .ldt file",
+      "errori": {
+        "file_troppo_grande": "The file is too large to be a photometric file (2 MB at most).",
+        "formato_sconosciuto": "The file does not look like an IES or EULUMDAT file.",
+        "dati_incompleti": "The file is incomplete: some values are missing.",
+        "numero_non_valido": "The file contains a value that cannot be read.",
+        "tipo_non_supportato": "This file uses type A or B photometry, intended for floodlights: only type C, the one for lamps, is supported.",
+        "angoli_non_validi": "The file's measurement angles are not valid.",
+        "dati_non_validi": "The file contains invalid values."
+      },
+      "avvisi": {
+        "tilt_esterno_ignorato": "The file refers to a separate tilt file, which has not been read. For bulbs this changes nothing.",
+        "valori_negativi_azzerati": "Some negative intensities (measurement noise) have been set to zero.",
+        "fattore_conversione_ignorato": "The file states a conversion factor other than 1, which has not been applied: check that the calculated flux is correct.",
+        "piu_set_lampade": "The file describes several lamp sets: the first one has been used.",
+        "flusso_diverso": "The flux calculated from the distribution differs by more than 10% from the one declared in the file: the file may be inconsistent."
+      },
+      "rimuovi": "Remove the file",
+      "caricato": "File {nome}: {flusso} lm calculated from the distribution."
+    },
+    "luce": {
+      "titolo": "Adjust the light",
+      "acceso": "On",
+      "intensita": "Intensity",
+      "aiutoIntensita": "Bulb brightness, from off (0%) to the declared maximum (100%).",
+      "cctTesto": "Colour temperature",
+      "aiutoCct": "The [[cct|colour temperature]] goes from {min} K (warm light) to {max} K (cool light): the range declared for the bulb.",
+      "fissa": "This bulb is not [[dimmerabile|dimmable]]: it can only be switched on and off.",
+      "dimToWarm": "[[dim-to-warm|Dim to warm]] bulb: as you lower the intensity the light gets warmer, down to {min} K.",
+      "colore": "Light colour",
+      "bianco": "From colour to white",
+      "aiutoBianco": "0% = only the chosen colour, 100% = only white light.",
+      "preset": {
+        "titolo": "Quick presets",
+        "aiuto": "They set intensity and colour temperature for the chosen use, with white light. You can then fine-tune the values.",
+        "lettura": "Reading",
+        "relax": "Relax",
+        "cena": "Dinner",
+        "notte": "Night"
+      },
+      "risultato": "Estimated light: {lumen} lm",
+      "risultatoCct": "Estimated light: {lumen} lm at {cct} K",
+      "spenta": "Bulb off.",
+      "avvisoColore": {
+        "titolo": "saturated colour, much less light",
+        "testo": "With this colour the bulb emits about {percento}% of the declared [[lumen|lumens]], which refer to white light: the eye is not very sensitive to saturated blue and red. It is an estimate based on the luminance of sRGB colours."
+      },
+      "lampadinaScelta": "Chosen bulb: {nome}"
+    }
+  },
+  "passoMateriale": {
+    "elenco": {
+      "titolo": "Filaments in the database",
+      "introduzione": "Real filaments, with values taken from the official databases. Choose one to see its datasheet and use its physical values.",
+      "conteggio": "{n} filaments",
+      "nessuna": "No filaments with these filters.",
+      "trovati": "Filaments found",
+      "primaDeiFiltri": "Choose a manufacturer, or “All”, to see the filaments.",
+      "scelto": "Chosen filament: {nome}"
+    },
+    "filtri": {
+      "brand": "Manufacturer",
+      "tipo": "Type",
+      "limpidezza": "Clarity",
+      "opaque": "Opaque",
+      "translucent": "Translucent",
+      "transparent": "Transparent"
+    },
+    "badge": {
+      "verificata": "Verified",
+      "stimato": "Estimated TD",
+      "daCalibrare": "To calibrate",
+      "personale": "Your measurement"
+    },
+    "scheda": {
+      "titoloPersonale": "Calibrated material datasheet",
+      "nome": "Name",
+      "marca": "Manufacturer",
+      "linea": "Line",
+      "tipo": "Type",
+      "limpidezza": "Clarity",
+      "td": "[[td|TD]]",
+      "tdEquivalente": "Equivalent [[td|TD]]",
+      "alpha": "Luminous [[alpha|α]]",
+      "densita": "[[densita|Density]]",
+      "tg": "[[tg|Tg]]",
+      "vicat": "[[vicat|Vicat]]",
+      "calibratoIl": "Calibrated on",
+      "fonti": "Sources",
+      "valoreTd": "{valore} mm",
+      "valoreTdStimato": "{valore} mm (estimate: median of {n} filaments of the same type and clarity)",
+      "valoreAlpha": "{valore} 1/mm",
+      "valoreDensita": "{valore} g/cm³",
+      "valoreTemperatura": "{valore} °C",
+      "senzaTd": "For this type of filament no [[td|TD]] is declared: to know how much light gets through you need the calibration below.",
+      "apri": "Datasheet",
+      "apriEtichetta": "Datasheet of {nome}",
+      "scegli": "Choose {nome}"
+    },
+    "info": {
+      "titolo": "Physical properties",
+      "descrizione": "The light values are calculated by Lampalux from the filament data: they are model-based estimates, not measurements. Calibration replaces them with values you measure yourself.",
+      "alpha": "Luminous [[alpha|α]]: how quickly light fades as it passes through the plastic, calculated over the thicknesses of the calibration sample (from 0.4 to 2 mm). Lower values mean more light gets through.",
+      "td": "[[td|TD]] (Transmission Distance, from the HueForge program): the thickness beyond which practically no light gets through. Lampalux uses it to calculate α.",
+      "densita": "Filament [[densita|density]], in g/cm³: it is needed to calculate the weight of the shade.",
+      "tg": "[[tg|Tg]] (glass transition temperature): above this temperature the plastic softens and deforms. It is needed for the thermal check.",
+      "vicat": "[[vicat|Vicat]]: the temperature at which a needle with a 1 mm² tip, pushed with a fixed force, sinks 1 mm into the plastic. It is another way of measuring heat resistance."
+    },
+    "calibrazione": {
+      "titolo": "Calibrate your filament",
+      "introduzione": "The database values are estimates (about ±20–30%). With a step sample and your phone's [[luxmetro|light meter]] you measure how much light really gets through your filament: it takes a short print and about ten minutes.",
+      "passi": {
+        "stampa": "1. Print the sample",
+        "preparazione": "2. Prepare the measurement",
+        "misura": "3. Measure",
+        "risultato": "4. Result"
+      },
+      "avanti": "Next",
+      "indietro": "Back",
+      "campione": "The sample is a row of {n} solid tiles, {larghezza} mm wide and {profondita} mm deep, {spessori} mm thick. It is {lunghezza} mm long.",
+      "scarica": "Download the sample (STL)",
+      "istruzioniStampa": [
+        "Use the same filament and the same [[altezza-strato|layer height]] you will use for the shade.",
+        "In the slicer set the infill to 100%: each step must be solid, with no gaps.",
+        "Print the sample lying on the plate, as it is. Do not use ironing: it changes the surface.",
+        "If you have a caliper, measure the real thickness of each step and correct it in the table in step 3."
+      ],
+      "impostazioni": "Layer height, infill, number of walls and orientation change the [[trasmissione|transmission]]: a sample is valid for the settings you printed it with. [[vase-mode|Vase mode]] is the most predictable case, because the wall is a single line.",
+      "istruzioniPreparazione": [
+        "Install a light meter app on your smartphone (there are many free ones): it measures [[lux|lux]] with the phone's light sensor.",
+        "Find the sensor: it is usually near the front camera. Cover it with a finger: if the value drops sharply, that is the one.",
+        "Darken the room: the only light must be that of the test lamp.",
+        "Use a lamp with an LED bulb, pointing down, 20–40 cm above the table.",
+        "Lay the phone on the table, screen up, under the lamp. Wait a couple of minutes for the bulb to stabilise.",
+        "From now on do not move the lamp or the phone, and do not stand between the lamp and the phone."
+      ],
+      "istruzioniMisura": [
+        "Without a sample, write down the lux the app shows: this is the reference.",
+        "Lay the thinnest step flat on the sensor so that it covers it completely, and write down the lux.",
+        "Repeat with the other steps, from thinnest to thickest.",
+        "At the end measure the reference again: if it has changed a lot, something has moved and it is worth repeating."
+      ],
+      "oscilla": "If the value fluctuates, write down an average value.",
+      "tabella": "Measurements",
+      "riferimento": "Without sample (reference)",
+      "gradino": "Step {i}",
+      "spessore": "Thickness (mm)",
+      "lux": "Lux",
+      "numeroNonValido": "Enter a number.",
+      "serveFilamento": "First choose from the database the filament you printed the sample with: its colour is used to spread the result over the colours of light, its [[tg|Tg]] for the thermal check.",
+      "filamentoBase": "Sample filament: {nome}",
+      "alpha": "Measured [[alpha|α]]",
+      "td": "Equivalent [[td|TD]]",
+      "confronto": "Database estimate",
+      "confrontoAssente": "The database has no estimate for this filament.",
+      "perdite": "At zero thickness {valore}% of the light would get through: this is the part lost at the surfaces and to scattering, which does not depend on the thickness.",
+      "coerenti": "The measurements are consistent with each other.",
+      "errori": {
+        "riferimento_mancante": "Enter the lux without a sample.",
+        "pochi_gradini": "You need measurements of at least two steps of different thickness.",
+        "trasmissione_crescente": "More light gets through the thicker steps than the thin ones: check the order of the steps and repeat the measurements."
+      },
+      "avvisi": {
+        "lux_bassi": "Some readings are below {n} lux: at such low values the phone is not very accurate. Move the lamp closer and repeat all the measurements.",
+        "sopra_riferimento": "A step has more lux than the reference: the lamp or the phone has probably moved. Repeat the reference.",
+        "retta_imprecisa": "The measurements do not follow the [[beer-lambert|Beer-Lambert]] law well: repeat the readings that look out of place.",
+        "td_non_trovato": "The measurements do not match any plausible [[td|TD]] for this filament's colour: the result is applied equally to all colours of light."
+      },
+      "nome": "Material name",
+      "nomePredefinito": "{filamento} calibrated",
+      "salva": "Save as personal material",
+      "salvato": "Saved and chosen for this project.",
+      "precisione": "Even after calibration the result is an estimate: the phone's light meter is not a certified instrument."
+    },
+    "personali": {
+      "titolo": "Your calibrated materials",
+      "nessuno": "You have no calibrated materials yet.",
+      "dettagli": "α {alpha} 1/mm · calibrated on {data}",
+      "usa": "Use",
+      "inUso": "In use",
+      "elimina": "Delete",
+      "eliminaNome": "Delete {nome}"
+    },
+    "diffusore": {
+      "titolo": "Diffuser filament",
+      "introduzione": "The [[diffusore|diffuser]] (step 2) is printed separately and can have a filament of its own. A translucent one is best: it lets light through and spreads it. With a transparent one the bulb can still be seen through the holes, with an opaque one the light goes out.",
+      "etichetta": "Diffuser filament",
+      "comeParalume": "The same as the shade",
+      "consigliati": "Recommended: translucent",
+      "opaco": "You chose an opaque filament: the diffuser will let little light through. To spread the light choose a translucent filament.",
+      "trasparente": "You chose a transparent filament: the light gets through, but the bulb will still be visible through the shade holes.",
+      "senzaTd": "For this filament the database has no [[td|TD]] (no translucent one has it today): the light coming out is calculated after you calibrate it with the step sample, below in “Calibrate your filament”, and choose it from your calibrated materials."
+    },
+    "termico": {
+      "titolo": "Thermal check",
+      "manca": {
+        "lampadina": "Choose a bulb in step 3 to check the heat.",
+        "materiale": "Choose a material to check the heat."
+      },
+      "temperatura": "Wall closest to the bulb",
+      "tg": "Material [[tg|Tg]]",
+      "tgStimata": "estimate: median of the {tipo} filaments in the database",
+      "tgIgnota": "unknown",
+      "ipotesi": "Cautious estimate: {potenza} W all turned into heat, wall {distanza} mm from the centre of the bulb, {aerazione}, room at {ambiente} °C.",
+      "aerazioneSi": "with ventilation",
+      "aerazioneNo": "without ventilation",
+      "senzaDiametro": "The bulb does not declare its diameter: the distance is measured from its centre.",
+      "diffusoreTocca": "The [[diffusore|diffuser]] touches the bulb or goes through it: like this it cannot be fitted and it would heat up on contact. Its heat check is not done until there is room: in step 2 widen it, shorten it or choose a smaller bulb.",
+      "diffusoreSenzaDistanza": "The bulb does not declare its dimensions, so the distance from the [[diffusore|diffuser]] cannot be calculated: the diffuser check has not been done.",
+      "stimaModulo": " (cautious Lampalux estimate: the datasheet does not declare the temperature)",
+      "livelli": {
+        "ok": "Safe temperature",
+        "attenzione": "Watch out for the heat",
+        "problema": "The shade may deform",
+        "sconosciuto": "Incomplete check"
+      },
+      "motivi": {
+        "ok": "The wall stays below the Tg with a margin of at least {margine} °C.",
+        "parete_sopra_tg": "The wall exceeds the material's Tg and would soften. Do not print the shade like this: use a less powerful LED bulb, move the wall away from the bulb (step 2) or choose a material with a higher Tg.",
+        "parete_vicina_tg": "The wall gets within {margine} °C of the Tg: add ventilation or move the wall away from the bulb (step 2).",
+        "tecnologia_calda": "Halogen and incandescent bulbs have very hot surfaces: for a printed shade use an LED bulb.",
+        "lampadina_sopra_tg": "The manufacturer declares that the bulb reaches {temperatura} °C, more than the material's Tg: it must never touch the shade.",
+        "tg_sconosciuta": "For this material and its type there is no Tg with a source: the comparison cannot be made.",
+        "modulo_sopra_tg": "The [[modulo-led|LED kit]] disc reaches about {modulo} °C{stima} and touches the insert, which is printed in this material: this is more than the Tg and the insert would deform. Print the insert in a material with a higher Tg (PETG or, better, ASA) and keep the mount ventilation (step 2).",
+        "modulo_vicino_tg": "The [[modulo-led|LED kit]] disc reaches about {modulo} °C{stima} and touches the insert: it is within {margine} °C of the material's Tg. Better print the insert in PETG or ASA and keep the ventilation.",
+        "driver_vano_chiuso": "The kit's [[driver-led|driver]] sits in a closed compartment of the insert, where air does not circulate: check the permitted temperature in the driver's datasheet.",
+        "diffusore_sopra_tg": "The diffuser, closer to the bulb than the shade, reaches about {diffusore} °C: this is more than its material's Tg and it would deform. Move it away from the bulb (larger diameter), leave it open at the top with ventilation, use a less powerful LED bulb or a material with a higher Tg.",
+        "diffusore_vicino_tg": "The diffuser reaches about {diffusore} °C, within {margine} °C of its material's Tg: better widen it or leave it open at the top with ventilation.",
+        "tg_diffusore_sconosciuta": "For the diffuser material and its type there is no Tg with a source: the diffuser check cannot be done."
+      },
+      "limiti": "This is a simplified estimate, not a safety test. After the first long switch-on, check with your hand that the shade is not hot."
+    },
+    "zone": {
+      "titolo": "Several colours",
+      "introduzione": "With a [[sistema-multimateriale|multi-material system]] or a [[cambio-colore-a-quota|colour change at height]] the shade is printed in horizontal bands of different filaments, from the bottom up.",
+      "sistema": "System for several colours",
+      "fino": "{nome} – up to {n} filaments",
+      "manuale": "{nome} – pause and change spool by hand",
+      "nessunFilamento": "First choose a filament above: it will be the starting colour of the bands.",
+      "attiva": "Shade in colour bands",
+      "aiutoAttiva": "When off, the whole shade is in the filament chosen above.",
+      "barra": "Shade bands, from the bottom up",
+      "confine": "Boundary between band {sotto} and band {sopra}",
+      "valoreConfine": "{mm} mm from the bottom",
+      "aiutoBarra": "Drag the boundaries on the bar, or select them and use the up and down arrows (Page up and down for bigger steps).",
+      "fascia": "Band {n}",
+      "fasciaBasso": "Band {n} (bottom)",
+      "fasciaAlto": "Band {n} (top)",
+      "quote": "from {da} to {a} mm",
+      "filamento": "Filament of band {n}",
+      "dividi": "Split",
+      "dividiEtichetta": "Split band {n} in half",
+      "elimina": "Delete",
+      "eliminaEtichetta": "Delete band {n}",
+      "aggiungi": "Add a band at the top",
+      "personali": "Your calibrated materials",
+      "avvisi": {
+        "troppiFilamenti": "The bands use {n} different filaments, but {sistema} handles at most {massimo}. Use fewer filaments or choose another system.",
+        "pause": "With a [[cambio-colore-a-quota|colour change at height]] the print stops {n} times to change the spool by hand, at these heights from the bottom of the shade: {quote}.",
+        "pausa": "With a [[cambio-colore-a-quota|colour change at height]] the print stops once to change the spool by hand, at {quote} from the bottom of the shade.",
+        "tipiDiversi": "There are filaments of different types in the same print. Print temperatures and adhesion between different materials may not get along: before printing check the manufacturers' datasheets and the [[slicer|slicer]] settings.",
+        "tipoFilamento": "{nome}: {tipo}",
+        "tg": ", [[tg|Tg]] {valore} °C",
+        "sbalzo": "At {quote} from the bottom the filament changes where the wall is an [[sbalzo|overhang]]: the colour change there may leave marks or come apart. Move the boundary to where the wall is more vertical.",
+        "titolo": "Colour bands"
+      }
+    }
+  },
+  "passoStanza": {
+    "unita": {
+      "metri": "m",
+      "gradi": "°",
+      "percento": "%"
+    },
+    "preset": {
+      "legenda": "Room type",
+      "aiuto": "A starting point with typical dimensions, windows, doors and furniture. You can then change everything.",
+      "avviso": "Choosing a room type replaces dimensions, surfaces, windows, doors and furniture. The geographic location stays as it is.",
+      "nota": "Indicative dimensions estimated by Lampalux from the legal minimums for Italian dwellings.",
+      "camera": {
+        "nome": "Bedroom",
+        "descrizione": "3.5 × 4 m, with a double bed and one window."
+      },
+      "soggiorno": {
+        "nome": "Living room",
+        "descrizione": "5 × 4 m, with a sofa, a table and two windows."
+      },
+      "studio": {
+        "nome": "Study",
+        "descrizione": "3 × 3 m, with a desk under the window."
+      },
+      "corridoio": {
+        "nome": "Hallway",
+        "descrizione": "1.2 × 5 m, 2.4 m high, with four doors and no windows."
+      }
+    },
+    "misure": {
+      "titolo": "Room dimensions",
+      "larghezza": {
+        "etichetta": "Width",
+        "aiuto": "Distance between the left wall and the right wall, measured on the floor."
+      },
+      "profondita": {
+        "etichetta": "Depth",
+        "aiuto": "Distance between the front wall (the one closest to you in the preview) and the back wall."
+      },
+      "altezza": {
+        "etichetta": "Height",
+        "aiuto": "Distance between the floor and the ceiling."
+      }
+    },
+    "superfici": {
+      "titolo": "Colours and surfaces",
+      "introduzione": "Choose the material of the walls, ceiling and floor: Lampalux uses its [[riflettanza|reflectance]], that is how much light it sends back into the room. You can also choose a colour and a reflectance by hand.",
+      "pareti": "Walls",
+      "soffitto": "Ceiling",
+      "pavimento": "Floor",
+      "materiale": "Material of the {superficie}",
+      "personalizzato": "Custom (values typed by hand)",
+      "colore": "Colour of the {superficie}",
+      "aiutoColore": "It is only used for the look in the preview: how light the surface is is decided by the reflectance.",
+      "ruota": "Colour wheel",
+      "schedaTecnica": {
+        "lrv": {
+          "titolo": "LRV from the datasheet",
+          "introduzione": "On the paint's datasheet look for the [[lrv|light reflectance value]] (LRV, HBW in German), from 0 to 100. Lampalux uses LRV ÷ 100 as the reflectance.",
+          "etichetta": "LRV of the {superficie}",
+          "aiuto": "From 0 (black) to 100 (ideal white), as stated on the datasheet. For example 85 becomes a reflectance of 0.85.",
+          "nonValido": "Enter a number from 0 to 100, for example 84.5."
+        },
+        "hex": {
+          "titolo": "HEX colour",
+          "introduzione": "If the datasheet or the manufacturer's website gives the paint's [[colore-hex|HEX colour]], enter it here: it changes the look in the preview.",
+          "etichetta": "HEX colour of the {superficie}",
+          "aiuto": "Six hexadecimal digits, with or without #, for example #F4F1E8. It only changes the look in the preview, not the reflectance.",
+          "nonValido": "Enter a 6-digit HEX colour, for example #F4F1E8."
+        }
+      },
+      "riflettanza": {
+        "etichetta": "[[riflettanza|Reflectance]] of the {superficie}",
+        "etichettaTesto": "Reflectance of the {superficie}",
+        "aiuto": "From 0 (absorbs all light) to 1 (sends it all back). A white wall is about 0.8, a dark wooden floor about 0.1."
+      },
+      "valoreTabella": "Reflectance {valore} from a table of typical values"
+    },
+    "riflettanze": {
+      "pittura-bianca": "White paint on plaster",
+      "pannelli-acustici-bianchi": "White acoustic panels",
+      "cemento-pitturato-bianco": "White-painted concrete",
+      "piastrelle-bianche": "Glossy white tiles",
+      "mattoni-chiari": "Light bricks",
+      "intonaco-rosa": "Pink plaster",
+      "cemento-liscio": "Smooth concrete",
+      "mattoni-grigio-chiaro": "Light grey bricks",
+      "acciaio-inox": "Stainless steel",
+      "cemento-grigio-chiaro": "Light grey concrete",
+      "cemento-grezzo": "Rough concrete",
+      "rivestimento-legno-chiaro": "Light wood panelling (light oak, mahogany)",
+      "rivestimento-legno-medio": "Medium wood panelling (oak, teak)",
+      "cemento-grigio-scuro": "Dark grey concrete",
+      "massetto-cemento": "Concrete screed",
+      "pvc-crema": "Cream PVC tiles",
+      "moquette-grigio-chiaro": "Light grey carpet",
+      "legno-chiaro": "Light wood (birch, beech, maple)",
+      "legno-medio": "Medium wood (oak)",
+      "sughero": "Polished cork",
+      "legno-scuro": "Dark wood (dark oak)",
+      "cotto": "Terracotta or red-brown tiles",
+      "moquette-scura": "Dark carpet"
+    },
+    "aperture": {
+      "titolo": "Windows and doors",
+      "introduzione": "Add the room's windows and doors. The position is measured from the left edge of the wall, looking at it from inside the room.",
+      "nessuna": "No windows or doors. The room is closed.",
+      "aggiungiFinestra": "Add window",
+      "aggiungiPorta": "Add door",
+      "rimuovi": "Remove",
+      "rimuoviEtichetta": "Remove {nome}",
+      "nomeApertura": "{tipo} {numero} – {parete} wall",
+      "tipi": {
+        "finestra": "Window",
+        "porta": "Door"
+      },
+      "parete": "Wall",
+      "pareti": {
+        "frontale": "front",
+        "destra": "right",
+        "posteriore": "back",
+        "sinistra": "left"
+      },
+      "posizione": {
+        "etichetta": "Position",
+        "aiuto": "Distance of the left edge from the left corner of the wall, looking at it from inside the room."
+      },
+      "larghezza": {
+        "etichetta": "Width",
+        "aiuto": "Width of the window or door opening."
+      },
+      "altezza": {
+        "etichetta": "Height",
+        "aiuto": "Height of the window or door opening."
+      },
+      "altezzaDalPavimento": {
+        "etichetta": "Height from the floor",
+        "aiuto": "Distance between the floor and the bottom edge of the window. Doors always start from the floor."
+      },
+      "vetro": {
+        "legenda": "Glazing",
+        "nessuno": "No glass",
+        "singolo": "Single",
+        "doppio": "Double",
+        "triplo": "Triple",
+        "spiegazione": "What is the difference: [[vetro-singolo|single glazing]], [[vetro-doppio|double glazing]], [[vetro-triplo|triple glazing]]."
+      },
+      "oscurante": {
+        "legenda": "Shading",
+        "spiegazione": "A [[oscurante|shading device]] is a curtain or a roller shutter in front of the window.",
+        "nessuno": "None",
+        "tenda": "Curtain",
+        "tapparella": "Roller shutter",
+        "apertura": {
+          "etichetta": "How open it is",
+          "aiuto": "100% = fully open, 0% = fully closed. The curtain closes from the sides towards the centre, the roller shutter comes down from the top."
+        }
+      },
+      "aperta": {
+        "etichetta": "Door open",
+        "aiuto": "An open door lets light through to the next room."
+      },
+      "sovrapposte": {
+        "titolo": "Overlapping openings",
+        "testo": "{a} and {b} overlap on the same wall. Move one or reduce its size."
+      }
+    },
+    "arredi": {
+      "titolo": "Furniture",
+      "introduzione": "Add the main pieces of furniture as simple blocks: they cast shadows and the table lamp can stand on them.",
+      "nessuno": "No furniture.",
+      "tipoNuovo": "Add a piece of furniture",
+      "aggiungiTipo": "+ {tipo}",
+      "aggiungiEtichetta": "Add {tipo}",
+      "suggerimento": "The new piece appears in the middle of the room: drag it in the preview (while holding it, the wheel rotates it) or adjust the dimensions below.",
+      "rimuovi": "Remove",
+      "rimuoviEtichetta": "Remove {nome}",
+      "nomeArredo": "{tipo} {numero}",
+      "tipi": {
+        "tavolo": "Table",
+        "scrivania": "Desk",
+        "divano": "Sofa",
+        "letto": "Bed",
+        "poltrona": "Armchair",
+        "sedia": "Chair",
+        "armadio": "Wardrobe",
+        "mobile_basso": "Low cabinet",
+        "televisione": "Television",
+        "blocco": "Generic block"
+      },
+      "x": {
+        "etichetta": "Distance from the left wall",
+        "aiuto": "Distance of the centre of the piece from the left wall."
+      },
+      "y": {
+        "etichetta": "Distance from the front wall",
+        "aiuto": "Distance of the centre of the piece from the front wall."
+      },
+      "rotazione": {
+        "etichetta": "Rotation",
+        "aiuto": "Rotation of the piece around its centre, anticlockwise seen from above. In the preview: hold the piece and use the mouse wheel."
+      },
+      "larghezza": {
+        "etichetta": "Width",
+        "aiuto": "Side of the piece that, without rotation, runs from left to right."
+      },
+      "profondita": {
+        "etichetta": "Depth",
+        "aiuto": "Side of the piece that, without rotation, runs from the front wall to the back wall."
+      },
+      "altezza": {
+        "etichetta": "Height",
+        "aiuto": "Height of the piece, that is of the top the lamp can stand on."
+      }
+    },
+    "lampada": {
+      "titolo": "Lamp position",
+      "introduzione": "You can move the lamp with these fields or drag it directly in the 3D preview.",
+      "x": {
+        "etichetta": "Distance from the left wall",
+        "aiuto": "Distance of the centre of the lamp from the left wall."
+      },
+      "y": {
+        "etichetta": "Distance from the front wall",
+        "aiuto": "Distance of the centre of the lamp from the front wall."
+      },
+      "rotazione": {
+        "etichetta": "Rotation",
+        "aiuto": "Rotation of the lamp around its vertical axis."
+      },
+      "quota": "The lamp stands {valore} m above the floor.",
+      "quotaSoffitto": "The lamp hangs from the ceiling, {valore} m above the floor.",
+      "luce": {
+        "titolo": "Lamp light",
+        "introduzione": "The same controls as in the “Bulb” step: on/off, intensity, colour temperature and colour. The light in the room preview changes immediately.",
+        "nessuna": "You have not chosen a bulb yet: choose it in the “Bulb” step to adjust its light.",
+        "vaiAllaLampadina": "Go to the “Bulb” step"
+      }
+    },
+    "geo": {
+      "titolo": "Location and orientation",
+      "introduzione": "They are needed for the daytime simulation: they tell where the sun comes from. Lampalux itself sends nothing over the internet: enter the data yourself, or look it up on OpenStreetMap with the button below.",
+      "osm": {
+        "apri": "Search for “{citta}” on OpenStreetMap",
+        "apriEtichetta": "Search for {citta} on OpenStreetMap (opens in a new tab)",
+        "nota": "The openstreetmap.org site opens in a new tab, and the city name is sent to OpenStreetMap. Choose the right result, then copy the page address (the bar at the top of the browser) and paste it below: Lampalux reads the latitude and longitude from it.",
+        "incolla": {
+          "etichetta": "OpenStreetMap page address",
+          "aiuto": "The address contains the map point, for example …#map=12/41.8933/12.4829: Lampalux uses those two numbers as latitude and longitude. If you placed a marker (mlat and mlon), that one counts."
+        },
+        "lette": "Coordinates read: latitude {lat}, longitude {lon}.",
+        "nonValido": "I cannot find the coordinates in this address: it must be an openstreetmap.org page with “#map=” or with “mlat=” and “mlon=”."
+      },
+      "citta": {
+        "etichetta": "City",
+        "aiuto": "Just a reminder for you: the calculations need latitude and longitude."
+      },
+      "latitudine": {
+        "etichetta": "Latitude",
+        "aiuto": "In degrees, positive north of the equator (Rome is about 41.9). Leave empty if you don't know it."
+      },
+      "longitudine": {
+        "etichetta": "Longitude",
+        "aiuto": "In degrees, positive east of Greenwich (Rome is about 12.5). Leave empty if you don't know it."
+      },
+      "campoVuoto": "Not given",
+      "orientamento": {
+        "etichetta": "[[orientamento|Orientation]] of the front wall",
+        "etichettaTesto": "Orientation of the front wall",
+        "aiuto": "The direction the front wall faces, outwards, measured clockwise from north: 0° = north, 90° = east, 180° = south, 270° = west."
+      },
+      "bussola": {
+        "etichetta": "Compass: the front wall faces {direzione} ({gradi}°)",
+        "legenda": "The compass is laid out like the top view: the front wall is the thick line at the bottom. While this section is open, in the room preview the front wall has a glowing outline and a red arrow on the floor points north.",
+        "nord": "N",
+        "est": "E",
+        "sud": "S",
+        "ovest": "W",
+        "direzioni": {
+          "n": "north",
+          "ne": "north-east",
+          "e": "east",
+          "se": "south-east",
+          "s": "south",
+          "so": "south-west",
+          "o": "west",
+          "no": "north-west"
+        }
+      },
+      "numeroNonValido": "Enter a number, for example 41.9."
+    }
+  },
+  "passoSimulazione": {
+    "risultati": {
+      "titolo": "Results",
+      "introduzione": "Estimates calculated by the Lampalux physical model with the chosen bulb, shape and material. They update themselves when you change something in the previous steps.",
+      "campoNonValido": "Invalid number",
+      "luce": {
+        "titolo": "Light",
+        "emessi": "[[lumen|Lumens]] emitted by the bulb",
+        "uscita": "[[lumen|Lumens]] coming out of the shade",
+        "perdita": "Light lost in the shade",
+        "perditaTotale": "Total light lost",
+        "persoDiffusore": "Lost in the [[diffusore|diffuser]]",
+        "persoParalume": "Lost in the shade",
+        "valorePerso": "{lm} lm ({percento} %)",
+        "luminanzaDiffusore": "Average [[luminanza|luminance]] of the diffuser (seen through the holes)",
+        "luminanzaMedia": "Average [[luminanza|luminance]] of the shade",
+        "luminanzaMassima": "[[luminanza|Luminance]] at the brightest point",
+        "calcolo": "Calculating the shade's light…",
+        "colore": "Colour of the outgoing light",
+        "cct": "[[cct|CCT]] about {valore} K",
+        "duv": "[[duv|Δuv]] {valore}",
+        "fuoriGamut": "The colour is more saturated than the screen can show: the swatch is approximate.",
+        "valoreLm": "{valore} lm",
+        "valorePercento": "{valore}%",
+        "valoreCdM2": "{valore} cd/m²",
+        "motivi": {
+          "lampadina": "Choose a bulb in step 3 to see the light results.",
+          "spenta": "The bulb is off: switch it on in step 3.",
+          "materiale": "Choose a filament in step 4 to calculate the outgoing light.",
+          "senza_td": "There is no [[td|TD]] for the chosen filament: do the calibration in step 4 to calculate the outgoing light.",
+          "senza_td_diffusore": "There is no [[td|TD]] for the [[diffusore|diffuser]] filament: calibrate it in step 4 (and choose it from your calibrated materials) or choose another one to calculate the outgoing light.",
+          "geometria": "The shade shape is being calculated: the results appear when the preview is ready.",
+          "modello_importato": "For imported models the outgoing light is not calculated yet."
+        },
+        "limitiTitolo": "Simplifications in the calculation",
+        "limiti": {
+          "posizione": "The bulb is assumed to be at the centre of the shade, on the axis.",
+          "modulo": "The light of the [[modulo-led|LED kit]] starts from the centre of the disc, but the disc is {d} mm wide: the shadows and hole patterns on the walls will be softer than you see in the simulation (the [[penombra|penumbra]] is wider than with a bulb)."
+        }
+      },
+      "energia": {
+        "titolo": "Consumption",
+        "watt": "Declared power",
+        "valoreW": "{valore} W",
+        "ore": "Hours of use per day",
+        "oreAiuto": "How many hours a day, on average, the lamp stays on.",
+        "kwh": "Energy in a year",
+        "valoreKwh": "{valore} kWh",
+        "prezzo": "Energy price (€/kWh)",
+        "costo": "Cost in a year",
+        "valoreEuro": "{valore} €",
+        "senzaPrezzo": "Enter the energy price from your bill to see the cost.",
+        "nota": "Calculated at the full declared power: with the light dimmed, consumption is lower."
+      },
+      "filamento": {
+        "titolo": "Filament",
+        "densita": "[[densita|Density]]",
+        "valoreDensita": "{valore} g/cm³",
+        "paralume": "Shade",
+        "supporto": "Base and stem, at most",
+        "valoreG": "{valore} g",
+        "prezzo": "Filament price (€/kg)",
+        "costoParalume": "Cost of the shade",
+        "costoSupporto": "Cost of base and stem, at most",
+        "valoreEuro": "{valore} €",
+        "senzaPrezzo": "Enter the spool price to see the cost.",
+        "notaSupporto": "Base and stem are counted as 100% solid: with the infill chosen in the slicer they weigh less.",
+        "notaVase": "In [[vase-mode|vase mode]]: a single wall line, without the bottom.",
+        "senzaMateriale": "Choose a filament in step 4 to see grams and cost.",
+        "senzaDensita": "The chosen filament does not declare its density: grams and cost cannot be calculated.",
+        "inCalcolo": "Calculating…",
+        "perFilamento": "Shade by filament",
+        "valoreGEuro": "{grammi} g · {euro} €",
+        "senzaDensitaFilamento": "density not declared",
+        "notaSpurgo": "With {sistema}, at each filament change the printer purges some material (also into a [[torre-di-spurgo|purge tower]]): how much it wastes depends on the [[slicer|slicer]] and its settings, and is not counted here."
+      }
+    },
+    "luceStanza": {
+      "titolo": "Light in the room",
+      "introduzione": {
+        "notte": "How much light the lamp brings into the room, point by point, with the light bouncing off walls, ceiling and floor.",
+        "giorno": "How much light reaches the floor, the work plane and the walls from the lamp and from daylight, point by point, with the light bouncing off walls, ceiling and floor."
+      },
+      "heatmap": {
+        "etichetta": "Show the lux [[heatmap|heatmap]]",
+        "etichettaTesto": "Show the lux heatmap",
+        "aiuto": {
+          "notte": "Colours walls and floor (or the work plane) according to the lux they receive. The scale is fixed: the same colour always means the same lux.",
+          "giorno": "Colours walls and floor (or the work plane) according to the lux or the daylight factor. By day the scale goes from 100 to 20,000 lx: daylight is much stronger than a lamp's light. The scales are fixed: the same colour always means the same value."
+        },
+        "grandezza": {
+          "legenda": "The heatmap shows",
+          "termine": "By day the heatmap can show lux or the [[fattore-di-luce-diurna|daylight factor]]",
+          "lux": "Lux",
+          "fld": "Daylight factor"
+        }
+      },
+      "superficie": {
+        "legenda": "Heatmap on",
+        "stanza": "Walls and floor",
+        "pianoLavoro": "Work plane"
+      },
+      "pianoLavoro": {
+        "etichetta": "Work plane height",
+        "aiuto": "Height of the plane on which lux are calculated, for example the table or desk: 0.75 m is the height of a common table."
+      },
+      "calcolo": "Calculating lux…",
+      "errore": "The lux calculation failed: try changing a value or reloading the page.",
+      "riepilogo": {
+        "titolo": {
+          "notte": "Lux in the room",
+          "giorno": "Lux in the room (lamp + daylight)"
+        },
+        "superficie": "Surface",
+        "medio": "Average",
+        "minimo": "Minimum",
+        "massimo": "Maximum",
+        "uniformita": "[[uniformita|Uniformity]]",
+        "uniformitaTesto": "Uniformity",
+        "pavimento": "Floor",
+        "pianoLavoro": "Work plane ({altezza} m)",
+        "pareti": "Walls",
+        "valoreLux": "{valore} lx",
+        "nessunValore": "—"
+      },
+      "perdite": {
+        "titolo": "Light leaving the room",
+        "finestre": "Through the windows",
+        "porte": "Through the open doors",
+        "valore": "{lumen} lm ({percento}% of the shade's light)",
+        "nota": "The [[vetro-doppio|glazing]] sends part of the light back inside ([[riflesso-vetro|reflection]]); curtains and roller shutters are not taken into account yet.",
+        "giorno": "Daylight leaving again through windows and doors",
+        "valoreGiorno": "{lumen} lm ({percento}% of what came in, {entrati} lm)"
+      },
+      "vistaDaFuori": {
+        "legenda": "View from outside",
+        "nessuna": "Normal view (from inside)",
+        "apertura": "{nome}"
+      },
+      "separati": {
+        "titolo": "Average lux: lamp and daylight",
+        "superficie": "Surface",
+        "lampada": "Lamp",
+        "giorno": "Daylight",
+        "totale": "Total"
+      },
+      "livelli": {
+        "titolo": "Comparison with indicative levels",
+        "legenda": "Activity",
+        "attivita": {
+          "lettura": "Reading",
+          "scrivania": "Desk",
+          "soggiorno": "Living room (general light)",
+          "cucina": "Kitchen (general light)",
+          "corridoio": "Hallway and entrance"
+        },
+        "intervallo": "Indicative level: {min}–{max} lx on the {superficie}",
+        "superficie": {
+          "piano_lavoro": "work plane",
+          "pavimento": "floor"
+        },
+        "esito": {
+          "sotto": "On average {medio} lx on the {superficie}: below the indicative level.",
+          "dentro": "On average {medio} lx on the {superficie}: within the indicative level.",
+          "sopra": "On average {medio} lx on the {superficie}: above the indicative level."
+        },
+        "nessunValore": "There are no lux to compare on this surface.",
+        "nota": "Indicative values, they do not replace the standard (UNI EN 12464-1 concerns workplaces). The average [[lux|lux]] from the table above are compared."
+      }
+    },
+    "giorno": {
+      "titolo": "Daytime",
+      "introduzione": "How much light comes in through windows and doors, from the sky and the sun, at a chosen time and day. With the lamp on, the lux are the sum of the two lights.",
+      "modalita": {
+        "legenda": "Simulate",
+        "notte": "Night",
+        "giorno": "Day"
+      },
+      "data": {
+        "etichetta": "Day of the year",
+        "aiuto": "The sun is higher in summer and lower in winter: the light coming in changes a lot."
+      },
+      "ora": {
+        "etichetta": "Time",
+        "etichettaTesto": "Time of day",
+        "aiuto": "Time on the device you use the app on: if the room is in another time zone, choose the time as if you were there.",
+        "valore": "{ore}:{minuti}",
+        "unita": "min",
+        "fuso": "Device time (time zone {fuso}).",
+        "fusoSconosciuto": "Device time.",
+        "inesistente": "On that day the clock skips this hour (start of daylight saving time): the sun is calculated at the instant of the jump.",
+        "doppia": "On that day the clock shows this hour twice (end of daylight saving time): the sun is calculated the first time, still in daylight saving time."
+      },
+      "animazione": {
+        "avvia": "Start the time animation",
+        "ferma": "Stop the animation",
+        "velocita": "Speed",
+        "velocitaValore": "{minuti} min per second"
+      },
+      "cielo": {
+        "legenda": "Sky ([[cielo-cie|CIE model]])",
+        "legendaTesto": "Sky",
+        "sereno": "Clear",
+        "coperto": "Overcast",
+        "aiuto": "With a clear sky direct sunlight comes in too; with an overcast sky only skylight."
+      },
+      "lampada": {
+        "etichettaTesto": "Lamp on during the day",
+        "aiuto": "When off, the lux are only those of daylight."
+      },
+      "senzaLuogo": "Daylight needs the room's location (step 5, “Where it is”). Without it, only the [[fattore-di-luce-diurna|daylight factor]] is calculated.",
+      "notteFuori": "The sun is below the horizon: it is dark outside.",
+      "fld": {
+        "titolo": "[[fattore-di-luce-diurna|Daylight factor]] on the work plane",
+        "titoloTesto": "Daylight factor on the work plane",
+        "medio": "Average",
+        "minimo": "Minimum",
+        "valore": "{valore}%",
+        "nota": "It does not depend on the time or the chosen sky: it is always calculated with the CIE overcast sky."
+      },
+      "fuori": {
+        "titolo": "Outside, on an open plane",
+        "valore": "{valore} lx"
+      },
+      "soglia": {
+        "titolo": "Floor above the indicative levels",
+        "valore": "{percento}% of the floor above {lux} lx",
+        "nota": "Threshold: the minimum of the “{attivita}” level chosen in “Light in the room”, with lamp and daylight together. Indicative values, they do not replace the standard."
+      },
+      "sole": {
+        "alba": "Sunrise",
+        "tramonto": "Sunset",
+        "nessuno": "Today the sun does not rise or does not set",
+        "orario": "{ore}:{minuti}",
+        "sullaLampada": "Hours of direct sun on the lamp (clear sky)",
+        "intervallo": "from {da} to {a}",
+        "maiSullaLampada": "Direct sun does not reach the lamp on this day"
+      },
+      "video": {
+        "titolo": "Record video",
+        "introduzione": "A video of the day, from sunrise to sunset, captured from the preview as you see it (framing, heatmap, lamp). The file is in [[webm|WebM]] format and downloads at the end.",
+        "intervallo": "From {da} to {a} on the chosen day.",
+        "durata": "Duration",
+        "durataValore": "{secondi} s",
+        "risoluzione": "Resolution",
+        "risoluzioneBreve": "{lato}p",
+        "risoluzioneValore": "{lato}p ({larghezza} × {altezza})",
+        "notaRisoluzione": "The proportions are those of the preview. High resolutions make larger files and on slow computers may drop frames.",
+        "avvia": "Record video",
+        "annulla": "Cancel the recording",
+        "inCorso": "Recording: {ora}",
+        "fatto": "Video recorded: the download has started.",
+        "motivi": {
+          "registratore": "This browser cannot record video (MediaRecorder is missing). Try Chrome, Edge or Firefox.",
+          "tela": "This browser cannot capture the 3D preview (captureStream is missing). Try Chrome, Edge or Firefox.",
+          "webm": "This browser cannot record video in [[webm|WebM]] format. Try Chrome, Edge or Firefox.",
+          "luogo": "To know when the sun rises and sets, the room's location is needed (step 5, “Where it is”).",
+          "realistica": "Only the fast view is recorded: go back to the preview's fast view.",
+          "anteprima": "The 3D preview is not ready yet."
+        },
+        "errori": {
+          "annullato": "Recording cancelled: no file downloaded.",
+          "vistaCambiata": "The preview view changed during the recording: try again without changing it.",
+          "registratore": "The browser stopped the recording. Try again, perhaps with a lower resolution."
+        }
+      }
+    },
+    "circadiano": {
+      "titolo": "Light and circadian rhythm",
+      "introduzione": "How much the light stimulates the [[ritmo-circadiano|circadian rhythm]]: [[melanopic-edi|melanopic EDI]] at eye height, looking horizontally towards the brightest point (usually the lamp). This is the most stimulating case: facing elsewhere, less light reaches the eye.",
+      "rapporto": "[[melanopic-der|Melanopic ratio]] of the lamp's light",
+      "valoreRapporto": "{valore} (daylight = 1)",
+      "tabella": {
+        "titolo": "At eye height",
+        "posizione": "Position",
+        "verticale": "Average [[illuminamento-verticale|vertical illuminance]]",
+        "ediMedio": "Average melanopic EDI",
+        "ediMassimo": "Maximum",
+        "valoreLux": "{valore} lx",
+        "nessunValore": "—"
+      },
+      "posizioni": {
+        "seduti": "Seated ({altezza} m)",
+        "in_piedi": "Standing ({altezza} m)"
+      },
+      "giudizio": {
+        "adatta_sera": "Suitable for the evening",
+        "stimolante": "Stimulating"
+      },
+      "esitoSera": "Seated, on average {valore} lx of melanopic EDI.",
+      "esitoGiorno": {
+        "sopra": "Seated, on average {valore} lx of melanopic EDI: above the recommended threshold for daytime.",
+        "sotto": "Seated, on average {valore} lx of melanopic EDI: below the recommended threshold for daytime."
+      },
+      "soglie": "Thresholds, measured at the eye on the vertical plane: in the evening, from at least {ore} hours before sleep, at most {sera} lx; during the day at least {giorno} lx; where people sleep at most {sonno} lx.",
+      "consiglio": {
+        "adatta_sera": "It is fine for the hours before sleep. During the day, though, the eyes need much more light: better stay near the window.",
+        "stimolante": "After sunset lower the [[cct|colour temperature]] (warmer light) or the brightness, or choose a shade that sends less light towards the eyes.",
+        "giorno": "During the day natural light helps you stay awake and sleep better in the evening: in the evening, instead, lower the [[cct|colour temperature]] and the brightness."
+      },
+      "notaGiorno": "During the day the calculation also includes skylight and sunlight, counted as D65 daylight (melanopic ratio 1).",
+      "nonMedico": "This is guidance based on recommendations for healthy adults, not medical advice. For sleep problems see a doctor.",
+      "limiti": "Estimate: for all the lamp's light, including that reflected by the walls (assumed grey), the average spectrum coming out of the shade is used; people and furniture are not in the room.",
+      "calcolo": "Calculating…",
+      "senzaLuce": "There are no values: the lamp's light in the room is needed."
+    }
+  },
+  "passoExport": {
+    "titoloStampa": "Printing",
+    "introduzioneStampa": "Choose the printer, the multi-material system and the slicer. These settings affect the files you download below.",
+    "titoloDownload": "Download",
+    "introduzioneDownload": "Download the files to print, to export the calculated light and to save the project.",
+    "titoloSlicer": "In the slicer",
+    "introduzioneSlicer": "Quick instructions to follow in the slicer when you open the .3mf files.",
+    "sistemaMultimateriale": "Multi-material system",
+    "slicer": "Slicer",
+    "dividi": "Split into parts",
+    "dividiEtichetta": "Split",
+    "dividiAiuto": "If on, the shade is exported in several parts with joining tabs. Useful if the shade does not fit on the printer's plate.",
+    "stlNome": "STL parts",
+    "stlAiuto": "STL files with all the parts of the shade and the other parts to print. ZIP with one STL file per part. The geometry must be valid (no floating islands).",
+    "stlBloccato": "Blocked",
+    "treMfNome": "3MF file",
+    "treMfAiuto": "3MF file ready for the chosen slicer. It includes the colours and the printing instructions.",
+    "iesNome": "IES file",
+    "iesAiuto": "IES file (ANSI/IES LM-63-2002) with the calculated light distribution. To import into lighting design software.",
+    "iesBloccato": "Not available",
+    "iesScarica": "Download IES",
+    "iesInCorso": "Preparing…",
+    "ldtNome": "LDT file",
+    "ldtAiuto": "LDT file (EULUMDAT) with the calculated light distribution. European standard for exchanging photometric data.",
+    "ldtBloccato": "Not available",
+    "ldtScarica": "Download LDT",
+    "ldtInCorso": "Preparing…",
+    "pngNome": "Preview (PNG)",
+    "pngAiuto": "PNG preview of the fast view. For a realistic render, use the button above the preview in the Simulation step.",
+    "pngNota": "This is a preview of the fast view, not the realistic render.",
+    "pngScarica": "Download PNG",
+    "jsonNome": "JSON project",
+    "jsonAiuto": "JSON file with the whole current project. To reopen in Lampalux in another browser or on another device.",
+    "jsonScarica": "Download JSON",
+    "vediGuida": "See the full guide"
+  },
+  "tema": {
+    "scuro": "Dark theme",
+    "aiuto": "Switch between the light and dark theme. The choice stays saved in this browser."
+  },
+  "lingua": {
+    "codice": "EN",
+    "nome": "English",
+    "passaA": "Switch to English: the page reloads, your project stays saved."
+  },
+  "galleria": {
+    "titolo": "New from example",
+    "intro": "Choose an example: it becomes a new project of your own that you can change as you like. The original example stays as it is.",
+    "usa": "Use this example",
+    "nomi": {
+      "cilindro-voronoi": "Voronoi cylinder",
+      "cono-torsione": "Twisted cone",
+      "sfera-esagoni": "Hexagon sphere",
+      "clessidra-onde": "Two-colour wavy hourglass",
+      "litofania": "Night lithophane",
+      "piantana-segmenti": "Segmented stand lamp"
+    },
+    "descrizioni": {
+      "cilindro-voronoi": "Cylindrical table lamp with irregular-cell holes (Voronoi) that draw patches of light on the walls. Warm light bulb, white PLA.",
+      "cono-torsione": "Cone-shaped floor lamp with eight faces turned 90° from the base to the rim: the edges wind like a spiral. Tunable white bulb, white PETG.",
+      "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down, with the mount at the top resting on the plate.",
+      "clessidra-onde": "Hourglass table lamp with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
+      "litofania": "Table [[litofania|lithophane]]: a night landscape with the moon and the word “Buonanotte” (goodnight) appear when the lamp is on. Image drawn by Lampalux, no photos.",
+      "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base with room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together."
+    }
+  },
+  "inizio": {
+    "titoloRiga1": "Design a lamp.",
+    "titoloRiga2": "Switch it on before you print it.",
+    "sottotitolo": "Lampalux creates 3D-printable lampshades and shows you how they light your room, by day and by night, before you even heat up the printer.",
+    "nuovo": "Create a new project",
+    "riprendi": "Resume “{nome}”",
+    "esempi": "Examples to start from",
+    "esempio": "Example {numero} of {totale}",
+    "mostra": "Show “{nome}” in the showcase",
+    "usaEsempio": "Start from this example",
+    "accensione": "Switching the lamp on…",
+    "senza3d": "This browser does not show the lamp in 3D: here you see its silhouette.",
+    "scena": "Example lamp “{nome}”, lit in a dark room.",
+    "torna": "Lampalux, back to the start page",
+    "funzioni": {
+      "titolo": "What you can do with Lampalux",
+      "intro": "Not just the shape: Lampalux tells you what the light will be like before the printer starts.",
+      "voci": [
+        {
+          "titolo": "The light in your room, calculated",
+          "testo": "You draw the room with windows and furniture and Lampalux calculates the [[lux|lux]] point by point, with the light bouncing off walls and ceiling. You see them as a [[heatmap|heatmap]] on the floor and on the table."
+        },
+        {
+          "titolo": "Lithophanes",
+          "testo": "An image becomes a relief in the shade wall: off, it looks smooth; on, it shows the picture: it is a [[litofania|lithophane]]."
+        },
+        {
+          "titolo": "Day and night",
+          "testo": "The sun comes through the windows at the time and on the day you choose; at night the shade holes cast their shadows on the walls, like a [[gobo|gobo]]. For a photo-like image there is [[path-tracing|path tracing]] rendering."
+        },
+        {
+          "titolo": "Real bulbs",
+          "testo": "A database of bulbs from Philips, IKEA, Ledvance, Govee, Nanoleaf and others, with [[lumen|lumens]] and [[cct|colour temperature]], each with its source. Dimmable and colour ones too."
+        },
+        {
+          "titolo": "Filaments and the light they let through",
+          "testo": "Choose the filament by brand and colour: Lampalux estimates how much light passes through the wall from the material's [[trasmissione|transmission]], and you can calibrate it by printing a small sample."
+        },
+        {
+          "titolo": "Several colours, one shade",
+          "testo": "Bands of different colours, exported as [[3mf|3MF]] for a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]]."
+        },
+        {
+          "titolo": "Designed for your printer",
+          "testo": "If the shade does not fit on the plate it splits it into parts that fit together; it checks [[sbalzo|overhangs]], [[isola-sospesa|floating islands]] and that the lamp will not tip over."
+        },
+        {
+          "titolo": "Files for lighting designers",
+          "testo": "Export your lamp's light distribution as [[ies|IES]] or [[eulumdat|EULUMDAT]], for use in lighting calculation software."
+        }
+      ]
+    },
+    "progetti": {
+      "titolo": "Your projects",
+      "nota": "They are saved in this browser. Choose one to continue where you left off.",
+      "vuoto": "You have no saved projects yet. Create a new project or start from one of the examples.",
+      "importa": "Open a project file",
+      "importaAiuto": "A .json file exported from Lampalux, even from another browser or computer."
+    },
+    "percorso": {
+      "titolo": "From design to print",
+      "intro": "Seven steps, in this order. You can go back whenever you like: the project saves itself.",
+      "passi": {
+        "tipo": "Table, floor, on a stand or hanging from the ceiling.",
+        "forma": "Profile, decorations and holes of the shade.",
+        "lampadina": "How much light it gives and in what colour.",
+        "materiale": "The filament and how much light it lets through.",
+        "stanza": "Dimensions, walls, windows and furniture.",
+        "simulazione": "How it lights the room, by day and by night.",
+        "export": "The files for the slicer and the parts to buy."
+      }
+    }
+  },
+  "pwa": {
+    "aggiornamento": {
+      "titolo": "A new version of Lampalux is available",
+      "dettaglio": "The open project is saved before updating.",
+      "nonSalvato": "The project was not saved, so the app did not update: the changes would have been lost. Export the project to a .json file (Project menu) and try again.",
+      "aggiorna": "Update",
+      "piuTardi": "Later"
+    },
+    "offline": "Offline: changes stay saved in this browser",
+    "offlineBreve": "Offline",
+    "offlinePronto": "Lampalux is ready to work without internet.",
+    "offlineDettaglio": ": changes stay saved in this browser"
+  },
+  "installa": {
+    "titolo": "Install the app",
+    "intro": "Lampalux is an [[app-installabile|installable app]]: you can add it to your PC or smartphone like a program, with its own icon and window, without downloading anything from app stores. Once opened at least once, it also works [[offline|offline]].",
+    "stato": {
+      "titolo": "Status on this device",
+      "installata": "Lampalux is installed and running in its own window.",
+      "pronta": "The browser is ready: press “Install the app” below or in the Info menu.",
+      "installaOra": "Install the app",
+      "nonInstallabile": "This browser has not offered installation. The app may already be installed, the browser may not support it (Firefox, Safari on PC) or you may need to use it for a few minutes first: in any case you can follow the steps below, and the website works anyway.",
+      "offlinePronto": "The app's files are in the browser's storage: it works without internet.",
+      "offlineNonPronto": "Not all the app's files are in the browser's storage yet: keep it open with the network on for a few seconds. In development (npm run dev) offline mode is off."
+    },
+    "comeInstallare": "How to install it",
+    "pc": {
+      "titolo": "Chrome or Edge on PC (Windows, macOS, Linux)",
+      "passi": [
+        "Open Lampalux in Chrome or Edge.",
+        "In the address bar, on the right, an install icon appears (a screen with an arrow). Click it.",
+        "If you don't see it: menu ⋮ (Chrome) or … (Edge) → “Cast, save and share” or “Apps” → “Install Lampalux”.",
+        "Confirm with “Install”. The app opens in its own window and you will find the icon in the Start menu, in Launchpad or among your applications."
+      ]
+    },
+    "android": {
+      "titolo": "Chrome on Android",
+      "passi": [
+        "Open Lampalux in Chrome.",
+        "Tap the ⋮ menu at the top right.",
+        "Tap “Add to Home screen” or “Install app”, then “Install”.",
+        "The icon appears on the Home screen and in the app list, and Lampalux opens full screen."
+      ]
+    },
+    "ios": {
+      "titolo": "iPhone and iPad (Safari)",
+      "passi": [
+        "Open Lampalux in Safari (other browsers on iOS cannot install apps).",
+        "Tap the Share button (the square with the upward arrow).",
+        "Scroll and tap “Add to Home Screen”, then “Add”."
+      ],
+      "limiti": "iOS limits: Safari does not offer installation by itself, so the “Install the app” button never appears and you need the steps above. Projects and app files are in the [[memoria-del-browser|browser storage]]: iOS may delete them if the app is not opened for a few weeks. Download the projects you care about as files (Project menu → Export)."
+    },
+    "offline": {
+      "titolo": "What works without internet",
+      "intro": "After the first opening with the network, everything Lampalux does runs on your device and works [[offline|offline]]:",
+      "funziona": [
+        "designing the lamp, the 3D preview and the light simulation;",
+        "saving, reopening, exporting and importing projects;",
+        "downloading STL, 3MF, IES and the print sheet;",
+        "glossary, credits and data sources."
+      ],
+      "nonFunziona": "Only links to other websites (source pages, OpenStreetMap) do not work: they are marked with “you need internet to open this page”. The app never downloads anything from third-party servers, not even with the network on.",
+      "aggiornamenti": "When a new version comes out, with the network on the “New version available” notice appears: it updates only when you press “Update”, and the open project is saved first."
+    },
+    "spazio": {
+      "titolo": "Space used",
+      "usato": "{usato} of {quota} available",
+      "dettaglio": "It includes saved projects, the app's files and lithophane images, in the [[memoria-del-browser|browser storage]].",
+      "protetto": "Data protected: the browser has promised not to delete it when space runs low.",
+      "nonProtetto": "Data not protected: the browser may delete it if the disk fills up. Chrome protects it by itself after installation or frequent use; in the meantime download important projects as files (Project menu → Export).",
+      "sconosciuto": "The browser does not say whether the data is protected.",
+      "nonDisponibile": "This browser does not report the space used.",
+      "aggiorna": "Recalculate"
+    }
+  },
+  "confronto": {
+    "nomeVariante": "{nome} – B",
+    "errori": {
+      "non_trovato": "The project to compare is no longer in storage or cannot be opened.",
+      "stesso_progetto": "Choose a project different from the open one.",
+      "calcolo": "The calculation failed. Try again; if it happens again, download the project as a file and report it.",
+      "archivio": "The projects saved in this browser could not be read or written."
+    },
+    "gruppi": {
+      "paralume": "Shade",
+      "notte": "Room at night",
+      "giorno": "Room by day",
+      "stampa": "Printing",
+      "costi": "Costs"
+    },
+    "versi": {
+      "meglio": "Better",
+      "peggio": "Worse",
+      "neutro": "Different",
+      "praticamente_uguali": "Practically the same",
+      "non_confrontabile": "Not comparable"
+    },
+    "grandezze": {
+      "paralume.lumenLampadina": "[[lumen|Lumens]] emitted by the bulb",
+      "paralume.lumenUscita": "[[lumen|Lumens]] coming out of the shade",
+      "paralume.perdita": "Light lost in the shade",
+      "paralume.luminanzaMedia": "Average [[luminanza|luminance]] of the shade",
+      "paralume.luminanzaMassima": "[[abbagliamento|Glare]]: [[luminanza|luminance]] at the brightest point",
+      "paralume.cct": "Colour temperature ([[cct|CCT]])",
+      "paralume.colore": "Light colour",
+      "notte.pavimento": "Average [[lux|lux]] on the floor",
+      "notte.pianoLavoro": "Average [[lux|lux]] on the work plane",
+      "notte.uniformita": "[[uniformita|Uniformity]] on the work plane",
+      "notte.pareti": "Average [[lux|lux]] on the walls",
+      "notte.persiAperture": "[[lumen|Lumens]] lost through windows and doors",
+      "giorno.pianoLavoro": "Average [[lux|lux]] on the work plane (lamp + daylight)",
+      "giorno.pianoLavoroGiorno": "Average [[lux|lux]] on the work plane from daylight alone",
+      "giorno.fattoreLuceDiurna": "Average [[fattore-di-luce-diurna|daylight factor]]",
+      "stampa.pezzi": "Shade parts to print",
+      "stampa.avvisi": "Printing warnings",
+      "stampa.entraNelPiatto": "The shade fits on the plate",
+      "stampa.sbalzi": "[[sbalzo|Overhanging]] surfaces",
+      "stampa.isole": "[[isola-sospesa|Floating islands]]",
+      "stampa.angoloRibaltamento": "[[angolo-ribaltamento|Tipping angle]]",
+      "stampa.stabilita": "Stability",
+      "stampa.massaTotale": "Weight of the assembled lamp",
+      "stampa.temperaturaParete": "Wall temperature near the bulb",
+      "stampa.termico": "Thermal check",
+      "costi.grammiParalume": "Shade filament",
+      "costi.grammiFilamento": "Filament: {filamento}",
+      "costi.grammiSupporto": "Base and stem filament (100% solid)",
+      "costi.costoParalume": "Cost of the shade filament",
+      "costi.costoSupporto": "Cost of the base and stem filament",
+      "costi.watt": "Bulb power",
+      "costi.kwhAnno": "Consumption in a year",
+      "costi.costoEnergiaAnno": "Energy cost in a year"
+    },
+    "valoriCategorie": {
+      "si": "yes",
+      "no": "no",
+      "stabile": "stable",
+      "attenzione": "caution",
+      "problema": "problem",
+      "ok": "ok",
+      "sconosciuto": "unknown"
+    },
+    "sezioni": {
+      "lampada": "Lamp type",
+      "paralume": "Shade shape",
+      "lampadina": "Bulb",
+      "materiale": "Material",
+      "stanza": "Room",
+      "simulazione": "Simulation",
+      "export": "Printing and export"
+    },
+    "campi": {
+      "lampada.tipo": "Lamp type",
+      "lampada.base.forma": "Base shape",
+      "lampada.base.diametroMm": "Base diameter",
+      "lampada.base.altezzaMm": "Base height",
+      "lampada.base.zavorra": "Base ballast",
+      "lampada.piantana.altezzaSteloMm": "Stem height",
+      "lampada.piantana.diametroSteloMm": "Stem diameter",
+      "lampada.piantana.stelo": "Stem type",
+      "lampada.sospensione.lunghezzaCavoMm": "Cable length",
+      "lampada.parametri": "Other lamp dimensions",
+      "lampada.stabilita.massaLampadinaG": "Bulb weight",
+      "lampada.stabilita.massaPortalampadaG": "Lamp holder weight",
+      "lampada.stabilita.riempimentoBasePercento": "Base infill",
+      "paralume.altezzaMm": "Shade height",
+      "paralume.diametroMm": "Shade diameter",
+      "paralume.profilo.tipo": "Profile",
+      "paralume.profilo.parametri": "Profile dimensions",
+      "paralume.profilo.puntiControllo": "Free profile curve",
+      "paralume.sezione.tipo": "Section",
+      "paralume.sezione.parametri": "Section dimensions",
+      "paralume.modificatori": "Decorations",
+      "paralume.pattern.tipo": "Hole pattern",
+      "paralume.pattern.parametri": "Pattern dimensions",
+      "paralume.pattern.densitaBasso": "Hole density at the bottom",
+      "paralume.pattern.densitaAlto": "Hole density at the top",
+      "paralume.pattern.immagineDataUrl": "Pattern image",
+      "paralume.pattern.ombra": "Recreate the shadow",
+      "paralume.parete.modalita": "Wall type",
+      "paralume.parete.spessoreMm": "Wall thickness",
+      "paralume.parete.rilievo.attivo": "Relief (lithophane)",
+      "paralume.parete.rilievo.profonditaMm": "Relief depth",
+      "paralume.parete.rilievo.livelli": "Relief layers",
+      "paralume.attacco.tipo": "Bulb fitting",
+      "paralume.attacco.integrato": "Integrated lamp holder",
+      "paralume.attacco.fissaggio": "Lamp holder fixing",
+      "paralume.attacco.posizione": "Mount position",
+      "paralume.attacco.luce": "LED kit light direction",
+      "paralume.attacco.parametri": "Mount dimensions",
+      "paralume.attacco.passacavo": "Cable passage",
+      "paralume.attacco.aerazione": "Ventilation holes",
+      "paralume.attacco.distanzaMinimaMm": "Minimum bulb–wall distance",
+      "paralume.diffusore.attivo": "Diffuser",
+      "paralume.diffusore.diametroMm": "Diffuser diameter",
+      "paralume.diffusore.altezzaMm": "Diffuser height",
+      "paralume.diffusore.spessoreMm": "Diffuser thickness",
+      "paralume.diffusore.chiusura": "Diffuser closure",
+      "paralume.diffusore.giocoMm": "Diffuser clearance",
+      "paralume.diffusore.incastro": "Diffuser fit",
+      "paralume.diffusore.dentino": "Diffuser snap tab",
+      "paralume.diffusore.filamentoId": "Diffuser filament",
+      "paralume.modello": "Imported model",
+      "lampadina.bulbId": "Bulb",
+      "lampadina.acceso": "Bulb on",
+      "lampadina.intensita": "Intensity",
+      "lampadina.cctK": "Chosen colour temperature",
+      "lampadina.colore": "Bulb colour",
+      "lampadina.bianco": "White share",
+      "lampadina.preset": "Mood",
+      "lampadina.personalizzate": "Bulbs you added",
+      "materiale.filamentId": "Filament",
+      "materiale.zone": "Colour zones",
+      "materiale.stampa.altezzaStratoMm": "Layer height",
+      "materiale.stampa.pareti": "Number of walls",
+      "materiale.personalizzati": "Calibrated materials",
+      "stanza.preset": "Room type",
+      "stanza.larghezzaM": "Room width",
+      "stanza.profonditaM": "Room depth",
+      "stanza.altezzaM": "Room height",
+      "stanza.superfici.pareti": "Walls",
+      "stanza.superfici.soffitto": "Ceiling",
+      "stanza.superfici.pavimento": "Floor",
+      "stanza.aperture": "Windows and doors",
+      "stanza.arredi": "Furniture",
+      "stanza.lampada.xM": "Lamp position (from the left)",
+      "stanza.lampada.yM": "Lamp position (from the back)",
+      "stanza.lampada.zM": "Lamp height",
+      "stanza.lampada.rotazioneDeg": "Lamp rotation",
+      "stanza.geo.citta": "City",
+      "stanza.geo.latitudine": "Latitude",
+      "stanza.geo.longitudine": "Longitude",
+      "stanza.geo.orientamentoNordDeg": "Orientation relative to north",
+      "simulazione.data": "Simulation day",
+      "simulazione.minutiDelGiorno": "Simulation time",
+      "simulazione.cielo": "Sky",
+      "simulazione.altezzaPianoLavoroM": "Work plane height",
+      "simulazione.costi.oreUsoGiorno": "Hours of use per day",
+      "simulazione.costi.prezzoEnergiaEuroKwh": "Energy price",
+      "simulazione.costi.prezzoFilamentoEuroKg": "Filament price",
+      "export.dividiInParti": "Split the shade if it does not fit",
+      "export.stampante": "Printer",
+      "export.sistemaMultimateriale": "Multi-material system",
+      "export.slicer": "Slicer",
+      "export.impostazioniBambuStudio": "Settings for Bambu Studio"
+    },
+    "vista": {
+      "titolo": "A/B comparison",
+      "introduzione": "A is the open project, B one of its [[variante|variants]] or another saved project. The numbers are calculated for both with the same rules.",
+      "nomi": {
+        "a": "A",
+        "b": "B"
+      },
+      "progetto": "{quale}: {nome}",
+      "scelta": {
+        "titolo": "Which project do you want to compare “{nome}” with?",
+        "varianti": "Variants of this project",
+        "altri": "Other saved projects",
+        "vuoto": "There are no other saved projects. Use “Duplicate as variant B” in the Project menu to create a copy to edit.",
+        "scegli": "Compare",
+        "caricamento": "Reading saved projects…",
+        "nessunB": "Choose project B to compare with the open one."
+      },
+      "anteprime": {
+        "titolo": "Previews",
+        "aiuto": "Drag to rotate: the two lamps move together. Wheel or two fingers to zoom in.",
+        "mostrato": "Project shown",
+        "attesa": "Preparing the preview…",
+        "mancante": "Preview not available: the shape could not be calculated."
+      },
+      "avanzamento": "Calculating {quale}: {fatti} of {totali}",
+      "pronto": "Results for A and B ready.",
+      "risultati": "Results",
+      "colonne": {
+        "grandezza": "Quantity",
+        "a": "A",
+        "b": "B",
+        "differenza": "Difference"
+      },
+      "nascondiUguali": "Hide rows that are practically the same",
+      "nascondiUgualiAiuto": "Removes the rows where A and B differ by less than 5% (or are identical): only those that really change remain.",
+      "tutteUguali": "In this group A and B are practically the same.",
+      "nota": "Below 5% the differences do not matter: the app's estimates have an [[incertezza|uncertainty]] of 20–30%.",
+      "icone": {
+        "meglio": "▲",
+        "peggio": "▼",
+        "neutro": "≠",
+        "praticamente_uguali": "=",
+        "non_confrontabile": "–"
+      },
+      "verso": "B compared with A: {verso}",
+      "mancante": "—",
+      "motivoNonCalcolato": "Not calculated for {quale}.",
+      "differenzaPercento": "{differenza} ({percentuale}%)",
+      "cosaCambia": "What changes",
+      "nessunaDifferenza": "The two projects have the same parameters.",
+      "valori": {
+        "si": "yes",
+        "no": "no",
+        "nessuno": "none",
+        "immagine": "image",
+        "immagineDiversa": "different image",
+        "modello": "{nomeFile} ({triangoli} triangles)",
+        "elementi": "{n} items",
+        "elemento": "1 item",
+        "cambiato": "changed",
+        "freccia": "{a} → {b}"
+      },
+      "pulsanti": {
+        "modificaB": "Edit B",
+        "scambia": "Swap A and B",
+        "tieniA": "Keep A",
+        "tieniB": "Keep B",
+        "chiudi": "Close the comparison",
+        "scegliAltro": "Choose another B",
+        "riprova": "Try again"
+      },
+      "conferma": {
+        "titolo": "Keep “{nome}”?",
+        "testo": "“{nome}” will be deleted: this cannot be undone.",
+        "cancella": "Delete “{nome}”",
+        "annulla": "Cancel",
+        "cambiato": "The comparison changed in the meantime: nothing has been deleted.",
+        "errore": "The project could not be deleted. Try again."
+      },
+      "modificaB": {
+        "testo": "You are editing B, “{nome}”.",
+        "torna": "Back to the comparison"
+      },
+      "errori": {
+        "operazione": "The operation failed: the saved projects could not be read or written."
+      }
+    }
+  }
+}

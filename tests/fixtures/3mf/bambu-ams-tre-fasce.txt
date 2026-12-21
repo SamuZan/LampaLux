@@ -1,0 +1,22 @@
+﻿Lampalux – file per lo slicer di «bambu-ams-tre-fasce»
+
+Slicer: Bambu Studio, OrcaSlicer e derivati
+Sistema multimateriale: AMS lite
+
+File da aprire nello slicer:
+  bambu-ams-tre-fasce.3mf: Paralume ×1
+
+Filamenti, nell'ordine degli slot (estrusore 1, 2, …):
+  1. Bambu Lab PLA Basic Jade White (#FFFFFF)
+  2. Bambu Lab PLA Basic Red (#C12E1F)
+  3. Bambu Lab PLA Basic Cobalt Blue (#0056B8)
+  Ogni fascia è un volume separato con il suo filamento. Nello slicer controlla che ogni slot abbia la bobina giusta.
+
+Impostazioni da controllare nello slicer:
+  Altezza dello strato: 0,20 mm
+  bambu-ams-tre-fasce.3mf: vase mode spento, 2 pareti
+  Non sono scritte nel file, così lo slicer usa i tuoi profili di stampante e filamento: impostale a mano prima di stampare (in vase mode lo slicer può chiederti di cambiare anche riempimento e supporti: rispondi sì).
+
+Precauzioni:
+  I pezzi sono già girati come vanno stampati e appoggiati sul piatto.
+  Prima di stampare guarda l'anteprima a strati dello slicer: colori, quote e impostazioni.

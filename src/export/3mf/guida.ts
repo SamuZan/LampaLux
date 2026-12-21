@@ -1,0 +1,203 @@
+import { FAMIGLIE_SLICER, sistemaPerId } from '../../data/multimateriale.ts';
+import { formatta } from '../../i18n/formatta.ts';
+import testi from '../../i18n/testi.ts';
+import type { Progetto } from '../../store/schema.ts';
+import { formattaNumero } from '../../ui/numeri.ts';
+import { analizzaTesto } from '../../ui/termini.ts';
+import { guidaDiffusore } from '../diffusore.ts';
+import { guidaKitLed } from '../kitLed.ts';
+import type { PiattoPronto } from './index.ts';
+import type { Filamento3mf } from './nucleo.ts';
+
+/**
+ * Guida «Come stampare» (compito 7.1d): una sola fonte per `istruzioni.txt` nello ZIP e per la
+ * finestra che Lampalux mostra dopo l'export. Le righe sono testi di it.json, con i termini del
+ * glossario marcati `[[id|parola]]` (nel file di testo restano solo le parole).
+ */
+
+export interface RigaGuida {
+  testo: string;
+  /** 0 = riga della sezione, 1 = dettaglio della riga sopra. */
+  rientro: 0 | 1;
+}
+
+export interface SezioneGuida {
+  /** null per l'intestazione (slicer e sistema). */
+  titolo: string | null;
+  righe: RigaGuida[];
+  /** Le precauzioni si mostrano come avviso. */
+  precauzioni?: boolean;
+}
+
+export interface GuidaStampa {
+  nomeProgetto: string;
+  sezioni: SezioneGuida[];
+}
+
+export interface IngressoGuida {
+  progetto: Progetto;
+  modo: 'uno' | 'volumi' | 'quote';
+  filamenti: readonly Filamento3mf[];
+  piatti: readonly PiattoPronto[];
+  lunghezzaTuboMm: number | null;
+  /** Il paralume si stampa capovolto (attacco in alto). */
+  capovolta: boolean;
+  /** Il paralume è diviso in pezzi da incollare. */
+  diviso: boolean;
+  /** C'è la parte `diffusore` tra i pezzi (compito 9.2c). */
+  diffusoreStampato: boolean;
+}
+
+const t3 = testi.esportazione3mf;
+const tp = testi.precauzioni;
+const mm = (v: number) => formattaNumero(v, 2);
+const riga = (testo: string, rientro: 0 | 1 = 0): RigaGuida => ({ testo, rientro });
+
+export function guidaStampa({
+  progetto,
+  modo,
+  filamenti,
+  piatti,
+  lunghezzaTuboMm,
+  capovolta,
+  diviso,
+  diffusoreStampato,
+}: IngressoGuida): GuidaStampa {
+  const famiglia = FAMIGLIE_SLICER.find((f) => f.id === progetto.export.slicer);
+  const sistema = sistemaPerId(progetto.export.sistemaMultimateriale);
+  const sezioni: SezioneGuida[] = [
+    {
+      titolo: null,
+      righe: [
+        riga(formatta(t3.slicer, { slicer: famiglia?.nome ?? progetto.export.slicer })),
+        riga(
+          formatta(t3.sistema, { sistema: sistema?.nome ?? progetto.export.sistemaMultimateriale }),
+        ),
+      ],
+    },
+  ];
+
+  const file: RigaGuida[] = [];
+  if (piatti.length > 1) file.push(riga(formatta(t3.piuPiatti, { n: piatti.length })));
+  for (const p of piatti) {
+    const pezzi = p.piatto.oggetti
+      .map((o) => formatta(t3.pezzo, { nome: o.nome, quantita: o.copie.length }))
+      .join(', ');
+    file.push(riga(formatta(t3.file, { file: p.nomeFile, pezzi })));
+    if (p.fuoriMisura) file.push(riga(t3.fuoriMisura, 1));
+  }
+  sezioni.push({ titolo: t3.sezioneFile, righe: file });
+
+  const elencoFilamenti = filamenti.map((f, i) =>
+    riga(formatta(t3.filamento, { n: i + 1, nome: f.nome, hex: f.hex.toUpperCase() })),
+  );
+  if (modo === 'volumi') elencoFilamenti.push(riga(t3.notaVolumi));
+  if (modo === 'quote') {
+    elencoFilamenti.push(
+      riga(sistema?.tipo === 'manuale_a_quota' ? t3.notaManuale : t3.notaVaseZone),
+    );
+  }
+  sezioni.push({
+    titolo: modo === 'volumi' ? t3.filamentiSlot : t3.filamenti,
+    righe: elencoFilamenti,
+  });
+
+  // Impostazioni consigliate (le stesse per tutti i piatti tranne il vase mode).
+  const stampa = progetto.materiale.stampa;
+  const scritte = piatti.every((p) => p.scritto.impostazioniNelFile);
+  sezioni.push({
+    titolo: t3.impostazioni,
+    righe: [
+      riga(formatta(t3.strato, { mm: mm(stampa.altezzaStratoMm) })),
+      ...piatti.map((p) =>
+        riga(
+          p.piatto.impostazioni.vaseMode
+            ? formatta(t3.vaseMode, { file: p.nomeFile })
+            : formatta(t3.pareti, { file: p.nomeFile, n: stampa.pareti }),
+        ),
+      ),
+      riga(
+        scritte
+          ? t3.impostazioniNelFile
+          : progetto.export.slicer === 'bambu_orca'
+            ? t3.impostazioniAManoSlicer
+            : t3.impostazioniAMano,
+      ),
+    ],
+  });
+
+  const conCambi = piatti.filter((p) => p.piatto.cambi.length > 0);
+  if (conCambi.length > 0) {
+    sezioni.push({
+      titolo: t3.sezioneCambi,
+      righe: conCambi.flatMap((p) => [
+        riga(
+          formatta(t3.cambiFile, {
+            file: p.nomeFile,
+            inizio: p.piatto.filamenti[p.piatto.oggetti[0]?.volumi[0]?.filamento ?? 0]?.nome ?? '',
+          }),
+        ),
+        ...p.piatto.cambi.map((c) =>
+          riga(
+            formatta(t3.cambio, {
+              quota: mm(c.quotaMm),
+              fine: mm(c.fineStratoMm),
+              nome: c.filamento.nome,
+              hex: c.filamento.hex.toUpperCase(),
+            }),
+            1,
+          ),
+        ),
+        riga(p.scritto.cambiNelFile ? t3.cambiNelFile : t3.cambiAMano, 1),
+      ]),
+    });
+  }
+
+  // Kit LED piatto: kit, cosa comprare, stampa dell'inserto, montaggio (compito 9.1d).
+  const kit = guidaKitLed(progetto);
+  sezioni.push(...kit.sezioni);
+  // Diffusore: filamento, come si stampa e montaggio (compito 9.2c).
+  sezioni.push(...guidaDiffusore(progetto, diffusoreStampato));
+
+  const precauzioni: RigaGuida[] = [...kit.precauzioni];
+  if (piatti.some((p) => p.piatto.impostazioni.vaseMode)) precauzioni.push(riga(tp.vaseMode));
+  if (capovolta) precauzioni.push(riga(tp.capovolto));
+  if (diviso) precauzioni.push(riga(tp.pezzi));
+  if (lunghezzaTuboMm) {
+    precauzioni.push(riga(formatta(testi.esportazione.tubo, { mm: Math.round(lunghezzaTuboMm) })));
+  }
+  precauzioni.push(riga(t3.orientamento), riga(t3.controlla));
+  sezioni.push({ titolo: t3.sezionePrecauzioni, righe: precauzioni, precauzioni: true });
+
+  return { nomeProgetto: progetto.meta.nome, sezioni };
+}
+
+/** Testo senza i marcatori del glossario: `[[id|parola]]` → «parola». */
+export function senzaMarcatori(testo: string): string {
+  return analizzaTesto(testo)
+    .map((p) => (p.tipo === 'testo' ? p.valore : (p.testo ?? p.id)))
+    .join('');
+}
+
+/** `istruzioni.txt`: UTF-8 con BOM e righe Windows, come `pezzi.txt`. */
+export function guidaInTesto(guida: GuidaStampa): string {
+  const righe = [
+    formatta(t3.titolo, { nome: guida.nomeProgetto }),
+    ...sezioniInRighe(guida.sezioni),
+  ];
+  return String.fromCharCode(0xfeff) + righe.join('\r\n');
+}
+
+/** Sezioni come righe di testo, ognuna preceduta da una riga vuota (anche per `pezzi.txt`). */
+export function sezioniInRighe(sezioni: readonly SezioneGuida[]): string[] {
+  const righe: string[] = [];
+  for (const s of sezioni) {
+    righe.push('');
+    if (s.titolo) righe.push(`${s.titolo}:`);
+    const base = s.titolo ? '  ' : '';
+    for (const r of s.righe) {
+      righe.push(`${base}${r.rientro ? '  ' : ''}${senzaMarcatori(r.testo)}`);
+    }
+  }
+  return righe;
+}

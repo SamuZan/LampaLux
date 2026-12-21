@@ -1,0 +1,81 @@
+{
+  "descrizione": "Misure dei portalampada commerciali usate per gli attacchi stampati (compito 2.6). Diametri nominali dei filetti in mm: il gioco per la stampa è un parametro dell'attacco.",
+  "attacchi": [
+    {
+      "id": "E27",
+      "raccordo": {
+        "id": "E27-raccordo",
+        "filetto": "M10x1",
+        "diametroMm": 10,
+        "sourceIds": ["vimar-portalampada-e27-02107"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      },
+      "ghiera": {
+        "id": "E27-ghiera",
+        "filetto": "40x2,5 IEC 60399",
+        "diametroMm": 40,
+        "sourceIds": ["vossloh-schwabe-portalampade-e27", "iec-60399"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      }
+    },
+    {
+      "id": "E14",
+      "raccordo": {
+        "id": "E14-raccordo",
+        "filetto": "M10x1",
+        "diametroMm": 10,
+        "sourceIds": ["vimar-portalampada-e14-02127"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      },
+      "ghiera": {
+        "id": "E14-ghiera",
+        "filetto": "28x2 IEC 60399",
+        "diametroMm": 28,
+        "sourceIds": ["vossloh-schwabe-portalampade-g9", "iec-60399"],
+        "verified": false,
+        "checkedOn": "2026-10-30"
+      }
+    },
+    {
+      "id": "GU10",
+      "raccordo": {
+        "id": "GU10-raccordo",
+        "filetto": "M10x1",
+        "diametroMm": 10,
+        "sourceIds": ["vimar-portalampada-gu10-02378"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      },
+      "ghiera": null
+    },
+    {
+      "id": "G9",
+      "raccordo": {
+        "id": "G9-raccordo",
+        "filetto": "M10x1",
+        "diametroMm": 10,
+        "sourceIds": ["vossloh-schwabe-portalampade-g9"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      },
+      "ghiera": {
+        "id": "G9-ghiera",
+        "filetto": "28x2 IEC 60399",
+        "diametroMm": 28,
+        "sourceIds": ["vossloh-schwabe-portalampade-g9", "iec-60399"],
+        "verified": true,
+        "checkedOn": "2026-10-30"
+      }
+    }
+  ],
+  "strisciaLed": {
+    "id": "striscia-led",
+    "larghezzeMm": [8, 10, 12],
+    "sourceIds": ["superlightingled-larghezze-strisce"],
+    "verified": false,
+    "checkedOn": "2026-10-30"
+  }
+}

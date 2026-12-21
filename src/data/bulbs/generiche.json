@@ -1,0 +1,83 @@
+{
+  "descrizione": "Lampadine economiche molto diffuse, come riferimento per le lampadine «generiche». Valori dalle schede EPREL del modello.",
+  "lampadine": [
+    {
+      "id": "vtac-7390-e27-806-2700k",
+      "brand": "V-TAC",
+      "model": "Lampadina LED E27 806 lm 2700 K (art. 7390)",
+      "code": "7390",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 806,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 112
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1227765"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "vtac-7497-gu10-400-cri95",
+      "brand": "V-TAC",
+      "model": "Faretto LED GU10 400 lm 2700 K CRI 95 (art. 7497)",
+      "code": "7497",
+      "base": "GU10",
+      "technology": "led",
+      "watt": 6,
+      "lumen": 400,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 95,
+      "beamAngleDeg": 38,
+      "sizeMm": {
+        "d": 50,
+        "h": 55
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1021250"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "vtac-7433-g9-550-4000k",
+      "brand": "V-TAC",
+      "model": "Lampadina LED G9 550 lm 4000 K (art. 7433)",
+      "code": "7433",
+      "base": "G9",
+      "technology": "led",
+      "watt": 5,
+      "lumen": 550,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 4000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 16,
+        "h": 63
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-942277"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

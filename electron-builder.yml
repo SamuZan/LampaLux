@@ -1,0 +1,85 @@
+# Pacchetto per Windows di Lampalux (compito 11.3). Si usa con `npm run dist:win`, che prima
+# compila il guscio e l'app (dist/) e dopo scrive release/SHA256SUMS.txt
+# (scripts/pacchetto-windows.mjs). Scelte in docs/architettura.md, «Versione per Windows».
+#
+# NON cambiare appId né productName dopo la prima distribuzione: dall'appId electron-builder
+# ricava il GUID del disinstallatore e l'identità sulla barra delle applicazioni, e da
+# productName dipende la cartella dei progetti salvati (%APPDATA%\Lampalux).
+# La versione viene da package.json.
+
+appId: app.lampalux.desktop
+productName: Lampalux
+
+directories:
+  output: release
+  buildResources: desktop/risorse
+
+# Dentro app.asar: solo l'app compilata, il guscio e package.json (serve a Electron per
+# `main`). Niente sorgenti, test, mappe sorgente né node_modules: Vite ha già messo tutto
+# il codice di produzione in dist/, e il guscio usa solo Electron e i moduli di Node.
+# dist/THIRD_PARTY_LICENSES.txt è quello letto dalla pagina Crediti.
+files:
+  - package.json
+  - dist/**/*
+  - desktop/dist/**/*
+  - '!**/*.map'
+  - '!node_modules/**/*'
+asar: true
+# Le dipendenze native non ci sono: niente ricompilazione.
+npmRebuild: false
+nodeGypRebuild: false
+
+# Accanto a Lampalux.exe, leggibili senza strumenti. electron-builder mette già nella
+# stessa cartella LICENSE.electron.txt e LICENSES.chromium.html (le ~500 terze parti di
+# Chromium). Il file LICENSE dell'app (MIT) si copia solo se esiste
+# (se manca, scripts/pacchetto-windows.mjs stampa un avviso).
+extraFiles:
+  - from: public/THIRD_PARTY_LICENSES.txt
+    to: licenze/THIRD_PARTY_LICENSES.txt
+  - from: desktop/licenze
+    to: licenze
+  - from: src/physics/data
+    to: licenze/cie
+    filter:
+      - cie-d65.json
+      - cie-s026-melanopica.json
+  - from: .
+    to: licenze
+    filter:
+      - LICENSE
+
+# Fuse di Electron (via @electron/fuses, incluso in electron-builder). Electron 45 le
+# supporta tutte; l'integrità dell'asar su Windows richiede Electron ≥ 30.
+electronFuses:
+  runAsNode: false
+  enableNodeCliInspectArguments: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+  # L'app non carica pagine da file:// (usa app://): niente privilegi extra per file:// (R11,
+  # punto 18 della checklist di sicurezza di Electron).
+  grantFileProtocolExtraPrivileges: false
+
+# Nessun aggiornamento automatico: niente latest.yml, app-update.yml né .blockmap.
+publish: null
+
+win:
+  icon: icona.ico
+  # Nome del .zip portatile; l'installatore ha il suo in nsis.artifactName.
+  artifactName: Lampalux-${version}-win-${arch}.${ext}
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+
+# Installatore «a un clic» per l'utente corrente, senza privilegi di amministratore
+# (perMachine false). I progetti restano alla disinstallazione (deleteAppDataOnUninstall
+# false, predefinito).
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  shortcutName: Lampalux
+  artifactName: Lampalux-Setup-${version}.exe

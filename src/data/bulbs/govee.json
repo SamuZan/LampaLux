@@ -1,0 +1,58 @@
+{
+  "descrizione": "Lampadine Govee. Valori dalle schede EPREL; attacco dalla pagina Govee quando EPREL non lo indica.",
+  "lampadine": [
+    {
+      "id": "govee-h6008",
+      "brand": "Govee",
+      "model": "H6008",
+      "code": "H6008",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 800,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 120
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "EPREL non indica l'attacco: E27 dalla pagina Govee.",
+      "sourceIds": ["eprel-1559024", "govee-h6008-pagina"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "govee-h6006",
+      "brand": "Govee",
+      "model": "H6006",
+      "code": "H6006",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 1000,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 122
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1730157"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

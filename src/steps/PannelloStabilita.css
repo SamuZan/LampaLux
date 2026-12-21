@@ -1,0 +1,30 @@
+/* Controllo di stabilità (step 1) */
+
+.stabilita-esito {
+  font-weight: 600;
+}
+
+.stabilita-elenco {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.stabilita-riga {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.stabilita-riga dt {
+  color: var(--testo-tenue);
+}
+
+.stabilita-riga dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}

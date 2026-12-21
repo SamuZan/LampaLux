@@ -1,0 +1,113 @@
+{
+  "descrizione": "Lampade LEDVANCE e OSRAM. Valori dalle schede tecniche del produttore in PDF.",
+  "lampadine": [
+    {
+      "id": "ledvance-classic-a60-p-8-5w-827-e27",
+      "brand": "LEDVANCE",
+      "model": "LED Classic A 60 P 8.5W 827 Frosted E27",
+      "code": "AC44997",
+      "base": "E27",
+      "technology": "led",
+      "watt": 8.5,
+      "lumen": 806,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 200,
+      "sizeMm": {
+        "d": 60,
+        "h": 107
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": 88.6,
+      "note": "Ra ≥ 80. maxTempC è la temperatura massima al punto di prova tc dichiarata nella scheda. EPREL 1351499.",
+      "sourceIds": ["ledvance-classic-a60-p-8-5w-827-e27-scheda"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "ledvance-parathom-par16-4-3w-827-gu10",
+      "brand": "LEDVANCE",
+      "model": "LED PAR16 50 36° P 4.3W 827 GU10",
+      "code": "AC32703",
+      "base": "GU10",
+      "technology": "led",
+      "watt": 4.3,
+      "lumen": 350,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 36,
+      "sizeMm": {
+        "d": 50,
+        "h": 52
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": 90,
+      "note": "Ra ≥ 80. maxTempC è la temperatura massima al punto di prova tc dichiarata nella scheda. EPREL 522947.",
+      "sourceIds": ["ledvance-parathom-par16-4-3w-827-gu10-scheda"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "ledvance-smart-wifi-classic-multicolour-60-e27",
+      "brand": "LEDVANCE",
+      "model": "SMART+ WiFi Classic Multicolour 60 9 W E27",
+      "code": "4058075521438",
+      "base": "E27",
+      "technology": "led",
+      "watt": 9,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2700, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 115
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "Scheda del 2021 (versione WiFi, colori RGB + bianco 2700–6500 K). Il codice è l'EAN della scheda.",
+      "sourceIds": ["ledvance-smart-wifi-classic-multicolour-60-e27-scheda"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "osram-halopin-pro-33w-240v-g9",
+      "brand": "OSRAM",
+      "model": "HALOPIN PRO 33 W 240 V G9 (alogena)",
+      "code": "4008321226341",
+      "base": "G9",
+      "technology": "halogen",
+      "watt": 33,
+      "lumen": 460,
+      "control": "dimmable",
+      "smart": false,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 100,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 14,
+        "h": 43
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "note": "Versione a 240 V: in Italia (230 V) la stessa lampada rende valori leggermente diversi. Inclusa come esempio di lampada alogena: scalda molto più di una LED.",
+      "sourceIds": ["osram-halopin-pro-33w-240v-g9-scheda"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

@@ -1,0 +1,1378 @@
+/*
+ * Stili di base di Lampalux: sistema visivo «la stanza la sera» (dettagli in docs/architettura.md).
+ * - Colore principale: la luce calda di una lampadina accesa, ambra (--luce), usato per le
+ *   superfici d'azione con testo scuro sopra (--su-luce).
+ * - Colori secondari: la notte color inchiostro, tendente al viola (fondi, superfici, bordi,
+ *   testo tenue). Il tema chiaro è la stessa stanza di giorno: intonaco bianco-lilla.
+ * - --accento è il colore dei testi, link e focus: ambra di notte, ambra bruciata di giorno
+ *   (l'ambra chiara su fondo chiaro non sarebbe leggibile).
+ * - L'anteprima 3D segue il tema: chiara di giorno, «di notte» col tema scuro (finché la
+ *   simulazione non distingue giorno e notte; luci in src/render/ambienteScena.ts).
+ */
+
+/*
+ * Tema: ogni colore è light-dark(giorno, notte). Senza scelta vale quella del sistema
+ * (color-scheme: light dark); il pulsante del tema nell'intestazione mette data-theme sul root
+ * (src/app/tema.ts) e la scelta vince sul sistema.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Giorno: intonaco chiaro, testo inchiostro. Notte: l'identità principale dell'app. */
+  --sfondo: light-dark(#f1f0f8, #141127);
+  --superficie: light-dark(#ffffff, #1d1934);
+  --superficie-2: light-dark(#e5e4f2, #2a2546);
+  --bordo: light-dark(#cac8de, #3a345a);
+  /* Bordi dei campi: almeno 3:1 sullo sfondo (WCAG 1.4.11), più marcati dei bordi decorativi. */
+  --bordo-campo: light-dark(#747094, #77729f);
+  --testo: light-dark(#1b1730, #efeff9);
+  --testo-tenue: light-dark(#514d70, #a8a5ca);
+  --accento: light-dark(#814e00, #ffb547);
+  --successo: light-dark(#1f6b3a, #7fd39a);
+  --attenzione: light-dark(#a55300, #ff9e49);
+  --pericolo: light-dark(#b32527, #ff7b72);
+
+  /* Comuni ai due temi. */
+  --luce: #ffb547;
+  --su-luce: #221504;
+  --notte-anteprima: light-dark(#e4e3f1, #100d20);
+  /* Fondo delle note sopra l'anteprima, leggibili su entrambi i fondi. */
+  --velo-anteprima: light-dark(rgb(255 255 255 / 0.9), rgb(16 13 32 / 0.86));
+  --testo-anteprima: light-dark(#1b1730, #f3f2fa);
+  --alone: 255 181 71;
+  /* Ombre e veli: inchiostro della notte (stessa tinta dei fondi), mai nero puro sui fondi colorati. */
+  --ombra: 16 13 32;
+
+  /* Tipografia: scala classica (14 · 16 · 18 · 21 · 24 · 36 px). */
+  --carattere-testo: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --carattere-titoli: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --t-piccolo: 0.875rem;
+  --t-medio: 1.125rem;
+  --t-grande: 1.3125rem;
+  --t-titolo: 1.5rem;
+  --t-display: 2.25rem;
+
+  --raggio: 10px;
+  --raggio-pannello: 14px;
+  --gutter: 16px;
+
+  font-family: var(--carattere-testo);
+  line-height: 1.5;
+  color: var(--testo);
+  background: var(--sfondo);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--carattere-titoli);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+}
+
+button,
+input,
+summary {
+  font: inherit;
+  color: inherit;
+}
+
+/* Una tendina larga quanto la sua opzione più lunga non deve allargare la pagina. */
+select {
+  max-width: 100%;
+}
+
+button,
+summary {
+  cursor: pointer;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  padding: 0.45rem 0.9rem;
+  min-height: 2.75rem;
+}
+
+/* Il testo di un pulsante non va mai a capo. */
+button {
+  white-space: nowrap;
+}
+
+/* Codice, identificativi e link: zero barrato, per non confonderlo con la O. */
+code,
+kbd,
+pre,
+samp,
+.link-campo {
+  font-variant-numeric: slashed-zero;
+}
+
+button:hover:not(:disabled),
+summary:hover {
+  background: var(--superficie-2);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.primario {
+  background: var(--luce);
+  border-color: var(--luce);
+  color: var(--su-luce);
+  font-weight: 600;
+}
+
+button.primario:hover:not(:disabled) {
+  background: var(--luce);
+  filter: brightness(1.08);
+}
+
+button.pericolo {
+  color: var(--pericolo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Struttura generale ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* ── Intestazione ───────────────────────────────────────────────────────── */
+
+.intestazione {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem var(--gutter);
+  background: var(--superficie);
+  border-bottom: 1px solid var(--bordo);
+}
+
+/* Marchio: Bricolage stretto e pesante, nel colore della luce. */
+.intestazione-marchio {
+  margin: 0;
+  font-size: var(--t-grande);
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: 0;
+  color: var(--accento);
+}
+
+/* Il marchio riporta alla pagina di inizio. */
+.intestazione-marchio a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.intestazione-marchio a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.intestazione-nome {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+
+/* Il nome si modifica in linea: una sottolineatura sempre visibile dice che è un campo. */
+.intestazione-nome input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  max-width: 24rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--bordo-campo);
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  background: transparent;
+  font-weight: 600;
+}
+
+.intestazione-nome input:hover,
+.intestazione-nome input:focus {
+  border-color: var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--sfondo);
+}
+
+.stato-salvataggio {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.stato-salvataggio--salvato {
+  color: var(--successo);
+}
+
+.stato-salvataggio--errore {
+  color: var(--pericolo);
+  font-weight: 600;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary::after {
+  content: '▾';
+  margin-left: 0.4rem;
+}
+
+/* Info: pulsante tondo con la «i», sempre l'ultimo a destra dell'intestazione. */
+.menu--info {
+  margin-left: auto;
+}
+
+.menu--info summary {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.menu--info summary::after {
+  content: none;
+}
+
+/* Tema chiaro/scuro: tondo come «i», subito dopo. */
+.pulsante-tema {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Lingua: stesso cerchio del tema, con il codice dell'altra lingua (EN / IT). */
+.pulsante-lingua {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: var(--t-piccolo);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Quando l'intestazione non sta su una riga, la lingua resta in alto a destra, sulla riga del
+   nome: un elemento vuoto largo 100% (::after) manda a capo glossario, menu e tema. L'altezza
+   dell'elemento vuoto fa da spazio tra le due righe. */
+@media (max-width: 800px) {
+  .intestazione {
+    row-gap: 0;
+  }
+
+  .intestazione > .pulsante-lingua {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .intestazione::after {
+    content: '';
+    order: 2;
+    flex-basis: 100%;
+    height: 0.5rem;
+  }
+
+  .intestazione > [data-apre-glossario],
+  .intestazione > .menu,
+  .intestazione > .pulsante-tema {
+    order: 3;
+  }
+
+  .intestazione > .intestazione-messaggio {
+    order: 4;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Su smartphone il nome si stringe per lasciare posto alla lingua sulla stessa riga. */
+@media (max-width: 600px) {
+  .intestazione-nome {
+    flex-basis: 8rem;
+  }
+}
+
+/* Nelle pagine senza intestazione (inizio, crediti, fonti…) resta in alto a destra. */
+.pulsante-lingua--fisso {
+  position: fixed;
+  top: 0.6rem;
+  right: var(--gutter);
+  z-index: 20;
+}
+
+.menu-voci {
+  position: absolute;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 16rem;
+  margin-top: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  box-shadow: 0 8px 24px rgb(var(--ombra) / 0.18);
+}
+
+.menu-voci button {
+  border-color: transparent;
+  text-align: left;
+}
+
+.intestazione-messaggio {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--raggio);
+  background: var(--superficie-2);
+}
+
+/* Indicatore «Offline» nell'intestazione (compito 8.1b): vuoto e invisibile quando online. */
+.stato-rete:not(:empty) {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  color: var(--testo);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Avviso «Nuova versione disponibile» (compito 8.1b): barra fissa in basso, non copre i menu. */
+.avviso-aggiornamento {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 1rem;
+  left: var(--gutter);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  box-shadow: 0 8px 24px rgb(var(--ombra) / 0.18);
+}
+
+.avviso-aggiornamento p {
+  margin: 0;
+}
+
+.avviso-aggiornamento-azioni {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* ── Barra di avanzamento ───────────────────────────────────────────────── */
+
+.avanzamento {
+  padding: 0.6rem var(--gutter) 0.4rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--bordo);
+}
+
+.avanzamento-passo {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--testo-tenue);
+}
+
+.avanzamento-traccia {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+
+.avanzamento-riempimento {
+  height: 100%;
+  background: var(--luce);
+  transition: width 0.25s ease;
+}
+
+.avanzamento-elenco {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avanzamento-voce {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.avanzamento-voce button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  border-color: transparent;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.avanzamento-numero {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid var(--bordo);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.avanzamento-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avanzamento-voce--fatto .avanzamento-numero {
+  border-color: var(--accento);
+  color: var(--accento);
+}
+
+.avanzamento-voce--corrente .avanzamento-numero {
+  border-color: var(--luce);
+  background: var(--luce);
+  color: var(--su-luce);
+}
+
+.avanzamento-voce--corrente button {
+  font-weight: 600;
+}
+
+/* Su schermi stretti si vede solo il nome dello step corrente. */
+@media (max-width: 720px) {
+  .avanzamento-voce:not(.avanzamento-voce--corrente) {
+    flex: none;
+  }
+
+  .avanzamento-voce:not(.avanzamento-voce--corrente) .avanzamento-nome {
+    display: none;
+  }
+
+  .avanzamento-voce--corrente {
+    flex: 1 1 auto;
+  }
+}
+
+/* ── Area di lavoro: anteprima + pannello dello step ───────────────────── */
+
+.area-lavoro {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/*
+ * L'anteprima è la stanza: di notte col tema scuro (l'unica luce è la lampada), chiara col tema
+ * chiaro. L'alone usa --alone (RGB della luce calda); con la lampada spenta resta solo il fondo.
+ * In futuro --alone potrà seguire il colore reale della lampadina scelta (fase 4).
+ */
+.anteprima {
+  position: relative;
+  height: 40svh;
+  min-height: 220px;
+  color: var(--testo-tenue);
+  background:
+    radial-gradient(
+      ellipse 55% 60% at 50% 46%,
+      rgb(var(--alone) / 0.3) 0%,
+      rgb(var(--alone) / 0.256) 9.375%,
+      rgb(var(--alone) / 0.212) 18.75%,
+      rgb(var(--alone) / 0.171) 28.125%,
+      rgb(var(--alone) / 0.131) 37.5%,
+      rgb(var(--alone) / 0.092) 46.875%,
+      rgb(var(--alone) / 0.057) 56.25%,
+      rgb(var(--alone) / 0.025) 65.625%,
+      rgb(var(--alone) / 0) 75%
+    ),
+    var(--notte-anteprima);
+  border-bottom: 1px solid var(--bordo);
+  transition: background-color 0.4s ease;
+}
+
+.anteprima--spenta {
+  background: var(--notte-anteprima);
+}
+
+.anteprima canvas {
+  touch-action: none;
+}
+
+.anteprima-attesa {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: inherit;
+}
+
+/* Anteprima 3D non disponibile (Protezione3D): in alto, lontano dalla nota in basso. */
+.anteprima-errore {
+  max-width: 60ch;
+  margin: 0;
+  padding: 1rem var(--gutter);
+  color: inherit;
+}
+
+/* La nota può finire sopra il paralume acceso: un fondo notte la tiene sempre leggibile
+   (WCAG 1.4.3, contrasto almeno 8:1). */
+.anteprima-nota {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0.5rem;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  font-size: 0.75rem;
+  color: var(--testo-anteprima);
+  pointer-events: none;
+}
+
+.anteprima-nota p {
+  margin: 0.25rem 0 0;
+}
+
+/* Il pulsante riceve i clic (la nota no: sotto c'è la scena). Su smartphone la nota parte chiusa
+   e resta solo il pulsante, che non copre la scena (R5). Area di tocco ≥ 24 px (WCAG 2.5.8). */
+.anteprima-nota__pulsante {
+  min-height: 1.75rem;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.anteprima-nota--chiusa {
+  padding: 0;
+  background: var(--velo-anteprima);
+}
+
+/* La scena 3D si raggiunge con Tab e si ruota con le frecce: contorno del focus all'interno. */
+/* Errore della geometria: sopra l'anteprima, leggibile su entrambi i fondi. */
+.anteprima-errore {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--pericolo);
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+}
+
+.anteprima-scena {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pulsante «Vista dall'alto» sopra l'anteprima della stanza: stesso fondo della nota. */
+.anteprima-comandi {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  max-width: calc(100% - 2 * var(--gutter));
+}
+
+/* Legenda della heatmap dei lux sopra la scena (step 6), sotto i pulsanti della vista. */
+.anteprima-legenda {
+  position: absolute;
+  z-index: 1;
+  top: 4rem;
+  left: var(--gutter);
+  max-width: calc(100% - 2 * var(--gutter));
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+}
+
+.anteprima-legenda p {
+  margin: 0;
+}
+
+.anteprima-pianta {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font: inherit;
+  font-size: var(--t-piccolo);
+  cursor: pointer;
+}
+
+.anteprima-pianta[aria-pressed='true'] {
+  border-color: var(--accento);
+  color: var(--accento);
+  font-weight: 600;
+}
+
+.anteprima-pianta:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.anteprima-pianta:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Realtà aumentata (compito 8.6): a tutto schermo sopra la ripresa della fotocamera, che il
+   browser disegna dietro. Lo sfondo resta trasparente, altrimenti coprirebbe la ripresa. */
+.realta-aumentata {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: transparent;
+}
+
+.realta-aumentata[hidden] {
+  display: none;
+}
+
+.realta-aumentata-tela {
+  position: absolute !important;
+  inset: 0;
+}
+
+.realta-aumentata-comandi {
+  position: absolute;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: var(--raggio);
+  background: rgb(0 0 0 / 0.78);
+  color: #ffffff;
+}
+
+.realta-aumentata-comandi p {
+  margin: 0;
+}
+
+.realta-aumentata-nota {
+  font-size: var(--t-piccolo);
+}
+
+/* Motivo per cui un pulsante dell'anteprima è disattivato, o conferma del salvataggio. */
+.anteprima-motivo {
+  flex-basis: 100%;
+  max-width: 22rem;
+  margin: 0 0 0 auto;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+  text-align: right;
+}
+
+/* Riquadro della vista realistica (compito 7.3): ultima voce della colonna dei pulsanti. */
+.anteprima-realistica {
+  display: grid;
+  flex-basis: 100%;
+  gap: 0.35rem;
+  max-width: 22rem;
+  max-height: 60svh;
+  margin-left: auto;
+  overflow-y: auto;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+}
+
+.anteprima-realistica p {
+  margin: 0;
+}
+
+.anteprima-realistica-titolo {
+  font-weight: 600;
+}
+
+.anteprima-realistica progress {
+  width: 100%;
+  accent-color: var(--accento);
+}
+
+.anteprima-realistica .scelta-legenda {
+  font-size: var(--t-piccolo);
+}
+
+.anteprima-realistica-misura,
+.anteprima-realistica-nota {
+  opacity: 0.85;
+}
+
+.anteprima-scena:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: -3px;
+}
+
+.pannello {
+  flex: 1;
+  padding: 1rem var(--gutter) 1.5rem;
+}
+
+.step h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--t-titolo);
+}
+
+.step-introduzione {
+  color: var(--testo-tenue);
+  line-height: 1.6;
+}
+
+.step-segnaposto {
+  padding: 1.5rem;
+  border: 2px dashed var(--bordo);
+  border-radius: var(--raggio);
+  color: var(--testo-tenue);
+  text-align: center;
+}
+
+.navigazione-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Desktop: anteprima affiancata a sinistra, pannello a destra che scorre da solo. */
+@media (min-width: 900px) {
+  .app {
+    height: 100svh;
+  }
+
+  .area-lavoro {
+    flex-direction: row;
+  }
+
+  .anteprima {
+    flex: 1 1 55%;
+    height: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--bordo);
+  }
+
+  .pannello {
+    flex: 1 1 45%;
+    max-width: 40rem;
+    overflow-y: auto;
+  }
+}
+
+/* ── Finestra "I miei progetti" ─────────────────────────────────────────── */
+
+.pannello-progetti {
+  width: min(36rem, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100svh - 4rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bordo);
+  border-radius: calc(var(--raggio) * 1.5);
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+.pannello-progetti::backdrop {
+  background: rgb(var(--ombra) / 0.45);
+}
+
+.pannello-progetti header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pannello-progetti h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* ── Link del progetto (compito 8.2, link) ────────────────────────────────── */
+
+.finestra-link h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.finestra-link h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.link-riepilogo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.link-riepilogo dt {
+  color: var(--testo-tenue);
+}
+
+.link-riepilogo dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.link-tolti {
+  padding-left: 1.25rem;
+}
+
+.link-tolti li + li {
+  margin-top: 0.4rem;
+}
+
+.link-campo {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.link-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.link-stato {
+  margin: 0.5rem 0 0;
+}
+
+/* ── Galleria di esempi (compito 7.5) ───────────────────────────────────── */
+
+.galleria {
+  width: min(60rem, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100svh - 2rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bordo);
+  border-radius: calc(var(--raggio) * 1.5);
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+.galleria::backdrop {
+  background: rgb(var(--ombra) / 0.45);
+}
+
+.galleria header,
+.galleria footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.galleria footer {
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.galleria h2 {
+  margin: 0;
+  font-size: var(--t-grande);
+}
+
+.galleria-elenco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galleria-voce {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie-2);
+}
+
+.galleria-voce h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.galleria-voce p {
+  margin: 0.25rem 0 0;
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+}
+
+.galleria-testo {
+  flex: 1;
+}
+
+.galleria-miniatura {
+  width: 100%;
+  height: 9rem;
+  border-radius: var(--raggio);
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgb(var(--alone) / 0.35) 0%,
+      rgb(var(--alone) / 0.335) 8.75%,
+      rgb(var(--alone) / 0.295) 17.5%,
+      rgb(var(--alone) / 0.239) 26.25%,
+      rgb(var(--alone) / 0.175) 35%,
+      rgb(var(--alone) / 0.111) 43.75%,
+      rgb(var(--alone) / 0.055) 52.5%,
+      rgb(var(--alone) / 0.015) 61.25%,
+      rgb(var(--alone) / 0) 70%
+    ),
+    var(--notte-anteprima);
+}
+
+.galleria-contorno {
+  fill: none;
+  stroke: var(--testo-tenue);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.galleria-supporto {
+  fill: var(--testo-tenue);
+}
+
+.galleria-supporto-linea {
+  stroke: var(--testo-tenue);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.galleria-foro {
+  fill: rgb(var(--alone) / 0.9);
+}
+
+.galleria-rilievo {
+  fill: none;
+  stroke: rgb(var(--ombra) / 0.35);
+  stroke-width: 2;
+}
+
+@media (max-width: 600px) {
+  .galleria {
+    padding: 0.75rem;
+  }
+
+  .galleria-elenco {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Finestra «Come stampare» (non modale, sotto il pannello del glossario) ── */
+
+.finestra-guida {
+  position: fixed;
+  inset: 4rem 0 auto;
+  z-index: 30;
+  width: min(42rem, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100svh - 6rem);
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bordo);
+  border-radius: calc(var(--raggio) * 1.5);
+  background: var(--superficie);
+  color: var(--testo);
+  box-shadow: 0 0 32px rgb(var(--ombra) / 0.25);
+}
+
+.finestra-guida header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.finestra-guida h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.finestra-guida h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.guida-avviso {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.guida-righe {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.guida-righe li {
+  margin: 0.15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.guida-dettaglio {
+  margin-left: 1.25rem;
+  list-style-type: circle;
+}
+
+.nota {
+  font-size: 0.85rem;
+  color: var(--testo-tenue);
+}
+
+.errore {
+  color: var(--pericolo);
+}
+
+/* Precauzione di stampa accanto a un controllo dello step 2 (NotaStampa). */
+.nota-stampa {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--superficie-2);
+}
+
+.elenco-progetti {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elenco-progetti li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+}
+
+.elenco-progetti li[aria-current] {
+  border-color: var(--accento);
+}
+
+.elenco-progetti-testo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+.elenco-progetti-testo strong {
+  overflow-wrap: anywhere;
+}
+
+.elenco-progetti-testo small {
+  flex-basis: 100%;
+  color: var(--testo-tenue);
+}
+
+.elenco-progetti-azioni {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.etichetta {
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--luce);
+  color: var(--su-luce);
+  font-size: 0.75rem;
+}
+
+/* «non apribile»: bordo e testo, così si distingue anche senza colori. */
+.etichetta--attenzione {
+  border: 1px solid var(--attenzione);
+  background: transparent;
+  color: var(--attenzione);
+}
+
+/* ── Piè di pagina e voci di menu come link ─────────────────────────────── */
+
+.menu-voci a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--raggio);
+  color: var(--testo);
+  text-decoration: none;
+}
+
+.menu-voci a:hover {
+  background: var(--superficie-2);
+}
+
+.piede {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.25rem;
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--bordo);
+  background: var(--superficie);
+  font-size: 0.85rem;
+}
+
+/* Versione per Windows al posto di «Installa l'app» (compito 11.2): testo, non un link. */
+.voce-versione {
+  display: inline-flex;
+  align-items: center;
+  color: var(--testo-tenue);
+}
+
+.menu-voci .voce-versione {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.piede .voce-versione {
+  min-height: 2.75rem;
+}
+
+.piede a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--testo-tenue);
+}
+
+/* Su smartphone i menu a tendina occupano la larghezza dello schermo (meno i margini), così non
+   escono dai bordi qualunque sia la posizione del pulsante. Con top: auto restano sotto il pulsante. */
+@media (max-width: 600px) {
+  /* Glossario, Progetto, «i» e tema stanno su una riga anche a 375 px. */
+  .intestazione {
+    column-gap: 0.5rem;
+  }
+
+  .menu-voci {
+    position: fixed;
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    min-width: 0;
+  }
+}
+
+/* Chi chiede meno movimento non vede transizioni (barra di avanzamento, alone dell'anteprima). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ── Gruppi di parametri degli step ──────────────────────────────────── */
+
+.gruppo-parametri {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1rem 0.75rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio-pannello);
+  background: var(--superficie);
+}
+
+.gruppo-parametri h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-family: var(--carattere-titoli);
+  font-size: var(--t-medio);
+}
+
+.decorazione + .decorazione {
+  border-top: 1px solid var(--bordo);
+}
+
+/* I parametri di una decorazione accesa stanno rientrati sotto il suo interruttore. */
+.decorazione-parametri {
+  margin: 0 0 0.5rem 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--luce);
+}
+
+/* Scelta della stampante (step 1) */
+.campo-stampante {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 28rem;
+}
+
+.campo-stampante label {
+  font-weight: 600;
+}
+
+.campo-stampante select {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+}
+
+.scheda-stampante {
+  margin: 0.5rem 0 0;
+}
+
+.anteprima-realistica-dettagli {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.anteprima-realistica-dettagli summary {
+  min-height: 2rem;
+  padding-top: 0.3rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.anteprima-realistica-dettagli summary:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+/* ── Avviso «Stai modificando B» nel wizard (confronto A/B, 8.3b) ──── */
+
+.avviso-modifica-b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0.5rem var(--gutter);
+  background: var(--superficie-2);
+}

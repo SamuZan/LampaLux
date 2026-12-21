@@ -1,0 +1,19 @@
+/* Parte «Giorno» dello step 6 (compito 6.3) */
+
+.pannello-giorno {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pannello-giorno h3,
+.pannello-giorno h4,
+.pannello-giorno p {
+  margin: 0;
+}
+
+.pannello-giorno__intervalli {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}

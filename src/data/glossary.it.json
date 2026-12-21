@@ -1,0 +1,628 @@
+{
+  "voci": [
+    {
+      "id": "lumen",
+      "termine": "Lumen (lm)",
+      "categoria": "luce",
+      "definizione": "Misura quanta luce visibile emette in tutto una sorgente, tenendo conto di quanto l'occhio è sensibile ai diversi colori. Più lumen significa più luce in totale, in tutte le direzioni.",
+      "esempio": "Due lampadine con gli stessi watt possono avere lumen diversi: per confrontare quanta luce fanno, guarda i lumen e non i watt.",
+      "correlati": ["lux", "candela"]
+    },
+    {
+      "id": "lux",
+      "termine": "Lux (lx)",
+      "categoria": "luce",
+      "definizione": "Misura quanta luce arriva su una superficie: un lux è un lumen distribuito su un metro quadrato. Dipende dalla lampada, dalla distanza e dall'angolo con cui la luce colpisce la superficie.",
+      "esempio": "La stessa lampada dà più lux sulla scrivania se la avvicini e meno se la allontani, anche se i suoi lumen non cambiano.",
+      "correlati": ["lumen"]
+    },
+    {
+      "id": "candela",
+      "termine": "Candela (cd)",
+      "categoria": "luce",
+      "definizione": "Misura quanta luce va in una sola direzione (intensità luminosa). Una candela corrisponde più o meno alla luce di una candela di cera vista di lato.",
+      "esempio": "Un faretto concentra i suoi lumen in un cono stretto, quindi ha molte candele al centro del fascio; una lampadina a globo con gli stessi lumen ne ha poche in ogni direzione.",
+      "correlati": ["lumen", "luminanza", "angolo-del-fascio"]
+    },
+    {
+      "id": "luminanza",
+      "termine": "Luminanza",
+      "categoria": "luce",
+      "definizione": "Dice quanto appare luminosa una superficie quando la guardi, cioè quanta luce arriva all'occhio da ogni pezzetto di superficie. Si misura in candele per metro quadrato (cd/m²).",
+      "esempio": "Una lampadina nuda è piccola e molto luminosa, quindi ha luminanza alta e dà fastidio; la stessa luce sparsa su un grande paralume ha luminanza più bassa e risulta più morbida.",
+      "correlati": ["candela", "abbagliamento"]
+    },
+    {
+      "id": "cct",
+      "termine": "CCT (temperatura di colore)",
+      "categoria": "colore",
+      "definizione": "Temperatura di colore correlata: dice se una luce bianca tende al caldo (giallo-arancio) o al freddo (azzurrino). Si esprime in kelvin: valori bassi indicano luce calda, valori alti luce fredda.",
+      "esempio": "Sulla confezione una lampadina «luce calda» ha un numero di kelvin più basso di una «luce diurna»: la prima è più adatta alla sera, la seconda a una zona di lavoro.",
+      "correlati": ["kelvin", "tunable-white", "dim-to-warm"]
+    },
+    {
+      "id": "duv",
+      "termine": "Δuv (distanza dal bianco)",
+      "categoria": "colore",
+      "definizione": "Quanto il colore di una luce si allontana dal bianco delle lampadine normali, verso il verde (valori positivi) o verso il magenta (negativi). Più è lontano da zero, meno la CCT descrive davvero quel colore.",
+      "esempio": "Una lampadina bianca ha un Δuv vicino a zero; una luce rossa o verde ne ha uno grande, e la sua CCT non ha molto senso.",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "kelvin",
+      "termine": "Kelvin (K)",
+      "categoria": "colore",
+      "definizione": "Unità di misura della temperatura. Per la luce si usa per indicare la temperatura di colore: più kelvin significa luce più fredda e azzurrina, meno kelvin luce più calda.",
+      "esempio": "Sulle confezioni delle lampadine il valore in kelvin si scrive senza il simbolo dei gradi, per esempio «3000 K».",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "cri",
+      "termine": "CRI (indice di resa cromatica)",
+      "categoria": "colore",
+      "definizione": "Dice quanto fedelmente una luce mostra i colori degli oggetti, rispetto a una luce di riferimento. Il valore massimo è 100: più è alto, più i colori appaiono naturali.",
+      "esempio": "Sotto una lampadina con CRI alto la pelle e il legno hanno colori naturali; con un CRI basso possono sembrare spenti o tendere al grigio.",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "angolo-del-fascio",
+      "termine": "Angolo del fascio",
+      "categoria": "luce",
+      "definizione": "L'apertura del cono di luce di una lampadina, in gradi: dentro quell'angolo la luce è almeno la metà di quella al centro. Un angolo stretto concentra la luce, uno largo la sparge.",
+      "esempio": "Un faretto con angolo stretto fa un cerchio di luce sul tavolo; una lampadina a globo illumina quasi in tutte le direzioni ed è più adatta dentro un paralume.",
+      "correlati": ["candela"]
+    },
+    {
+      "id": "dimmerabile",
+      "termine": "Dimmerabile",
+      "categoria": "lampadine",
+      "definizione": "Una lampadina dimmerabile permette di abbassarne l'intensità con un regolatore compatibile (dimmer) o, per quelle smart, con l'app. Una lampadina non dimmerabile collegata a un dimmer può sfarfallare o ronzare.",
+      "esempio": "Con una lampadina dimmerabile puoi avere luce piena per leggere e luce bassa per la sera, senza cambiare lampadina.",
+      "correlati": ["dim-to-warm"]
+    },
+    {
+      "id": "dim-to-warm",
+      "termine": "Dim-to-warm",
+      "categoria": "lampadine",
+      "definizione": "Lampadine LED che, quando abbassi l'intensità, diventano anche più calde di colore, come facevano le vecchie lampadine a incandescenza.",
+      "esempio": "Abbassando una lampadina dim-to-warm per la cena, la luce diventa più tenue e più dorata nello stesso momento.",
+      "correlati": ["dimmerabile", "cct"]
+    },
+    {
+      "id": "tunable-white",
+      "termine": "Tunable white",
+      "categoria": "lampadine",
+      "definizione": "Lampadine che permettono di scegliere la temperatura di colore del bianco, da calda a fredda, entro un intervallo indicato dal produttore. Di solito si regolano anche in intensità.",
+      "esempio": "Con una lampadina tunable white puoi usare un bianco freddo di giorno alla scrivania e un bianco caldo la sera, con la stessa lampada.",
+      "correlati": ["cct", "kelvin"]
+    },
+    {
+      "id": "rgb",
+      "termine": "RGB",
+      "categoria": "lampadine",
+      "definizione": "Lampadine con LED rossi, verdi e blu: mescolandoli si ottengono molti colori. I colori molto saturi, soprattutto il blu, producono molti meno lumen percepiti del bianco.",
+      "esempio": "Una lampadina RGB impostata su blu intenso illumina la stanza molto meno della stessa lampadina in bianco, anche se consuma una potenza simile.",
+      "correlati": ["rgbw", "lumen"]
+    },
+    {
+      "id": "rgbw",
+      "termine": "RGBW",
+      "categoria": "lampadine",
+      "definizione": "Come una lampadina RGB, ma con in più LED bianchi dedicati. Il bianco risulta più pulito e più luminoso di quello ottenuto mescolando rosso, verde e blu.",
+      "esempio": "Una lampadina RGBW può fare luce colorata per una festa e un bianco naturale per tutti i giorni.",
+      "correlati": ["rgb"]
+    },
+    {
+      "id": "ies",
+      "termine": "IES (file fotometrico)",
+      "categoria": "simulazione",
+      "definizione": "File (.ies) che descrive quanta luce emette una lampada in ogni direzione, cioè la sua intensità luminosa direzione per direzione. È lo standard LM-63 della Illuminating Engineering Society, usato da programmi come DIALux e Blender.",
+      "esempio": "Esportando il file IES della tua lampada puoi provarla in un progetto di illuminazione o in un render, con la stessa distribuzione di luce calcolata da Lampalux.",
+      "correlati": ["eulumdat", "candela"]
+    },
+    {
+      "id": "eulumdat",
+      "termine": "EULUMDAT",
+      "categoria": "simulazione",
+      "definizione": "Formato di file (.ldt) diffuso soprattutto in Europa per descrivere la distribuzione della luce di una lampada. Contiene le stesse informazioni di un file IES, scritte in modo diverso.",
+      "esempio": "Se il produttore della tua lampadina offre solo il file .ldt, puoi importarlo al posto del file IES.",
+      "correlati": ["ies"]
+    },
+    {
+      "id": "beer-lambert",
+      "termine": "Legge di Beer-Lambert",
+      "categoria": "materiali",
+      "definizione": "Descrive come la luce si indebolisce attraversando un materiale: ogni millimetro in più toglie la stessa percentuale di quella rimasta. Per questo raddoppiare lo spessore non dimezza la luce, ma la riduce molto di più.",
+      "esempio": "Se una parete da 1 mm lasciasse passare metà della luce, una da 2 mm ne lascerebbe passare un quarto e una da 3 mm un ottavo.",
+      "correlati": ["trasmissione", "td"]
+    },
+    {
+      "id": "trasmissione",
+      "termine": "Trasmissione",
+      "categoria": "materiali",
+      "definizione": "La parte di luce che riesce ad attraversare un materiale, di solito in percentuale. Il resto viene riflesso indietro o assorbito; nel PLA la luce che passa esce anche sparpagliata in tutte le direzioni.",
+      "esempio": "Un paralume bianco sottile ha una trasmissione alta e si illumina in modo uniforme; uno nero spesso lascia passare pochissima luce.",
+      "correlati": ["beer-lambert", "td", "riflettanza"]
+    },
+    {
+      "id": "td",
+      "termine": "TD (Transmission Distance)",
+      "categoria": "materiali",
+      "definizione": "Numero usato dal programma HueForge per dire quanto un filamento è trasparente: più è alto, più luce lascia passare. Lampalux lo usa come punto di partenza e lo converte in un coefficiente di assorbimento, che è un'approssimazione.",
+      "esempio": "Due filamenti dello stesso colore possono avere TD diversi: con quello a TD più alto il paralume risulterà più luminoso a parità di spessore.",
+      "correlati": ["trasmissione", "beer-lambert"]
+    },
+    {
+      "id": "vase-mode",
+      "termine": "Vase mode",
+      "categoria": "stampa",
+      "definizione": "Modalità di stampa in cui l'ugello sale a spirale continua e costruisce una sola parete, senza riempimento e senza cuciture tra uno strato e l'altro. Nei programmi di slicing si trova spesso come «spiral vase».",
+      "esempio": "Un paralume stampato in vase mode ha una parete sottile e uniforme, quindi lascia passare la luce in modo regolare e prevedibile.",
+      "correlati": ["altezza-strato", "trasmissione"]
+    },
+    {
+      "id": "manifold",
+      "termine": "Manifold",
+      "categoria": "stampa",
+      "definizione": "Un modello 3D è «manifold» quando la sua superficie è chiusa, senza buchi né facce che si compenetrano, così da racchiudere un volume ben definito. I programmi di slicing hanno bisogno di modelli manifold per capire dove sta il dentro e dove il fuori.",
+      "esempio": "Un paralume con un piccolo buco nella mesh può dare strati mancanti o errori nello slicer; Lampalux genera sempre modelli manifold.",
+      "correlati": []
+    },
+    {
+      "id": "sbalzo",
+      "termine": "Sbalzo (overhang)",
+      "categoria": "stampa",
+      "definizione": "Parte del modello che si sporge verso l'esterno senza nulla sotto che la sostenga durante la stampa. Più è inclinata rispetto alla verticale, più rischia di colare; oltre circa 45° di solito servono supporti.",
+      "esempio": "Un paralume a forma di coppa che si allarga molto verso l'alto ha pareti a sbalzo: Lampalux ti avvisa se superano l'inclinazione sicura.",
+      "correlati": ["altezza-strato"]
+    },
+    {
+      "id": "lrv",
+      "termine": "LRV (fattore di riflessione della luce)",
+      "categoria": "stanza",
+      "definizione": "Quanta luce visibile rimanda una superficie colorata, da 0 (nero assoluto) a 100 (bianco ideale). Si trova sulle schede tecniche delle pitture, a volte con la sigla tedesca HBW (Hellbezugswert). Diviso per 100 è la riflettanza che Lampalux usa per pareti, soffitto e pavimento.",
+      "esempio": "Una pittura con LRV 80 rimanda circa l’80% della luce che riceve: in Lampalux è una riflettanza di 0,8.",
+      "correlati": ["riflettanza", "colore-hex"]
+    },
+    {
+      "id": "colore-hex",
+      "termine": "Colore HEX",
+      "categoria": "stanza",
+      "definizione": "Modo di scrivere un colore dello schermo con sei cifre esadecimali (da 0 a 9 e da A a F) dopo il simbolo #: due cifre per il rosso, due per il verde e due per il blu. Descrive come appare il colore su uno schermo, non quanta luce rimanda la superficie: per quello serve l’LRV.",
+      "esempio": "#FFFFFF è il bianco, #000000 il nero, #F4F1E8 un bianco caldo. Un bianco e un grigio chiaro possono avere HEX vicini ma LRV molto diversi.",
+      "correlati": ["lrv", "riflettanza"]
+    },
+    {
+      "id": "isola-sospesa",
+      "termine": "Isola sospesa (floating region)",
+      "categoria": "stampa",
+      "definizione": "Parte del modello che, stampando uno strato dopo l'altro, comincerebbe a mezz'aria: nello strato sotto non c'è materiale su cui appoggiarla. La stampante depositerebbe il filamento nel vuoto e la stampa fallisce. Succede spesso con costole tra i fori più sottili di una linea dell'ugello, che da uno strato all'altro si spostano più della loro larghezza.",
+      "esempio": "Con fori grandi e una torsione molto forte le costole tra i fori diventano sottilissime e oblique: Lampalux le trova e non lascia esportare l'STL finché la forma non cambia.",
+      "correlati": ["sbalzo", "altezza-strato"]
+    },
+    {
+      "id": "altezza-strato",
+      "termine": "Altezza dello strato",
+      "categoria": "stampa",
+      "definizione": "Lo spessore di ogni strato di plastica che la stampante deposita. Strati più sottili danno una superficie più liscia, ma la stampa richiede più tempo.",
+      "esempio": "Lo stesso paralume stampato con strati più sottili ha righe meno visibili sulla superficie illuminata, ma la stampa dura di più.",
+      "correlati": ["vase-mode"]
+    },
+    {
+      "id": "tg",
+      "termine": "Tg (transizione vetrosa)",
+      "categoria": "materiali",
+      "definizione": "La temperatura oltre la quale una plastica rigida comincia ad ammorbidirsi e può deformarsi, anche senza fondere. Per una lampada conta perché la lampadina scalda il paralume.",
+      "esempio": "Il PLA ha una Tg più bassa del PETG e dell'ASA: con una lampadina che scalda molto, un paralume in PLA vicino alla lampadina può deformarsi.",
+      "correlati": []
+    },
+    {
+      "id": "fattore-di-luce-diurna",
+      "termine": "Fattore di luce diurna",
+      "categoria": "stanza",
+      "definizione": "Percentuale che confronta la luce che arriva in un punto della stanza con quella che c'è all'aperto nello stesso momento, con il cielo coperto. Dipende da finestre, vetri, pareti e ostacoli, non dall'ora.",
+      "esempio": "Una scrivania vicino a una grande finestra ha un fattore di luce diurna più alto di un angolo in fondo alla stanza.",
+      "correlati": ["lux", "riflettanza"]
+    },
+    {
+      "id": "riflettanza",
+      "termine": "Riflettanza",
+      "categoria": "stanza",
+      "definizione": "La parte di luce che una superficie rimanda indietro, in percentuale. Pareti chiare hanno riflettanza alta e fanno «rimbalzare» la luce nella stanza.",
+      "esempio": "In una stanza con pareti bianche la stessa lampada sembra illuminare di più che in una stanza con pareti scure.",
+      "correlati": ["trasmissione", "fattore-di-luce-diurna"]
+    },
+    {
+      "id": "abbagliamento",
+      "termine": "Abbagliamento",
+      "categoria": "luce",
+      "definizione": "Il fastidio che senti quando nel campo visivo c'è una zona molto più luminosa di quello che la circonda. Può ridurre la capacità di vedere bene.",
+      "esempio": "Una lampadina nuda che si vede attraverso un foro del paralume abbaglia; un paralume che diffonde la luce è più riposante.",
+      "correlati": ["luminanza"]
+    },
+    {
+      "id": "gobo",
+      "termine": "Gobo",
+      "categoria": "simulazione",
+      "definizione": "Una sagoma messa davanti a una luce per proiettare un disegno di luce e ombra. In Lampalux il paralume fa da gobo: fori e spessori diversi disegnano il motivo sulle pareti.",
+      "esempio": "Un paralume con fori a esagono proietta sulle pareti un motivo di esagoni luminosi.",
+      "correlati": ["path-tracing"]
+    },
+    {
+      "id": "path-tracing",
+      "termine": "Path tracing",
+      "categoria": "simulazione",
+      "definizione": "Tecnica di calcolo delle immagini che segue moltissimi raggi di luce mentre rimbalzano tra le superfici. L'immagine parte granulosa e diventa sempre più pulita man mano che il calcolo prosegue.",
+      "esempio": "La vista «realistica» di Lampalux usa il path tracing: dopo qualche secondo si vedono la luce riflessa dal soffitto e le ombre morbide.",
+      "correlati": ["gobo"]
+    },
+    {
+      "id": "baricentro",
+      "termine": "Baricentro",
+      "categoria": "stampa",
+      "definizione": "Il punto in cui si può considerare concentrato tutto il peso di un oggetto. Una lampada sta in piedi se il baricentro cade sopra la sua base, anche quando viene un po' inclinata.",
+      "esempio": "Una piantana alta con la base leggera ha il baricentro in alto e si ribalta facilmente; una base più larga o una zavorra di sabbia lo abbassano.",
+      "correlati": []
+    },
+    {
+      "id": "sistema-multimateriale",
+      "termine": "Sistema multimateriale",
+      "categoria": "stampa",
+      "definizione": "Accessorio o stampante che usa più bobine di filamento nella stessa stampa e passa dall'una all'altra da solo. Alcuni cambiano il filamento nello stesso ugello, come l'AMS e l'AMS lite di Bambu Lab, l'MMU3 di Prusa, la CFS di Creality, l'ACE Pro di Anycubic o il QIDI Box; altri cambiano l'intera testina, come la Prusa XL a più utensili, l'INDX o la Snapmaker U1. Senza un sistema così si possono comunque fare fasce di colori con il cambio colore a quota.",
+      "esempio": "Con un sistema multimateriale a quattro bobine puoi stampare un paralume a fasce di quattro colori senza fermare la stampa.",
+      "correlati": ["torre-di-spurgo", "cambio-colore-a-quota", "slicer"]
+    },
+    {
+      "id": "cambio-colore-a-quota",
+      "termine": "Cambio colore a quota",
+      "categoria": "stampa",
+      "definizione": "Funzione dello slicer che ferma la stampa a un'altezza scelta, così puoi togliere la bobina e caricarne un'altra a mano. Non serve nessun accessorio: va bene per qualsiasi stampante. Ogni cambio è una pausa in cui devi essere presente.",
+      "esempio": "Per un paralume bianco in basso e blu in alto imposti un cambio colore a 120 mm: lì la stampante si ferma e aspetta la bobina blu.",
+      "correlati": ["sistema-multimateriale", "slicer"]
+    },
+    {
+      "id": "torre-di-spurgo",
+      "termine": "Torre di spurgo",
+      "categoria": "stampa",
+      "definizione": "Piccolo blocco stampato accanto all'oggetto, dove l'ugello scarica il filamento del colore precedente dopo ogni cambio. Serve ai sistemi che cambiano il filamento nello stesso ugello, perché i colori non si mescolino sul pezzo. La quantità di filamento sprecata dipende dallo slicer e dai colori.",
+      "esempio": "Passando dal nero al bianco lo slicer spurga più filamento nella torre, perché il bianco si sporca facilmente.",
+      "correlati": ["sistema-multimateriale", "slicer"]
+    },
+    {
+      "id": "slicer",
+      "termine": "Slicer",
+      "categoria": "stampa",
+      "definizione": "Programma che taglia il modello 3D in strati e prepara le istruzioni per la stampante (G-code). Ogni marca ne consiglia uno: Bambu Studio, PrusaSlicer, OrcaSlicer, Creality Print, Cura e altri. Il file 3MF che esporti va aperto nello slicer della tua stampante.",
+      "esempio": "Apri il file 3MF della lampada in Bambu Studio o in PrusaSlicer: trovi già le zone colore e l'altezza dello strato consigliata.",
+      "correlati": ["stl", "vase-mode", "altezza-strato"]
+    },
+    {
+      "id": "stl",
+      "termine": "STL",
+      "categoria": "stampa",
+      "definizione": "Formato di file che descrive la superficie di un oggetto 3D come un insieme di piccoli triangoli. È il formato che i programmi di slicing, come Bambu Studio, leggono per preparare la stampa. Non contiene colori né unità di misura: per convenzione i valori sono in millimetri.",
+      "esempio": "Esportando il paralume in STL e aprendolo in Bambu Studio lo trovi già alla grandezza giusta, pronto da affettare e stampare.",
+      "correlati": ["manifold", "vase-mode"]
+    },
+    {
+      "id": "alpha",
+      "termine": "α (coefficiente di attenuazione)",
+      "categoria": "materiali",
+      "definizione": "Quanto in fretta la luce si attenua attraversando un materiale: più è alto, meno luce passa. Si misura in 1/mm e comprende sia la luce assorbita sia quella diffusa all'indietro.",
+      "esempio": "Un filamento con α = 0,1 1/mm lascia passare più luce di uno con α = 1,0 1/mm, a parità di spessore.",
+      "correlati": ["td", "trasmissione"]
+    },
+    {
+      "id": "densita",
+      "termine": "Densità",
+      "categoria": "materiali",
+      "definizione": "Massa del materiale per unità di volume, di solito in g/cm³. Serve a calcolare quanto pesa il paralume e quanti grammi di filamento servono.",
+      "esempio": "A parità di volume, un filamento più denso dà un paralume più pesante.",
+      "correlati": []
+    },
+    {
+      "id": "vicat",
+      "termine": "Vicat",
+      "categoria": "materiali",
+      "definizione": "Temperatura a cui un ago con la punta piatta di 1 mm², spinto con una forza fissa, affonda di 1 mm nella plastica. Come la Tg, dice fino a che temperatura il materiale resta rigido.",
+      "esempio": "Tra due filamenti, quello con la temperatura Vicat più alta sopporta meglio il calore della lampadina.",
+      "correlati": ["tg"]
+    },
+    {
+      "id": "luxmetro",
+      "termine": "Luxmetro",
+      "categoria": "luce",
+      "definizione": "Uno strumento che misura l’illuminamento, cioè quanta luce arriva su una superficie, in lux. Molti smartphone hanno un sensore di luce che un’app può usare come luxmetro, meno preciso di uno strumento vero.",
+      "esempio": "Per calibrare il filamento si misurano i lux sul sensore del telefono con e senza il campione davanti.",
+      "correlati": ["lux"]
+    },
+    {
+      "id": "orientamento",
+      "termine": "Orientamento",
+      "categoria": "stanza",
+      "definizione": "La direzione verso cui guarda una parete rispetto al nord. In Lampalux è la direzione verso cui guarda la parete frontale, misurata dal nord in senso orario (90° = est, 180° = sud): serve a sapere da dove entra il sole nelle diverse ore.",
+      "esempio": "Una finestra su una parete orientata a sud riceve sole diretto a mezzogiorno; una orientata a nord quasi mai.",
+      "correlati": ["fattore-di-luce-diurna", "vetro-doppio"]
+    },
+    {
+      "id": "vetro-singolo",
+      "termine": "Vetro singolo",
+      "categoria": "stanza",
+      "definizione": "Una finestra con una sola lastra di vetro. Lascia passare più luce dei vetri doppi e tripli, ma isola poco dal caldo e dal freddo.",
+      "esempio": "Molte finestre delle case costruite prima degli anni Ottanta hanno il vetro singolo.",
+      "correlati": ["vetro-doppio", "vetro-triplo", "trasmissione"]
+    },
+    {
+      "id": "vetro-doppio",
+      "termine": "Vetro doppio (vetrocamera)",
+      "categoria": "stanza",
+      "definizione": "Una finestra con due lastre di vetro separate da uno strato d'aria o di gas. Isola meglio del vetro singolo; ogni lastra in più rimanda indietro e assorbe un po' di luce.",
+      "esempio": "È il tipo di finestra più comune nelle case di oggi.",
+      "correlati": ["vetro-singolo", "vetro-triplo", "trasmissione"]
+    },
+    {
+      "id": "vetro-triplo",
+      "termine": "Vetro triplo",
+      "categoria": "stanza",
+      "definizione": "Una finestra con tre lastre di vetro e due strati di aria o gas. È quella che isola di più, e quella che lascia passare meno luce delle tre.",
+      "esempio": "Si trova spesso nelle case nuove dei luoghi più freddi, in montagna o nel Nord Europa.",
+      "correlati": ["vetro-singolo", "vetro-doppio", "trasmissione"]
+    },
+    {
+      "id": "oscurante",
+      "termine": "Oscurante",
+      "categoria": "stanza",
+      "definizione": "Ciò che copre una finestra per far entrare meno luce: una tenda dentro la stanza o una tapparella fuori. In Lampalux si sceglie quanto è aperto, da 0% (tutto chiuso) a 100% (tutto aperto).",
+      "esempio": "Una tapparella abbassata a metà lascia libera solo la parte bassa della finestra.",
+      "correlati": ["orientamento", "fattore-di-luce-diurna"]
+    },
+    {
+      "id": "heatmap",
+      "termine": "Heatmap (falsi colori)",
+      "categoria": "simulazione",
+      "definizione": "Un disegno in cui ogni colore indica un intervallo di valori, qui di lux: i colori non sono quelli veri della stanza ma una scala. In Lampalux va dal viola scuro (poca luce) al giallo (molta luce), sempre più chiaro man mano che la luce aumenta, così si legge anche se si distinguono male i colori.",
+      "esempio": "Con la heatmap accesa si vede subito se il tavolo cade nella fascia gialla o in quella verde.",
+      "correlati": ["lux", "uniformita"]
+    },
+    {
+      "id": "uniformita",
+      "termine": "Uniformità",
+      "categoria": "luce",
+      "definizione": "Dice quanto la luce è distribuita in modo uguale su una superficie: è il rapporto tra i lux minimi e i lux medi, da 0 a 1. Vicino a 1 la luce è uniforme; vicino a 0 ci sono zone molto più buie di altre.",
+      "esempio": "Un faretto puntato sul tavolo dà un’uniformità bassa sul pavimento; una plafoniera diffusa la dà più alta.",
+      "correlati": ["lux", "heatmap"]
+    },
+    {
+      "id": "riflesso-vetro",
+      "termine": "Riflesso nel vetro",
+      "categoria": "stanza",
+      "definizione": "Ogni faccia di un vetro rimanda indietro circa il 4% della luce che la colpisce di fronte, di più se la luce arriva di sbieco. Di notte fuori è buio e questo poco basta a vedere la lampada riflessa nella finestra; un vetro doppio o triplo ha più facce e riflette di più.",
+      "esempio": "La sera, con la luce accesa, dalla finestra non si vede fuori ma si vede la stanza riflessa.",
+      "correlati": ["vetro-singolo", "vetro-doppio", "vetro-triplo"]
+    },
+    {
+      "id": "litofania",
+      "termine": "Litofania",
+      "categoria": "stampa",
+      "definizione": "Immagine fatta cambiando lo spessore di una parete sottile e chiara: dove la parete è più spessa passa meno luce e la zona appare più scura. Si vede bene solo in controluce, cioè a lampada accesa.",
+      "esempio": "Un ritratto stampato sul paralume a lampada spenta sembra solo una superficie un po' ondulata; acceso, il viso compare con le sue ombre.",
+      "correlati": ["trasmissione", "cucitura"]
+    },
+    {
+      "id": "cucitura",
+      "termine": "Cucitura",
+      "categoria": "stampa",
+      "definizione": "La linea verticale del paralume dove il giro si chiude: nell'editor il bordo sinistro e quello destro del rettangolo sono lo stesso punto. Un'immagine o un testo che esce da un lato continua dall'altro.",
+      "esempio": "Una scritta spostata oltre il bordo destro ricomincia dal bordo sinistro e sul paralume stampato resta intera.",
+      "correlati": ["litofania"]
+    },
+    {
+      "id": "cielo-cie",
+      "termine": "Cielo CIE (sereno e coperto)",
+      "categoria": "simulazione",
+      "definizione": "Modelli standard della CIE (Commissione Internazionale per l'Illuminazione) che dicono quanto è luminoso ogni punto del cielo. Il cielo coperto è tre volte più luminoso in alto che all'orizzonte; nel cielo sereno la parte vicina al sole è la più luminosa.",
+      "esempio": "Con il cielo coperto una finestra a nord e una a sud fanno entrare quasi la stessa luce; con il cielo sereno quella a sud ne fa entrare molta di più.",
+      "correlati": ["fattore-di-luce-diurna", "lux"]
+    },
+    {
+      "id": "angolo-ribaltamento",
+      "termine": "Angolo di ribaltamento",
+      "categoria": "stampa",
+      "definizione": "Quanto puoi inclinare la lampada prima che cada da sola: oltre questo angolo la verticale del baricentro esce dalla base. Più è grande, più la lampada è stabile.",
+      "esempio": "Con un angolo di 20° una spinta col gomito la fa oscillare e tornare dritta; con 5° basta un tappeto spesso sotto un lato per farla cadere.",
+      "correlati": ["baricentro"]
+    },
+    {
+      "id": "riempimento",
+      "termine": "Riempimento (infill)",
+      "categoria": "stampa",
+      "definizione": "La struttura che lo slicer stampa dentro un pezzo, tra le pareti esterne. Si imposta in percentuale: 100% è pieno, valori bassi lasciano il pezzo in gran parte vuoto e quindi più leggero.",
+      "esempio": "Una base stampata con poco riempimento pesa molto meno della stessa base piena: per la stabilità conta il peso vero, che lo slicer stima in grammi.",
+      "correlati": ["baricentro"]
+    },
+    {
+      "id": "3mf",
+      "termine": "3MF (3D Manufacturing Format)",
+      "categoria": "stampa",
+      "definizione": "Formato aperto di Microsoft per i file 3D. A differenza dell'STL, conserva i colori e le informazioni di struttura. È il formato nativo per la stampa 3D moderna.",
+      "esempio": "Un file 3MF contiene tutti e quattro i colori del paralume: aprendolo nello slicer vedi già i pezzi colorati.",
+      "correlati": ["slicer", "stl"]
+    },
+    {
+      "id": "png",
+      "termine": "PNG (Portable Network Graphics)",
+      "categoria": "simulazione",
+      "definizione": "Formato di immagine con compressione senza perdita. Usato per le anteprime della lampada.",
+      "esempio": "L'anteprima PNG mostra la vista veloce della lampada; per una foto realistica usa il render nello step Simulazione.",
+      "correlati": []
+    },
+    {
+      "id": "json",
+      "termine": "JSON (JavaScript Object Notation)",
+      "categoria": "stampa",
+      "definizione": "Formato di scambio dati testuale. Lampalux usa un file JSON per salvare e ripristinare l'intero progetto.",
+      "esempio": "Esportando il progetto JSON puoi chiudere il browser e riaprire il progetto su un altro computer.",
+      "correlati": []
+    },
+    {
+      "id": "memoria-del-browser",
+      "termine": "Memoria del browser",
+      "categoria": "app",
+      "definizione": "Lo spazio sul dispositivo in cui Lampalux salva i progetti (IndexedDB) e i file dell'app per funzionare senza internet. Appartiene al browser, non all'app: se lo spazio sul disco scarseggia, il browser può cancellare i dati dei siti che usi di rado senza avvisarti. Lampalux chiede al browser di tenere i suoi dati al sicuro («archiviazione persistente»): i browser di solito lo concedono alle app installate o usate spesso.",
+      "esempio": "Se nella pagina dell'app leggi che i dati non sono protetti, scarica i progetti a cui tieni come file JSON (menu Progetto → Esporta): un file sul disco non viene cancellato dal browser.",
+      "correlati": ["app-installabile", "offline"]
+    },
+    {
+      "id": "app-installabile",
+      "termine": "App installabile",
+      "categoria": "app",
+      "definizione": "Un sito che il browser può aggiungere al PC o allo smartphone come un programma: con la sua icona, la sua finestra senza barra dell'indirizzo e la capacità di funzionare offline. Non passa da un negozio di app e non occupa quasi spazio in più: i file restano nella memoria del browser.",
+      "esempio": "Installa Lampalux da Chrome (icona nella barra dell'indirizzo o menu ⋮ → «Installa Lampalux») e la ritrovi tra i programmi, anche senza internet.",
+      "correlati": ["offline", "memoria-del-browser"]
+    },
+    {
+      "id": "offline",
+      "termine": "Offline",
+      "categoria": "app",
+      "definizione": "Senza collegamento a internet. Lampalux tiene i propri file nella memoria del browser, quindi dopo la prima apertura progetta, simula, salva ed esporta anche offline; solo i link verso altri siti hanno bisogno della rete.",
+      "esempio": "In treno senza rete puoi continuare a lavorare alla lampada: le modifiche si salvano nel browser e l'intestazione mostra «Offline».",
+      "correlati": ["app-installabile", "memoria-del-browser"]
+    },
+    {
+      "id": "variante",
+      "termine": "Variante",
+      "categoria": "app",
+      "definizione": "Una copia di un progetto in cui provi una modifica, per confrontarla con l'originale. Nel confronto A/B, A è il progetto aperto e B la variante. Alla fine tieni quello che ti piace di più e l'altro si cancella.",
+      "esempio": "Duplica la lampada come variante B, cambia solo il filamento e guarda nel confronto quanta luce in più esce.",
+      "correlati": ["incertezza"]
+    },
+    {
+      "id": "incertezza",
+      "termine": "Incertezza delle stime",
+      "categoria": "simulazione",
+      "definizione": "Quanto un numero calcolato dall'app può scostarsi da quello vero. Le stime di Lampalux (luce che passa nel paralume, riflessi delle pareti, cielo) hanno un'incertezza del 20–30%. Per questo nel confronto una differenza sotto il 5% conta come «praticamente uguale».",
+      "esempio": "Se A dà 300 lux e B 310 lux, la differenza (3%) è molto più piccola dell'incertezza: le due lampade fanno in pratica la stessa luce.",
+      "correlati": ["variante", "lux"]
+    },
+    {
+      "id": "ritmo-circadiano",
+      "termine": "Ritmo circadiano",
+      "categoria": "luce",
+      "definizione": "L’orologio interno del corpo, che si ripete circa ogni 24 ore e regola sonno, veglia e altre funzioni. La luce che arriva agli occhi è il segnale più forte che lo tiene al passo con il giorno e la notte.",
+      "esempio": "Molta luce fredda la sera può far sentire svegli più a lungo.",
+      "correlati": ["melanopic-edi", "cct"]
+    },
+    {
+      "id": "melanopic-edi",
+      "termine": "Melanopic EDI (lx)",
+      "categoria": "luce",
+      "definizione": "Misura quanto la luce che arriva all’occhio stimola le cellule della retina che regolano il ritmo circadiano (cellule con melanopsina, più sensibili all’azzurro). Si esprime in lux «equivalenti»: i lux di luce del giorno (D65) che darebbero lo stesso stimolo. È definita dalla norma CIE S 026.",
+      "esempio": "Due lampade con gli stessi lux all’occhio: quella a luce calda ha un melanopic EDI più basso di quella a luce fredda.",
+      "correlati": ["melanopic-der", "illuminamento-verticale", "ritmo-circadiano"]
+    },
+    {
+      "id": "melanopic-der",
+      "termine": "Rapporto melanopico (melanopic DER)",
+      "categoria": "luce",
+      "definizione": "Quanti lux melanopici dà una luce per ogni lux normale, rispetto alla luce del giorno (D65), che vale 1. Dipende solo dal colore della luce (dallo spettro), non da quanta ce n’è. Moltiplicato per i lux all’occhio dà il melanopic EDI.",
+      "esempio": "Una luce calda ha un rapporto melanopico più basso di una luce fredda.",
+      "correlati": ["melanopic-edi", "cct"]
+    },
+    {
+      "id": "illuminamento-verticale",
+      "termine": "Illuminamento verticale",
+      "categoria": "luce",
+      "definizione": "I lux che arrivano su una superficie verticale, per esempio sul viso di chi guarda davanti a sé. Per la luce che arriva agli occhi conta questo, non quello sul tavolo o sul pavimento.",
+      "esempio": "Una lampada a sospensione con il fascio verso il basso illumina molto il tavolo ma poco gli occhi.",
+      "correlati": ["lux", "melanopic-edi"]
+    },
+    {
+      "id": "penombra",
+      "termine": "Penombra",
+      "categoria": "luce",
+      "definizione": "La fascia sfumata al bordo di un'ombra, dove la sorgente di luce è nascosta solo in parte. Più la lampadina è grande e più la parete è lontana rispetto al paralume, più la fascia è larga e i dettagli si perdono.",
+      "esempio": "Una lampadina G9 piccola disegna sulla parete un'ombra più netta di una grande lampadina a goccia.",
+      "correlati": ["proiezione", "gobo"]
+    },
+    {
+      "id": "ponte",
+      "termine": "Ponte",
+      "categoria": "stampa",
+      "definizione": "Una sottile striscia di parete che collega al resto una parte che i fori lascerebbero staccata, come l'interno di una «O» negli stencil. Senza ponti quella parte cadrebbe durante la stampa.",
+      "esempio": "Nella sagoma di una ciambella due ponti tengono il cerchio centrale attaccato al paralume.",
+      "correlati": ["proiezione"]
+    },
+    {
+      "id": "proiezione",
+      "termine": "Proiezione",
+      "categoria": "simulazione",
+      "definizione": "Il disegno che la luce della lampadina porta su una parete passando dai fori del paralume: ogni foro manda luce lungo una linea retta fino a un punto della parete. L'immagine sulla parete è tanto più grande dei fori quanto la parete è più lontana del paralume dalla lampadina.",
+      "esempio": "Con il paralume a 10 cm dalla lampadina e la parete a 1 m, un foro di 5 mm diventa una macchia di luce di circa 5 cm.",
+      "correlati": ["gobo", "penombra"]
+    },
+    {
+      "id": "realta-aumentata",
+      "termine": "Realtà aumentata",
+      "categoria": "simulazione",
+      "definizione": "Oggetti virtuali disegnati sopra la ripresa della fotocamera, fermi nello spazio vero mentre muovi il telefono. Il telefono riconosce il pavimento e ci appoggia sopra l'oggetto alla sua grandezza reale.",
+      "esempio": "Con «Vedi nella tua stanza» la lampada compare accesa sul pavimento di casa, alta quanto sarà davvero.",
+      "correlati": []
+    },
+    {
+      "id": "webm",
+      "termine": "WebM",
+      "categoria": "simulazione",
+      "definizione": "Formato aperto per i video, pensato per il web. Si apre nei browser e nella maggior parte dei programmi video.",
+      "esempio": "Il video della giornata si scarica in WebM: se il tuo programma non lo apre, trascinalo in una finestra del browser.",
+      "correlati": ["png"]
+    },
+    {
+      "id": "modulo-led",
+      "termine": "Modulo LED (kit LED piatto)",
+      "categoria": "lampadine",
+      "definizione": "Un disco piatto con i LED che si monta al posto della lampadina, fissato con magneti, viti, clip o biadesivo. La luce esce da una sola faccia, quella opposta al fissaggio. Il driver può essere sul disco o in una scatola a parte.",
+      "esempio": "Un modulo da 125 mm con base magnetica si appoggia su una piastra d'acciaio dentro il paralume e illumina solo verso il basso, senza scaldare la parte sopra come una lampadina a goccia.",
+      "correlati": ["driver-led", "marcatura-ce", "angolo-del-fascio"]
+    },
+    {
+      "id": "marcatura-ce",
+      "termine": "Marcatura CE",
+      "categoria": "lampadine",
+      "definizione": "Con la marcatura CE il fabbricante dichiara che il prodotto, così come lo vende, rispetta le direttive europee (sicurezza elettrica, disturbi elettromagnetici, sostanze pericolose). Vale per il kit e non per la lampada che costruisci tu: non dice che il paralume stampato, il montaggio o i cavi siano sicuri. Chi costruisce una lampada per venderla ne diventa il fabbricante e deve fare lui le verifiche e la dichiarazione.",
+      "esempio": "Il modulo LED ha la sua dichiarazione UE di conformità; se monti lo stesso modulo in un paralume per uso personale segui le istruzioni del kit, se vuoi venderla la lampada intera va valutata da capo.",
+      "correlati": ["modulo-led", "driver-led"]
+    },
+    {
+      "id": "driver-led",
+      "termine": "Driver LED",
+      "categoria": "lampadine",
+      "definizione": "L'alimentatore che trasforma la tensione di casa in quella adatta ai LED e ne regola la corrente. Può essere integrato nel modulo o in una scatola a parte, collegata al disco con un cavo. Scalda: va lasciato in un punto dove l'aria circola, se la sua scheda non dice il contrario.",
+      "esempio": "In un kit con driver esterno la scatoletta del driver va nascosta nella base o in un vano dell'attacco, mentre al disco arriva solo il cavo in bassa tensione.",
+      "correlati": ["modulo-led", "bassa-tensione"]
+    },
+    {
+      "id": "bassa-tensione",
+      "termine": "Bassa tensione (12–24 V)",
+      "categoria": "lampadine",
+      "definizione": "Nei kit LED è la tensione ridotta, di solito 12 o 24 volt, che il driver o l'alimentatore manda ai LED al posto dei 230 V della rete. Le norme la chiamano «bassissima tensione»: per la direttiva europea «bassa tensione» indica invece la rete stessa (da 50 a 1000 V in alternata). Il collegamento ai 230 V resta sul driver, che va montato come dicono le sue istruzioni.",
+      "esempio": "Una striscia LED a 24 V e un modulo con driver esterno ricevono bassa tensione; un modulo con driver integrato si collega direttamente ai 230 V.",
+      "correlati": ["driver-led", "modulo-led"]
+    },
+    {
+      "id": "diffusore",
+      "termine": "Diffusore",
+      "categoria": "luce",
+      "definizione": "Un secondo schermo, più piccolo, messo tra la lampadina e il paralume. Sparge la luce in tutte le direzioni, così la lampadina non si vede più come un punto abbagliante e il paralume si illumina in modo più uniforme. Ogni strato in più assorbe un po' di luce: con un diffusore escono meno lumen.",
+      "esempio": "In un paralume pieno di fori, senza diffusore da ogni foro si vede la lampadina accesa; con un diffusore traslucido si vede invece un cilindro luminoso e morbido.",
+      "correlati": ["luminanza", "guida-di-incastro"]
+    },
+    {
+      "id": "guida-di-incastro",
+      "termine": "Guida di incastro",
+      "categoria": "stampa",
+      "definizione": "Un anello stampato insieme all'attacco, dentro il paralume, in cui si incastra il bordo di un pezzo stampato a parte, come il diffusore. Può essere a pressione (il bordo entra in una scanalatura, a volte con un dentino che scatta) o a baionetta (due denti entrano in due scanalature e si bloccano con un piccolo giro).",
+      "esempio": "Per montare il diffusore lo si infila dall'apertura del paralume e lo si preme nella guida fino allo scatto, oppure lo si appoggia e lo si ruota se l'incastro è a baionetta.",
+      "correlati": ["diffusore"]
+    }
+  ]
+}

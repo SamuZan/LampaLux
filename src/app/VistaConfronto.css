@@ -1,0 +1,344 @@
+/* Vista del confronto A/B (compito 8.3b). */
+
+.confronto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 72rem;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: var(--gutter) var(--gutter) 0;
+}
+
+.confronto-testata h1 {
+  margin: 0 0 0.25rem;
+  font-family: var(--carattere-titoli);
+}
+
+.confronto-testata p {
+  margin: 0 0 0.5rem;
+}
+
+.confronto-nomi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.confronto-segno {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--accento);
+  color: var(--superficie);
+  font-weight: 700;
+}
+
+.confronto-segno--b {
+  background: var(--testo);
+}
+
+.confronto-sezione {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.confronto-sezione h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.confronto-vuoto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* ── Anteprime: un solo canvas sotto le due viste ───────────────────────── */
+
+.confronto-anteprime {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 1), 1fr);
+  gap: 0.75rem;
+}
+
+.confronto-anteprime--2 {
+  --colonne: 2;
+}
+
+/* Fisso a tutta finestra (vedi AnteprimeConfronto.tsx): disegna solo dentro i riquadri delle
+   viste, trasparente altrove; sotto la barra dei pulsanti (z-index 3) e sotto i nomi A/B. */
+.confronto-anteprime-tela {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.confronto-vista {
+  position: relative;
+  height: clamp(16rem, 40svh, 26rem);
+  border: 1px solid var(--bordo);
+  /* Raggio piccolo: il canvas fisso disegna il riquadro intero, gli angoli non si ritagliano. */
+  border-radius: 4px;
+  background: var(--notte-anteprima);
+}
+
+.confronto-vista-tela {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.confronto-vista-nome {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.confronto-vista-attesa {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem;
+  z-index: 2;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--raggio);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+  pointer-events: none;
+}
+
+/* ── Avanzamento ────────────────────────────────────────────────────────── */
+
+.confronto-avanzamento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--t-piccolo);
+}
+
+.confronto-avanzamento-barra {
+  flex: 1 1 10rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+
+.confronto-avanzamento-barra span {
+  display: block;
+  height: 100%;
+  background: var(--accento);
+  transition: width 0.3s ease;
+}
+
+/* ── Tabella dei risultati ──────────────────────────────────────────────── */
+
+.confronto-tabella {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.confronto-tabella table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.confronto-tabella th,
+.confronto-tabella td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--bordo);
+  text-align: left;
+  vertical-align: top;
+}
+
+.confronto-tabella thead th {
+  color: var(--testo-tenue);
+  font-size: var(--t-piccolo);
+  font-weight: 600;
+}
+
+.confronto-tabella tbody th {
+  font-weight: 400;
+  width: 40%;
+}
+
+.confronto-motivo {
+  display: block;
+  color: var(--testo-tenue);
+}
+
+.confronto-in-attesa {
+  color: var(--testo-tenue);
+}
+
+.confronto-colore {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  border: 1px solid var(--bordo-campo);
+  border-radius: 3px;
+  vertical-align: -0.15em;
+}
+
+.confronto-verso-segno {
+  display: block;
+  font-weight: 600;
+}
+
+.confronto-verso-numero {
+  display: block;
+  font-size: var(--t-piccolo);
+}
+
+.confronto-verso--meglio .confronto-verso-segno {
+  color: var(--successo);
+}
+
+.confronto-verso--peggio .confronto-verso-segno {
+  color: var(--pericolo);
+}
+
+.confronto-verso--neutro .confronto-verso-segno {
+  color: var(--accento);
+}
+
+.confronto-verso--praticamente_uguali,
+.confronto-verso--non_confrontabile {
+  color: var(--testo-tenue);
+}
+
+/* ── Cosa cambia ────────────────────────────────────────────────────────── */
+
+.confronto-cambia h4 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.confronto-cambia dl {
+  margin: 0;
+}
+
+.confronto-cambia dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.confronto-cambia dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Azioni ─────────────────────────────────────────────────────────────── */
+
+.confronto-azioni {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--bordo);
+  background: var(--sfondo);
+}
+
+.confronto-azioni .primario {
+  margin-left: auto;
+}
+
+/* ── Smartphone: righe impilate, niente scorrimento orizzontale ─────────── */
+
+@media (max-width: 767px) {
+  .confronto-tabella table,
+  .confronto-tabella tbody,
+  .confronto-tabella tr,
+  .confronto-tabella th,
+  .confronto-tabella td {
+    display: block;
+    width: auto;
+  }
+
+  .confronto-tabella thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .confronto-tabella tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--bordo);
+  }
+
+  .confronto-tabella tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    font-weight: 600;
+  }
+
+  .confronto-tabella th,
+  .confronto-tabella td {
+    padding: 0.15rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .confronto-tabella td::before {
+    content: attr(data-colonna) ': ';
+    color: var(--testo-tenue);
+    font-size: var(--t-piccolo);
+  }
+
+  .confronto-tabella td.confronto-verso {
+    grid-column: 1 / -1;
+  }
+
+  .confronto-cambia dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  /* Pulsanti in fondo alla pagina: fissi coprirebbero l'anteprima su uno schermo basso. */
+  .confronto-azioni {
+    position: static;
+  }
+
+  .confronto-azioni button {
+    flex: 1 1 40%;
+  }
+
+  .confronto-azioni .primario {
+    margin-left: 0;
+  }
+}

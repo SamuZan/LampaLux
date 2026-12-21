@@ -1,0 +1,83 @@
+{
+  "descrizione": "Lampadine TP-Link Tapo. Valori dalle schede EPREL del modello (il nome del modello è l'identificativo EPREL).",
+  "lampadine": [
+    {
+      "id": "tapo-l530e-v3",
+      "brand": "TP-Link Tapo",
+      "model": "Tapo L530E (versione 3.0)",
+      "code": "Tapo L530E 3.0",
+      "base": "E27",
+      "technology": "led",
+      "watt": 8.3,
+      "lumen": 806,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2500, 6500],
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 115
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1438602"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "tapo-l510e-v3",
+      "brand": "TP-Link Tapo",
+      "model": "Tapo L510E (versione 3.0)",
+      "code": "Tapo L510E 3.0",
+      "base": "E27",
+      "technology": "led",
+      "watt": 8.3,
+      "lumen": 806,
+      "control": "dimmable",
+      "smart": true,
+      "cctK": 2700,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 60,
+        "h": 115
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1539583"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "tapo-l630",
+      "brand": "TP-Link Tapo",
+      "model": "Tapo L630",
+      "code": "Tapo L630",
+      "base": "GU10",
+      "technology": "led",
+      "watt": 3.7,
+      "lumen": 350,
+      "control": "rgbcct",
+      "smart": true,
+      "cctK": null,
+      "cctRangeK": [2500, 6500],
+      "cri": 80,
+      "beamAngleDeg": 40,
+      "sizeMm": {
+        "d": 50,
+        "h": 55
+      },
+      "lengthM": null,
+      "modulo": null,
+      "maxTempC": null,
+      "sourceIds": ["eprel-1218798"],
+      "verified": true,
+      "checkedOn": "2026-10-31"
+    }
+  ]
+}

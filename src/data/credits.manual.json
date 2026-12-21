@@ -1,0 +1,120 @@
+{
+  "strumenti": [],
+  "riferimenti": [
+    {
+      "id": "vasemaker",
+      "nome": "VaseMaker",
+      "autore": "dcityorg",
+      "url": "https://github.com/dcityorg/vasemaker",
+      "licenza": "MIT",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-29",
+      "verificato": true,
+      "note": "Generatore parametrico di vasi nel browser con export STL. App online: https://vasemaker.dcity.org"
+    },
+    {
+      "id": "lumaforge",
+      "nome": "LumaForge",
+      "autore": "Rasvodin",
+      "url": "https://makerworld.com/en/models/3103692-lumaforge-customizable-led-lamp-generator",
+      "licenza": null,
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-29",
+      "verificato": true,
+      "note": "Generatore personalizzabile di lampade LED su MakerWorld, citato dalla specifica tra i progetti consultati per idee. Autore e licenza controllati a mano il 2026-11-07: la pagina non dichiara una licenza per il progetto."
+    },
+    {
+      "id": "printables-td-step-test",
+      "nome": "Detailed TD calibration step test for HueForge",
+      "autore": "Xavier Faraudo",
+      "url": "https://www.printables.com/model/516863-detailed-td-calibration-step-test-for-hueforge",
+      "licenza": "CC-BY-4.0",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-29",
+      "verificato": true,
+      "note": "Campione a gradini per misurare il TD dei filamenti. Autore e licenza (Creative Commons Attribuzione 4.0 Internazionale) controllati a mano il 2026-11-07."
+    },
+    {
+      "id": "three-iesloader",
+      "nome": "IESLoader (three.js)",
+      "autore": "three.js authors",
+      "url": "https://github.com/mrdoob/three.js/blob/r186/examples/jsm/loaders/IESLoader.js",
+      "licenza": "MIT",
+      "uso": "Codice adattato in: `src/import/ies.ts`",
+      "consultatoIl": "2026-10-31",
+      "verificato": true,
+      "note": "Ordine dei campi, gestione di TILT e interpolazione bilineare delle intensità, dalla versione inclusa in three 0.186.1 (node_modules/three, licenza MIT nel file LICENSE). Riscritto in TypeScript con lettura dei numeri indipendente dagli a capo e intensità in candele assolute."
+    },
+    {
+      "id": "dialux-eulumdat",
+      "nome": "EULUMDAT format (DIALux evo, knowledge base)",
+      "autore": "DIAL GmbH",
+      "url": "https://evo.support-en.dial.de/support/solutions/articles/9000074164-eulumdat-format",
+      "licenza": null,
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-31",
+      "verificato": false,
+      "note": "Descrizione riga per riga del formato .ldt e piani C memorizzati per ogni Isym (Mc1, Mc2), usata per src/import/ldt.ts. Licenza della pagina non controllata."
+    },
+    {
+      "id": "agi32-formati-fotometrici",
+      "nome": "Photometric Toolbox: IESNA LM-63 Format ed EULUMDAT File Format",
+      "autore": "Lighting Analysts, Inc.",
+      "url": "https://docs.agi32.com/PhotometricToolbox/Content/Open_Tool/eulumdat_file_format.htm",
+      "licenza": null,
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-31",
+      "verificato": true,
+      "note": "Struttura dei file LM-63 (https://docs.agi32.com/PhotometricToolbox/Content/Open_Tool/iesna_lm-63_format.htm) ed EULUMDAT, compreso il numero di lampade negativo per la fotometria assoluta. Le pagine non indicano una licenza (controllato a mano il 2026-11-07). Come definizione del formato EULUMDAT la pagina cita: A. W. Stockmar, «EULUMDAT – ein Leuchtendatenformat für den europäischen Beleuchtungsplaner», Tagungsband Licht '90, pp. 641-644 (1990); A. W. Stockmar, «EULUMDAT/2 – Extended Version of a Well Established Luminaire Data Format», CIBSE National Lighting Conference 1998, pp. 353-362."
+    },
+    {
+      "id": "eulumdat-rs",
+      "nome": "eulumdat (crate Rust)",
+      "autore": null,
+      "url": "https://docs.rs/eulumdat/0.6.0",
+      "licenza": "AGPL-3.0-or-later",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-10-31",
+      "verificato": false,
+      "note": "Consultato solo per confrontare le convenzioni (virgola decimale nei .ldt, 10 rapporti diretti, simmetrie IES dagli angoli orizzontali). Licenza AGPL: nessuna riga di codice ripresa."
+    },
+    {
+      "id": "kromacut",
+      "nome": "Kromacut",
+      "autore": "vycdev",
+      "url": "https://github.com/vycdev/Kromacut",
+      "licenza": "AGPL-3.0-only",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-11-03",
+      "verificato": true,
+      "note": "Consultato solo il modello di trasmissione per strato (T = 10^−(t/HD)^n, src/lib/effectiveOptics.ts) per scegliere la soglia del 10% nella conversione TD → α (src/physics/filamento.ts, fonte lampalux-stima-soglia-td). Licenza AGPL: nessuna riga di codice ripresa."
+    },
+    {
+      "id": "viridis-mpl-colormaps",
+      "nome": "viridis (mpl-colormaps)",
+      "autore": "Nathaniel J. Smith, Stefan van der Walt, Eric Firing",
+      "url": "https://github.com/BIDS/colormap",
+      "licenza": "CC0-1.0",
+      "uso": "Codice adattato in: `src/render/scalaLux.ts`",
+      "consultatoIl": "2026-11-05",
+      "verificato": true,
+      "note": "Ripresi 9 dei 256 colori di _viridis_data (colormaps.py, ramo master) per la scala a falsi colori dei lux. Licenza CC0 letta in LICENSE.txt e nell'intestazione di colormaps.py."
+    }
+  ],
+  "fontIcone": [
+    {
+      "id": "bricolage-grotesque",
+      "nome": "Bricolage Grotesque",
+      "autore": "The Bricolage Grotesque Project Authors",
+      "licenza": "OFL-1.1",
+      "url": "https://github.com/ateliertriay/bricolage"
+    },
+    {
+      "id": "atkinson-hyperlegible-next",
+      "nome": "Atkinson Hyperlegible Next",
+      "autore": "The Atkinson Hyperlegible Next Project Authors",
+      "licenza": "OFL-1.1",
+      "url": "https://github.com/googlefonts/atkinson-hyperlegible-next"
+    }
+  ]
+}

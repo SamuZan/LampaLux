@@ -1,0 +1,38 @@
+/* Menu dei filtri progressivi (MenuFiltri.tsx), comune agli step 3 e 4. Solo variabili del tema. */
+
+.menu-filtri {
+  margin: 0.5rem 0 1rem;
+}
+
+.menu-filtri .filtri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+  align-items: end;
+  margin: 0 0 1rem;
+}
+
+.menu-filtri .filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menu-filtri .filtro label {
+  font-weight: 600;
+}
+
+.menu-filtri .filtro select {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+}
+
+.menu-filtri .filtri > button {
+  align-self: end;
+  min-height: 2.75rem;
+}

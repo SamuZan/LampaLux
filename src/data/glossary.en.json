@@ -1,0 +1,628 @@
+{
+  "voci": [
+    {
+      "id": "lumen",
+      "termine": "Lumen (lm)",
+      "categoria": "luce",
+      "definizione": "Measures how much visible light a source emits in total, taking into account how sensitive the eye is to different colours. More lumens means more light overall, in all directions.",
+      "esempio": "Two bulbs with the same watts can have different lumens: to compare how much light they give, look at the lumens, not the watts.",
+      "correlati": ["lux", "candela"]
+    },
+    {
+      "id": "lux",
+      "termine": "Lux (lx)",
+      "categoria": "luce",
+      "definizione": "Measures how much light reaches a surface: one lux is one lumen spread over one square metre. It depends on the lamp, the distance and the angle at which the light hits the surface.",
+      "esempio": "The same lamp gives more lux on the desk if you bring it closer and fewer if you move it away, even though its lumens do not change.",
+      "correlati": ["lumen"]
+    },
+    {
+      "id": "candela",
+      "termine": "Candela (cd)",
+      "categoria": "luce",
+      "definizione": "Measures how much light goes in a single direction (luminous intensity). One candela is roughly the light of a wax candle seen from the side.",
+      "esempio": "A spotlight concentrates its lumens in a narrow cone, so it has many candelas in the centre of the beam; a globe bulb with the same lumens has few in each direction.",
+      "correlati": ["lumen", "luminanza", "angolo-del-fascio"]
+    },
+    {
+      "id": "luminanza",
+      "termine": "Luminance",
+      "categoria": "luce",
+      "definizione": "Tells how bright a surface looks when you look at it, that is how much light reaches the eye from each small piece of the surface. It is measured in candelas per square metre (cd/m²).",
+      "esempio": "A bare bulb is small and very bright, so it has high luminance and is uncomfortable; the same light spread over a large shade has lower luminance and feels softer.",
+      "correlati": ["candela", "abbagliamento"]
+    },
+    {
+      "id": "cct",
+      "termine": "CCT (colour temperature)",
+      "categoria": "colore",
+      "definizione": "Correlated colour temperature: tells whether a white light leans towards warm (yellow-orange) or cool (bluish). It is expressed in kelvin: low values mean warm light, high values cool light.",
+      "esempio": "On the packaging a “warm white” bulb has a lower kelvin number than a “daylight” one: the first suits the evening better, the second a work area.",
+      "correlati": ["kelvin", "tunable-white", "dim-to-warm"]
+    },
+    {
+      "id": "duv",
+      "termine": "Δuv (distance from white)",
+      "categoria": "colore",
+      "definizione": "How far the colour of a light is from the white of ordinary bulbs, towards green (positive values) or towards magenta (negative). The further from zero, the less the CCT really describes that colour.",
+      "esempio": "A white bulb has a Δuv close to zero; a red or green light has a large one, and its CCT does not mean much.",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "kelvin",
+      "termine": "Kelvin (K)",
+      "categoria": "colore",
+      "definizione": "Unit of temperature. For light it is used to state the colour temperature: more kelvin means cooler, bluer light, fewer kelvin warmer light.",
+      "esempio": "On bulb packaging the kelvin value is written without the degree symbol, for example “3000 K”.",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "cri",
+      "termine": "CRI (colour rendering index)",
+      "categoria": "colore",
+      "definizione": "Tells how faithfully a light shows the colours of objects, compared with a reference light. The maximum is 100: the higher it is, the more natural colours look.",
+      "esempio": "Under a high-CRI bulb skin and wood have natural colours; with a low CRI they can look dull or greyish.",
+      "correlati": ["cct"]
+    },
+    {
+      "id": "angolo-del-fascio",
+      "termine": "Beam angle",
+      "categoria": "luce",
+      "definizione": "The opening of a bulb's cone of light, in degrees: within that angle the light is at least half of that in the centre. A narrow angle concentrates the light, a wide one spreads it.",
+      "esempio": "A narrow-angle spotlight makes a circle of light on the table; a globe bulb lights almost in all directions and is better suited inside a shade.",
+      "correlati": ["candela"]
+    },
+    {
+      "id": "dimmerabile",
+      "termine": "Dimmable",
+      "categoria": "lampadine",
+      "definizione": "A dimmable bulb can have its intensity lowered with a compatible controller (dimmer) or, for smart ones, with the app. A non-dimmable bulb connected to a dimmer may flicker or hum.",
+      "esempio": "With a dimmable bulb you can have full light for reading and low light for the evening, without changing bulbs.",
+      "correlati": ["dim-to-warm"]
+    },
+    {
+      "id": "dim-to-warm",
+      "termine": "Dim-to-warm",
+      "categoria": "lampadine",
+      "definizione": "LED bulbs that, when you lower the intensity, also become warmer in colour, as old incandescent bulbs did.",
+      "esempio": "Dimming a dim-to-warm bulb for dinner makes the light softer and more golden at the same time.",
+      "correlati": ["dimmerabile", "cct"]
+    },
+    {
+      "id": "tunable-white",
+      "termine": "Tunable white",
+      "categoria": "lampadine",
+      "definizione": "Bulbs that let you choose the colour temperature of the white, from warm to cool, within a range stated by the manufacturer. They are usually dimmable too.",
+      "esempio": "With a tunable white bulb you can use a cool white at the desk during the day and a warm white in the evening, with the same lamp.",
+      "correlati": ["cct", "kelvin"]
+    },
+    {
+      "id": "rgb",
+      "termine": "RGB",
+      "categoria": "lampadine",
+      "definizione": "Bulbs with red, green and blue LEDs: mixing them gives many colours. Very saturated colours, especially blue, produce far fewer perceived lumens than white.",
+      "esempio": "An RGB bulb set to deep blue lights the room much less than the same bulb in white, even though it draws similar power.",
+      "correlati": ["rgbw", "lumen"]
+    },
+    {
+      "id": "rgbw",
+      "termine": "RGBW",
+      "categoria": "lampadine",
+      "definizione": "Like an RGB bulb, but with additional dedicated white LEDs. The white is cleaner and brighter than one made by mixing red, green and blue.",
+      "esempio": "An RGBW bulb can give coloured light for a party and a natural white for every day.",
+      "correlati": ["rgb"]
+    },
+    {
+      "id": "ies",
+      "termine": "IES (photometric file)",
+      "categoria": "simulazione",
+      "definizione": "File (.ies) describing how much light a lamp emits in each direction, that is its luminous intensity direction by direction. It is the Illuminating Engineering Society's LM-63 standard, used by programs such as DIALux and Blender.",
+      "esempio": "By exporting your lamp's IES file you can try it in a lighting project or a render, with the same light distribution calculated by Lampalux.",
+      "correlati": ["eulumdat", "candela"]
+    },
+    {
+      "id": "eulumdat",
+      "termine": "EULUMDAT",
+      "categoria": "simulazione",
+      "definizione": "File format (.ldt) widespread mainly in Europe for describing a lamp's light distribution. It contains the same information as an IES file, written differently.",
+      "esempio": "If your bulb's manufacturer offers only the .ldt file, you can import it instead of the IES file.",
+      "correlati": ["ies"]
+    },
+    {
+      "id": "beer-lambert",
+      "termine": "Beer-Lambert law",
+      "categoria": "materiali",
+      "definizione": "Describes how light weakens as it passes through a material: each extra millimetre removes the same percentage of what is left. That is why doubling the thickness does not halve the light, but reduces it much more.",
+      "esempio": "If a 1 mm wall let half the light through, a 2 mm one would let a quarter through and a 3 mm one an eighth.",
+      "correlati": ["trasmissione", "td"]
+    },
+    {
+      "id": "trasmissione",
+      "termine": "Transmission",
+      "categoria": "materiali",
+      "definizione": "The part of the light that manages to pass through a material, usually as a percentage. The rest is reflected back or absorbed; in PLA the light that gets through also comes out scattered in all directions.",
+      "esempio": "A thin white shade has high transmission and glows evenly; a thick black one lets very little light through.",
+      "correlati": ["beer-lambert", "td", "riflettanza"]
+    },
+    {
+      "id": "td",
+      "termine": "TD (Transmission Distance)",
+      "categoria": "materiali",
+      "definizione": "Number used by the HueForge program to say how translucent a filament is: the higher it is, the more light gets through. Lampalux uses it as a starting point and converts it into an absorption coefficient, which is an approximation.",
+      "esempio": "Two filaments of the same colour can have different TDs: with the higher-TD one the shade will be brighter at the same thickness.",
+      "correlati": ["trasmissione", "beer-lambert"]
+    },
+    {
+      "id": "vase-mode",
+      "termine": "Vase mode",
+      "categoria": "stampa",
+      "definizione": "Printing mode in which the nozzle rises in a continuous spiral and builds a single wall, without infill and without seams between layers. In slicing programs it is often called “spiral vase”.",
+      "esempio": "A shade printed in vase mode has a thin, even wall, so it lets light through in a regular, predictable way.",
+      "correlati": ["altezza-strato", "trasmissione"]
+    },
+    {
+      "id": "manifold",
+      "termine": "Manifold",
+      "categoria": "stampa",
+      "definizione": "A 3D model is “manifold” when its surface is closed, with no holes or intersecting faces, so that it encloses a well-defined volume. Slicing programs need manifold models to tell inside from outside.",
+      "esempio": "A shade with a small hole in the mesh can give missing layers or errors in the slicer; Lampalux always generates manifold models.",
+      "correlati": []
+    },
+    {
+      "id": "sbalzo",
+      "termine": "Overhang",
+      "categoria": "stampa",
+      "definizione": "Part of the model that sticks out with nothing underneath to support it during printing. The more it tilts from vertical, the more it risks drooping; beyond about 45° supports are usually needed.",
+      "esempio": "A cup-shaped shade that flares out a lot towards the top has overhanging walls: Lampalux warns you if they exceed the safe angle.",
+      "correlati": ["altezza-strato"]
+    },
+    {
+      "id": "lrv",
+      "termine": "LRV (light reflectance value)",
+      "categoria": "stanza",
+      "definizione": "How much visible light a coloured surface sends back, from 0 (absolute black) to 100 (ideal white). It is found on paint datasheets, sometimes with the German abbreviation HBW (Hellbezugswert). Divided by 100 it is the reflectance Lampalux uses for walls, ceiling and floor.",
+      "esempio": "A paint with LRV 80 sends back about 80% of the light it receives: in Lampalux that is a reflectance of 0.8.",
+      "correlati": ["riflettanza", "colore-hex"]
+    },
+    {
+      "id": "colore-hex",
+      "termine": "HEX colour",
+      "categoria": "stanza",
+      "definizione": "Way of writing a screen colour with six hexadecimal digits (0 to 9 and A to F) after the # symbol: two digits for red, two for green and two for blue. It describes how the colour looks on a screen, not how much light the surface sends back: for that you need the LRV.",
+      "esempio": "#FFFFFF is white, #000000 black, #F4F1E8 a warm white. A white and a light grey can have close HEX values but very different LRVs.",
+      "correlati": ["lrv", "riflettanza"]
+    },
+    {
+      "id": "isola-sospesa",
+      "termine": "Floating island (floating region)",
+      "categoria": "stampa",
+      "definizione": "Part of the model that, printing one layer after another, would start in mid-air: in the layer below there is no material for it to rest on. The printer would lay filament in empty space and the print fails. It often happens with ribs between holes thinner than one nozzle line, which shift more than their width from one layer to the next.",
+      "esempio": "With large holes and a very strong twist, the ribs between the holes become very thin and slanted: Lampalux finds them and does not let you export the STL until the shape changes.",
+      "correlati": ["sbalzo", "altezza-strato"]
+    },
+    {
+      "id": "altezza-strato",
+      "termine": "Layer height",
+      "categoria": "stampa",
+      "definizione": "The thickness of each layer of plastic the printer lays down. Thinner layers give a smoother surface, but the print takes longer.",
+      "esempio": "The same shade printed with thinner layers has less visible lines on the lit surface, but the print takes longer.",
+      "correlati": ["vase-mode"]
+    },
+    {
+      "id": "tg",
+      "termine": "Tg (glass transition)",
+      "categoria": "materiali",
+      "definizione": "The temperature above which a rigid plastic starts to soften and can deform, even without melting. For a lamp it matters because the bulb heats the shade.",
+      "esempio": "PLA has a lower Tg than PETG and ASA: with a bulb that gets very hot, a PLA shade close to the bulb may deform.",
+      "correlati": []
+    },
+    {
+      "id": "fattore-di-luce-diurna",
+      "termine": "Daylight factor",
+      "categoria": "stanza",
+      "definizione": "Percentage comparing the light reaching a point in the room with the light outdoors at the same moment, under an overcast sky. It depends on windows, glazing, walls and obstacles, not on the time of day.",
+      "esempio": "A desk near a large window has a higher daylight factor than a corner at the back of the room.",
+      "correlati": ["lux", "riflettanza"]
+    },
+    {
+      "id": "riflettanza",
+      "termine": "Reflectance",
+      "categoria": "stanza",
+      "definizione": "The part of the light a surface sends back, as a percentage. Light walls have high reflectance and make the light “bounce” around the room.",
+      "esempio": "In a room with white walls the same lamp seems to light more than in a room with dark walls.",
+      "correlati": ["trasmissione", "fattore-di-luce-diurna"]
+    },
+    {
+      "id": "abbagliamento",
+      "termine": "Glare",
+      "categoria": "luce",
+      "definizione": "The discomfort you feel when there is an area in your field of view much brighter than its surroundings. It can reduce your ability to see well.",
+      "esempio": "A bare bulb seen through a hole in the shade causes glare; a shade that diffuses the light is more restful.",
+      "correlati": ["luminanza"]
+    },
+    {
+      "id": "gobo",
+      "termine": "Gobo",
+      "categoria": "simulazione",
+      "definizione": "A stencil placed in front of a light to project a pattern of light and shadow. In Lampalux the shade acts as a gobo: holes and different thicknesses draw the pattern on the walls.",
+      "esempio": "A shade with hexagonal holes projects a pattern of bright hexagons on the walls.",
+      "correlati": ["path-tracing"]
+    },
+    {
+      "id": "path-tracing",
+      "termine": "Path tracing",
+      "categoria": "simulazione",
+      "definizione": "Image calculation technique that follows a great many light rays as they bounce between surfaces. The image starts grainy and gets cleaner and cleaner as the calculation goes on.",
+      "esempio": "Lampalux's “realistic” view uses path tracing: after a few seconds you can see the light reflected from the ceiling and the soft shadows.",
+      "correlati": ["gobo"]
+    },
+    {
+      "id": "baricentro",
+      "termine": "Centre of gravity",
+      "categoria": "stampa",
+      "definizione": "The point where all of an object's weight can be considered concentrated. A lamp stays upright if its centre of gravity falls above its base, even when it is tilted a little.",
+      "esempio": "A tall stand lamp with a light base has its centre of gravity high up and tips over easily; a wider base or sand ballast lowers it.",
+      "correlati": []
+    },
+    {
+      "id": "sistema-multimateriale",
+      "termine": "Multi-material system",
+      "categoria": "stampa",
+      "definizione": "Accessory or printer that uses several filament spools in the same print and switches between them by itself. Some change the filament in the same nozzle, such as Bambu Lab's AMS and AMS lite, Prusa's MMU3, Creality's CFS, Anycubic's ACE Pro or the QIDI Box; others change the whole toolhead, such as the multi-tool Prusa XL, the INDX or the Snapmaker U1. Without such a system you can still make colour bands with a colour change at height.",
+      "esempio": "With a four-spool multi-material system you can print a shade in four colour bands without stopping the print.",
+      "correlati": ["torre-di-spurgo", "cambio-colore-a-quota", "slicer"]
+    },
+    {
+      "id": "cambio-colore-a-quota",
+      "termine": "Colour change at height",
+      "categoria": "stampa",
+      "definizione": "Slicer feature that stops the print at a chosen height, so you can remove the spool and load another one by hand. No accessory is needed: it works with any printer. Each change is a pause during which you must be present.",
+      "esempio": "For a shade white at the bottom and blue at the top you set a colour change at 120 mm: there the printer stops and waits for the blue spool.",
+      "correlati": ["sistema-multimateriale", "slicer"]
+    },
+    {
+      "id": "torre-di-spurgo",
+      "termine": "Purge tower",
+      "categoria": "stampa",
+      "definizione": "Small block printed next to the object, where the nozzle dumps the previous colour's filament after each change. It is needed by systems that change filament in the same nozzle, so the colours do not mix on the part. The amount of filament wasted depends on the slicer and the colours.",
+      "esempio": "Going from black to white the slicer purges more filament into the tower, because white gets dirty easily.",
+      "correlati": ["sistema-multimateriale", "slicer"]
+    },
+    {
+      "id": "slicer",
+      "termine": "Slicer",
+      "categoria": "stampa",
+      "definizione": "Program that cuts the 3D model into layers and prepares the instructions for the printer (G-code). Each brand recommends one: Bambu Studio, PrusaSlicer, OrcaSlicer, Creality Print, Cura and others. The 3MF file you export is opened in your printer's slicer.",
+      "esempio": "Open the lamp's 3MF file in Bambu Studio or PrusaSlicer: the colour zones and the recommended layer height are already there.",
+      "correlati": ["stl", "vase-mode", "altezza-strato"]
+    },
+    {
+      "id": "stl",
+      "termine": "STL",
+      "categoria": "stampa",
+      "definizione": "File format that describes the surface of a 3D object as a set of small triangles. It is the format slicing programs such as Bambu Studio read to prepare the print. It contains no colours or units: by convention the values are in millimetres.",
+      "esempio": "By exporting the shade as STL and opening it in Bambu Studio you find it already at the right size, ready to slice and print.",
+      "correlati": ["manifold", "vase-mode"]
+    },
+    {
+      "id": "alpha",
+      "termine": "α (attenuation coefficient)",
+      "categoria": "materiali",
+      "definizione": "How quickly light fades as it passes through a material: the higher it is, the less light gets through. It is measured in 1/mm and includes both absorbed light and light scattered backwards.",
+      "esempio": "A filament with α = 0.1 1/mm lets more light through than one with α = 1.0 1/mm, at the same thickness.",
+      "correlati": ["td", "trasmissione"]
+    },
+    {
+      "id": "densita",
+      "termine": "Density",
+      "categoria": "materiali",
+      "definizione": "Mass of the material per unit volume, usually in g/cm³. It is used to calculate how much the shade weighs and how many grams of filament are needed.",
+      "esempio": "For the same volume, a denser filament gives a heavier shade.",
+      "correlati": []
+    },
+    {
+      "id": "vicat",
+      "termine": "Vicat",
+      "categoria": "materiali",
+      "definizione": "Temperature at which a flat-tipped 1 mm² needle, pushed with a fixed force, sinks 1 mm into the plastic. Like the Tg, it tells up to what temperature the material stays rigid.",
+      "esempio": "Between two filaments, the one with the higher Vicat temperature withstands the bulb's heat better.",
+      "correlati": ["tg"]
+    },
+    {
+      "id": "luxmetro",
+      "termine": "Light meter (lux meter)",
+      "categoria": "luce",
+      "definizione": "An instrument that measures illuminance, that is how much light reaches a surface, in lux. Many smartphones have a light sensor that an app can use as a light meter, less accurate than a real instrument.",
+      "esempio": "To calibrate the filament, you measure the lux on the phone's sensor with and without the sample in front of it.",
+      "correlati": ["lux"]
+    },
+    {
+      "id": "orientamento",
+      "termine": "Orientation",
+      "categoria": "stanza",
+      "definizione": "The direction a wall faces relative to north. In Lampalux it is the direction the front wall faces, measured clockwise from north (90° = east, 180° = south): it tells where the sun comes in at different times.",
+      "esempio": "A window on a south-facing wall gets direct sun at midday; a north-facing one almost never (in the northern hemisphere).",
+      "correlati": ["fattore-di-luce-diurna", "vetro-doppio"]
+    },
+    {
+      "id": "vetro-singolo",
+      "termine": "Single glazing",
+      "categoria": "stanza",
+      "definizione": "A window with a single pane of glass. It lets more light through than double and triple glazing, but insulates poorly against heat and cold.",
+      "esempio": "Many windows in houses built before the 1980s have single glazing.",
+      "correlati": ["vetro-doppio", "vetro-triplo", "trasmissione"]
+    },
+    {
+      "id": "vetro-doppio",
+      "termine": "Double glazing",
+      "categoria": "stanza",
+      "definizione": "A window with two panes of glass separated by a layer of air or gas. It insulates better than single glazing; each extra pane reflects back and absorbs a little light.",
+      "esempio": "It is the most common type of window in today's homes.",
+      "correlati": ["vetro-singolo", "vetro-triplo", "trasmissione"]
+    },
+    {
+      "id": "vetro-triplo",
+      "termine": "Triple glazing",
+      "categoria": "stanza",
+      "definizione": "A window with three panes of glass and two layers of air or gas. It insulates the most, and lets the least light through of the three.",
+      "esempio": "It is often found in new houses in colder places, in the mountains or in Northern Europe.",
+      "correlati": ["vetro-singolo", "vetro-doppio", "trasmissione"]
+    },
+    {
+      "id": "oscurante",
+      "termine": "Shading device",
+      "categoria": "stanza",
+      "definizione": "Something that covers a window to let in less light: a curtain inside the room or a roller shutter outside. In Lampalux you choose how open it is, from 0% (fully closed) to 100% (fully open).",
+      "esempio": "A roller shutter lowered halfway leaves only the lower part of the window clear.",
+      "correlati": ["orientamento", "fattore-di-luce-diurna"]
+    },
+    {
+      "id": "heatmap",
+      "termine": "Heatmap (false colours)",
+      "categoria": "simulazione",
+      "definizione": "A picture in which each colour stands for a range of values, here lux: the colours are not the real ones of the room but a scale. In Lampalux it goes from dark purple (little light) to yellow (lots of light), getting lighter as the light increases, so it can be read even by people who have trouble telling colours apart.",
+      "esempio": "With the heatmap on you can see at once whether the table falls in the yellow band or the green one.",
+      "correlati": ["lux", "uniformita"]
+    },
+    {
+      "id": "uniformita",
+      "termine": "Uniformity",
+      "categoria": "luce",
+      "definizione": "Tells how evenly light is spread over a surface: it is the ratio between the minimum lux and the average lux, from 0 to 1. Close to 1 the light is even; close to 0 there are areas much darker than others.",
+      "esempio": "A spotlight aimed at the table gives low uniformity on the floor; a diffuse ceiling light gives higher uniformity.",
+      "correlati": ["lux", "heatmap"]
+    },
+    {
+      "id": "riflesso-vetro",
+      "termine": "Reflection in the glass",
+      "categoria": "stanza",
+      "definizione": "Each face of a pane of glass reflects back about 4% of the light hitting it head-on, more if the light arrives at a slant. At night it is dark outside and this little is enough to see the lamp reflected in the window; double or triple glazing has more faces and reflects more.",
+      "esempio": "In the evening, with the light on, you cannot see outside through the window but you see the room reflected.",
+      "correlati": ["vetro-singolo", "vetro-doppio", "vetro-triplo"]
+    },
+    {
+      "id": "litofania",
+      "termine": "Lithophane",
+      "categoria": "stampa",
+      "definizione": "Image made by varying the thickness of a thin, light-coloured wall: where the wall is thicker, less light gets through and the area looks darker. It shows well only against the light, that is with the lamp on.",
+      "esempio": "A portrait printed on the shade looks like a slightly wavy surface with the lamp off; switched on, the face appears with its shadows.",
+      "correlati": ["trasmissione", "cucitura"]
+    },
+    {
+      "id": "cucitura",
+      "termine": "Seam",
+      "categoria": "stampa",
+      "definizione": "The vertical line of the shade where the loop closes: in the editor the left and right edges of the rectangle are the same point. An image or text that goes off one side continues on the other.",
+      "esempio": "A text moved past the right edge starts again from the left edge and stays whole on the printed shade.",
+      "correlati": ["litofania"]
+    },
+    {
+      "id": "cielo-cie",
+      "termine": "CIE sky (clear and overcast)",
+      "categoria": "simulazione",
+      "definizione": "Standard models by the CIE (International Commission on Illumination) that tell how bright each point of the sky is. The overcast sky is three times brighter overhead than at the horizon; in the clear sky the part near the sun is the brightest.",
+      "esempio": "With an overcast sky a north window and a south window let in almost the same light; with a clear sky the south one lets in much more.",
+      "correlati": ["fattore-di-luce-diurna", "lux"]
+    },
+    {
+      "id": "angolo-ribaltamento",
+      "termine": "Tipping angle",
+      "categoria": "stampa",
+      "definizione": "How far you can tilt the lamp before it falls over by itself: beyond this angle the vertical through the centre of gravity leaves the base. The larger it is, the more stable the lamp.",
+      "esempio": "With a 20° angle a nudge from an elbow makes it rock and settle back upright; with 5° a thick rug under one side is enough to knock it over.",
+      "correlati": ["baricentro"]
+    },
+    {
+      "id": "riempimento",
+      "termine": "Infill",
+      "categoria": "stampa",
+      "definizione": "The structure the slicer prints inside a part, between the outer walls. It is set as a percentage: 100% is solid, low values leave the part largely hollow and therefore lighter.",
+      "esempio": "A base printed with little infill weighs much less than the same solid base: for stability what counts is the real weight, which the slicer estimates in grams.",
+      "correlati": ["baricentro"]
+    },
+    {
+      "id": "3mf",
+      "termine": "3MF (3D Manufacturing Format)",
+      "categoria": "stampa",
+      "definizione": "Open file format for 3D files, started by Microsoft. Unlike STL, it keeps colours and structural information. It is the native format of modern 3D printing.",
+      "esempio": "A 3MF file contains all four colours of the shade: opening it in the slicer you already see the coloured parts.",
+      "correlati": ["slicer", "stl"]
+    },
+    {
+      "id": "png",
+      "termine": "PNG (Portable Network Graphics)",
+      "categoria": "simulazione",
+      "definizione": "Image format with lossless compression. Used for the lamp previews.",
+      "esempio": "The PNG preview shows the fast view of the lamp; for a realistic picture use the render in the Simulation step.",
+      "correlati": []
+    },
+    {
+      "id": "json",
+      "termine": "JSON (JavaScript Object Notation)",
+      "categoria": "stampa",
+      "definizione": "Text-based data exchange format. Lampalux uses a JSON file to save and restore the whole project.",
+      "esempio": "By exporting the JSON project you can close the browser and reopen the project on another computer.",
+      "correlati": []
+    },
+    {
+      "id": "memoria-del-browser",
+      "termine": "Browser storage",
+      "categoria": "app",
+      "definizione": "The space on the device where Lampalux saves projects (IndexedDB) and the app's files to work without internet. It belongs to the browser, not to the app: if disk space runs low, the browser may delete the data of rarely used sites without warning. Lampalux asks the browser to keep its data safe (“persistent storage”): browsers usually grant this to installed or frequently used apps.",
+      "esempio": "If the app page says the data is not protected, download the projects you care about as JSON files (Project menu → Export): a file on disk is not deleted by the browser.",
+      "correlati": ["app-installabile", "offline"]
+    },
+    {
+      "id": "app-installabile",
+      "termine": "Installable app",
+      "categoria": "app",
+      "definizione": "A website the browser can add to your PC or smartphone like a program: with its own icon, its own window without an address bar and the ability to work offline. It does not go through an app store and takes up almost no extra space: the files stay in the browser storage.",
+      "esempio": "Install Lampalux from Chrome (icon in the address bar or menu ⋮ → “Install Lampalux”) and you will find it among your programs, even without internet.",
+      "correlati": ["offline", "memoria-del-browser"]
+    },
+    {
+      "id": "offline",
+      "termine": "Offline",
+      "categoria": "app",
+      "definizione": "Without an internet connection. Lampalux keeps its own files in the browser storage, so after the first opening it designs, simulates, saves and exports offline too; only links to other sites need the network.",
+      "esempio": "On a train without signal you can keep working on the lamp: changes are saved in the browser and the header shows “Offline”.",
+      "correlati": ["app-installabile", "memoria-del-browser"]
+    },
+    {
+      "id": "variante",
+      "termine": "Variant",
+      "categoria": "app",
+      "definizione": "A copy of a project in which you try a change, to compare it with the original. In the A/B comparison, A is the open project and B the variant. In the end you keep the one you like best and the other is deleted.",
+      "esempio": "Duplicate the lamp as variant B, change only the filament and see in the comparison how much more light comes out.",
+      "correlati": ["incertezza"]
+    },
+    {
+      "id": "incertezza",
+      "termine": "Uncertainty of estimates",
+      "categoria": "simulazione",
+      "definizione": "How far a number calculated by the app may be from the true one. Lampalux's estimates (light through the shade, wall reflections, sky) have an uncertainty of 20–30%. That is why in the comparison a difference below 5% counts as “practically the same”.",
+      "esempio": "If A gives 300 lux and B 310 lux, the difference (3%) is much smaller than the uncertainty: the two lamps give practically the same light.",
+      "correlati": ["variante", "lux"]
+    },
+    {
+      "id": "ritmo-circadiano",
+      "termine": "Circadian rhythm",
+      "categoria": "luce",
+      "definizione": "The body's internal clock, which repeats about every 24 hours and regulates sleep, wakefulness and other functions. The light reaching the eyes is the strongest signal keeping it in step with day and night.",
+      "esempio": "A lot of cool light in the evening can make you feel awake for longer.",
+      "correlati": ["melanopic-edi", "cct"]
+    },
+    {
+      "id": "melanopic-edi",
+      "termine": "Melanopic EDI (lx)",
+      "categoria": "luce",
+      "definizione": "Measures how much the light reaching the eye stimulates the retinal cells that regulate the circadian rhythm (cells with melanopsin, most sensitive to blue). It is expressed in “equivalent” lux: the lux of daylight (D65) that would give the same stimulus. It is defined by the CIE S 026 standard.",
+      "esempio": "Two lamps with the same lux at the eye: the warm-light one has a lower melanopic EDI than the cool-light one.",
+      "correlati": ["melanopic-der", "illuminamento-verticale", "ritmo-circadiano"]
+    },
+    {
+      "id": "melanopic-der",
+      "termine": "Melanopic ratio (melanopic DER)",
+      "categoria": "luce",
+      "definizione": "How many melanopic lux a light gives for each ordinary lux, compared with daylight (D65), which counts as 1. It depends only on the colour of the light (its spectrum), not on how much there is. Multiplied by the lux at the eye it gives the melanopic EDI.",
+      "esempio": "A warm light has a lower melanopic ratio than a cool light.",
+      "correlati": ["melanopic-edi", "cct"]
+    },
+    {
+      "id": "illuminamento-verticale",
+      "termine": "Vertical illuminance",
+      "categoria": "luce",
+      "definizione": "The lux reaching a vertical surface, for example the face of someone looking straight ahead. For the light reaching the eyes this is what counts, not the light on the table or the floor.",
+      "esempio": "A pendant lamp with its beam pointing down lights the table a lot but the eyes little.",
+      "correlati": ["lux", "melanopic-edi"]
+    },
+    {
+      "id": "penombra",
+      "termine": "Penumbra",
+      "categoria": "luce",
+      "definizione": "The blurred band at the edge of a shadow, where the light source is only partly hidden. The larger the bulb and the farther the wall compared with the shade, the wider the band and the more detail is lost.",
+      "esempio": "A small G9 bulb draws a sharper shadow on the wall than a large teardrop bulb.",
+      "correlati": ["proiezione", "gobo"]
+    },
+    {
+      "id": "ponte",
+      "termine": "Bridge",
+      "categoria": "stampa",
+      "definizione": "A thin strip of wall that connects to the rest a part the holes would leave detached, like the inside of an “O” in stencils. Without bridges that part would fall out during printing.",
+      "esempio": "In the outline of a doughnut two bridges keep the central circle attached to the shade.",
+      "correlati": ["proiezione"]
+    },
+    {
+      "id": "proiezione",
+      "termine": "Projection",
+      "categoria": "simulazione",
+      "definizione": "The pattern the bulb's light carries onto a wall through the shade holes: each hole sends light along a straight line to a point on the wall. The image on the wall is as much larger than the holes as the wall is farther from the bulb than the shade.",
+      "esempio": "With the shade 10 cm from the bulb and the wall 1 m away, a 5 mm hole becomes a patch of light about 5 cm across.",
+      "correlati": ["gobo", "penombra"]
+    },
+    {
+      "id": "realta-aumentata",
+      "termine": "Augmented reality",
+      "categoria": "simulazione",
+      "definizione": "Virtual objects drawn over the camera feed, fixed in real space while you move the phone. The phone recognises the floor and places the object on it at its real size.",
+      "esempio": "With “See it in your room” the lamp appears lit on your floor at home, as tall as it will really be.",
+      "correlati": []
+    },
+    {
+      "id": "webm",
+      "termine": "WebM",
+      "categoria": "simulazione",
+      "definizione": "Open video format designed for the web. It opens in browsers and in most video programs.",
+      "esempio": "The video of the day downloads as WebM: if your program does not open it, drag it into a browser window.",
+      "correlati": ["png"]
+    },
+    {
+      "id": "modulo-led",
+      "termine": "LED module (flat LED kit)",
+      "categoria": "lampadine",
+      "definizione": "A flat disc with LEDs that is fitted instead of the bulb, fixed with magnets, screws, clips or double-sided tape. The light comes out of one face only, the one opposite the fixing. The driver can be on the disc or in a separate box.",
+      "esempio": "A 125 mm module with a magnetic base rests on a steel plate inside the shade and lights only downwards, without heating the part above as a teardrop bulb would.",
+      "correlati": ["driver-led", "marcatura-ce", "angolo-del-fascio"]
+    },
+    {
+      "id": "marcatura-ce",
+      "termine": "CE marking",
+      "categoria": "lampadine",
+      "definizione": "With the CE marking the manufacturer declares that the product, as sold, complies with the European directives (electrical safety, electromagnetic interference, hazardous substances). It applies to the kit and not to the lamp you build: it does not say that the printed shade, the assembly or the cables are safe. Whoever builds a lamp to sell it becomes its manufacturer and must carry out the checks and the declaration themselves.",
+      "esempio": "The LED module has its own EU declaration of conformity; if you fit the same module in a shade for personal use, follow the kit's instructions; if you want to sell it, the whole lamp must be assessed from scratch.",
+      "correlati": ["modulo-led", "driver-led"]
+    },
+    {
+      "id": "driver-led",
+      "termine": "LED driver",
+      "categoria": "lampadine",
+      "definizione": "The power supply that converts the household voltage into the one suited to the LEDs and regulates their current. It can be built into the module or in a separate box, connected to the disc by a cable. It gets warm: leave it where air circulates, unless its datasheet says otherwise.",
+      "esempio": "In a kit with an external driver, the driver box goes hidden in the base or in a compartment of the mount, while only the low-voltage cable reaches the disc.",
+      "correlati": ["modulo-led", "bassa-tensione"]
+    },
+    {
+      "id": "bassa-tensione",
+      "termine": "Low voltage (12–24 V)",
+      "categoria": "lampadine",
+      "definizione": "In LED kits this is the reduced voltage, usually 12 or 24 volts, that the driver or power supply sends to the LEDs instead of the 230 V mains. Standards call it “extra-low voltage”: in the European Low Voltage Directive, “low voltage” instead means the mains itself (50 to 1000 V AC). The 230 V connection stays on the driver, which must be fitted as its instructions say.",
+      "esempio": "A 24 V LED strip and a module with an external driver receive low voltage; a module with a built-in driver connects directly to 230 V.",
+      "correlati": ["driver-led", "modulo-led"]
+    },
+    {
+      "id": "diffusore",
+      "termine": "Diffuser",
+      "categoria": "luce",
+      "definizione": "A second, smaller screen placed between the bulb and the shade. It spreads the light in all directions, so the bulb no longer shows as a dazzling point and the shade glows more evenly. Each extra layer absorbs a little light: with a diffuser fewer lumens come out.",
+      "esempio": "In a shade full of holes, without a diffuser you see the lit bulb through every hole; with a translucent diffuser you see a soft glowing cylinder instead.",
+      "correlati": ["luminanza", "guida-di-incastro"]
+    },
+    {
+      "id": "guida-di-incastro",
+      "termine": "Fitting guide",
+      "categoria": "stampa",
+      "definizione": "A ring printed together with the mount, inside the shade, into which the rim of a separately printed part, such as the diffuser, fits. It can be press-fit (the rim goes into a groove, sometimes with a tab that snaps) or bayonet (two teeth go into two grooves and lock with a small turn).",
+      "esempio": "To fit the diffuser you slide it in through the shade opening and press it into the guide until it clicks, or place it and turn it if the fit is a bayonet.",
+      "correlati": ["diffusore"]
+    }
+  ]
+}

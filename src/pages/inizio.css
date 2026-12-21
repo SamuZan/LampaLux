@@ -1,0 +1,628 @@
+/*
+ * Pagina di inizio (src/pages/Inizio.tsx). La vetrina in alto è sempre «la stanza la sera», anche
+ * col tema chiaro: una lampada si guarda al buio. Per questo dentro .vetrina i colori del tema
+ * sono ridefiniti con i valori della notte. Il resto della pagina segue il tema.
+ *
+ * Un solo momento animato: all'apertura la seconda riga del titolo si accende insieme alla
+ * lampada 3D (VetrinaLampada.tsx). Con «riduci movimento» tutto è già acceso.
+ */
+
+.inizio {
+  --notte-vetrina: #16122b;
+  --notte-vetrina-2: #221c3f;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* Notte fissa: barra e vetrina formano un'unica stanza buia. */
+.inizio-barra,
+.vetrina {
+  color-scheme: dark;
+  --sfondo: var(--notte-vetrina);
+  --superficie: var(--notte-vetrina-2);
+  --superficie-2: #2e2752;
+  --bordo: #3e3763;
+  --bordo-campo: #77729f;
+  --testo: #efeff9;
+  --testo-tenue: #afacd1;
+  --accento: #ffb547;
+
+  color: var(--testo);
+  background: var(--notte-vetrina);
+}
+
+/* ── Barra ──────────────────────────────────────────────────────────────── */
+
+.inizio-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.75rem var(--gutter);
+}
+
+.inizio-marchio {
+  font-family: var(--carattere-titoli);
+  font-size: var(--t-grande);
+  font-weight: 800;
+  font-stretch: 80%;
+  color: var(--accento);
+}
+
+.inizio-barra-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-left: auto;
+  font-size: var(--t-piccolo);
+}
+
+.inizio-barra-link a {
+  color: var(--testo-tenue);
+}
+
+.inizio-barra-link a:hover {
+  color: var(--testo);
+}
+
+/* ── Vetrina ────────────────────────────────────────────────────────────── */
+
+.vetrina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'testo'
+    'scena'
+    'esempio'
+    'striscia';
+  gap: 1.5rem var(--gutter);
+  padding: 1.5rem var(--gutter) 2rem;
+}
+
+@media (min-width: 960px) {
+  /* La scena 3D occupa tutta la vetrina, dietro al testo; la lampada sta a destra. */
+  .vetrina {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'testo .'
+      'esempio .'
+      'striscia striscia';
+    gap: 2rem 3rem;
+    min-height: calc(100svh - 4.25rem);
+    padding: 3rem clamp(1.5rem, 5vw, 5rem) 2.5rem;
+  }
+}
+
+.vetrina-testo {
+  grid-area: testo;
+}
+
+.vetrina-titolo {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.vetrina-titolo span {
+  display: block;
+}
+
+/* Prima riga: stretta e pesante, come il marchio. */
+.vetrina-titolo span:first-child {
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+/* Seconda riga: la luce. Leggera e larga, si accende con la lampada. */
+.vetrina-titolo span:last-child {
+  margin-top: 0.12em;
+  font-weight: 300;
+  font-stretch: 100%;
+  color: var(--luce);
+  text-shadow:
+    0 0 0.35em rgb(var(--alone) / 0.55),
+    0 0 1.2em rgb(var(--alone) / 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vetrina-titolo span:last-child {
+    animation: vetrina-accensione 1.6s 0.5s both;
+  }
+}
+
+@keyframes vetrina-accensione {
+  0% {
+    color: #6b6691;
+    text-shadow: none;
+  }
+  12% {
+    color: var(--luce);
+  }
+  18% {
+    color: #8481a1;
+    text-shadow: none;
+  }
+  30%,
+  100% {
+    color: var(--luce);
+  }
+}
+
+.vetrina-sottotitolo {
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  font-size: var(--t-medio);
+  color: var(--testo-tenue);
+}
+
+.vetrina-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.vetrina-azioni button {
+  padding-inline: 1.25rem;
+  min-height: 3rem;
+}
+
+/*
+ * Scena 3D: si fonde con la notte (tela trasparente, nebbia dello stesso colore). Su telefono è un
+ * blocco a tutta larghezza tra il titolo e l'esempio; da 960px è lo sfondo dell'intera vetrina.
+ * Nessun bordo: in alto e in basso sfuma nel colore della pagina.
+ */
+.vetrina-scena {
+  position: relative;
+  grid-area: scena;
+  height: min(62svh, 28rem);
+  margin-inline: calc(-1 * var(--gutter));
+  isolation: isolate;
+  /* Sfumature con andamento «ease» (smoothstep), non lineari: niente gradino visibile ai bordi. */
+  mask-image: linear-gradient(
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0.04) 1.25%,
+    rgb(0 0 0 / 0.16) 2.5%,
+    rgb(0 0 0 / 0.32) 3.75%,
+    rgb(0 0 0 / 0.5) 5%,
+    rgb(0 0 0 / 0.68) 6.25%,
+    rgb(0 0 0 / 0.84) 7.5%,
+    rgb(0 0 0 / 0.96) 8.75%,
+    #000 10%,
+    #000 82%,
+    rgb(0 0 0 / 0.96) 84.25%,
+    rgb(0 0 0 / 0.84) 86.5%,
+    rgb(0 0 0 / 0.68) 88.75%,
+    rgb(0 0 0 / 0.5) 91%,
+    rgb(0 0 0 / 0.32) 93.25%,
+    rgb(0 0 0 / 0.16) 95.5%,
+    rgb(0 0 0 / 0.04) 97.75%,
+    rgb(0 0 0 / 0) 100%
+  );
+}
+
+@media (min-width: 960px) {
+  .vetrina-scena {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: auto;
+    margin: 0;
+    mask-image: linear-gradient(
+      #000 80%,
+      rgb(0 0 0 / 0.96) 82.5%,
+      rgb(0 0 0 / 0.84) 85%,
+      rgb(0 0 0 / 0.68) 87.5%,
+      rgb(0 0 0 / 0.5) 90%,
+      rgb(0 0 0 / 0.32) 92.5%,
+      rgb(0 0 0 / 0.16) 95%,
+      rgb(0 0 0 / 0.04) 97.5%,
+      rgb(0 0 0 / 0) 100%
+    );
+  }
+
+  /* Velo sotto il testo: la scena resta visibile ma il testo si legge sempre. */
+  .vetrina-scena::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--notte-vetrina) 0%,
+      rgb(22 18 43 / 0.94) 15%,
+      rgb(22 18 43 / 0.85) 30%,
+      rgb(22 18 43 / 0.81) 33.125%,
+      rgb(22 18 43 / 0.72) 36.25%,
+      rgb(22 18 43 / 0.58) 39.375%,
+      rgb(22 18 43 / 0.425) 42.5%,
+      rgb(22 18 43 / 0.27) 45.625%,
+      rgb(22 18 43 / 0.13) 48.75%,
+      rgb(22 18 43 / 0.04) 51.875%,
+      rgb(22 18 43 / 0) 55%
+    );
+    pointer-events: none;
+  }
+}
+
+/* Alone caldo dietro la lampada: compare quando la lampada è accesa. */
+.vetrina-scena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 45% 50% at var(--x-lampada, 50%) 48%,
+    rgb(var(--alone) / 0.16) 0%,
+    rgb(var(--alone) / 0.153) 8.75%,
+    rgb(var(--alone) / 0.135) 17.5%,
+    rgb(var(--alone) / 0.109) 26.25%,
+    rgb(var(--alone) / 0.08) 35%,
+    rgb(var(--alone) / 0.051) 43.75%,
+    rgb(var(--alone) / 0.025) 52.5%,
+    rgb(var(--alone) / 0.007) 61.25%,
+    rgb(var(--alone) / 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+}
+
+.vetrina-scena--pronta::before {
+  opacity: 1;
+}
+
+@media (min-width: 960px) {
+  .vetrina-scena {
+    --x-lampada: 70%;
+  }
+
+  .vetrina-scena .vetrina-sagoma,
+  .vetrina-scena .vetrina-stato {
+    left: 40%;
+  }
+
+  .vetrina-scena .vetrina-stato {
+    bottom: 30%;
+  }
+
+  .vetrina-scena .vetrina-sagoma {
+    inset: 24% 0 30% 40%;
+  }
+}
+
+.vetrina-scena canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.vetrina-sagoma {
+  position: absolute;
+  inset: 12% 0 18%;
+  display: grid;
+  place-items: center;
+  opacity: 0.55;
+  transition: opacity 0.6s ease-out;
+}
+
+.vetrina-scena--pronta .vetrina-sagoma {
+  opacity: 0;
+}
+
+.vetrina-sagoma-svg {
+  height: 100%;
+  max-width: 100%;
+}
+
+.vetrina-stato {
+  position: absolute;
+  inset: auto 0 0.75rem;
+  margin: 0;
+  text-align: center;
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+}
+
+.vetrina-stato:empty {
+  display: none;
+}
+
+/* Esempio mostrato. */
+.vetrina-esempio {
+  grid-area: esempio;
+  align-self: end;
+  max-width: 34rem;
+}
+
+.vetrina-contatore {
+  margin: 0;
+  font-size: var(--t-piccolo);
+  color: var(--testo-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+.vetrina-nome {
+  margin: 0.15rem 0 0.5rem;
+  font-size: var(--t-titolo);
+}
+
+.vetrina-descrizione {
+  margin: 0 0 1rem;
+  color: var(--testo-tenue);
+}
+
+.vetrina-esempio button {
+  border-color: var(--luce);
+  background: transparent;
+  color: var(--luce);
+  font-weight: 600;
+}
+
+.vetrina-esempio button:hover:not(:disabled) {
+  background: rgb(var(--alone) / 0.12);
+}
+
+/* Striscia degli esempi: sagome in fila, come lampade su uno scaffale. */
+.vetrina-striscia {
+  grid-area: striscia;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  border-top: 1px solid var(--bordo);
+}
+
+.vetrina-striscia li {
+  flex: 1 0 7.5rem;
+  scroll-snap-align: start;
+}
+
+.vetrina-striscia button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.5rem 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--testo-tenue);
+  font-size: var(--t-piccolo);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.vetrina-striscia button:hover {
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+.vetrina-striscia button[aria-pressed='true'] {
+  border-color: var(--bordo);
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+.vetrina-striscia-svg {
+  height: 4.5rem;
+  max-width: 100%;
+  opacity: 0.7;
+}
+
+.vetrina-striscia button[aria-pressed='true'] .vetrina-striscia-svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgb(var(--alone) / 0.55));
+}
+
+/* ── Funzionalità ───────────────────────────────────────────────────────── */
+
+/*
+ * Elenco a colonne con un filo sopra ogni voce (niente schede): la prima, la simulazione della
+ * luce, è il cuore dell'app e occupa due colonne con un titolo più grande.
+ */
+.inizio-funzioni {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3.5rem var(--gutter) 0;
+}
+
+@media (min-width: 960px) {
+  .inizio-funzioni {
+    padding-inline: clamp(1.5rem, 5vw, 5rem);
+  }
+}
+
+.inizio-funzioni > h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  font-stretch: 80%;
+}
+
+.inizio-funzioni > .nota {
+  max-width: 40rem;
+  margin: 0 0 2rem;
+  font-size: var(--t-medio);
+  color: var(--testo-tenue);
+}
+
+.inizio-funzioni ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inizio-funzioni li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordo);
+}
+
+.inizio-funzioni h3 {
+  margin: 0 0 0.4rem;
+  font-size: var(--t-grande);
+}
+
+.inizio-funzioni li p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--testo-tenue);
+}
+
+@media (min-width: 720px) {
+  .inizio-funzioni li:first-child {
+    grid-column: span 2;
+    border-top: 2px solid var(--accento);
+  }
+
+  .inizio-funzioni li:first-child h3 {
+    font-size: var(--t-display);
+    font-stretch: 85%;
+  }
+}
+
+/* ── Progetti e percorso ────────────────────────────────────────────────── */
+
+.inizio-contenuto {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 4rem;
+}
+
+@media (min-width: 960px) {
+  .inizio-contenuto {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 4rem;
+    padding-inline: clamp(1.5rem, 5vw, 5rem);
+  }
+}
+
+.inizio-contenuto h2 {
+  margin: 0 0 0.35rem;
+  font-size: var(--t-titolo);
+}
+
+.inizio-contenuto .nota {
+  margin: 0 0 1.25rem;
+  color: var(--testo-tenue);
+}
+
+.inizio-elenco {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--bordo);
+}
+
+.inizio-elenco li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.inizio-elenco-testo {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inizio-elenco-testo strong {
+  overflow-wrap: anywhere;
+}
+
+.inizio-elenco-testo small {
+  color: var(--testo-tenue);
+}
+
+.inizio-elenco-testo .inizio-elenco-avviso {
+  color: var(--attenzione);
+}
+
+.inizio-elenco button.pericolo {
+  border-color: transparent;
+  background: transparent;
+}
+
+.inizio-importa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.inizio-importa small {
+  flex: 1 1 16rem;
+  color: var(--testo-tenue);
+}
+
+/* Percorso: è davvero una sequenza, quindi numeri e un filo che li unisce. */
+.inizio-percorso ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.inizio-percorso li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  padding-bottom: 1rem;
+  counter-increment: passo;
+  isolation: isolate;
+}
+
+.inizio-percorso li::before {
+  content: counter(passo);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: 50%;
+  background: var(--sfondo);
+  font-family: var(--carattere-titoli);
+  font-weight: 700;
+  color: var(--accento);
+}
+
+/* Filo tra un passo e il successivo. */
+.inizio-percorso li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 2.25rem;
+  bottom: 0;
+  left: calc(1.125rem - 0.5px);
+  z-index: -1;
+  border-left: 1px solid var(--bordo);
+}
+
+.inizio-percorso li strong {
+  padding-top: 0.3rem;
+  font-family: var(--carattere-titoli);
+}
+
+.inizio-percorso li span {
+  color: var(--testo-tenue);
+}

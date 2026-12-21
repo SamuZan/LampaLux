@@ -1,0 +1,77 @@
+/* Pannello «Luce nella stanza» dello step 6 (compito 5.3d, rinominato nel 7.0a) */
+
+.pannello-luce {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pannello-luce h3,
+.pannello-luce h4,
+.pannello-luce p {
+  margin: 0;
+}
+
+.pannello-luce__stato:empty {
+  display: none;
+}
+
+/* Su smartphone la tabella scorre da sola, la pagina no. */
+.pannello-luce__tabella {
+  overflow-x: auto;
+}
+
+.pannello-luce table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pannello-luce caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+}
+
+.pannello-luce th,
+.pannello-luce td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--bordo);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pannello-luce th[scope='row'],
+.pannello-luce thead th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.pannello-luce thead th {
+  color: var(--testo-tenue);
+  font-weight: 400;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .pannello-luce th,
+  .pannello-luce td {
+    padding: 0.35rem 0.15rem;
+  }
+}
+
+/* Indicatore circadiano (compito 8.4): il giudizio è scritto a parole, il colore aiuta soltanto. */
+.indicatore-circadiano {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--raggio);
+  border: 1px solid currentColor;
+}
+
+.indicatore-circadiano--adatta_sera {
+  color: var(--successo);
+}
+
+.indicatore-circadiano--stimolante {
+  color: var(--attenzione);
+}

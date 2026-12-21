@@ -16,6 +16,8 @@
 
 </div>
 
+<p align="center"><img src="docs/immagini/screenshot/home.png" alt="The start page, with an example lamp lit in a dark room" width="900" /></p>
+
 ---
 
 ## What it is
@@ -41,6 +43,21 @@ The story behind the project is in [How Lampalux came about](docs/HOW_IT_STARTED
 | **Works offline** | installable web app; after the first visit it also works without internet |
 
 The reference printer is a Bambu Lab A1 with AMS Lite, but other printers and multi-material systems are supported too.
+
+## Screenshots
+
+All screenshots show the "Voronoi cylinder" example, with the interface in English.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Shape: the shade in 3D, with print checks" /><br /><sub>Shape: the shade in 3D, with print checks</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/stanza-notte.png" alt="Room at night: the shade casts its pattern on the walls" /><br /><sub>Room at night: the shade casts its pattern on the walls</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/mappa-lux.png" alt="Illuminance map in lux, seen from above" /><br /><sub>Illuminance map in lux, seen from above</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: STL, 3MF, IES, LDT, PNG and project file" /><br /><sub>Export: STL, 3MF, IES, LDT, PNG and project file</sub></td>
+  </tr>
+</table>
 
 ## Getting started
 

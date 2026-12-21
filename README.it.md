@@ -16,6 +16,8 @@ Paralumi da stampare in 3D, con la luce simulata nella tua stanza, di giorno e d
 
 </div>
 
+<p align="center"><img src="docs/immagini/screenshot/home.png" alt="La pagina iniziale, con una lampada d'esempio accesa in una stanza buia" width="900" /></p>
+
 ---
 
 ## Cos'è
@@ -41,6 +43,21 @@ La storia del progetto è in [How Lampalux came about](docs/HOW_IT_STARTED.md) (
 | **Funziona offline** | app installabile; dopo la prima apertura funziona anche senza internet |
 
 La stampante di riferimento è una Bambu Lab A1 con AMS Lite, ma sono supportate anche altre stampanti e altri sistemi multimateriale.
+
+## Immagini
+
+Tutte le immagini mostrano l'esempio «Voronoi cylinder», con l'interfaccia in inglese.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Forma: il paralume in 3D, con i controlli di stampa" /><br /><sub>Forma: il paralume in 3D, con i controlli di stampa</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/stanza-notte.png" alt="Stanza di notte: il paralume disegna il suo motivo sulle pareti" /><br /><sub>Stanza di notte: il paralume disegna il suo motivo sulle pareti</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/mappa-lux.png" alt="Mappa dell'illuminamento in lux, vista dall'alto" /><br /><sub>Mappa dell'illuminamento in lux, vista dall'alto</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: STL, 3MF, IES, LDT, PNG e file del progetto" /><br /><sub>Export: STL, 3MF, IES, LDT, PNG e file del progetto</sub></td>
+  </tr>
+</table>
 
 ## Come iniziare
 

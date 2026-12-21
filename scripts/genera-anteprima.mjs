@@ -1,6 +1,7 @@
 /**
- * Genera public/anteprima-social.png (1200×630 px, l'immagine di og:image e twitter:image) da
- * scripts/anteprima-social/anteprima.html, con Chrome o Edge in modalità headless: così i caratteri
+ * Genera public/anteprima-social.png (1200×630 px, l'immagine di og:image e twitter:image) e la
+ * versione inglese docs/immagini/anteprima-social-en.png (immagine d'anteprima del repository
+ * GitHub, Settings → Social preview) da scripts/anteprima-social/anteprima.html, con Chrome o Edge in modalità headless: così i caratteri
  * variabili (woff2) e le sfumature sono gli stessi dell'app. Nessuna dipendenza npm.
  *
  * Browser: variabile d'ambiente CHROME, altrimenti i percorsi standard di Chrome/Edge su Windows,
@@ -14,7 +15,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const radice = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sorgente = join(radice, 'scripts/anteprima-social/anteprima.html');
-const uscita = join(radice, 'public/anteprima-social.png');
+const uscite = [
+  { file: join(radice, 'public/anteprima-social.png'), query: '' },
+  { file: join(radice, 'docs/immagini/anteprima-social-en.png'), query: '?lingua=en' },
+];
 
 const candidati = [
   process.env.CHROME,
@@ -30,22 +34,24 @@ if (!browser) {
   process.exit(1);
 }
 
-// Profilo temporaneo: non tocca il browser dell'utente e funziona anche se è già aperto.
-const profilo = mkdtempSync(join(tmpdir(), 'lampalux-anteprima-'));
-try {
-  execFileSync(browser, [
-    '--headless=new',
-    '--disable-gpu',
-    '--hide-scrollbars',
-    '--force-device-scale-factor=1',
-    '--allow-file-access-from-files',
-    `--user-data-dir=${profilo}`,
-    '--window-size=1200,630',
-    '--virtual-time-budget=3000',
-    `--screenshot=${uscita}`,
-    pathToFileURL(sorgente).href,
-  ]);
-} finally {
-  rmSync(profilo, { recursive: true, force: true });
+for (const { file, query } of uscite) {
+  // Profilo temporaneo: non tocca il browser dell'utente e funziona anche se è già aperto.
+  const profilo = mkdtempSync(join(tmpdir(), 'lampalux-anteprima-'));
+  try {
+    execFileSync(browser, [
+      '--headless=new',
+      '--disable-gpu',
+      '--hide-scrollbars',
+      '--force-device-scale-factor=1',
+      '--allow-file-access-from-files',
+      `--user-data-dir=${profilo}`,
+      '--window-size=1200,630',
+      '--virtual-time-budget=3000',
+      `--screenshot=${file}`,
+      pathToFileURL(sorgente).href + query,
+    ]);
+  } finally {
+    rmSync(profilo, { recursive: true, force: true });
+  }
+  console.log(`${file.slice(radice.length + 1)}: 1200×630 px, ${statSync(file).size} byte`);
 }
-console.log(`anteprima-social.png: 1200×630 px, ${statSync(uscita).size} byte`);

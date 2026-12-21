@@ -114,5 +114,16 @@
       <p class="sotto">Paralumi da stampare in 3D, con la luce simulata nella tua stanza.</p>
     </div>
     <img src="../../public/icone/logo.svg" alt="" />
+    <script>
+      // Versione inglese (immagine d'anteprima del repository GitHub): anteprima.html?lingua=en.
+      if (new URLSearchParams(location.search).get('lingua') === 'en') {
+        document.documentElement.lang = 'en';
+        const [prima, seconda] = document.querySelectorAll('h1 span');
+        prima.textContent = 'Design a lamp.';
+        seconda.textContent = 'Switch it on before you print it.';
+        document.querySelector('.sotto').textContent =
+          '3D-printable lampshades, with the light simulated in your room.';
+      }
+    </script>
   </body>
 </html>

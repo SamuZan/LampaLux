@@ -2,7 +2,7 @@
 
 Grazie dell'interesse. Lampalux è un'app per maker non esperti: ogni numero che mostra deve avere una fonte, ogni termine tecnico una spiegazione, e l'app deve funzionare tutta nel browser, senza server. Le regole qui sotto servono a tenerla così.
 
-Avvio, comandi e struttura delle cartelle sono nel [README](README.md). Come è fatta l'app dentro: [docs/architettura.md](docs/architettura.md).
+Avvio, comandi e struttura delle cartelle sono nel [README](README.it.md). Come è fatta l'app dentro: [docs/architettura.md](docs/architettura.md).
 
 ## Prima di ogni modifica
 

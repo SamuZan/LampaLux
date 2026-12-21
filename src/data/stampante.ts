@@ -75,7 +75,7 @@ const profiloDi = (s: Stampante): ProfiloStampa => ({
   ugelloMm: s.ugelloMm ?? UGELLO_SE_NON_DICHIARATO_MM,
 });
 
-/** Stampante di riferimento (CONTRIBUTING.md): predefinita per i progetti nuovi e per i test. */
+/** Stampante di riferimento (CONTRIBUTING.it.md): predefinita per i progetti nuovi e per i test. */
 export const STAMPANTE_PREDEFINITA = stampantePerId(datiStampanti.predefinita) as Stampante;
 export const PROFILO_PREDEFINITO: ProfiloStampa = profiloDi(STAMPANTE_PREDEFINITA);
 

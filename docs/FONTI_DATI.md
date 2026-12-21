@@ -2,6 +2,8 @@
 
 <!-- File generato da `npm run sources` a partire da src/data/sources.json: non modificarlo a mano. -->
 
+> **In English:** this is the list of every source behind the data Lampalux uses (bulb lumens, filament translucency, colour tables, light levels). It is generated from `src/data/sources.json` and is in Italian: titles, publishers and URLs are as published, the notes are in Italian. Each entry lists title, publisher, URL, type, date consulted, licence or terms, data used, reliability (*alta* = high, *media* = medium, *bassa* = low) and notes.
+
 Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti, tabelle di colore, livelli di luce) rimanda a una di queste fonti tramite il campo `sourceIds`.
 
 - **Affidabilità**: alta = dato ufficiale del produttore o di un ente; media = community o valori tipici; bassa = stima.
@@ -1285,7 +1287,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Tipo | Tabella ufficiale |
 | Affidabilità | alta |
 | Consultata il | 2026-12-13 |
-| Licenza o termini | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), dal campo «rightsList» dei metadati del dataset. Eccezione alle licenze ammesse (CONTRIBUTING.md, «Dipendenze e licenze») approvata il 2026-12-13: le righe copiate stanno in un file di dati a parte (src/physics/data/cie-s026-melanopica.json) che resta sotto CC BY-SA 4.0, con attribuzione alla CIE. |
+| Licenza o termini | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), dal campo «rightsList» dei metadati del dataset. Eccezione alle licenze ammesse (CONTRIBUTING.it.md, «Dipendenze e licenze») approvata il 2026-12-13: le righe copiate stanno in un file di dati a parte (src/physics/data/cie-s026-melanopica.json) che resta sotto CC BY-SA 4.0, con attribuzione alla CIE. |
 | Dati usati | Funzione di azione melanopica s_mel(λ) (sesta colonna del file CSV https://files.cie.co.at/Publications-datasets/CIE_a-opic_action_spectra.csv), da 380 a 780 nm ogni 5 nm (81 valori) |
 | Voci che la usano | 2 |
 | Note | Colonne dai metadati: lambda, s_sc, s_mc, s_lc, s_rh, s_mel. Il CSV è a passo 1 nm: si usano le righe dei multipli di 5 nm, senza interpolare. Controllo: la riga di esempio dei metadati (499 nm, s_mel 9,72451E-01) coincide con il CSV; il massimo vale 1 a 490 nm. Nessun NaN nella colonna melanopica tra 380 e 780 nm. |
@@ -1834,7 +1836,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Volume di stampa «256*256*256 mm» e ugello incluso «0.4 mm» |
 | Voci che la usano | 1 |
-| Note | Testo letto dal PDF (impaginazione a due colonne: valori ed etichette sono sfalsati, i due valori usati sono gli unici con quelle unità). La pagina prodotto dello store Bambu Lab non era leggibile in automatico (HTTP 402). Stessi valori della stampante di riferimento in CONTRIBUTING.md. |
+| Note | Testo letto dal PDF (impaginazione a due colonne: valori ed etichette sono sfalsati, i due valori usati sono gli unici con quelle unità). La pagina prodotto dello store Bambu Lab non era leggibile in automatico (HTTP 402). Stessi valori della stampante di riferimento in CONTRIBUTING.it.md. |
 
 ### <a id="fonte-bambu-store-ams-2-pro"></a>Bambu Lab AMS 2 Pro – Automatic Material System
 

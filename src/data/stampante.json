@@ -1,5 +1,5 @@
 {
-  "descrizione": "Stampanti 3D tra cui scegliere (volume di stampa e ugello di serie dalle schede dei produttori). La predefinita è la stampante di riferimento del progetto (CONTRIBUTING.md). ugelloMm null = non dichiarato dal produttore.",
+  "descrizione": "Stampanti 3D tra cui scegliere (volume di stampa e ugello di serie dalle schede dei produttori). La predefinita è la stampante di riferimento del progetto (CONTRIBUTING.it.md). ugelloMm null = non dichiarato dal produttore.",
   "predefinita": "bambu-a1",
   "stampanti": [
     {

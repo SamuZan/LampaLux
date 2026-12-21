@@ -24,7 +24,7 @@ The app is available in Italian and English.
 
 ## How it was developed
 
-- **A specification written by the author** ([SPECIFICA.md](SPECIFICA.md), in Italian): what the app must do, for whom, and by which rules.
+- **A specification written by the author** ([SPECIFICA.en.md](SPECIFICA.en.md)): what the app must do, for whom, and by which rules.
 - **Written with an AI assistant** ([Claude Code](https://claude.com/claude-code), by Anthropic): the author is a building engineer by training with no programming background, so the code was written by the assistant, starting from the author's ideas and following the author's decisions. The specification was split into phases and each phase into small tasks: one task at a time, each with its own checks (type checking, automated tests, testing in the browser) before moving on. The important decisions (licence, what to show, which data to use, what to do when data is missing) were made by the author.
 - **A review at the end of each phase**: going over the work done, tests on desktop and smartphone, in light and dark theme, checks of network requests and licences. The reviews found real bugs, which were fixed before moving on.
 - **Testing in the browser and beyond**: the web app on desktop and (simulated) smartphone, 3MF files opened in Bambu Studio and OrcaSlicer, the Windows program installed on a clean PC (Windows Sandbox).
@@ -35,7 +35,7 @@ The phases, in order: wizard and basic components; glossary; geometry and STL ex
 
 - **Browser only, no server.** Projects stay on your computer (IndexedDB) or in the files you export. After the first visit the app also works offline.
 - **No data without a source.** Lumen, colour temperatures, filament translucency, softening temperatures: every value has a recorded source, listed on the "Data sources" page. When a source is missing, the app says so instead of making something up. Estimates are called estimates.
-- **Simple but honest physics.** The lighting calculations are approximations explained in [fisica.md](fisica.md) (in Italian), with their limits written down.
+- **Simple but honest physics.** The lighting calculations are approximations explained in [fisica.en.md](fisica.en.md), with their limits written down.
 - **Checked licences.** Every library used has a compatible licence, verified by a test; projects consulted only as references are cited in the Credits. Lampalux is released under the [MIT](../LICENSE) licence.
 - **A Windows program too**, for those who prefer an installed app: it is the same app, in an Electron shell, with no network access.
 
@@ -53,4 +53,4 @@ Lampalux is free, in two versions: the web app and the installable Windows progr
 - An easy way to use the web app without installing anything (for example by publishing it as a website).
 - The ideas that will come from the people who use the app.
 
-To contribute: [CONTRIBUTING.md](../CONTRIBUTING.md) (in Italian).
+To contribute: [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -30,7 +30,7 @@ export type UnitaParametro = 'mm' | 'gradi' | 'rapporto' | 'numero';
 
 /**
  * Descrizione di un parametro numerico: basta per costruire lo Slider dell'interfaccia
- * (CONTRIBUTING.md: etichetta, default, min, max, step, unità, chiave tooltip).
+ * (CONTRIBUTING.it.md: etichetta, default, min, max, step, unità, chiave tooltip).
  * Etichetta e aiuto stanno in it.json → geometria.parametri.<chiave>.
  */
 export interface DefinizioneParametro {

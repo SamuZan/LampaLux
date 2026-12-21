@@ -109,6 +109,8 @@ const righe = [
   '',
   '<!-- File generato da `npm run sources` a partire da src/data/sources.json: non modificarlo a mano. -->',
   '',
+  '> **In English:** this is the list of every source behind the data Lampalux uses (bulb lumens, filament translucency, colour tables, light levels). It is generated from `src/data/sources.json` and is in Italian: titles, publishers and URLs are as published, the notes are in Italian. Each entry lists title, publisher, URL, type, date consulted, licence or terms, data used, reliability (*alta* = high, *media* = medium, *bassa* = low) and notes.',
+  '',
   'Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti, tabelle di colore, livelli di luce) rimanda a una di queste fonti tramite il campo `sourceIds`.',
   '',
   '- **Affidabilità**: alta = dato ufficiale del produttore o di un ente; media = community o valori tipici; bassa = stima.',

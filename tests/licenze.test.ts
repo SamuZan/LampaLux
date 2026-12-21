@@ -12,7 +12,7 @@ import {
 
 /**
  * Controlli sulle licenze delle dipendenze di produzione (docs/SPECIFICA.md, "Crediti e licenze";
- * CONTRIBUTING.md, «Dipendenze e licenze»). I dati vengono da src/data/generated/licenses.json: se il test segnala
+ * CONTRIBUTING.it.md, «Dipendenze e licenze»). I dati vengono da src/data/generated/licenses.json: se il test segnala
  * pacchetti mancanti, eseguire `npm run licenses`.
  */
 
@@ -214,7 +214,7 @@ describe('crediti manuali', () => {
     );
   });
 
-  it('il codice adattato esiste e cita la fonte nel commento in testa (CONTRIBUTING.md, «Dipendenze e licenze»)', () => {
+  it('il codice adattato esiste e cita la fonte nel commento in testa (CONTRIBUTING.it.md, «Dipendenze e licenze»)', () => {
     for (const riferimento of creditiManuali.riferimenti) {
       if (riferimento.uso === USO_SOLO_RIFERIMENTO) continue;
       const percorso = /`([^`]+)`/.exec(riferimento.uso)?.[1] ?? '';

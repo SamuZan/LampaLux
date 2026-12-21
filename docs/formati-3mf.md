@@ -1,3 +1,5 @@
+<a href="formati-3mf.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Formati 3MF multimateriale
 
 Come Lampalux scrive i file `.3mf` per i diversi slicer (`src/export/3mf/`). Fonti in `src/data/sources.json` (ids citati sotto); elenco leggibile in [FONTI_DATI.md](FONTI_DATI.md).

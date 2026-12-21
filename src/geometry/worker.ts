@@ -9,7 +9,7 @@ import type { RichiestaGeometria, RispostaGeometria } from './protocollo.ts';
 import { ErroreGeometria, type CodiceAvviso, type MappaGrigi } from './tipi.ts';
 
 /**
- * Web Worker della geometria (CONTRIBUTING.md: la geometria pesante non gira mai nel thread principale).
+ * Web Worker della geometria (CONTRIBUTING.it.md: la geometria pesante non gira mai nel thread principale).
  * Riceve i parametri del paralume (o della lampada, per base e stelo), decodifica le eventuali immagini (pattern) e compone i livelli del rilievo, genera la
  * mesh con manifold-3d e la rimanda trasferendo i buffer (senza copiarli).
  */

@@ -21,7 +21,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs['recommended-latest'].rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      // CONTRIBUTING.md: niente `any` nei componenti.
+      // CONTRIBUTING.it.md: niente `any` nei componenti.
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },

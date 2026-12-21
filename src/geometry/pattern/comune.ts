@@ -9,7 +9,7 @@ import type {
 /**
  * Parti comuni dei pattern di fori.
  *
- * Misure di stampa ricavate dall'ugello di riferimento (0,4 mm, CONTRIBUTING.md): una costola tra due
+ * Misure di stampa ricavate dall'ugello di riferimento (0,4 mm, CONTRIBUTING.it.md): una costola tra due
  * fori non può essere più sottile di due linee, e un foro più piccolo di tre linee si chiude.
  */
 export const LARGHEZZA_LINEA_MM = 0.4;

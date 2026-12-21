@@ -1,6 +1,8 @@
+<a href="database.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Database dei dati tecnici
 
-I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le sue fonti (`sourceIds` → `src/data/sources.json`) e dice se è verificata (`verified`) e quando è stata controllata (`checkedOn`). Regole generali: [CONTRIBUTING.md](../CONTRIBUTING.md), «Dati tecnici: mai senza fonte».
+I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le sue fonti (`sourceIds` → `src/data/sources.json`) e dice se è verificata (`verified`) e quando è stata controllata (`checkedOn`). Regole generali: [CONTRIBUTING.it.md](../CONTRIBUTING.it.md), «Dati tecnici: mai senza fonte».
 
 ## Lampadine (`src/data/bulbs`)
 
@@ -260,7 +262,7 @@ I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione 
 ## Stampanti (`src/data/stampante.json`)
 
 - Ogni voce ha `id`, `marca`, `modello`, `volumeMm` {x, y, z}, `ugelloMm` (null se il produttore non dichiara l'ugello di serie), `sourceIds`, `verified` e `checkedOn`. Schema e funzioni sono in `src/data/stampante.ts`.
-- `predefinita` è la stampante di riferimento (Bambu Lab A1, vedi CONTRIBUTING.md).
+- `predefinita` è la stampante di riferimento (Bambu Lab A1, vedi CONTRIBUTING.it.md).
 - Il progetto salva la scelta in `export.stampante`: un `id` dell'elenco, oppure `personalizzata` con le misure scritte dall'utente. `profiloStampa()` la trasforma nel `ProfiloStampa` che usa la geometria; se l'`id` non esiste più, si usa la predefinita.
 - Per aggiungere una stampante:
   1. leggi volume di stampa e ugello di serie sulla pagina ufficiale;

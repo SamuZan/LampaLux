@@ -1,7 +1,7 @@
 import { codificaMesh, leggiStl, type ErroreStl } from './stl.ts';
 
 /**
- * Web Worker che legge un file STL (CONTRIBUTING.md: la geometria pesante non gira nel thread
+ * Web Worker che legge un file STL (CONTRIBUTING.it.md: la geometria pesante non gira nel thread
  * principale). Riceve i byte del file e risponde con il modello già codificato per il progetto.
  */
 

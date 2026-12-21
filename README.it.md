@@ -131,7 +131,7 @@ Unità: millimetri per la lampada, metri per la stanza, lumen/lux/candele/kelvin
 
 </details>
 
-Regole e convenzioni per contribuire: [CONTRIBUTING.md](CONTRIBUTING.md). Come è fatta l'app dentro: [docs/architettura.md](docs/architettura.md).
+Regole e convenzioni per contribuire: [CONTRIBUTING.it.md](CONTRIBUTING.it.md). Come è fatta l'app dentro: [docs/architettura.md](docs/architettura.md).
 
 ## Aggiungere dati
 

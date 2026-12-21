@@ -1,61 +1,67 @@
-# Contribuire a Lampalux
+<img src="docs/immagini/bandiera-gb.svg" alt="" height="12" /> <b>English</b> &nbsp;|&nbsp; <a href="CONTRIBUTING.it.md"><img src="docs/immagini/bandiera-it.svg" alt="" height="12" /> Italiano</a>
 
-Grazie dell'interesse. Lampalux è un'app per maker non esperti: ogni numero che mostra deve avere una fonte, ogni termine tecnico una spiegazione, e l'app deve funzionare tutta nel browser, senza server. Le regole qui sotto servono a tenerla così.
+# Contributing to Lampalux
 
-Avvio, comandi e struttura delle cartelle sono nel [README](README.it.md). Come è fatta l'app dentro: [docs/architettura.md](docs/architettura.md).
+Thanks for your interest. Lampalux is an app for non-expert makers: every number it shows must have a source, every technical term an explanation, and the app must run entirely in the browser, with no server. The rules below are there to keep it that way.
 
-## Prima di ogni modifica
+Setup, commands and folder structure are in the [README](README.md). How the app works inside: [docs/architettura.en.md](docs/architettura.en.md).
 
-- `npm run typecheck`, `npm test`, `npm run lint` e `npm run format:check` devono passare. Non si disattivano né si cancellano test per farli passare.
-- Modifiche piccole e su un argomento solo; messaggi di commit brevi, in italiano.
-- Se una modifica si vede nel browser, provala a 375 px e a 1280 px, con il tema chiaro e quello scuro.
+The code (file names, identifiers, comments) is in Italian; the interface is in Italian and English.
 
-## Dati tecnici: mai senza fonte
+## Before every change
 
-- Nessun dato tecnico inventato: lumen, CCT, CRI, TD, Tg, densità, codici prodotto, URL. Senza una fonte la voce non si aggiunge.
-- Ogni voce dei database (`src/data/bulbs/`, `src/data/filaments/`, `src/data/presets/`, `src/physics/data/`) ha `sourceIds` che puntano a `src/data/sources.json`, più `verified` e `checkedOn`. `verified: true` richiede una fonte primaria (scheda tecnica o documentazione del produttore, tabella ufficiale). Schemi e campi: [docs/database.md](docs/database.md).
-- Le costanti fisiche (`src/physics/constants.ts`) e i valori nel codice di `src/physics/` citano la loro fonte con `sourceId:`.
-- **Nuova fonte**: una voce in `src/data/sources.json`, poi `npm run sources` (rigenera [docs/FONTI_DATI.md](docs/FONTI_DATI.md)). Il test delle fonti controlla che ogni id esista e che il documento sia aggiornato.
-- Le scelte di progetto (soglie, margini, valori prudenti) non sono dati tecnici: vanno scritte come tali nel codice e motivate nella documentazione.
+- `npm run typecheck`, `npm test`, `npm run lint` and `npm run format:check` must pass. Tests are never disabled or deleted to make them pass.
+- Small changes on a single topic; short commit messages.
+- If a change is visible in the browser, try it at 375 px and at 1280 px, with the light and the dark theme.
 
-## Parti critiche
+## Technical data: never without a source
 
-`src/physics/` (fotometria, trasmissione, colore, stanza) e `src/render/shaders/` (GLSL) sono il cuore dei risultati. Si toccano solo se la modifica lo richiede davvero, con test e con la spiegazione in [docs/fisica.md](docs/fisica.md). Le funzioni di fisica sono pure, senza React né Three.js, e hanno sempre un test.
+- No made-up technical data: lumen, CCT, CRI, TD, Tg, density, product codes, URLs. Without a source, the entry is not added.
+- Every database entry (`src/data/bulbs/`, `src/data/filaments/`, `src/data/presets/`, `src/physics/data/`) has `sourceIds` pointing to `src/data/sources.json`, plus `verified` and `checkedOn`. `verified: true` requires a primary source (manufacturer data sheet or documentation, official table). Schemas and fields: [docs/database.en.md](docs/database.en.md).
+- Physical constants (`src/physics/constants.ts`) and the values in the code of `src/physics/` cite their source with `sourceId:`.
+- **New source**: an entry in `src/data/sources.json`, then `npm run sources` (regenerates [docs/FONTI_DATI.md](docs/FONTI_DATI.md)). The sources test checks that every id exists and that the document is up to date.
+- Design choices (thresholds, margins, cautious values) are not technical data: write them as such in the code and explain them in the documentation.
 
-## Convenzioni
+## Critical parts
 
-- **Unità interne**: millimetri per la geometria della lampada (suffisso `Mm`), metri per la stanza (`M`), gradi (`Deg`), kelvin (`K`); lumen, lux e candele per la luce. Le conversioni avvengono solo ai confini: interfaccia ed export.
-- **Testi**: nessun testo dell'interfaccia scritto nei componenti. Vanno in `src/i18n/it.json`, che è il riferimento, e poi in tutte le altre lingue (`en.json`, …) con le stesse chiavi, gli stessi segnaposto `{nome}` e gli stessi termini `[[id]]` (lo controlla `tests/lingue.test.ts`).
-- **Termini tecnici**: ogni termine mostrato deve esistere nel glossario (`src/data/glossary.it.json` e le altre lingue) ed essere avvolto in `<GlossaryTerm id="…">`, oppure scritto `[[id|parola]]` nei testi mostrati con `<TestoConTermini>`.
-- **Dati con fonte nell'interfaccia**: accanto hanno `<SourceLink id="…">`.
-- **Parametri**: ognuno ha etichetta, valore predefinito, minimo, massimo, passo, unità e chiave del tooltip.
-- **Geometria pesante**: sempre nel Web Worker (`src/geometry/worker.ts`), mai nel thread principale.
-- **Componenti React**: funzionali, props tipizzate, niente `any`.
-- **Stampante di riferimento**: Bambu Lab A1 con AMS Lite (piatto 256 × 256 × 256 mm, ugello 0,4 mm). È la predefinita dei progetti nuovi e dei test; le misure di stampa (costole, linguette, spessori) partono dall'ugello da 0,4 mm.
-- **Accessibilità**: ruoli e nomi accessibili sui controlli, contrasti WCAG AA, «riduci movimento» rispettato.
+`src/physics/` (photometry, transmission, colour, room) and `src/render/shaders/` (GLSL) are the heart of the results. Touch them only if the change really requires it, with tests and with the explanation in [docs/fisica.en.md](docs/fisica.en.md). Physics functions are pure, with no React or Three.js, and always have a test.
 
-## Dipendenze e licenze
+## Conventions
 
-Lampalux è distribuita con la licenza [MIT](LICENSE). Tutto ciò che entra nell'app deve essere compatibile.
+- **Internal units**: millimetres for the lamp geometry (suffix `Mm`), metres for the room (`M`), degrees (`Deg`), kelvin (`K`); lumen, lux and candela for light. Conversions happen only at the boundaries: interface and export.
+- **Texts**: no interface text written inside components. They go in `src/i18n/it.json`, which is the reference, and then in all the other languages (`en.json`, …) with the same keys, the same `{name}` placeholders and the same `[[id]]` terms (checked by `tests/lingue.test.ts`).
+- **Technical terms**: every term shown must exist in the glossary (`src/data/glossary.it.json` and the other languages) and be wrapped in `<GlossaryTerm id="…">`, or written `[[id|word]]` in texts shown with `<TestoConTermini>`.
+- **Sourced data in the interface**: shown with `<SourceLink id="…">` next to it.
+- **Parameters**: each one has a label, default value, minimum, maximum, step, unit and tooltip key.
+- **Heavy geometry**: always in the Web Worker (`src/geometry/worker.ts`), never on the main thread.
+- **React components**: functional, typed props, no `any`.
+- **Reference printer**: Bambu Lab A1 with AMS Lite (256 × 256 × 256 mm plate, 0.4 mm nozzle). It is the default for new projects and for tests; print dimensions (ribs, tabs, thicknesses) start from the 0.4 mm nozzle.
+- **Accessibility**: accessible roles and names on controls, WCAG AA contrast, "reduce motion" respected.
 
-- **Licenze ammesse** per le dipendenze: MIT, BSD, ISC, Apache-2.0, MPL-2.0, CC0, Unlicense, BlueOak-1.0.0; per i font SIL OFL.
-- **Non ammesse** (salvo eccezione discussa e documentata): GPL, LGPL, AGPL, CC-BY-NC, CC-BY-SA, licenze sconosciute.
-- **Eccezioni già approvate**:
-  - `sharp` (LGPL nei binari di libvips): installato ma non distribuito;
-  - Electron/Chromium nella versione per Windows: alcune parti di Chromium sono LGPL (FFmpeg in `ffmpeg.dll`, parti di WebKit/Blink); il pacchetto porta `licenze/LEGGIMI-LGPL.txt` con versioni e sorgenti;
-  - due tabelle CIE (`src/physics/data/cie-d65.json`, `cie-s026-melanopica.json`) sotto CC BY-SA 4.0, in file separati.
-- Dopo aver aggiunto, tolto o aggiornato una dipendenza: `npm run licenses`. I test falliscono se compare una licenza non ammessa.
-- **Codice copiato o adattato** da altri progetti: commento in testa al file con URL, licenza, autore e versione o commit, e una voce in `src/data/credits.manual.json`. Valgono le stesse licenze ammesse: **niente codice GPL o AGPL** (per esempio da Bambu Studio, OrcaSlicer, PrusaSlicer o Kromacut, che sono stati solo letti come riferimento).
+## Dependencies and licences
 
-## Documentazione
+Lampalux is released under the [MIT](LICENSE) licence. Everything that goes into the app must be compatible with it.
 
-| File | Contenuto |
+- **Allowed licences** for dependencies: MIT, BSD, ISC, Apache-2.0, MPL-2.0, CC0, Unlicense, BlueOak-1.0.0; SIL OFL for fonts.
+- **Not allowed** (unless an exception is discussed and documented): GPL, LGPL, AGPL, CC-BY-NC, CC-BY-SA, unknown licences.
+- **Exceptions already approved**:
+  - `sharp` (LGPL in the libvips binaries): installed but not distributed;
+  - Electron/Chromium in the Windows version: some parts of Chromium are LGPL (FFmpeg in `ffmpeg.dll`, parts of WebKit/Blink); the package includes `licenze/LEGGIMI-LGPL.txt` with versions and sources;
+  - two CIE tables (`src/physics/data/cie-d65.json`, `cie-s026-melanopica.json`) under CC BY-SA 4.0, in separate files.
+- After adding, removing or updating a dependency: `npm run licenses`. The tests fail if a licence that is not allowed appears.
+- **Code copied or adapted** from other projects: a comment at the top of the file with URL, licence, author and version or commit, and an entry in `src/data/credits.manual.json`. The same allowed licences apply: **no GPL or AGPL code** (for example from Bambu Studio, OrcaSlicer, PrusaSlicer or Kromacut, which were only read as references).
+
+## Documentation
+
+Each document has an Italian version (`.md`) and an English one (`.en.md`).
+
+| File | Contents |
 |---|---|
-| [docs/HOW_IT_STARTED.md](docs/HOW_IT_STARTED.md) | Come è nata e come è stata sviluppata (in inglese) |
-| [docs/SPECIFICA.md](docs/SPECIFICA.md) | Cosa deve fare l'app |
-| [docs/architettura.md](docs/architettura.md) | Stato, salvataggio, componenti, geometria, rendering, confronto, versione per Windows |
-| [docs/fisica.md](docs/fisica.md) | Modelli fisici e approssimazioni |
-| [docs/database.md](docs/database.md) | Schemi dei dati tecnici |
-| [docs/formati-3mf.md](docs/formati-3mf.md) | File 3MF per i diversi slicer |
-| [docs/FONTI_DATI.md](docs/FONTI_DATI.md) | Elenco delle fonti (generato) |
-| [docs/WINDOWS.md](docs/WINDOWS.md) | Versione per Windows: installare e ricompilare |
+| [docs/HOW_IT_STARTED.md](docs/HOW_IT_STARTED.md) | How it started and how it was developed |
+| [docs/SPECIFICA.en.md](docs/SPECIFICA.en.md) | What the app must do |
+| [docs/architettura.en.md](docs/architettura.en.md) | State, saving, components, geometry, rendering, comparison, Windows version |
+| [docs/fisica.en.md](docs/fisica.en.md) | Physical models and approximations |
+| [docs/database.en.md](docs/database.en.md) | Schemas of the technical data |
+| [docs/formati-3mf.en.md](docs/formati-3mf.en.md) | 3MF files for the different slicers |
+| [docs/FONTI_DATI.md](docs/FONTI_DATI.md) | List of sources (generated, in Italian) |
+| [docs/WINDOWS.en.md](docs/WINDOWS.en.md) | Windows version: installing and building |

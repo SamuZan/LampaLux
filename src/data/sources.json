@@ -115,7 +115,7 @@
       "licenzaOTermini": "Da verificare – singoli valori citati.",
       "datiUsati": "Volume di stampa «256*256*256 mm» e ugello incluso «0.4 mm»",
       "affidabilita": "alta",
-      "note": "Testo letto dal PDF (impaginazione a due colonne: valori ed etichette sono sfalsati, i due valori usati sono gli unici con quelle unità). La pagina prodotto dello store Bambu Lab non era leggibile in automatico (HTTP 402). Stessi valori della stampante di riferimento in CONTRIBUTING.md."
+      "note": "Testo letto dal PDF (impaginazione a due colonne: valori ed etichette sono sfalsati, i due valori usati sono gli unici con quelle unità). La pagina prodotto dello store Bambu Lab non era leggibile in automatico (HTTP 402). Stessi valori della stampante di riferimento in CONTRIBUTING.it.md."
     },
     {
       "id": "bambu-wiki-overhang",
@@ -1997,7 +1997,7 @@
       "url": "https://cie.co.at/node/8083",
       "tipo": "tabella_ufficiale",
       "consultatoIl": "2026-12-13",
-      "licenzaOTermini": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), dal campo «rightsList» dei metadati del dataset. Eccezione alle licenze ammesse (CONTRIBUTING.md, «Dipendenze e licenze») approvata il 2026-12-13: le righe copiate stanno in un file di dati a parte (src/physics/data/cie-s026-melanopica.json) che resta sotto CC BY-SA 4.0, con attribuzione alla CIE.",
+      "licenzaOTermini": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), dal campo «rightsList» dei metadati del dataset. Eccezione alle licenze ammesse (CONTRIBUTING.it.md, «Dipendenze e licenze») approvata il 2026-12-13: le righe copiate stanno in un file di dati a parte (src/physics/data/cie-s026-melanopica.json) che resta sotto CC BY-SA 4.0, con attribuzione alla CIE.",
       "datiUsati": "Funzione di azione melanopica s_mel(λ) (sesta colonna del file CSV https://files.cie.co.at/Publications-datasets/CIE_a-opic_action_spectra.csv), da 380 a 780 nm ogni 5 nm (81 valori)",
       "affidabilita": "alta",
       "note": "Colonne dai metadati: lambda, s_sc, s_mc, s_lc, s_rh, s_mel. Il CSV è a passo 1 nm: si usano le righe dei multipli di 5 nm, senza interpolare. Controllo: la riga di esempio dei metadati (499 nm, s_mel 9,72451E-01) coincide con il CSV; il massimo vale 1 a 490 nm. Nessun NaN nella colonna melanopica tra 380 e 780 nm."

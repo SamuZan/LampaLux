@@ -1,6 +1,8 @@
+<a href="architettura.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Architettura di Lampalux
 
-Come è fatta l'app dentro: stato e salvataggio, componenti dell'interfaccia, generatore di geometria, simulazione, rendering, confronto, versione per Windows. Le regole per contribuire sono in [CONTRIBUTING.md](../CONTRIBUTING.md), la fisica in [fisica.md](fisica.md), i dati in [database.md](database.md), il formato 3MF in [formati-3mf.md](formati-3mf.md).
+Come è fatta l'app dentro: stato e salvataggio, componenti dell'interfaccia, generatore di geometria, simulazione, rendering, confronto, versione per Windows. Le regole per contribuire sono in [CONTRIBUTING.it.md](../CONTRIBUTING.it.md), la fisica in [fisica.md](fisica.md), i dati in [database.md](database.md), il formato 3MF in [formati-3mf.md](formati-3mf.md).
 
 ## Indice
 - [Schema dello stato](#schema-dello-stato)

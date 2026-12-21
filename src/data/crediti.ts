@@ -3,7 +3,7 @@ import { normalizzaPerRicerca } from '../i18n/formatta.ts';
 
 /**
  * Schema di src/data/credits.manual.json: crediti che non vengono da npm (strumenti usati per
- * generare dati, progetti di riferimento, font e icone). Modificato a mano (CONTRIBUTING.md, «Dipendenze e licenze»).
+ * generare dati, progetti di riferimento, font e icone). Modificato a mano (CONTRIBUTING.it.md, «Dipendenze e licenze»).
  */
 
 export const USO_SOLO_RIFERIMENTO = 'Consultato come riferimento, nessun codice copiato';

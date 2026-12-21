@@ -11,7 +11,7 @@ import { sceltaStampanteSchema } from '../data/stampante.ts';
  * schema valida i progetti caricati da IndexedDB e dai file `.json` importati.
  * Documentazione campo per campo: docs/architettura.md, sezione "Schema dello stato".
  *
- * Unità (CONTRIBUTING.md): millimetri per la lampada (suffisso `Mm`), metri per la stanza (suffisso `M`),
+ * Unità (CONTRIBUTING.it.md): millimetri per la lampada (suffisso `Mm`), metri per la stanza (suffisso `M`),
  * gradi per gli angoli (`Deg`), kelvin per la temperatura di colore (`K`). Le frazioni 0–1 non hanno
  * suffisso.
  */

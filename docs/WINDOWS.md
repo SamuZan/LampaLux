@@ -1,3 +1,5 @@
+<a href="WINDOWS.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Lampalux per Windows
 
 Lampalux esiste anche come programma per Windows: è la stessa app del browser, chiusa in un guscio [Electron](https://www.electronjs.org/) che la apre dal disco. Non serve internet, non serve un browser, e i file esportati si salvano con la finestra «Salva con nome».

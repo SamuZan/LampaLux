@@ -67,7 +67,7 @@ Lampalux is also available as a program for Windows 10/11 (64-bit): an installer
 
 The program is not code-signed, so Windows may show the "Windows protected your PC" warning: before going ahead, compare the SHA-256 fingerprint with `SHA256SUMS.txt` taken from the same source you trust. Projects are stored in `%APPDATA%\Lampalux` and are kept when you uninstall.
 
-Full guide (step-by-step install, SmartScreen, uninstall), in Italian: [docs/WINDOWS.md](docs/WINDOWS.md).
+Full guide (step-by-step install, SmartScreen, uninstall, building and code signing): [docs/WINDOWS.en.md](docs/WINDOWS.en.md).
 
 ### Web app, from the source code
 
@@ -138,11 +138,11 @@ Basic rule: **no technical data without a source**. Every entry has `sourceIds` 
 - **Filaments** (`src/data/filaments/<brand>.json`): technical data sheet (Tg, density), colour table (HEX) and, if published, the manufacturer's TD.
 - **Printers** (`src/data/stampante.json`) and **multi-material systems** (`src/data/multimateriale.json`): build volume, nozzle, number of filaments and compatible printers from the official page.
 
-Step-by-step details (in Italian): [README.it.md](README.it.md#-aggiungere-dati) and [docs/database.md](docs/database.md).
+Step-by-step details: [docs/database.en.md](docs/database.en.md).
 
 </details>
 
-Rules and conventions for contributing (in Italian): [CONTRIBUTING.md](CONTRIBUTING.md). How the app works inside: [docs/architettura.md](docs/architettura.md).
+Rules and conventions for contributing: [CONTRIBUTING.md](CONTRIBUTING.md). How the app works inside: [docs/architettura.en.md](docs/architettura.en.md). The physics of light: [docs/fisica.en.md](docs/fisica.en.md).
 
 ## Licence
 

@@ -1,6 +1,8 @@
+<a href="SPECIFICA.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Specifica: Lampalux – generatore parametrico di lampade con simulazione della luce
 
-> Specifica completa del progetto: cosa deve fare Lampalux. È il riferimento per tutte le fasi. Le regole per contribuire sono in [CONTRIBUTING.md](../CONTRIBUTING.md), l'architettura in [architettura.md](architettura.md).
+> Specifica completa del progetto: cosa deve fare Lampalux. È il riferimento per tutte le fasi. Le regole per contribuire sono in [CONTRIBUTING.it.md](../CONTRIBUTING.it.md), l'architettura in [architettura.md](architettura.md).
 
 ---
 

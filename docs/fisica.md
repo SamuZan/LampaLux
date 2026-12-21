@@ -1,3 +1,5 @@
+<a href="fisica.en.md"><img src="immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
+
 # Modello fisico della luce
 
 Come Lampalux calcola quanta luce esce dal paralume, di che colore è e quanto è luminosa la sua superficie (SPECIFICA, «Modello fisico», punti 1–5). Il codice è in `src/physics`, i test in `tests/fisica.test.ts`. Il gobo per la stanza è nella sezione 7, l'illuminamento della stanza (punto 6) nella sezione 8; il sole del giorno (punto 7) nella sezione 11 (il cielo arriverà con il compito 6.1b).
@@ -24,7 +26,7 @@ Come Lampalux calcola quanta luce esce dal paralume, di che colore è e quanto �
 | `calibrazione.ts` | Dai lux misurati sul campione a gradini all'α (calibrazione del materiale) |
 | `termico.ts` | Temperatura stimata della parete (e del diffusore) contro la Tg del materiale |
 
-Regole ([CONTRIBUTING.md](../CONTRIBUTING.md)): funzioni pure, senza React né Three.js; unità interne mm per la lampada, lm, cd, lux, K per la luce; ogni dato con la sua fonte in `src/data/sources.json` (il test delle fonti legge i `sourceId:` scritti nei file di `src/physics`).
+Regole ([CONTRIBUTING.it.md](../CONTRIBUTING.it.md)): funzioni pure, senza React né Three.js; unità interne mm per la lampada, lm, cd, lux, K per la luce; ogni dato con la sua fonte in `src/data/sources.json` (il test delle fonti legge i `sourceId:` scritti nei file di `src/physics`).
 
 Per la conversione dei colori si usa `culori` (già dipendenza del progetto, MIT): sRGB ↔ XYZ con il bianco D65.
 

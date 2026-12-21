@@ -13,7 +13,7 @@ import registro from '../src/data/sources.json';
 
 /**
  * Controlli sul registro delle fonti e sul collegamento dati ↔ fonti
- * (docs/SPECIFICA.md, "Fonti dei dati"; CONTRIBUTING.md, «Dati tecnici: mai senza fonte»).
+ * (docs/SPECIFICA.md, "Fonti dei dati"; CONTRIBUTING.it.md, «Dati tecnici: mai senza fonte»).
  */
 
 const radice = resolve(__dirname, '..');

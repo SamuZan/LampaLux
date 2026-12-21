@@ -18,6 +18,7 @@ The code (identifiers, file names, comments) and the interface texts in `it.json
 - [Realistic rendering](#realistic-rendering)
 - [A/B comparison](#ab-comparison)
 - [Installable and offline app](#installable-and-offline-app)
+- [Online web app](#online-web-app)
 - [Windows version](#windows-version)
 
 ## State schema
@@ -559,6 +560,16 @@ The direction says whether B is better or worse than A. **Below a 5% relative di
 - `vite.config.ts`: `VitePWA` with `registerType: 'prompt'` (updates wait for "Update") and `clientsClaim: true` (on first opening the page is already controlled by the service worker, so lazy chunks come from the cache even offline). Precache of all files in `dist/` (`html, js, css, wasm, woff2, txt` plus icons and manifest), no runtime cache, no external resources.
 - `src/app/pwa.ts` → `avviaPwa()`: registers the service worker (only in production and not in the Windows program), holds `beforeinstallprompt`, listens for `appinstalled`.
 - **Precache size** (build of 2026-11-12): 47 entries, 4.39 MiB. Largest files: `three-*.js` 737,278 bytes, `manifold-*.wasm` 541,470, `index-*.js` 430,555, `Crediti-*.js` 260,197. None exceeds the default 2 MiB of `maximumFileSizeToCacheInBytes`, which was therefore not raised. With the Windows version the precache is 57 entries, about 4.8 MiB.
+
+## Online web app
+
+The same web app build, published on GitHub Pages at **https://samuzan.github.io/LampaLux/** (decisions in task 12.0 of `docs/PROGRESSI.md`).
+
+- **Base**: `/LampaLux/`, with the capitals of the repository name (the path is case-sensitive: `/lampalux/` gives 404). `vite.config.ts` reads it from the `LAMPALUX_BASE` variable; `src/app/baseSito.ts` normalises it and derives the manifest's `id`, `start_url` and `scope` from it. Without the variable the base stays `/`: `npm run build` and the Windows program do not change. In `index.html` the image `<meta>` tags use `%BASE_URL%`.
+- **Command**: `npm run build:pages` = licences + typecheck + `scripts/build-pages.mjs` (sets `LAMPALUX_BASE=/LampaLux/` and calls Vite's `build()`; works the same in PowerShell and Linux). To try it locally: `npx vite preview --base /LampaLux/`, then `http://localhost:4173/LampaLux/` (first remove any service worker with scope `/` left on the same port).
+- **Workflow**: `.github/workflows/pages.yml`, events `release: published` and `workflow_dispatch` (no `push`). Job `build` on `windows-latest` with Node 26: `npm ci`, Electron binary (needed for the Chromium entry in the Credits), `npm run licenses`, typecheck, tests (60 s limit per test), `npm run build:pages`, upload of `dist/`. Job `deploy` (`actions/deploy-pages`) only if `build` succeeds: if a step fails the site stays as it was. Minimal permissions (`pages: write` and `id-token: write` only in `deploy`), no secrets, one deployment at a time.
+- **Publishing a new version**: publish a Release on GitHub (a pre-release counts too; drafts do not), or Actions → "Pubblica su GitHub Pages" → "Run workflow" on the `main` branch. Within a few minutes the site is updated; anyone with the app open or installed sees "New version available" and updates with "Update" (`registerType: 'prompt'`). In the repository settings, Pages → Source must stay "GitHub Actions".
+- **Network**: every request goes to `samuzan.github.io` (tested in 12.2). GitHub Pages logs visits, including the IP address ([data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)); the app sends no data.
 
 ## Windows version
 

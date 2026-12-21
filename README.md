@@ -16,6 +16,8 @@
 ![Interface: English and Italian](https://img.shields.io/badge/interface-English%20%7C%20Italiano-a8a5ca)
 
 <a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Download Lampalux for Windows" height="40" /></a>
+&nbsp;
+<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Try%20it%20online-ffb547?style=for-the-badge&logo=googlechrome&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Try Lampalux online" height="40" /></a>
 
 </div>
 
@@ -78,6 +80,17 @@ Lampalux is also available as a program for Windows 10/11 (64-bit): an installer
 The program is not code-signed, so Windows may show the "Windows protected your PC" warning: before going ahead, compare the SHA-256 fingerprint with `SHA256SUMS.txt` taken from the same source you trust. Projects are stored in `%APPDATA%\Lampalux` and are kept when you uninstall.
 
 Full guide (step-by-step install, SmartScreen, uninstall, building and code signing): [docs/WINDOWS.en.md](docs/WINDOWS.en.md).
+
+### Web app, online
+
+Open **[https://samuzan.github.io/LampaLux/](https://samuzan.github.io/LampaLux/)**: nothing to install or sign up for.
+
+- **Installable as an app**: in Chrome or Edge on a PC, or in Chrome on Android, use the install button in the address bar or the browser menu (the app's "Install the app" page explains how).
+- **Works offline after the first visit**: the app is stored in the browser and opens without internet; when a new version is online it shows "Update" and waits for you.
+- **Your projects stay in that browser.** To take them to another browser, computer or to the Windows program, use **Project → Export project file (.json)** and then **Import project file (.json)**.
+- **Privacy**: the app sends no data anywhere. The page is served by GitHub Pages, which, like any web server, logs visits (including the IP address): see [GitHub Pages, data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The online version is the same as the latest release you can download for Windows.
 
 ### Web app, from the source code
 

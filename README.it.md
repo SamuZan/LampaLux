@@ -16,6 +16,8 @@ Paralumi da stampare in 3D, con la luce simulata nella tua stanza, di giorno e d
 ![Interfaccia: italiano e inglese](https://img.shields.io/badge/interfaccia-Italiano%20%7C%20English-a8a5ca)
 
 <a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Scarica%20per%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Scarica Lampalux per Windows" height="40" /></a>
+&nbsp;
+<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Provala%20online-ffb547?style=for-the-badge&logo=googlechrome&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Prova Lampalux online" height="40" /></a>
 
 </div>
 
@@ -78,6 +80,17 @@ Lampalux esiste anche come programma per Windows 10/11 a 64 bit: installatore pe
 Il programma non è firmato, quindi Windows può mostrare l'avviso «Windows ha protetto il PC»: prima di procedere confronta l'impronta SHA-256 con `SHA256SUMS.txt` preso dalla stessa fonte di cui ti fidi. I progetti stanno in `%APPDATA%\Lampalux` e restano dopo la disinstallazione; quelli dell'app web si portano con **Progetto → Esporta file progetto (.json)** e **Importa file progetto (.json)**.
 
 Guida completa (installazione passo passo, SmartScreen, disinstallazione, firma del codice facoltativa): [docs/WINDOWS.md](docs/WINDOWS.md).
+
+### App web, online
+
+Apri **[https://samuzan.github.io/LampaLux/](https://samuzan.github.io/LampaLux/)**: niente da installare, nessuna iscrizione.
+
+- **Installabile come app**: con Chrome o Edge su PC, o con Chrome su Android, usa il tasto di installazione nella barra degli indirizzi o nel menu del browser (la pagina «Installa l'app» spiega come).
+- **Offline dopo la prima visita**: l'app resta nel browser e si apre anche senza internet; quando online c'è una versione nuova mostra «Aggiorna» e aspetta te.
+- **I progetti restano in quel browser.** Per portarli in un altro browser, su un altro computer o nel programma per Windows usa **Progetto → Esporta file progetto (.json)** e poi **Importa file progetto (.json)**.
+- **Privacy**: l'app non manda dati da nessuna parte. La pagina è servita da GitHub Pages, che come ogni server web registra le visite (indirizzo IP compreso): vedi [GitHub Pages, raccolta dei dati](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) e l'[informativa sulla privacy di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (in inglese).
+
+La versione online è la stessa dell'ultima release che si scarica per Windows.
 
 ### App web, dal codice sorgente
 

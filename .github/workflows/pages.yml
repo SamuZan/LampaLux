@@ -20,21 +20,26 @@ concurrency:
 
 jobs:
   build:
-    # Windows come il sistema di sviluppo: crediti e licenze (Electron, Chromium, dipendenze
-    # opzionali di npm per piattaforma) sono costruiti per Windows, su Linux non coincidono.
+    # Windows come il sistema di sviluppo: le dipendenze opzionali di npm e il binario di Electron
+    # (che finiscono nei Crediti) sono gli stessi del PC dove la sequenza è stata provata.
     runs-on: windows-latest
     steps:
       - name: Codice
         uses: actions/checkout@v6
-      - name: Node 22 (engines >=22.12.0)
+      # Node 26 come il sistema di sviluppo (engines >=22.12.0): npm 10 di Node 22 installa anche
+      # @img/sharp-wasm32 e @emnapi/runtime, che con npm 11 non arrivano e non sono nei Crediti.
+      - name: Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
       - name: Dipendenze
         run: npm ci
+      # Electron 45 non scarica il suo binario durante npm ci, solo al primo avvio: lo script delle
+      # licenze ne legge la versione di Chromium, quindi lo si scarica qui.
+      - name: Binario di Electron
+        run: node node_modules/electron/install.js
       # File generati ed esclusi da git (src/data/generated/licenses.json): servono a typecheck e test.
-      # Lo script legge la versione di Chromium da Electron, quindi npm ci deve scaricarne il binario.
       - name: Crediti e licenze
         run: npm run licenses
       - name: Controllo dei tipi

@@ -8,6 +8,12 @@
 export const VARIABILE_BASE = 'LAMPALUX_BASE';
 
 /**
+ * Variabile con l'origine pubblica del sito (es. `https://samuzan.github.io`), impostata solo da
+ * `npm run build:pages` (revisione R12). Serve a scrivere URL assoluti nei `<meta>` dell'anteprima.
+ */
+export const VARIABILE_ORIGINE = 'LAMPALUX_ORIGINE';
+
+/**
  * Normalizza la base: sempre con barra iniziale e finale, senza barre doppie.
  * Nessun valore (o solo spazi/barre) → `/`. Es. `LampaLux` → `/LampaLux/`.
  */
@@ -17,6 +23,17 @@ export function normalizzaBase(valore: string | undefined): string {
     .split('/')
     .filter((p) => p.length > 0);
   return parti.length === 0 ? '/' : `/${parti.join('/')}/`;
+}
+
+/**
+ * Indirizzo del sito per i `<meta>` dell'anteprima (revisione R12). Con un'origine `https://…`
+ * è assoluto (origine senza barra finale + base), altrimenti è la sola base, come prima: la build
+ * normale e il programma per Windows non hanno un indirizzo pubblico. Origini non https ignorate.
+ */
+export function indirizzoSito(origine: string | undefined, base: string): string {
+  const b = normalizzaBase(base);
+  const o = (origine ?? '').trim().replace(/\/+$/, '');
+  return /^https:\/\/[^/\s]+$/.test(o) ? `${o}${b}` : b;
 }
 
 /**

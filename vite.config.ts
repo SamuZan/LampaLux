@@ -1,17 +1,39 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
-import { VARIABILE_BASE, campiManifestBase, normalizzaBase } from './src/app/baseSito.ts';
+import {
+  VARIABILE_BASE,
+  VARIABILE_ORIGINE,
+  campiManifestBase,
+  indirizzoSito,
+  normalizzaBase,
+} from './src/app/baseSito.ts';
 import testi from './src/i18n/it.json' with { type: 'json' };
 
 // Cartella da cui si serve l'app (compito 12.1): `/` salvo LAMPALUX_BASE, che
 // `npm run build:pages` (scripts/build-pages.mjs) imposta a `/LampaLux/` per GitHub Pages.
 const base = normalizzaBase(process.env[VARIABILE_BASE]);
+// Indirizzo per i <meta> dell'anteprima (revisione R12): assoluto solo nella build per Pages,
+// che imposta anche LAMPALUX_ORIGINE; altrimenti la base, come prima.
+const sito = indirizzoSito(process.env[VARIABILE_ORIGINE], base);
 
 export default defineConfig({
   base,
   plugins: [
     react(),
+    // index.html: %LAMPALUX_SITO% → indirizzo del sito; og:url solo se l'indirizzo è assoluto
+    // (molti siti ignorano gli URL relativi nei <meta>, e la build normale non ha un indirizzo).
+    {
+      name: 'lampalux-indirizzo-sito',
+      transformIndexHtml(html: string) {
+        const pagina = html.replaceAll('%LAMPALUX_SITO%', sito);
+        if (!sito.startsWith('https://')) return pagina;
+        return {
+          html: pagina,
+          tags: [{ tag: 'meta', attrs: { property: 'og:url', content: sito }, injectTo: 'head' }],
+        };
+      },
+    },
     // App installabile e offline (compito 8.1a). Il service worker si registra dal codice
     // dell'app (src/app/pwa.ts, solo in produzione) e non ricarica mai la pagina da solo: una
     // nuova versione si attiva solo quando l'utente preme «Aggiorna».

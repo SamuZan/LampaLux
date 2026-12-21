@@ -12,10 +12,9 @@
     <!--
       Anteprima per social e app di messaggi (Open Graph e X/Twitter). Immagine generata da
       `npm run anteprima` (scripts/genera-anteprima.mjs).
-      DA COMPLETARE quando c'è il dominio pubblico: og:image e twitter:image vanno scritti come URL
-      assoluti (https://dominio/anteprima-social.png) e va aggiunto og:url: molti siti ignorano i
-      percorsi relativi. La costante BASE_URL fra segni di percento (compito 12.1) la sostituisce
-      Vite con la base della build, perché
+      LAMPALUX_SITO fra segni di percento lo sostituisce vite.config.ts (revisione R12): nella build
+      per GitHub Pages è l'indirizzo pubblico assoluto (https://samuzan.github.io/LampaLux/) e
+      viene aggiunto og:url; nella build normale e nel programma per Windows è la base `/`.
       Vite non riscrive i percorsi dentro i <meta> (solo quelli di link e script).
     -->
     <meta property="og:type" content="website" />
@@ -29,7 +28,7 @@
       property="og:description"
       content="Progetta lampade parametriche stampabili in 3D e simula la luce che producono nella tua stanza, di giorno e di notte."
     />
-    <meta property="og:image" content="%BASE_URL%anteprima-social.png" />
+    <meta property="og:image" content="%LAMPALUX_SITO%anteprima-social.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -46,7 +45,7 @@
       name="twitter:description"
       content="Progetta lampade parametriche stampabili in 3D e simula la luce che producono nella tua stanza."
     />
-    <meta name="twitter:image" content="%BASE_URL%anteprima-social.png" />
+    <meta name="twitter:image" content="%LAMPALUX_SITO%anteprima-social.png" />
     <meta
       name="twitter:image:alt"
       content="Lampalux: titolo dell'app accanto a una lampada a sospensione accesa."

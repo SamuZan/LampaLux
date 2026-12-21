@@ -1,0 +1,62 @@
+# Pubblica l'app web su GitHub Pages (compito 12.2): https://samuzan.github.io/LampaLux/
+# Si avvia a ogni Release pubblicata e a mano (Actions → «Pubblica su GitHub Pages» → «Run workflow»),
+# come deciso in 12.0. Se typecheck, test o build falliscono, il job «deploy» non parte e il sito resta com'era.
+# Versioni delle azioni dalla documentazione di GitHub (docs.github.com, consultata il 2026-12-21).
+name: Pubblica su GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# Permessi minimi: lettura del codice per tutti; scrittura su Pages solo nel job che pubblica.
+permissions:
+  contents: read
+
+# Una sola pubblicazione alla volta; quella in corso finisce, la successiva aspetta.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Il binario di Electron serve solo al programma per Windows, non alla build web.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - name: Codice
+        uses: actions/checkout@v6
+      - name: Node 22 (engines >=22.12.0)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Dipendenze
+        run: npm ci
+      - name: Controllo dei tipi
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build per Pages (base /LampaLux/)
+        run: npm run build:pages
+      - name: Configura Pages
+        uses: actions/configure-pages@v5
+      - name: Carica dist/
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4

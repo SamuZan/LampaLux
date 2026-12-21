@@ -10,9 +10,12 @@ Paralumi da stampare in 3D, con la luce simulata nella tua stanza, di giorno e d
 
 <a href="README.md"><img src="docs/immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="docs/immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
 
+[![Ultima versione](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffb547)](https://github.com/SamuZan/LampaLux/releases/latest)
 ![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-ffb547)
 ![Piattaforme: web e Windows](https://img.shields.io/badge/piattaforma-web%20%7C%20Windows-2b2a4a)
 ![Interfaccia: italiano e inglese](https://img.shields.io/badge/interfaccia-Italiano%20%7C%20English-a8a5ca)
+
+<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Scarica%20per%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Scarica Lampalux per Windows" height="40" /></a>
 
 </div>
 
@@ -59,6 +62,13 @@ Tutte le immagini mostrano l'esempio «Voronoi cylinder», con l'interfaccia in 
   </tr>
 </table>
 
+## Requisiti
+
+- **Scheda video con WebGL 2** e driver aggiornati: disegna la scena 3D. Senza, l'app mostra una sagoma piatta al posto del 3D. Il rendering realistico chiede in più le texture float e almeno 4 GB di memoria; se il dispositivo non ce la fa, l'app lo dice.
+- **App web**: un browser recente per computer. Si installa come app con Chrome o Edge su PC, o con Chrome su Android; la realtà aumentata chiede un telefono con un browser che supporti WebXR.
+- **Programma per Windows**: Windows 10 o 11 a 64 bit (x64), circa 365 MB su disco, nessun permesso di amministratore.
+- **Stampante**: qualsiasi stampante che legge STL o 3MF. Lampalux è pensata per una Bambu Lab A1 con AMS Lite (piatto 256 × 256 × 256 mm, ugello 0,4 mm); altre stampanti e sistemi multimateriale si scelgono nell'app.
+
 ## Come iniziare
 
 ### Programma per Windows
@@ -79,6 +89,14 @@ npm run dev
 ```
 
 Apri http://localhost:5173. Per provarla dal telefono sulla stessa rete: `npm run dev -- --host`.
+
+## Limiti e precisione
+
+- **I numeri della luce sono stime**, indicativamente ±20–30% senza calibrare il filamento; non sono calcoli illuminotecnici certificati. Calibrare il materiale con un luxmetro sul telefono li avvicina.
+- **I dati dei produttori possono cambiare.** Ogni valore di lampadine e filamenti ha la sua fonte e la data del controllo (pagina Fonti dei dati); una lampadina o il colore di un filamento possono essere diversi da quelli che compri.
+- **I controlli di calore e stabilità sono indicazioni prudenti**, non certificazioni di sicurezza: le soglie sono scelte dell'app, non prese da una norma. Usa lampadine che scaldano poco (LED) e rispetta i limiti indicati dal produttore della lampadina.
+- **I livelli di lux consigliati sono indicativi** e non sostituiscono le norme sull'illuminazione.
+- Le semplificazioni note della fisica sono elencate in [docs/fisica.md](docs/fisica.md).
 
 ## Per chi sviluppa
 
@@ -170,6 +188,10 @@ Il primo sistema compatibile dell'elenco è il predefinito per quella stampante.
 - **Eccezione LGPL (versione per Windows)**: Chromium, dentro Electron, contiene FFmpeg (`ffmpeg.dll`, LGPL v2.1+) e alcune parti di WebKit/Blink (LGPL 2/2.1). Electron non si usa senza, e la LGPL ne permette l'uso in un programma MIT: eccezione decisa il 2026-12-21. Il pacchetto porta `licenze/LEGGIMI-LGPL.txt` con versioni e link ai sorgenti; `npm run dist:win` si ferma se quel file non nomina le versioni di Electron e Chromium installate.
 - La pagina **Crediti** elenca ogni libreria distribuita e i progetti consultati solo come riferimento; la pagina **Fonti dei dati** elenca ogni fonte di `sources.json`.
 - I programmi con licenza AGPL/GPL (Bambu Studio, OrcaSlicer, PrusaSlicer…) sono stati letti solo come documentazione del formato 3MF: nessun codice copiato.
+
+## Errori e idee
+
+Hai trovato un errore, un dato sbagliato o una lampadina che manca? Apri una [segnalazione (issue) su GitHub](https://github.com/SamuZan/LampaLux/issues): scrivi cosa hai fatto, cosa ti aspettavi e, se puoi, allega il file del progetto (`.json`) o uno screenshot. Lì sono benvenute anche le idee per nuove funzioni.
 
 ## Licenza
 

@@ -10,9 +10,12 @@
 
 <img src="docs/immagini/bandiera-gb.svg" alt="" height="12" /> <b>English</b> &nbsp;|&nbsp; <a href="README.it.md"><img src="docs/immagini/bandiera-it.svg" alt="" height="12" /> Italiano</a>
 
+[![Latest release](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffb547)](https://github.com/SamuZan/LampaLux/releases/latest)
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb547)
 ![Platforms: web and Windows](https://img.shields.io/badge/platform-web%20%7C%20Windows-2b2a4a)
 ![Interface: English and Italian](https://img.shields.io/badge/interface-English%20%7C%20Italiano-a8a5ca)
+
+<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Download Lampalux for Windows" height="40" /></a>
 
 </div>
 
@@ -59,6 +62,13 @@ All screenshots show the "Voronoi cylinder" example, with the interface in Engli
   </tr>
 </table>
 
+## Requirements
+
+- **Graphics with WebGL 2** and up-to-date drivers: it draws the 3D scene. Without it the app shows a flat outline instead of the 3D view. The realistic rendering also needs float textures and at least 4 GB of memory; the app tells you if your device can't do it.
+- **Web app**: a recent desktop browser. You install it as an app with Chrome or Edge on a PC or with Chrome on Android; augmented reality needs a phone whose browser supports WebXR.
+- **Windows program**: Windows 10 or 11, 64-bit (x64), about 365 MB of disk space, no administrator rights.
+- **Printer**: any printer that reads STL or 3MF. Lampalux is designed around a Bambu Lab A1 with AMS Lite (256 × 256 × 256 mm build volume, 0.4 mm nozzle), and other printers and multi-material systems can be chosen in the app.
+
 ## Getting started
 
 ### Windows program
@@ -79,6 +89,14 @@ npm run dev
 ```
 
 Open http://localhost:5173. To try it from a phone on the same network: `npm run dev -- --host`.
+
+## Limits and accuracy
+
+- **The light figures are estimates**, roughly ±20–30% without calibrating your filament; they are not certified lighting calculations. Calibrating the material with a phone light meter brings them closer.
+- **Manufacturers' data can change.** Every bulb and filament value has its source and the date it was checked (the Data sources page); a bulb or a filament colour may differ from the one you buy.
+- **Heat and stability checks are cautious guides**, not safety certifications: the thresholds are the app's own choices, not taken from a standard. Use bulbs that stay cool (LED) and follow the bulb maker's limits.
+- **Recommended lux levels are indicative** and do not replace the lighting standards.
+- Known simplifications of the physics are listed in [docs/fisica.en.md](docs/fisica.en.md).
 
 ## For developers
 
@@ -143,6 +161,10 @@ Step-by-step details: [docs/database.en.md](docs/database.en.md).
 </details>
 
 Rules and conventions for contributing: [CONTRIBUTING.md](CONTRIBUTING.md). How the app works inside: [docs/architettura.en.md](docs/architettura.en.md). The physics of light: [docs/fisica.en.md](docs/fisica.en.md).
+
+## Bugs and ideas
+
+Found a mistake, a wrong figure or a bulb that's missing? Open an [issue on GitHub](https://github.com/SamuZan/LampaLux/issues): say what you did, what you expected and, if you can, attach the project file (`.json`) or a screenshot. Ideas for new features are welcome there too.
 
 ## Licence
 

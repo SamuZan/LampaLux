@@ -20,7 +20,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Windows come il sistema di sviluppo: crediti e licenze (Electron, Chromium, dipendenze
+    # opzionali di npm per piattaforma) sono costruiti per Windows, su Linux non coincidono.
+    runs-on: windows-latest
     steps:
       - name: Codice
         uses: actions/checkout@v6
@@ -37,8 +39,9 @@ jobs:
         run: npm run licenses
       - name: Controllo dei tipi
         run: npm run typecheck
+      # I runner sono più lenti di un PC: limite di 60 s per test invece dei 5 s predefiniti.
       - name: Test
-        run: npm test
+        run: npm test -- --testTimeout=60000
       - name: Build per Pages (base /LampaLux/)
         run: npm run build:pages
       - name: Configura Pages

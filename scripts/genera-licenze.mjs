@@ -17,6 +17,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { init as avviaControlloLicenze } from 'license-checker-rseidelsohn';
@@ -193,7 +194,10 @@ function voceChromium(voce) {
   const terzeParti = (html.match(/class="product"/g) ?? []).length;
   let versione = null;
   try {
-    versione = execFileSync(join(dist, 'electron.exe'), ['-p', 'process.versions.chrome'], {
+    // Il pacchetto `electron`, chiamato da Node, restituisce il percorso del suo eseguibile
+    // (electron.exe su Windows, electron su Linux: il workflow di Pages gira su Linux).
+    const eseguibile = createRequire(import.meta.url)('electron');
+    versione = execFileSync(eseguibile, ['-p', 'process.versions.chrome'], {
       env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
       encoding: 'utf-8',
     }).trim();

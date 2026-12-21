@@ -1,9 +1,15 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import { VARIABILE_BASE, campiManifestBase, normalizzaBase } from './src/app/baseSito.ts';
 import testi from './src/i18n/it.json' with { type: 'json' };
 
+// Cartella da cui si serve l'app (compito 12.1): `/` salvo LAMPALUX_BASE, che
+// `npm run build:pages` (scripts/build-pages.mjs) imposta a `/LampaLux/` per GitHub Pages.
+const base = normalizzaBase(process.env[VARIABILE_BASE]);
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     // App installabile e offline (compito 8.1a). Il service worker si registra dal codice
@@ -17,10 +23,9 @@ export default defineConfig({
         short_name: testi.app.nomeBreve,
         description: testi.app.descrizione,
         lang: 'it',
-        // `base` di Vite è '/': l'app parte dalla pagina di inizio e controlla tutto il sito.
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        // L'app parte dalla pagina di inizio e controlla tutta la sua cartella. Con la base `/`
+        // i tre valori restano `/`, come prima di 12.1 (identità dell'app già installata).
+        ...campiManifestBase(base),
         display: 'standalone',
         // Colori del tema chiaro in src/app/app.css: barra = --superficie, sfondo = --sfondo.
         theme_color: '#ffffff',

@@ -16,6 +16,7 @@
     "dev": "vite",
     "prebuild": "npm run licenses",
     "build": "npm run typecheck && vite build",
+    "build:pages": "npm run licenses && npm run typecheck && node scripts/build-pages.mjs",
     "preview": "vite preview",
     "desktop:guscio": "tsc -p tsconfig.desktop.json",
     "desktop": "npm run desktop:guscio && npm run licenses && vite build && electron .",

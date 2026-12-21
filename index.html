@@ -14,7 +14,9 @@
       `npm run anteprima` (scripts/genera-anteprima.mjs).
       DA COMPLETARE quando c'è il dominio pubblico: og:image e twitter:image vanno scritti come URL
       assoluti (https://dominio/anteprima-social.png) e va aggiunto og:url: molti siti ignorano i
-      percorsi relativi.
+      percorsi relativi. La costante BASE_URL fra segni di percento (compito 12.1) la sostituisce
+      Vite con la base della build, perché
+      Vite non riscrive i percorsi dentro i <meta> (solo quelli di link e script).
     -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lampalux" />
@@ -27,7 +29,7 @@
       property="og:description"
       content="Progetta lampade parametriche stampabili in 3D e simula la luce che producono nella tua stanza, di giorno e di notte."
     />
-    <meta property="og:image" content="/anteprima-social.png" />
+    <meta property="og:image" content="%BASE_URL%anteprima-social.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -44,7 +46,7 @@
       name="twitter:description"
       content="Progetta lampade parametriche stampabili in 3D e simula la luce che producono nella tua stanza."
     />
-    <meta name="twitter:image" content="/anteprima-social.png" />
+    <meta name="twitter:image" content="%BASE_URL%anteprima-social.png" />
     <meta
       name="twitter:image:alt"
       content="Lampalux: titolo dell'app accanto a una lampada a sospensione accesa."

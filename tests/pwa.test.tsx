@@ -101,6 +101,32 @@ describe('aggiorna()', () => {
     }
   });
 
+  // Revisione R12: nella scheda della prima visita registerSW attivava la nuova versione senza
+  // ricaricare. Ora la pagina si ricarica quando il nuovo service worker la prende.
+  it('ricarica quando il nuovo service worker prende la pagina', async () => {
+    const reload = vi.fn();
+    const location = window.location;
+    const serviceWorker = new EventTarget();
+    Object.defineProperty(window, 'location', {
+      value: { ...location, reload },
+      configurable: true,
+    });
+    Object.defineProperty(navigator, 'serviceWorker', { value: serviceWorker, configurable: true });
+    collegaServiceWorker(async () => {
+      expect(reload).not.toHaveBeenCalled();
+      serviceWorker.dispatchEvent(new Event('controllerchange'));
+    });
+    try {
+      expect(await usePwa.getState().aggiorna()).toBe(true);
+      expect(reload).toHaveBeenCalledOnce();
+      serviceWorker.dispatchEvent(new Event('controllerchange'));
+      expect(reload).toHaveBeenCalledOnce();
+    } finally {
+      Object.defineProperty(window, 'location', { value: location, configurable: true });
+      Reflect.deleteProperty(navigator, 'serviceWorker');
+    }
+  });
+
   it('aspetta un salvataggio già in corso prima di attivare', async () => {
     const attiva = vi.fn(async () => {});
     collegaServiceWorker(attiva);

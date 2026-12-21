@@ -71,6 +71,18 @@ export function collegaServiceWorker(attiva: AttivaNuovaVersione | null): void {
   attivaNuovaVersione = attiva;
 }
 
+/**
+ * Revisione R12: ricarica quando il nuovo service worker prende la pagina. `registerSW` di
+ * vite-plugin-pwa ricarica da solo solo se la pagina era già controllata quando si è aperta
+ * (`isUpdate` di workbox-window); nella scheda della prima visita attivava la nuova versione
+ * senza ricaricare e l'avviso restava. Nel caso normale ricaricano tutti e due: è una sola
+ * navigazione.
+ */
+function ricaricaAlCambioDiServiceWorker(): void {
+  const sw = typeof navigator === 'undefined' ? undefined : navigator.serviceWorker;
+  sw?.addEventListener('controllerchange', () => window.location.reload(), { once: true });
+}
+
 export const usePwa = create<StatoPwa>()((set) => ({
   online: typeof navigator === 'undefined' ? true : navigator.onLine,
   offlinePronto: false,
@@ -93,8 +105,10 @@ export const usePwa = create<StatoPwa>()((set) => ({
     // salvaSubito non rilancia l'errore: se il progetto non è stato salvato non si ricarica,
     // altrimenti le modifiche andrebbero perse (revisione R8).
     if (useApp.getState().statoSalvataggio === 'errore') return false;
-    if (attivaNuovaVersione) await attivaNuovaVersione(true);
-    else window.location.reload();
+    if (attivaNuovaVersione) {
+      ricaricaAlCambioDiServiceWorker();
+      await attivaNuovaVersione(true);
+    } else window.location.reload();
     return true;
   },
 }));

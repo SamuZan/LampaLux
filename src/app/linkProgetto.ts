@@ -42,6 +42,7 @@ export const DIMENSIONE_MASSIMA_DECOMPRESSA = 5 * 1024 * 1024;
 export const COSE_TOLTE = [
   'immagine_pattern',
   'immagini_livelli',
+  'immagine_texture',
   'fotometrie',
   'materiali_calibrati',
 ] as const;
@@ -82,10 +83,16 @@ type Riduzione = (p: Progetto) => { progetto: Progetto; tolti: VoceTolta[] };
 const voce = (cosa: CosaTolta, quanti: number): VoceTolta[] =>
   quanti > 0 ? [{ cosa, quanti }] : [];
 
-/** Immagine del motivo dei fori e immagini dei livelli del rilievo (litofania). */
+/**
+ * Immagine del motivo dei fori, immagini dei livelli del rilievo (litofania) e texture propria
+ * della base. Motivi geometrici e texture del catalogo sono solo un id: restano.
+ */
 const togliImmagini: Riduzione = (p) => {
   const { pattern, parete } = p.paralume;
   const { ombra } = pattern;
+  const { texture } = p.lampada.base;
+  const { sorgente } = texture;
+  const texturePropria = sorgente.tipo === 'immagine' && sorgente.immagineDataUrl !== null;
   const conImmagine = (pattern.immagineDataUrl !== null ? 1 : 0) + (ombra?.immagineDataUrl ? 1 : 0);
   let livelliTolti = 0;
   const livelli = parete.rilievo.livelli.map((l) => {
@@ -96,6 +103,15 @@ const togliImmagini: Riduzione = (p) => {
   return {
     progetto: {
       ...p,
+      lampada: texturePropria
+        ? {
+            ...p.lampada,
+            base: {
+              ...p.lampada.base,
+              texture: { ...texture, sorgente: { ...sorgente, immagineDataUrl: null } },
+            },
+          }
+        : p.lampada,
       paralume: {
         ...p.paralume,
         pattern: {
@@ -106,7 +122,11 @@ const togliImmagini: Riduzione = (p) => {
         parete: { ...parete, rilievo: { ...parete.rilievo, livelli } },
       },
     },
-    tolti: [...voce('immagine_pattern', conImmagine), ...voce('immagini_livelli', livelliTolti)],
+    tolti: [
+      ...voce('immagine_pattern', conImmagine),
+      ...voce('immagini_livelli', livelliTolti),
+      ...voce('immagine_texture', texturePropria ? 1 : 0),
+    ],
   };
 };
 

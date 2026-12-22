@@ -1,7 +1,8 @@
 import { TEXTURE, urlTexture } from '../../data/texture.ts';
 import { conMemoria, decodificaImmagine, mappaDaBlob } from '../decodificaImmagine.ts';
 import { risolviParametri } from '../parametri.ts';
-import type { CodiceAvviso, MappaGrigi, ValoriParametri } from '../tipi.ts';
+import type { SorgenteTexture } from '../../store/schema.ts';
+import type { CodiceAvviso, MappaGrigi } from '../tipi.ts';
 import { campionaMappa, campionaMotivo, type CampionatoreTexture } from './campiona.ts';
 import { MOTIVI } from './index.ts';
 
@@ -9,13 +10,6 @@ import { MOTIVI } from './index.ts';
  * Dalla texture scelta nel progetto alla funzione che ne dà l'altezza (compito 13.1b). Gira nel
  * Web Worker della geometria: le immagini si decodificano lì.
  */
-
-/** Da dove viene la texture. Il progetto salva un id o un'immagine incorporata, mai un indirizzo. */
-export type SorgenteTexture =
-  | { tipo: 'nessuna' }
-  | { tipo: 'motivo'; id: string; parametri: ValoriParametri }
-  | { tipo: 'catalogo'; id: string }
-  | { tipo: 'immagine'; nome: string; immagineDataUrl: string | null };
 
 export interface TextureRisolta {
   campiona: CampionatoreTexture;

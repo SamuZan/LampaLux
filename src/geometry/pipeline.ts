@@ -28,6 +28,7 @@ import {
   type ImpostazioniQualita,
   type OpzioniParalume,
   type PareteFisica,
+  type PassoTexture,
   type PezzoParalume,
   type ParametriParalume,
   type Qualita,
@@ -49,9 +50,28 @@ import {
  * decodificate), così gira sia nel Web Worker (src/geometry/worker.ts) sia nei test in Node.
  */
 
+/**
+ * Mesh del fianco con la texture. I tetti vengono dai tempi misurati con la base più grande
+ * (360 × 80 mm): docs/architettura.md, «Texture a rilievo».
+ */
+export const PASSO_TEXTURE: Record<Qualita, PassoTexture> = {
+  anteprima: { passoMm: 1.75, passoMinimoMm: 0.8, triangoliMassimi: 80_000 },
+  stampa: { passoMm: 0.5, passoMinimoMm: 0.25, triangoliMassimi: 900_000 },
+};
+
 export const QUALITA: Record<Qualita, ImpostazioniQualita> = {
-  anteprima: { segmenti: 64, passoVerticaleMm: 4, passoRilievoMm: 2 },
-  stampa: { segmenti: 256, passoVerticaleMm: 1, passoRilievoMm: 0.8 },
+  anteprima: {
+    segmenti: 64,
+    passoVerticaleMm: 4,
+    passoRilievoMm: 2,
+    texture: PASSO_TEXTURE.anteprima,
+  },
+  stampa: {
+    segmenti: 256,
+    passoVerticaleMm: 1,
+    passoRilievoMm: 0.8,
+    texture: PASSO_TEXTURE.stampa,
+  },
 };
 
 /** Limite ai punti per anello con il rilievo: oltre, la mesh diventa troppo pesante. */

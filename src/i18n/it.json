@@ -81,6 +81,7 @@
           "uno": "La foto della [[litofania]] non è nel link: mandala a parte o usa il file [[json|.json]].",
           "molti": "Le {n} immagini della [[litofania]] non sono nel link: mandale a parte o usa il file [[json|.json]]."
         },
+        "immagine_texture": "L’immagine della texture della base non è nel link: mandala a parte o usa il file [[json|.json]].",
         "fotometrie": "La distribuzione della luce delle lampadine che hai inserito (file [[ies|IES]] o [[eulumdat|EULUMDAT]]) non è nel link, che sarebbe troppo lungo: restano i dati che hai scritto. Per mandarla usa il file [[json|.json]].",
         "materiali_calibrati": "I materiali che hai misurato con il campione a gradini non sono nel link, che sarebbe troppo lungo: al loro posto c’è il filamento con cui hai stampato il campione. Per mandarli usa il file [[json|.json]]."
       },
@@ -99,6 +100,7 @@
             "uno": "La foto della [[litofania]]: chiedila a chi ti ha mandato il link e caricala nello step «Forma».",
             "molti": "Le {n} immagini della [[litofania]]: chiedile a chi ti ha mandato il link e caricale nello step «Forma»."
           },
+          "immagine_texture": "L’immagine della texture della base: chiedila a chi ti ha mandato il link. Senza, il fianco della base è liscio.",
           "fotometrie": "La distribuzione della luce (file [[ies|IES]] o [[eulumdat|EULUMDAT]]) delle lampadine inserite a mano: restano i loro dati dichiarati.",
           "materiali_calibrati": "I materiali misurati con il campione a gradini: al loro posto c’è il filamento di partenza."
         },
@@ -897,6 +899,7 @@
       "giunzioni_omesse": "Il paralume è troppo stretto per le linguette di giunzione: i pezzi vanno incollati di testa.",
       "attacco_ignorato_modello": "Il modello importato non riceve l'attacco del portalampada: prevedi tu nel modello come fissarlo, oppure usa la lampada a sospensione con un portalampada a ghiera.",
       "texture_non_disponibile": "La texture scelta non è disponibile o la sua immagine non si legge: il fianco è generato liscio. Scegline un'altra o carica di nuovo l'immagine.",
+      "texture_poco_definita": "Il disegno della texture è troppo piccolo per una base così grande: nel pezzo stampato verrebbe confuso. Aumenta la larghezza della ripetizione.",
       "modello_non_entra": "Il modello importato non entra nel piatto della stampante scelta ({x} × {y} × {z} mm) e non si può dividere in automatico: riducilo o dividilo nel programma con cui l'hai fatto.",
       "diffusore_senza_guida": "Il diffusore non ha dove incastrarsi, quindi non viene generato. Serve l'attacco stampato con il paralume (non in vase mode, non con un modello importato), con spazio tra il centro (portalampada, colonna o inserto) e la parete per la guida ad anello; con il kit LED piatto la luce deve uscire verso l'interno del paralume. Cambia il diametro del diffusore o allarga il paralume.",
       "diffusore_vicino_paralume": "Tra il diffusore e la parete del paralume restano meno di 3 linee: possono toccarsi. Riduci il diametro del diffusore o allarga il paralume.",
@@ -2969,6 +2972,11 @@
       "lampada.base.diametroMm": "Diametro della base",
       "lampada.base.altezzaMm": "Altezza della base",
       "lampada.base.zavorra": "Zavorra della base",
+      "lampada.base.texture.sorgente": "Texture della base",
+      "lampada.base.texture.profonditaMm": "Profondità della texture della base",
+      "lampada.base.texture.ripetizioneMm": "Larghezza della ripetizione della texture",
+      "lampada.base.texture.ruotata": "Texture ruotata di 90°",
+      "lampada.base.texture.invertita": "Rilievo della texture invertito",
       "lampada.piantana.altezzaSteloMm": "Altezza dello stelo",
       "lampada.piantana.diametroSteloMm": "Diametro dello stelo",
       "lampada.piantana.stelo": "Tipo di stelo",

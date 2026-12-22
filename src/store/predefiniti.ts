@@ -4,6 +4,7 @@ import { sceltaPredefinita } from '../data/stampante.ts';
 import {
   DIFFUSORE_PREDEFINITO,
   RIEMPIMENTO_BASE_PREDEFINITO,
+  TEXTURE_BASE_PREDEFINITA,
   VERSIONE_SCHEMA,
   type LivelloImmagine,
   type LivelloTesto,
@@ -86,7 +87,13 @@ export function creaProgettoPredefinito(nome: string, adesso: Date = new Date())
     meta: { id: nuovoId(), nome, creatoIl: istante, modificatoIl: istante, variante: null },
     lampada: {
       tipo: 'terra',
-      base: { forma: 'rotonda', diametroMm: 180, altezzaMm: 20, zavorra: 'nessuna' },
+      base: {
+        forma: 'rotonda',
+        diametroMm: 180,
+        altezzaMm: 20,
+        zavorra: 'nessuna',
+        texture: { ...TEXTURE_BASE_PREDEFINITA },
+      },
       piantana: { altezzaSteloMm: 1200, diametroSteloMm: 20, stelo: 'segmenti_filetto' },
       sospensione: { lunghezzaCavoMm: 800 },
       parametri: {},

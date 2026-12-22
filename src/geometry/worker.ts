@@ -5,6 +5,7 @@ import { mappaRilievo, sviluppoParalume, type Contesto2D } from './livelli.ts';
 import { ricreaOmbra } from './ombraInversa.ts';
 import { generaParalume, REGISTRI } from './pipeline.ts';
 import { generaSupporto } from './supporto/index.ts';
+import { risolviTexture } from './texture/sorgente.ts';
 import type { RichiestaGeometria, RispostaGeometria } from './protocollo.ts';
 import { ErroreGeometria, type CodiceAvviso, type MappaGrigi } from './tipi.ts';
 
@@ -58,6 +59,11 @@ ambito.onmessage = async ({ data }) => {
     }
     const wasm = await caricaManifold();
     if (lavoro.tipo === 'supporto') {
+      const { base, tipo } = lavoro.lampada;
+      // La sospensione non ha base: la texture salvata non serve e non deve dare avvisi.
+      const { texture, avvisi } = await risolviTexture(
+        tipo === 'sospensione' ? { tipo: 'nessuna' } : base.texture.sorgente,
+      );
       const risultato = generaSupporto(
         wasm,
         lavoro.lampada,
@@ -65,7 +71,9 @@ ambito.onmessage = async ({ data }) => {
         data.qualita,
         lavoro.stampa,
         lavoro.modulo,
+        texture,
       );
+      risultato.avvisi.push(...avvisi);
       const buffer = risultato.parti.flatMap((p) => [p.posizioni.buffer, p.indici.buffer]);
       ambito.postMessage({ id: data.id, ok: true, risultato }, buffer);
       return;

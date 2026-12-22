@@ -121,6 +121,44 @@ describe('link del progetto: andata e ritorno', () => {
 });
 
 describe('link del progetto: cosa si toglie', () => {
+  it('texture della base: motivo e catalogo restano, l’immagine propria si toglie', async () => {
+    const base = creaProgettoPredefinito('Texture');
+    const conSorgente = (sorgente: Progetto['lampada']['base']['texture']['sorgente']) => ({
+      ...base,
+      lampada: {
+        ...base.lampada,
+        base: {
+          ...base.lampada.base,
+          texture: { ...base.lampada.base.texture, sorgente, profonditaMm: 1.4 },
+        },
+      },
+    });
+    const giro = async (p: Progetto) => {
+      const creato = await creaLink(p, APP);
+      if (!creato.ok) throw new Error('link non creato');
+      const letto = await leggiLink(hashDi(creato.link));
+      if (!letto.ok) throw new Error(letto.errore);
+      expect(letto.tolti).toEqual(creato.tolti);
+      return letto;
+    };
+    for (const p of [
+      conSorgente({ tipo: 'motivo', id: 'esagoni', parametri: { larghezzaFuga: 0.2 } }),
+      conSorgente({ tipo: 'catalogo', id: 'mattoni' }),
+    ]) {
+      const letto = await giro(p);
+      expect(letto.tolti).toEqual([]);
+      expect(senzaIdentita(letto.progetto)).toEqual(senzaIdentita(p));
+    }
+    const letto = await giro(
+      conSorgente({ tipo: 'immagine', nome: 'tela.png', immagineDataUrl: PNG }),
+    );
+    expect(letto.tolti).toEqual([{ cosa: 'immagine_texture', quanti: 1 }]);
+    expect(letto.progetto.lampada.base.texture).toMatchObject({
+      sorgente: { tipo: 'immagine', nome: 'tela.png', immagineDataUrl: null },
+      profonditaMm: 1.4,
+    });
+  });
+
   it('le immagini si tolgono sempre e chi apre il link lo sa', async () => {
     const base = creaProgettoPredefinito('Litofania');
     const { paralume } = base;

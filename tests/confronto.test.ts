@@ -177,6 +177,34 @@ describe('differenzeParametri', () => {
     expect(impronta(png(1))).not.toBe(impronta(png(2)));
   });
 
+  it('texture della base: una riga per la sorgente, immagini solo come impronta', () => {
+    const a = progettoA();
+    const con = (texture: Partial<Progetto['lampada']['base']['texture']>): Progetto => ({
+      ...a,
+      lampada: {
+        ...a.lampada,
+        base: { ...a.lampada.base, texture: { ...a.lampada.base.texture, ...texture } },
+      },
+    });
+    const immagine = (n: number) => ({
+      tipo: 'immagine' as const,
+      nome: 'tela.png',
+      immagineDataUrl: `data:image/png;base64,${'A'.repeat(1000)}${n}AAA=`,
+    });
+    const d = differenzeParametri(
+      con({ sorgente: immagine(1), profonditaMm: 1 }),
+      con({ sorgente: immagine(2), profonditaMm: 1.5 }),
+    );
+    expect(d.map((x) => [x.percorso, x.unita])).toEqual([
+      ['lampada.base.texture.sorgente', null],
+      ['lampada.base.texture.profonditaMm', 'mm'],
+    ]);
+    expect(JSON.stringify(d)).not.toContain('AAAA');
+    expect(
+      differenzeParametri(con({ sorgente: immagine(1) }), con({ sorgente: immagine(1) })),
+    ).toEqual([]);
+  });
+
   it('ogni campo di ogni progetto (predefinito ed esempi) ha un’etichetta in it.json', () => {
     const elencati = new Set<string>(CAMPI_PARAMETRI);
     for (const p of [progettoA(), ...ESEMPI.map((e) => e.progetto)])

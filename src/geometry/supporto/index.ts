@@ -10,10 +10,12 @@ import {
   solidoInserto,
 } from '../attaccoModulo.ts';
 import { avvisiStampaDiffusore, solidoDiffusore } from '../diffusore.ts';
-import { QUALITA, REGISTRI } from '../pipeline.ts';
+import { PASSO_TEXTURE, QUALITA, REGISTRI } from '../pipeline.ts';
 import { improntaAppoggio, proprietaSolido, type Punto3 } from '../stabilita.ts';
 import { analizzaStampa, AREA_SBALZI_TOLLERATA_MM2 } from '../stampabilita.ts';
 import { punto, superficieEsterna } from '../superficie.ts';
+import { estrudiConTexture } from '../texture/rilievo.ts';
+import type { TextureRisolta } from '../texture/sorgente.ts';
 import type {
   CodiceAvviso,
   ImpostazioniQualita,
@@ -22,6 +24,7 @@ import type {
   ParteSupporto,
   Qualita,
   RisultatoSupporto,
+  TextureApplicata,
   TipoParte,
 } from '../tipi.ts';
 import { femmina, maschio, misureGiunto, type MisureGiunto } from './giunti.ts';
@@ -64,6 +67,9 @@ interface Pezzo {
   quote: number[];
   capovolta: boolean;
 }
+
+/** Solido pieno dal contorno: è qui che il fianco riceve la texture, prima di ogni sottrazione. */
+type Estrudi = (contorno: CrossSection, altezza: number, capovolta: boolean) => Manifold;
 
 /** Cono a 45° che stringe dal raggio `da` al raggio `a` scendendo, con la cima a quota `z`. */
 function fondoACono(
@@ -127,6 +133,7 @@ function base(
   m: MisureSupporto,
   innesto: { giunto: MisureGiunto } | { raggioTubo: number } | null,
   segmenti: number,
+  estrudi: Estrudi,
   tieni: Tieni,
   avvisi: Set<CodiceAvviso>,
 ): { pezzi: Pezzo[]; altezza: number; sabbia: Manifold | null } {
@@ -227,7 +234,7 @@ function base(
     }
   }
 
-  const pieno = tieni(wasm.Manifold.extrude(contorno, altezza));
+  const pieno = estrudi(contorno, altezza, true);
   const solido = tieni(pieno.subtract(tieni(wasm.Manifold.union(daTogliere))));
   pezzi.unshift({ tipo: 'base', solido, quote: [0], capovolta: true });
   return { pezzi, altezza, sabbia };
@@ -337,6 +344,7 @@ function zoccolo(
   paralume: ParametriParalume,
   m: MisureSupporto,
   impostazioni: ImpostazioniQualita,
+  estrudi: Estrudi,
   tieni: Tieni,
   avvisi: Set<CodiceAvviso>,
 ): { pezzo: Pezzo; quotaParalume: number } {
@@ -355,11 +363,10 @@ function zoccolo(
     avvisi.add('base_alzata');
   }
   const bordo = altezza - BORDO_ZOCCOLO_MM;
-  const esterno = tieni(
-    wasm.Manifold.extrude(
-      tieni(contorno.offset(m.gioco + m.parete, 'Round', 2, segmenti)),
-      altezza,
-    ),
+  const esterno = estrudi(
+    tieni(contorno.offset(m.gioco + m.parete, 'Round', 2, segmenti)),
+    altezza,
+    false,
   );
   const sede = tieni(
     tieni(
@@ -489,6 +496,7 @@ export function generaSupporto(
   qualita: Qualita | ImpostazioniQualita = 'anteprima',
   stampa: ProfiloStampa = PROFILO_PREDEFINITO,
   modulo: ModuloLed | null = null,
+  texture: TextureRisolta | null = null,
 ): RisultatoSupporto {
   const inizio = performance.now();
   const impostazioni = typeof qualita === 'string' ? QUALITA[qualita] : qualita;
@@ -500,6 +508,20 @@ export function generaSupporto(
     oggetti.push(o);
     return o;
   };
+  let applicata: TextureApplicata | null = null;
+  const estrudi: Estrudi = (contorno, altezza, capovolta) => {
+    if (!texture) return tieni(wasm.Manifold.extrude(contorno, altezza));
+    const esito = estrudiConTexture(wasm, contorno, altezza, {
+      texture,
+      impostazioni: lampada.base.texture,
+      capovolta,
+      passo: impostazioni.texture ?? PASSO_TEXTURE.anteprima,
+      passoStampa: PASSO_TEXTURE.stampa,
+    });
+    applicata = esito.applicata;
+    if (esito.pocoDefinita) avvisi.add('texture_poco_definita');
+    return tieni(esito.solido);
+  };
 
   try {
     let pezzi: Pezzo[] = [];
@@ -508,11 +530,11 @@ export function generaSupporto(
     let sabbia: Manifold | null = null;
 
     if (lampada.tipo === 'terra') {
-      const z = zoccolo(wasm, lampada, paralume, m, impostazioni, tieni, avvisi);
+      const z = zoccolo(wasm, lampada, paralume, m, impostazioni, estrudi, tieni, avvisi);
       pezzi = [z.pezzo];
       quotaParalume = z.quotaParalume;
     } else if (lampada.tipo === 'tavolo') {
-      const b = base(wasm, lampada, m, null, segmenti, tieni, avvisi);
+      const b = base(wasm, lampada, m, null, segmenti, estrudi, tieni, avvisi);
       pezzi = b.pezzi;
       sabbia = b.sabbia;
       quotaParalume = b.altezza;
@@ -521,7 +543,7 @@ export function generaSupporto(
       const raggioStelo = diametroSteloMm / 2;
       if (tipoStelo === 'tubo_commerciale') {
         const raggioTubo = raggioStelo + m.gioco;
-        const b = base(wasm, lampada, m, { raggioTubo }, segmenti, tieni, avvisi);
+        const b = base(wasm, lampada, m, { raggioTubo }, segmenti, estrudi, tieni, avvisi);
         sabbia = b.sabbia;
         pezzi = [
           ...b.pezzi,
@@ -538,7 +560,16 @@ export function generaSupporto(
         const tipoGiunto = tipoStelo === 'segmenti_filetto' ? 'filetto' : 'baionetta';
         const g = misureGiunto(tipoGiunto, raggioStelo, m.passacavo / 2 + m.gioco / 2, m);
         if (!g) avvisi.add('stelo_troppo_sottile');
-        const b = base(wasm, lampada, m, g ? { giunto: g } : null, segmenti, tieni, avvisi);
+        const b = base(
+          wasm,
+          lampada,
+          m,
+          g ? { giunto: g } : null,
+          segmenti,
+          estrudi,
+          tieni,
+          avvisi,
+        );
         pezzi = b.pezzi;
         sabbia = b.sabbia;
         if (g)
@@ -591,6 +622,7 @@ export function generaSupporto(
       lunghezzaTuboMm: lunghezzaTubo,
       improntaMm: improntaAppoggio(parti),
       zavorra,
+      texture: applicata,
       avvisi: [...avvisi],
       tempoMs: performance.now() - inizio,
     };

@@ -14,6 +14,14 @@ export function solidoDaMesh(wasm: ManifoldToplevel, mesh: MeshIndicizzata): Man
       `${verifica.spigoliProblematici} spigoli non chiusi`,
     );
   }
+  return manifoldDaMesh(wasm, mesh);
+}
+
+/**
+ * Come `solidoDaMesh`, con il solo controllo di manifold-3d (che rifiuta le mesh non chiuse): per
+ * mesh da centinaia di migliaia di triangoli, dove quello indipendente costerebbe secondi.
+ */
+export function manifoldDaMesh(wasm: ManifoldToplevel, mesh: MeshIndicizzata): Manifold {
   const solido = new wasm.Manifold(
     new wasm.Mesh({ numProp: 3, vertProperties: mesh.posizioni, triVerts: mesh.indici }),
   );

@@ -196,6 +196,18 @@ export interface ImpostazioniQualita {
   passoRilievoMm?: number;
   /** true: un anello ogni passoVerticaleMm anche per i profili lineari (serve al rilievo). */
   campionaSempre?: boolean;
+  /** Mesh del fianco con una texture a rilievo; se manca si usa quella dell'anteprima. */
+  texture?: PassoTexture;
+}
+
+/** Peso della mesh del fianco con la texture (src/geometry/texture/rilievo.ts). */
+export interface PassoTexture {
+  /** Distanza tra due punti quando il disegno non ne chiede una più fitta. */
+  passoMm: number;
+  /** Il passo non scende sotto questo, per quanto fine sia il disegno. */
+  passoMinimoMm: number;
+  /** Tetto ai triangoli del fianco: se si supera, il passo si allarga. */
+  triangoliMassimi: number;
 }
 
 /**
@@ -239,7 +251,8 @@ export type CodiceAvviso =
   | 'spessore_limitato'
   | 'attacco_ignorato_modello'
   | 'modello_non_entra'
-  | 'texture_non_disponibile';
+  | 'texture_non_disponibile'
+  | 'texture_poco_definita';
 
 /** Errori bloccanti: non c'è una geometria valida. Testi in it.json → geometria.errori. */
 export type CodiceErrore =
@@ -393,6 +406,18 @@ export interface ParteSupporto extends MeshIndicizzata {
   stampa: AnalisiStampa;
 }
 
+/** Misure vere della texture sul fianco, adattate al giro (compito 13.2). */
+export interface TextureApplicata {
+  /** Ripetizioni sul giro, sempre intere. */
+  ripetizioni: number;
+  /** Larghezza vera di una ripetizione lungo il giro. */
+  larghezzaMm: number;
+  /** Altezza vera di una ripetizione. */
+  altezzaMm: number;
+  /** Passo della mesh usato. */
+  passoMm: number;
+}
+
 export interface RisultatoSupporto {
   parti: ParteSupporto[];
   /** Quota del fondo del paralume nella lampada montata (mm). */
@@ -403,6 +428,8 @@ export interface RisultatoSupporto {
   improntaMm: (readonly [number, number])[];
   /** Spazio per la sabbia nella cavità della zavorra (sopra il coperchio), nella lampada montata. */
   zavorra: { volumeMm3: number; baricentroMm: readonly [number, number, number] } | null;
+  /** null = fianco liscio (nessuna texture, texture non disponibile o nessuna base). */
+  texture: TextureApplicata | null;
   avvisi: CodiceAvviso[];
   tempoMs: number;
 }

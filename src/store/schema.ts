@@ -77,8 +77,49 @@ export const metaSchema = z.object({
 
 export const TIPI_LAMPADA = ['terra', 'piantana', 'tavolo', 'sospensione'] as const;
 
+/** Nome mostrato per una texture propria (di solito il nome del file). */
+export const LUNGHEZZA_MASSIMA_NOME_TEXTURE = 120;
+
 /** Riempimento della base per la stabilità: scelta prudente (docs/architettura.md, «Stabilità della lampada»). */
 export const RIEMPIMENTO_BASE_PREDEFINITO = 40;
+
+/**
+ * Da dove viene la texture a rilievo del fianco: un motivo geometrico o un'immagine del catalogo
+ * (per id: se non esiste più il fianco è liscio, con un avviso), oppure un'immagine propria. Mai un
+ * indirizzo.
+ */
+export const sorgenteTextureSchema = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('nessuna') }),
+  z.object({ tipo: z.literal('motivo'), id: z.string().min(1), parametri }),
+  z.object({ tipo: z.literal('catalogo'), id: z.string().min(1) }),
+  z.object({
+    tipo: z.literal('immagine'),
+    nome: z.string().max(LUNGHEZZA_MASSIMA_NOME_TEXTURE),
+    immagineDataUrl: immagineIncorporata,
+  }),
+]);
+
+export const textureBaseSchema = z.object({
+  sorgente: sorgenteTextureSchema,
+  /** Quanto sporge al massimo il rilievo. */
+  profonditaMm: positivo,
+  /** Larghezza voluta di una ripetizione: quella vera si adatta a un numero intero sul giro. */
+  ripetizioneMm: positivo,
+  /** Disegno girato di 90°, l'unica rotazione che chiude sempre il giro. */
+  ruotata: z.boolean(),
+  invertita: z.boolean(),
+});
+
+export type SorgenteTexture = z.infer<typeof sorgenteTextureSchema>;
+export type TextureBase = z.infer<typeof textureBaseSchema>;
+
+export const TEXTURE_BASE_PREDEFINITA: TextureBase = {
+  sorgente: { tipo: 'nessuna' },
+  profonditaMm: 0.8,
+  ripetizioneMm: 20,
+  ruotata: false,
+  invertita: false,
+};
 
 export const lampadaSchema = z.object({
   tipo: z.enum(TIPI_LAMPADA),
@@ -87,6 +128,12 @@ export const lampadaSchema = z.object({
     diametroMm: positivo,
     altezzaMm: positivo,
     zavorra: z.enum(['nessuna', 'cavita_sabbia']),
+    /**
+     * Texture a rilievo sul fianco di base e zoccolo (compito 13.2). Assente nei progetti salvati
+     * prima: si usa la predefinita (nessuna), senza migrazione. Limiti e geometria in
+     * src/geometry/texture/rilievo.ts.
+     */
+    texture: textureBaseSchema.default(() => ({ ...TEXTURE_BASE_PREDEFINITA })),
   }),
   piantana: z.object({
     altezzaSteloMm: positivo,

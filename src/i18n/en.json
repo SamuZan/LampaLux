@@ -81,6 +81,7 @@
           "uno": "The [[litofania|lithophane]] photo is not in the link: send it separately or use the [[json|.json]] file.",
           "molti": "The {n} [[litofania|lithophane]] images are not in the link: send them separately or use the [[json|.json]] file."
         },
+        "immagine_texture": "The image of the base texture is not in the link: send it separately or use the [[json|.json]] file.",
         "fotometrie": "The light distribution of the bulbs you entered ([[ies|IES]] or [[eulumdat|EULUMDAT]] file) is not in the link, which would be too long: the data you typed is kept. To send it, use the [[json|.json]] file.",
         "materiali_calibrati": "The materials you measured with the step sample are not in the link, which would be too long: in their place is the filament you printed the sample with. To send them, use the [[json|.json]] file."
       },
@@ -99,6 +100,7 @@
             "uno": "The [[litofania|lithophane]] photo: ask whoever sent you the link for it and upload it in the “Shape” step.",
             "molti": "The {n} [[litofania|lithophane]] images: ask whoever sent you the link for them and upload them in the “Shape” step."
           },
+          "immagine_texture": "The image of the base texture: ask whoever sent you the link for it. Without it, the side of the base is smooth.",
           "fotometrie": "The light distribution ([[ies|IES]] or [[eulumdat|EULUMDAT]] file) of the bulbs entered by hand: their declared data is kept.",
           "materiali_calibrati": "The materials measured with the step sample: in their place is the starting filament."
         },
@@ -897,6 +899,7 @@
       "giunzioni_omesse": "The shade is too narrow for the joining tabs: the parts must be butt-glued.",
       "attacco_ignorato_modello": "The imported model does not get the lamp holder mount: plan in your model how to fix it, or use the pendant lamp with a ring-nut lamp holder.",
       "texture_non_disponibile": "The chosen texture is not available or its image cannot be read: the side is generated smooth. Choose another one or upload the image again.",
+      "texture_poco_definita": "The texture pattern is too small for such a large base: it would come out blurred in the printed part. Increase the repeat width.",
       "modello_non_entra": "The imported model does not fit on the chosen printer's plate ({x} × {y} × {z} mm) and cannot be split automatically: shrink it or split it in the program you made it with.",
       "diffusore_senza_guida": "The diffuser has nowhere to fit, so it is not generated. It needs the mount printed with the shade (not in vase mode, not with an imported model), with room between the centre (lamp holder, column or insert) and the wall for the ring guide; with the flat LED kit the light must come out towards the inside of the shade. Change the diffuser diameter or widen the shade.",
       "diffusore_vicino_paralume": "Fewer than 3 lines are left between the diffuser and the shade wall: they may touch. Reduce the diffuser diameter or widen the shade.",
@@ -2969,6 +2972,11 @@
       "lampada.base.diametroMm": "Base diameter",
       "lampada.base.altezzaMm": "Base height",
       "lampada.base.zavorra": "Base ballast",
+      "lampada.base.texture.sorgente": "Base texture",
+      "lampada.base.texture.profonditaMm": "Base texture depth",
+      "lampada.base.texture.ripetizioneMm": "Texture repeat width",
+      "lampada.base.texture.ruotata": "Texture rotated by 90°",
+      "lampada.base.texture.invertita": "Texture relief inverted",
       "lampada.piantana.altezzaSteloMm": "Stem height",
       "lampada.piantana.diametroSteloMm": "Stem diameter",
       "lampada.piantana.stelo": "Stem type",

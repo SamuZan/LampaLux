@@ -12,11 +12,26 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 166 (affidabilità alta 139, media 15, bassa 12)
+- Fonti registrate: 165 (affidabilità alta 138, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
 - Fonti non ancora usate da nessuna voce: 9
 
 ## Lampadine
+
+### <a id="fonte-ledvance-mag-led-ring-p-dichiarazione-ue"></a>EU Declaration of Conformity 2026 / 9C1-4417229-EN-00 – MAG LED RING P
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-mag-led-ring-p-dichiarazione-ue` |
+| Editore | LEDVANCE GmbH |
+| Link | <https://www.ledvance.com/00_Free_To_Use/asset-13365237_mag_led_ring_p_lum.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | Conformità UE (2014/35/UE, 2014/30/UE, 2009/125/CE, 2011/65/UE) dei modelli AC89944 (12 W), AC89943 (16 W) e AC89942 (22 W) |
+| Voci che la usano | 6 |
+| Note | PDF letto il 2026-12-22, dichiarazione del 29 gennaio 2026. Il tipo di prodotto indicato è «LED emergency luminaire». |
 
 ### <a id="fonte-philips-led-classic-g93-e27-806-scheda"></a>Foglio prodotto Philips LED classic 60W G93 E27 (EAN 8718696742457)
 
@@ -243,110 +258,35 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Voci che la usano | 1 |
 | Note | La pagina rimanda alla scheda EPREL 2320837, da cui vengono i valori numerici. |
 
-### <a id="fonte-kanlux-modv2-dichiarazione-ue"></a>Kanlux – EU Declaration of Conformity No CE/EN/0974/V3/2025/0910 (LED module MODv2 LED)
+### <a id="fonte-ledvance-mag-led-ring-p-16w-pagina"></a>MAG LED RING P 16W ML 83040 AC – pagina prodotto
 
 | Campo | Valore |
 |---|---|
-| Id | `kanlux-modv2-dichiarazione-ue` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/deklaracja/en/29301.pdf> |
+| Id | `ledvance-mag-led-ring-p-16w-pagina` |
+| Editore | LEDVANCE GmbH |
+| Link | <https://www.ledvance.com/shortlink/4099854756788> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Marcatura CE e dichiarazione UE di conformità: MODv2 LED 12W-NW, 19W-NW, 12W-WW, 19W-WW (e MOD 12-24W-CCT) conformi a LVD 2014/35/UE, EMC 2014/30/UE, RoHS 2011/65/UE e (UE) 2015/863, Ecodesign 2009/125/CE con Reg. (UE) 2019/2020 |
-| Voci che la usano | 4 |
-| Note | Scansione firmata, Radzionków 19.11.2025, lotto #AJ3; letta a vista (il PDF è un'immagine). Norme citate: EN IEC 62031, EN 62471, EN 62493, EN IEC 55015, EN IEC 61000-3-2, EN 61000-3-3, EN 61547, EN IEC 63000. Le pagine di 29300, 29302 e 29303 rimandano a file con lo stesso percorso (/deklaracja/en/<codice>.pdf), non aperti. |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | 16 W; 2240 lm a 3000 K e 2400 lm a 4000 K; Ra > 80; 160°; Ø 180 × 31 mm; classe II; IP20 |
+| Voci che la usano | 2 |
+| Note | Pagina letta da un agente di lettura web il 2026-12-22; valori uguali a quelli della tabella delle istruzioni, letta direttamente. |
 
-### <a id="fonte-kanlux-29300-scheda"></a>Kanlux 29300 MODv2 LED 12W-WW – Scheda tecnica (PDF, italiano)
-
-| Campo | Valore |
-|---|---|
-| Id | `kanlux-29300-scheda` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/technicznaErp/it/29300.pdf> |
-| Tipo | Scheda tecnica del produttore |
-| Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Tensione nominale, potenza, flusso luminoso nominale totale, temperatura di colore, indice di resa cromatica, angolo d'illuminazione, compatibilità con dimmer, diametro e altezza |
-| Voci che la usano | 1 |
-| Note | Scheda «Data di emissione: 03.04.2026», EAN 5905339293008, letta con pdftotext. La scheda non dice come si fissa il modulo né dove sta il driver: vedi kanlux-modv2-pagina-prodotto e kanlux-modv2-istruzioni. |
-
-### <a id="fonte-kanlux-29301-scheda"></a>Kanlux 29301 MODv2 LED 12W-NW – Scheda tecnica (PDF, italiano)
+### <a id="fonte-ledvance-mag-led-ring-p-istruzioni"></a>MAGNETIC LED RING P AC – istruzioni G11257953
 
 | Campo | Valore |
 |---|---|
-| Id | `kanlux-29301-scheda` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/technicznaErp/it/29301.pdf> |
-| Tipo | Scheda tecnica del produttore |
-| Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Tensione nominale, potenza, flusso luminoso nominale totale, temperatura di colore, indice di resa cromatica, angolo d'illuminazione, compatibilità con dimmer, diametro e altezza |
-| Voci che la usano | 1 |
-| Note | Scheda «Data di emissione: 03.04.2026», EAN 5905339293015, letta con pdftotext. La scheda non dice come si fissa il modulo né dove sta il driver: vedi kanlux-modv2-pagina-prodotto e kanlux-modv2-istruzioni. |
-
-### <a id="fonte-kanlux-29302-scheda"></a>Kanlux 29302 MODv2 LED 19W-WW – Scheda tecnica (PDF, italiano)
-
-| Campo | Valore |
-|---|---|
-| Id | `kanlux-29302-scheda` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/technicznaErp/it/29302.pdf> |
-| Tipo | Scheda tecnica del produttore |
-| Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Tensione nominale, potenza, flusso luminoso nominale totale, temperatura di colore, indice di resa cromatica, angolo d'illuminazione, compatibilità con dimmer, diametro e altezza |
-| Voci che la usano | 1 |
-| Note | Scheda «Data di emissione: 03.04.2026», EAN 5905339293022, letta con pdftotext. La scheda non dice come si fissa il modulo né dove sta il driver: vedi kanlux-modv2-pagina-prodotto e kanlux-modv2-istruzioni. |
-
-### <a id="fonte-kanlux-29303-scheda"></a>Kanlux 29303 MODv2 LED 19W-NW – Scheda tecnica (PDF, italiano)
-
-| Campo | Valore |
-|---|---|
-| Id | `kanlux-29303-scheda` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/technicznaErp/it/29303.pdf> |
-| Tipo | Scheda tecnica del produttore |
-| Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Tensione nominale, potenza, flusso luminoso nominale totale, temperatura di colore, indice di resa cromatica, angolo d'illuminazione, compatibilità con dimmer, diametro e altezza |
-| Voci che la usano | 1 |
-| Note | Scheda «Data di emissione: 03.04.2026», EAN 5905339293039, letta con pdftotext. La scheda non dice come si fissa il modulo né dove sta il driver: vedi kanlux-modv2-pagina-prodotto e kanlux-modv2-istruzioni. |
-
-### <a id="fonte-kanlux-modv2-istruzioni"></a>Kanlux MODv2 LED – Istruzioni di montaggio (PDF multilingue, sezione IT)
-
-| Campo | Valore |
-|---|---|
-| Id | `kanlux-modv2-istruzioni` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/storage/products/manual/pl/29301.pdf> |
+| Id | `ledvance-mag-led-ring-p-istruzioni` |
+| Editore | LEDVANCE |
+| Link | <https://www.ledvance.com/00_Free_To_Use/asset-13359432_g11257953_mag_led_ring_p.pdf> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-17 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Driver integrato (simbolo P16 «Modulo a LED da incasso (auto-stabilizzante)»), alimentazione 220-240 V~ collegata alla morsettiera, classe II, IP20, P12 «Prodotto conforme alle Direttive dell'Unione Europea», non compatibile con i dimmer. Limiti d'installazione (R9): «Non coprire il prodotto. Garantire il libero accesso di aria», pittogramma P14 «non idoneo per il montaggio su basi normalmente infiammabili», pittogramma P10 distanza minima 0,5 m dagli oggetti illuminati |
-| Voci che la usano | 12 |
-| Note | Un solo foglio per i quattro modelli MODv2 (tabella con 12W-WW, 12W-NW, 19W-WW, 19W-NW). Letto con pdftotext; il 2026-12-17 (R9) riletto e i pittogrammi P10 e P14 della pagina 1 guardati a vista nel visualizzatore PDF del browser. Il pittogramma P6 ha la sigla Tc senza un valore leggibile: non è usato. Solo per uso in interni. |
-
-### <a id="fonte-kanlux-modv2-pagina-prodotto"></a>Kanlux MODv2 LED 12W-NW (29301) – Pagina prodotto
-
-| Campo | Valore |
-|---|---|
-| Id | `kanlux-modv2-pagina-prodotto` |
-| Editore | Kanlux S.A. |
-| Link | <https://www.kanlux.com/it/prodotto/29301/MODv2-LED-12W-NW> |
-| Tipo | Documentazione del produttore |
-| Affidabilità | alta |
-| Consultata il | 2026-12-14 |
-| Licenza o termini | Da verificare – singoli valori citati. |
-| Dati usati | Fissaggio a magneti («I moduli hanno una base magnetica che aderisce perfettamente alle plafoniere tradizionali») |
-| Voci che la usano | 4 |
-| Note | La stessa descrizione è sulle pagine di 29300, 29302 e 29303 (stesso percorso /it/prodotto/<codice>/<nome>). Le pagine non dicono numero e diametro dei magneti né se c'è una piastrina d'acciaio. Da ogni pagina si scaricano scheda tecnica, istruzioni, dichiarazione di conformità e file IES/LDT. |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | Misure, potenze, lumen, CCT, Ra e fascio dei tre modelli; marcatura CE; classe II; 3 viti nella confezione; montaggio a soffitto o a parete dentro una plafoniera richiusa con la sua calotta; montaggio in basso con la luce verso l’alto barrato; diametro della plafoniera (200-300, 250-350, 300-400 mm) |
+| Voci che la usano | 18 |
+| Note | Istruzioni a figure, guardate a vista il 2026-12-22. Non contengono avvertenze «non coprire», pittogrammi per le superfici infiammabili o distanze minime. Non parlano di apparecchi stampati in plastica. |
 
 ### <a id="fonte-nanoleaf-essentials-lightstrip-2m-scheda"></a>Nanoleaf Essentials Smart LED Lightstrips – Product Specifications
 
@@ -361,6 +301,36 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Luminosità media, potenza per 2 m, intervallo CCT, larghezza e lunghezza della striscia, configurazione dei colori |
 | Voci che la usano | 1 |
+
+### <a id="fonte-ledvance-mag-led-ring-p-12w-scheda"></a>Product datasheet – MAG LED RING P 12W ML 83040 AC
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-mag-led-ring-p-12w-scheda` |
+| Editore | LEDVANCE GmbH (PDF distribuito da RS) |
+| Link | <https://docs.rs-online.com/2772/A700000015977113.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | 12 W; 1680 lm a 3000 K e 1800 lm a 4000 K; Ra > 80; 160°; Ø 130 × 31 mm; 220-240 V; classe II; IP20; driver integrato; 3 magneti e viti |
+| Voci che la usano | 2 |
+| Note | Testo del PDF letto il 2026-12-22. Scheda del 17 luglio 2026. |
+
+### <a id="fonte-ledvance-mag-led-ring-p-22w-scheda"></a>Product datasheet – MAG LED RING P 22W ML 83040 AC
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-mag-led-ring-p-22w-scheda` |
+| Editore | LEDVANCE GmbH (PDF distribuito da RS) |
+| Link | <https://docs.rs-online.com/5c7c/A700000015977072.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | 22 W; 3080 lm a 3000 K e 3300 lm a 4000 K; Ra > 80; 160°; Ø 230 × 31 mm; 220-240 V; classe II; IP20; driver integrato; 3 magneti e viti |
+| Voci che la usano | 2 |
+| Note | Testo del PDF letto il 2026-12-22. Scheda del 17 luglio 2026. |
 
 ### <a id="fonte-osram-halopin-pro-33w-240v-g9-scheda"></a>Product datasheet HALOPIN PRO 33 W 240 V G9
 
@@ -417,6 +387,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Potenza, flusso, intervallo CCT, Ra, dimensioni, colori RGBW, dimmerabilità |
 | Voci che la usano | 1 |
+
+### <a id="fonte-ledvance-mag-led-ring-p-sicurezza"></a>Safety Insert G11266700
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-mag-led-ring-p-sicurezza` |
+| Editore | LEDVANCE |
+| Link | <https://www.ledvance.com/00_Free_To_Use/asset-13354817_safety_insert_g11266700.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati |
+| Dati usati | Collegamento solo da persona qualificata; cavo non sostituibile; distanza dei magneti da pacemaker e defibrillatori; nessun limite su copertura, superfici o distanze |
+| Voci che la usano | 6 |
+| Note | Foglio multilingue letto con pdftotext il 2026-12-22. Citato nella scheda del prodotto. |
 
 ### <a id="fonte-eprel-1021250"></a>Scheda informativa del prodotto EPREL 1021250 – V-TAC 7497
 
@@ -1335,7 +1320,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Licenza o termini | Stima interna. |
 | Dati usati | Temperatura ambiente 25 °C; coefficiente di convezione 5 W/(m²·K) senza aerazione e 10 W/(m²·K) con aerazione; margine di 10 K sotto la Tg |
 | Voci che la usano | 5 |
-| Note | Metodo (docs/fisica.md, «Controllo termico»): tutta la potenza elettrica della lampadina diventa calore ed esce dal suo centro in modo uguale in tutte le direzioni; la parete a distanza r riceve q = P / (4π r²) e lo assorbe tutto. Senza aerazione l'aria dentro il paralume non si rinnova e a regime il calore esce solo dalla faccia esterna: T = T_amb + q / h (per una sfera chiusa è il bilancio esatto h·ΔT·4πr² = P). Con l'aerazione l'aria della stanza raffredda le due facce: T = T_amb + q / (2h). L'irraggiamento della parete è ignorato, quindi la temperatura è sovrastimata: il modello è prudente. Revisione R4 (2026-11-03): prima si usavano le due facce anche senza aerazione, che dimezzava la sovratemperatura dei paralumi chiusi. I coefficienti stanno nella parte bassa dell'intervallo 5–25 W/(m²·K) (fonte solidworks-coefficiente-convezione). 25 °C è la temperatura ambiente per cui di solito sono progettati gli apparecchi da interno (valore ta dei cataloghi secondo IEC/EN 60598, non letto sulla norma). Il margine di 10 K è una scelta di Lampalux. Compito 9.1c (kit LED piatti, 2026-12-15): se la scheda non dichiara la temperatura del disco (maxTempC), la si stima con gli stessi valori: tutta la potenza P diventa calore ed esce per convezione naturale dalla faccia che emette e dal bordo del disco, T = T_amb + P / (h · A) con A = π d²/4 + π d · spessore; il retro appoggiato all'inserto non disperde e l'irraggiamento è ignorato, quindi la stima è alta (Kanlux 12 W Ø 125 × 30 mm con aerazione: circa 75 °C). Diffusore davanti a un kit LED piatto (2026-12-22): la faccia emette in modo lambertiano il flusso M = P / A del disco e sull'asse, a distanza z, arriva q = M · a² / (a² + z²) (a = raggio del disco), così la parete non risulta mai più calda della stima del disco. Il modello non è stato confrontato con misure. |
+| Note | Metodo (docs/fisica.md, «Controllo termico»): tutta la potenza elettrica della lampadina diventa calore ed esce dal suo centro in modo uguale in tutte le direzioni; la parete a distanza r riceve q = P / (4π r²) e lo assorbe tutto. Senza aerazione l'aria dentro il paralume non si rinnova e a regime il calore esce solo dalla faccia esterna: T = T_amb + q / h (per una sfera chiusa è il bilancio esatto h·ΔT·4πr² = P). Con l'aerazione l'aria della stanza raffredda le due facce: T = T_amb + q / (2h). L'irraggiamento della parete è ignorato, quindi la temperatura è sovrastimata: il modello è prudente. Revisione R4 (2026-11-03): prima si usavano le due facce anche senza aerazione, che dimezzava la sovratemperatura dei paralumi chiusi. I coefficienti stanno nella parte bassa dell'intervallo 5–25 W/(m²·K) (fonte solidworks-coefficiente-convezione). 25 °C è la temperatura ambiente per cui di solito sono progettati gli apparecchi da interno (valore ta dei cataloghi secondo IEC/EN 60598, non letto sulla norma). Il margine di 10 K è una scelta di Lampalux. Compito 9.1c (kit LED piatti, 2026-12-15): se la scheda non dichiara la temperatura del disco (maxTempC), la si stima con gli stessi valori: tutta la potenza P diventa calore ed esce per convezione naturale dalla faccia che emette e dal bordo del disco, T = T_amb + P / (h · A) con A = π d²/4 + π d · spessore; il retro appoggiato all'inserto non disperde e l'irraggiamento è ignorato, quindi la stima è alta (12 W, Ø 125 × 30 mm con aerazione: circa 75 °C). Diffusore davanti a un kit LED piatto (2026-12-22): la faccia emette in modo lambertiano il flusso M = P / A del disco e sull'asse, a distanza z, arriva q = M · a² / (a² + z²) (a = raggio del disco), così la parete non risulta mai più calda della stima del disco. Il modello non è stato confrontato con misure. |
 
 ### <a id="fonte-solidworks-coefficiente-convezione"></a>Convection Heat Coefficient (SOLIDWORKS Design Help 2012)
 

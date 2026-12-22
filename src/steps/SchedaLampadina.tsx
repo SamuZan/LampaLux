@@ -176,7 +176,7 @@ export function SchedaLampadina({ lampadina: l, onElimina }: SchedaLampadinaProp
           </ul>
         </Warning>
       )}
-      {l.modulo && <LimitiKit limiti={l.modulo.limiti} />}
+      {l.modulo && <LimitiKit limiti={l.modulo.limiti} luce={null} />}
       {l.note && (
         <p className="nota">
           <strong>{c.note}:</strong> {l.note}

@@ -1,7 +1,7 @@
 import { DIAMETRO_TUBETTO_MM } from '../data/attacchi.ts';
 import { eDellUtente, type Lampadina, type LimitiModulo } from '../data/schemaLampadina.ts';
 import { parametriAttacco } from '../geometry/attacco.ts';
-import { misureInserto } from '../geometry/attaccoModulo.ts';
+import { misureInserto, versoLuce, type VersoLuce } from '../geometry/attaccoModulo.ts';
 import { risolviParametri } from '../geometry/parametri.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
@@ -32,14 +32,18 @@ const mm = (v: number) => formattaNumero(v, Number.isInteger(Math.round(v * 10) 
 
 const tl = testi.passoLampadina.scheda.kit.limiti;
 
-/** Frasi dei limiti scritti nelle istruzioni del kit; vuoto se le istruzioni non ne danno. */
-export function frasiLimitiKit(limiti: LimitiModulo): string[] {
+/**
+ * Frasi dei limiti delle istruzioni che la lampada non rispetta; vuoto se non ce ne sono. `luce` è
+ * il verso in cui emette il disco: null se non si conosce (scheda del kit nello step 3).
+ */
+export function frasiLimitiKit(limiti: LimitiModulo, luce: VersoLuce | null): string[] {
   const frasi: string[] = [];
   if (limiti.nonCoprire) frasi.push(tl.nonCoprire);
   if (limiti.nonSuSuperficiInfiammabili) frasi.push(tl.nonSuSuperficiInfiammabili);
   if (limiti.distanzaMinimaOggettiM !== null) {
     frasi.push(formatta(tl.distanza, { m: formattaNumero(limiti.distanzaMinimaOggettiM, 1) }));
   }
+  if (limiti.nonVersoAlto && luce === 'alto') frasi.push(tl.versoAlto);
   return frasi;
 }
 
@@ -65,9 +69,11 @@ export function guidaKitLed(
     ],
   };
   const comprare: RigaGuida[] = [riga(formatta(t.compraKit, nome))];
-  const limiti = frasiLimitiKit(modulo.limiti);
+  const luce = versoLuce(progetto.paralume.attacco);
+  const limiti = frasiLimitiKit(modulo.limiti, luce);
   const precauzioni = [
     riga(t.rete),
+    ...(modulo.limiti.nonVersoAlto && luce !== 'alto' ? [riga(tl.soloSoffittoParete)] : []),
     ...(limiti.length > 0 ? [...limiti, tl.conclusione].map((f) => riga(f)) : []),
   ];
 

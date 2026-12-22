@@ -1749,6 +1749,8 @@
           "nonCoprire": "Le istruzioni dicono di non coprire il kit e di lasciar circolare l’aria: dentro il paralume (e il diffusore, se c’è) il kit è coperto.",
           "nonSuSuperficiInfiammabili": "Le istruzioni dicono che il kit non va montato su superfici normalmente infiammabili: l’inserto stampato (PLA, PETG, ASA…) è plastica e brucia.",
           "distanza": "Le istruzioni chiedono almeno {m} m tra il kit e gli oggetti che illumina: paralume e diffusore sono molto più vicini.",
+          "versoAlto": "Le istruzioni permettono il kit solo a soffitto o a parete: vietano di montarlo in basso con la luce verso l’alto, come in questa lampada. Metti l’attacco in alto, con la luce verso il basso, oppure scegli un’altra lampadina.",
+          "soloSoffittoParete": "Le istruzioni permettono questo kit solo a soffitto o a parete: non montarlo in basso con la luce verso l’alto.",
           "conclusione": "Lampalux non può dire che la lampada sia sicura così. Prima di costruirla chiedi al produttore se il kit si può usare in questo modo, oppure scegli un kit le cui istruzioni lo permettono.",
           "fonte": "Dalle istruzioni del kit:"
         }
@@ -1766,7 +1768,11 @@
       "elimina": "Elimina questa lampadina",
       "confermaElimina": "Eliminare la lampadina «{nome}» da questo progetto?",
       "apri": "Scheda",
-      "apriEtichetta": "Scheda di {nome}"
+      "apriEtichetta": "Scheda di {nome}",
+      "nonTrovata": {
+        "titolo": "La lampadina di questo progetto non è più nel database",
+        "testo": "Il resto del progetto è intatto, ma luce, temperatura e inserto del kit non si calcolano finché non scegli un’altra lampadina dall’elenco. I kit LED Kanlux MODv2 sono stati tolti perché le loro istruzioni vietano di coprirli."
+      }
     },
     "form": {
       "titolo": "Aggiungi lampadina",

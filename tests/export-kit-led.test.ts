@@ -14,11 +14,11 @@ import type { Progetto } from '../src/store/schema.ts';
 /** Kit LED piatto nell'export: parti, cosa comprare, stampa e montaggio (compito 9.1d). */
 
 const t = testi.esportazioneKit;
-const KANLUX = LAMPADINE.find((l) => l.id === 'kanlux-modv2-led-12w-ww') as Lampadina;
+const KIT = LAMPADINE.find((l) => l.id === 'ledvance-mag-led-ring-p-12w-3000k') as Lampadina;
 
 function progetto(
   attacco: Partial<Progetto['paralume']['attacco']> = {},
-  bulbId: string | null = KANLUX.id,
+  bulbId: string | null = KIT.id,
 ): Progetto {
   const p = creaProgettoPredefinito('Prova kit');
   return {
@@ -35,9 +35,9 @@ function progetto(
 /** Lampadina di prova (non del database) con il kit dato. */
 function kitDiProva(modulo: Partial<ModuloLed>): Lampadina {
   return {
-    ...KANLUX,
+    ...KIT,
     id: 'prova',
-    modulo: { ...(KANLUX.modulo as ModuloLed), ...modulo },
+    modulo: { ...(KIT.modulo as ModuloLed), ...modulo },
   } as Lampadina;
 }
 
@@ -54,19 +54,39 @@ describe('guida del kit LED', () => {
     expect(guidaKitLed(progetto({ tipo: 'E27' }, e27?.id ?? null)).sezioni).toEqual([]);
   });
 
-  it('Kanlux: codice, CE del produttore, piastrina da comprare, montaggio e avviso sulla rete', () => {
-    const g = guidaKitLed(progetto());
+  it('kit del database: codice, viti, e il verso della luce ammesso dalle istruzioni', () => {
+    const tl = testi.passoLampadina.scheda.kit.limiti;
+    const giu = guidaKitLed(progetto({ posizione: 'alto', luce: null }));
+    expect(testoDi(giu)).toContain('AC89944');
+    expect(testoDi(giu)).toContain(t.passi.viti);
+    expect(testoDi(giu)).not.toContain("piastrina d'acciaio");
+    expect(giu.precauzioni.map((r) => r.testo)).toEqual([t.rete, tl.soloSoffittoParete]);
+    const su = guidaKitLed(progetto({ posizione: 'basso', luce: null }));
+    expect(su.precauzioni.map((r) => r.testo)).toEqual([t.rete, tl.versoAlto, tl.conclusione]);
+  });
+
+  it('kit magnetico: CE del produttore, piastrina da comprare, montaggio e limiti', () => {
+    const magnetico = kitDiProva({
+      fissaggio: { tipo: 'magneti', numero: null, diametroMm: null, piastrinaFornita: null },
+      limiti: {
+        nonCoprire: true,
+        nonSuSuperficiInfiammabili: true,
+        distanzaMinimaOggettiM: 0.5,
+        nonVersoAlto: false,
+        sourceIds: ['prova'],
+      },
+    });
+    const g = guidaKitLed(progetto(), magnetico);
     const testo = testoDi(g);
-    expect(testo).toContain('29300');
     expect(testo).toContain(t.ceProduttore);
-    // Kanlux non dice se la piastrina è nel kit: va tra le cose da comprare, con le misure.
+    // La scheda non dice se la piastrina è nel kit: va tra le cose da comprare, con le misure.
     expect(testo).toContain("piastrina d'acciaio");
     expect(testo).toContain('⌀ 40 mm');
     expect(testo).toContain(t.tubetto);
     expect(testo).toContain(t.passi.piastrina);
     expect(testo).toContain(t.passi.magneti);
     expect(testo).not.toContain(t.colla);
-    // R9: i limiti delle istruzioni Kanlux (non coprire, non su superfici infiammabili, 0,5 m).
+    // R9: i limiti delle istruzioni (non coprire, non su superfici infiammabili, 0,5 m).
     const tl = testi.passoLampadina.scheda.kit.limiti;
     expect(g.precauzioni.map((r) => r.testo)).toEqual([
       t.rete,
@@ -137,7 +157,7 @@ describe('parti del kit negli export', () => {
 
   it('STL: inserto nello zip e kit in pezzi.txt; 3MF: inserto tra gli oggetti e kit nelle istruzioni', () => {
     const p = progetto();
-    const modulo = KANLUX.modulo;
+    const modulo = KIT.modulo;
     const paralume = generaParalume(wasm, p.paralume, qualita, undefined, undefined, { modulo });
     const supporto = generaSupporto(wasm, p.lampada, p.paralume, qualita, undefined, modulo);
     expect(supporto.parti.map((x) => x.tipo)).toContain('inserto_modulo');
@@ -153,6 +173,6 @@ describe('parti del kit negli export', () => {
     const oggetti = c.piatti.flatMap((x) => x.piatto.oggetti.map((o) => o.nome));
     expect(oggetti).toContain(testi.geometria.parti.inserto_modulo);
     expect(c.istruzioni).toContain(t.sezioneMontaggio);
-    expect(c.istruzioni).toContain('29300');
+    expect(c.istruzioni).toContain('AC89944');
   });
 });

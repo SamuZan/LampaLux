@@ -1,5 +1,5 @@
 {
-  "descrizione": "Lampade LEDVANCE e OSRAM. Valori dalle schede tecniche del produttore in PDF.",
+  "descrizione": "Lampade LEDVANCE e OSRAM e kit LED piatti LEDVANCE. Valori dalle schede tecniche, dalle istruzioni e dalle dichiarazioni UE di conformità del produttore.",
   "lampadine": [
     {
       "id": "ledvance-classic-a60-p-8-5w-827-e27",
@@ -108,6 +108,360 @@
       "sourceIds": ["osram-halopin-pro-33w-240v-g9-scheda"],
       "verified": true,
       "checkedOn": "2026-10-31"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-12w-3000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 12W ML 83040 AC – 3000 K",
+      "code": "AC89944",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 12,
+      "lumen": 1680,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 3000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 130,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 130,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756801. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 200-300 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-12w-scheda", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-12w-4000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 12W ML 83040 AC – 4000 K",
+      "code": "AC89944",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 12,
+      "lumen": 1800,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 4000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 130,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 130,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756801. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 200-300 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-12w-scheda", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-16w-3000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 16W ML 83040 AC – 3000 K",
+      "code": "AC89943",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 16,
+      "lumen": 2240,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 3000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 180,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 180,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756788. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 250-350 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-16w-pagina", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-16w-4000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 16W ML 83040 AC – 4000 K",
+      "code": "AC89943",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 16,
+      "lumen": 2400,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 4000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 180,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 180,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756788. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 250-350 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-16w-pagina", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-22w-3000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 22W ML 83040 AC – 3000 K",
+      "code": "AC89942",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 22,
+      "lumen": 3080,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 3000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 230,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 230,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756764. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 300-400 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-22w-scheda", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-mag-led-ring-p-22w-4000k",
+      "brand": "LEDVANCE",
+      "model": "MAG LED RING P 22W ML 83040 AC – 4000 K",
+      "code": "AC89942",
+      "base": "MODULO_LED",
+      "technology": "led",
+      "watt": 22,
+      "lumen": 3300,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 4000,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": 160,
+      "sizeMm": {
+        "d": 230,
+        "h": 31
+      },
+      "lengthM": null,
+      "modulo": {
+        "discoMm": {
+          "d": 230,
+          "spessore": 31
+        },
+        "fissaggio": {
+          "tipo": "viti",
+          "fori": 3,
+          "interasseMm": null,
+          "diametroForoMm": null
+        },
+        "driver": {
+          "tipo": "integrato"
+        },
+        "alimentazione": {
+          "tipo": "rete_230V"
+        },
+        "latoEmissione": "opposta_al_fissaggio",
+        "ce": {
+          "dichiarata": true,
+          "sourceIds": [
+            "ledvance-mag-led-ring-p-dichiarazione-ue",
+            "ledvance-mag-led-ring-p-istruzioni"
+          ]
+        },
+        "limiti": {
+          "nonCoprire": false,
+          "nonSuSuperficiInfiammabili": false,
+          "distanzaMinimaOggettiM": null,
+          "nonVersoAlto": true,
+          "sourceIds": ["ledvance-mag-led-ring-p-istruzioni", "ledvance-mag-led-ring-p-sicurezza"]
+        }
+      },
+      "maxTempC": null,
+      "note": "EAN 4099854756764. Un solo prodotto: tonalità (3000 o 4000 K) e potenza si scelgono con due selettori sul kit; i dati sono per la potenza massima. Ra > 80. Anello con driver integrato al centro, classe II, IP20, solo interni, non dimmerabile. Si fissa con 3 magneti su metallo o con le 3 viti comprese nel kit: distanza e misura delle viti non sono dichiarate, misurale sul kit. Le istruzioni lo mostrano dentro una plafoniera chiusa di Ø 300-400 mm, a soffitto o a parete, mai appoggiato con la luce verso l’alto. Tieni i magneti lontani da pacemaker e defibrillatori.",
+      "sourceIds": ["ledvance-mag-led-ring-p-22w-scheda", "ledvance-mag-led-ring-p-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-22"
     }
   ]
 }

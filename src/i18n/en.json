@@ -1749,6 +1749,8 @@
           "nonCoprire": "The instructions say not to cover the kit and to let air circulate: inside the shade (and the diffuser, if present) the kit is covered.",
           "nonSuSuperficiInfiammabili": "The instructions say the kit must not be mounted on normally flammable surfaces: the printed insert (PLA, PETG, ASA…) is plastic and burns.",
           "distanza": "The instructions require at least {m} m between the kit and the objects it lights: shade and diffuser are much closer.",
+          "versoAlto": "The instructions allow the kit only on a ceiling or wall: they forbid fitting it at the bottom with the light facing up, as in this lamp. Put the holder at the top, with the light facing down, or choose another bulb.",
+          "soloSoffittoParete": "The instructions allow this kit only on a ceiling or wall: do not fit it at the bottom with the light facing up.",
           "conclusione": "Lampalux cannot say the lamp is safe like this. Before building it, ask the manufacturer whether the kit can be used this way, or choose a kit whose instructions allow it.",
           "fonte": "From the kit's instructions:"
         }
@@ -1766,7 +1768,11 @@
       "elimina": "Delete this bulb",
       "confermaElimina": "Delete the bulb “{nome}” from this project?",
       "apri": "Datasheet",
-      "apriEtichetta": "Datasheet of {nome}"
+      "apriEtichetta": "Datasheet of {nome}",
+      "nonTrovata": {
+        "titolo": "This project's bulb is no longer in the database",
+        "testo": "The rest of the project is intact, but light, temperature and the kit insert are not calculated until you choose another bulb from the list. The Kanlux MODv2 LED kits were removed because their instructions forbid covering them."
+      }
     },
     "form": {
       "titolo": "Add a bulb",

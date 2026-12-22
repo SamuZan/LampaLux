@@ -1,5 +1,6 @@
 import type { Lampadina, ModuloLed } from '../data/schemaLampadina.ts';
 import { parametriAttacco } from '../geometry/attacco.ts';
+import { versoLuce } from '../geometry/attaccoModulo.ts';
 import type { CodiceAvviso } from '../geometry/tipi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
@@ -63,7 +64,7 @@ export function InsertoModulo({ attacco, lampadina, modulo, onCambiaAttacco }: I
           testo={formatta(t.introduzione, { nome: `${lampadina.brand} ${lampadina.model}` })}
         />
       </p>
-      <LimitiKit limiti={modulo.limiti} />
+      <LimitiKit limiti={modulo.limiti} luce={versoLuce(attacco)} />
 
       <SceltaOpzioni<SceltaLuce>
         aspetto="compatta"

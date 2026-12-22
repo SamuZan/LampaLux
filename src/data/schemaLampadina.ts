@@ -138,6 +138,8 @@ const limitiModulo = z.object({
   nonSuSuperficiInfiammabili: z.boolean(),
   /** Pittogramma della distanza minima dagli oggetti illuminati (m). */
   distanzaMinimaOggettiM: z.number().positive().max(10).nullable(),
+  /** Solo a soffitto o a parete: vietato montarlo con la luce verso l'alto (default: kit salvati prima). */
+  nonVersoAlto: z.boolean().default(false),
   sourceIds: z.array(z.string().min(1)),
 });
 export type LimitiModulo = z.infer<typeof limitiModulo>;
@@ -146,6 +148,7 @@ export const LIMITI_NON_DICHIARATI: LimitiModulo = {
   nonCoprire: false,
   nonSuSuperficiInfiammabili: false,
   distanzaMinimaOggettiM: null,
+  nonVersoAlto: false,
   sourceIds: [],
 };
 
@@ -170,7 +173,10 @@ function moduloSchema<C extends z.ZodType, L extends z.ZodType>(ce: C, limiti: L
 export const moduloDbSchema = moduloSchema(
   z.object({ dichiarata: z.literal(true), sourceIds: z.array(z.string().min(1)).min(1) }),
   // Nel database i limiti sono obbligatori: le istruzioni del kit vanno lette.
-  limitiModulo.extend({ sourceIds: z.array(z.string().min(1)).min(1) }),
+  limitiModulo.extend({
+    nonVersoAlto: z.boolean(),
+    sourceIds: z.array(z.string().min(1)).min(1),
+  }),
 );
 export const moduloUtenteSchema = moduloSchema(
   z.object({ dichiarata: z.boolean(), sourceIds: z.array(z.string().min(1)).max(0) }),

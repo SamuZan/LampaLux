@@ -66,7 +66,7 @@ A disc with LEDs mounted in place of the bulb, fixed with magnets, screws, clips
 | `alimentazione` | `{ tipo: "rete_230V" }` \| `{ tipo: "bassa_tensione", volt }` | What reaches the disc: mains 230 V or low voltage. `volt` ≤ 120. |
 | `latoEmissione` | `"opposta_al_fissaggio"` | The disc emits from one face only, the one opposite the magnets or screws. |
 | `ce` | `{ dichiarata: true, sourceIds }` | In the database the CE marking is **required** and written in at least one source (preferably the EU declaration of conformity). A kit without CE in a source is not added. |
-| `limiti` | `{ nonCoprire, nonSuSuperficiInfiammabili, distanzaMinimaOggettiM, sourceIds }` | Installation limits written in the kit instructions (warnings and pictograms): do not cover, not on flammable surfaces, minimum distance from objects. In the database they are **required** with at least one source: whoever adds a kit reads the instructions. `false`/`null` = "the instructions don't say", not "it is allowed". If one is present, step 2, step 3 and the print guide show a **problem** ("the kit instructions don't allow this use"). Kanlux MODv2: all three (do not cover, pictogram P14, 0.5 m). |
+| `limiti` | `{ nonCoprire, nonSuSuperficiInfiammabili, distanzaMinimaOggettiM, nonVersoAlto, sourceIds }` | Installation limits written in the kit instructions (warnings and pictograms): do not cover, not on flammable surfaces, minimum distance from objects. In the database they are **required** with at least one source: whoever adds a kit reads the instructions. `false`/`null` = "the instructions don't say", not "it is allowed". If one is present, step 2, step 3 and the print guide show a **problem** ("the kit instructions don't allow this use"). `nonVersoAlto` = ceiling or wall only: it is a problem only if the disc faces up in the lamp, otherwise a caution (LEDVANCE MAG LED RING P). The Kanlux MODv2 kits, with the other three limits, were removed on 2026-12-22. |
 
 The CE marking applies to the kit as sold by the manufacturer, not to the finished lamp (glossary entry `marcatura-ce`). The sources in `ce.sourceIds` are checked by `tests/fonti.test.ts` like the others.
 
@@ -243,21 +243,20 @@ Format sources: `credits.manual.json`, entries `three-iesloader`, `dialux-eulumd
 
 ### Current content (2026-10-31)
 
-The database contains 39 bulbs, all with `verified: true` (updated on 2026-12-14 with the 4 Kanlux LED kits). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
+The database contains 41 bulbs, all with `verified: true` (updated on 2026-12-22: 6 LEDVANCE LED kit entries instead of the 4 Kanlux ones). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
 
 | Group | No. | Products |
 | --- | --- | --- |
 | Philips Hue | 7 | White and Color Ambiance A60, GU10 and E14; White Ambiance A60 and Filament ST72; White A67; White Filament A60 |
 | Philips | 2 | WarmGlow GU10 (dim to warm); LED classic G93 |
 | IKEA | 6 | KAJPLATS: 3 colour and 2 tunable white; SOLHETTA 4000 K |
-| LEDVANCE / OSRAM | 4 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO halogen G9, reference for thermal checks |
+| LEDVANCE / OSRAM | 10 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO halogen G9, reference for thermal checks; flat LED kits MAG LED RING P 12, 16 and 22 W (Ø 130, 180 and 230 × 31 mm), each at 3000 and 4000 K: screws or magnets, integrated driver, 230 V, class II, EU declaration 2026 / 9C1-4417229-EN-00 |
 | TP-Link Tapo | 3 | L530E, L510E, L630 |
 | Shelly | 2 | Duo Bulb Gen3, Multicolor Bulb Gen3 |
 | Nanoleaf | 4 | 3 bulbs and the 2 m Essentials strip |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
 | Generic (V-TAC) | 3 | E27, GU10 with CRI 95, G9 |
-| Kanlux | 4 | Flat LED kits MODv2 LED 12 W (Ø 125 mm, 1200 lm) and 19 W (Ø 165 mm, 1900 lm), 3000 and 4000 K, magnetic base, integrated driver, 230 V; CE from the EU declaration of conformity CE/EN/0974/V3/2025/0910; the instructions say not to cover them, not to mount them on normally flammable surfaces and to keep them 0.5 m from illuminated objects |
 
 LED strip data in EPREL records refers to a sample length (for example 0.5 m for Govee and 1 m for Tapo), not to the strip as sold. That is why the only strip in the database (Nanoleaf) comes from the manufacturer's data sheet.
 

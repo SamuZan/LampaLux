@@ -21,7 +21,7 @@ import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 
 /**
  * Inserto del kit LED piatto (compito 9.1b). I kit sono di prova, scritti qui: il database ha solo
- * kit magnetici con il driver integrato (Kanlux), servono anche viti, clip, adesivo e driver esterno.
+ * kit con viti e driver integrato, servono anche magneti, clip, adesivo e driver esterno.
  */
 
 let wasm: ManifoldToplevel;

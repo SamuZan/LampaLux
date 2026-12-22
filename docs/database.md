@@ -64,7 +64,7 @@ Un disco con i LED che si monta al posto della lampadina, fissato con magneti, v
 | `alimentazione` | `{ tipo: "rete_230V" }` \| `{ tipo: "bassa_tensione", volt }` | Cosa arriva al disco. `volt` ≤ 120. |
 | `latoEmissione` | `"opposta_al_fissaggio"` | Il disco emette da una sola faccia, quella opposta a magneti o viti. |
 | `ce` | `{ dichiarata: true, sourceIds }` | Nel database la marcatura CE è **obbligatoria** e scritta in almeno una fonte (meglio la dichiarazione UE di conformità). Un kit senza CE in una fonte non entra. |
-| `limiti` | `{ nonCoprire, nonSuSuperficiInfiammabili, distanzaMinimaOggettiM, sourceIds }` | Limiti d'installazione scritti nelle istruzioni del kit (avvertenze e pittogrammi), revisione R9. Nel database **obbligatori** con almeno una fonte: chi aggiunge un kit legge le istruzioni. `false`/`null` = «le istruzioni non lo dicono», non «è permesso». Se uno è presente, step 2, step 3 e guida di stampa mostrano un **problema** («le istruzioni del kit non permettono questo uso»). Kanlux MODv2: tutti e tre (non coprire, pittogramma P14, 0,5 m). |
+| `limiti` | `{ nonCoprire, nonSuSuperficiInfiammabili, distanzaMinimaOggettiM, nonVersoAlto, sourceIds }` | Limiti d'installazione scritti nelle istruzioni del kit (avvertenze e pittogrammi), revisione R9. Nel database **obbligatori** con almeno una fonte: chi aggiunge un kit legge le istruzioni. `false`/`null` = «le istruzioni non lo dicono», non «è permesso». Se uno è presente, step 2, step 3 e guida di stampa mostrano un **problema** («le istruzioni del kit non permettono questo uso»). `nonVersoAlto` = solo a soffitto o a parete: è un problema solo se nella lampada il disco guarda in alto, altrimenti un'attenzione (LEDVANCE MAG LED RING P). I kit Kanlux MODv2, con gli altri tre limiti, sono stati tolti il 2026-12-22. |
 
 La marcatura CE vale per il kit come lo vende il produttore, non per la lampada finita (voce `marcatura-ce` del glossario). Le fonti del campo `ce.sourceIds` sono controllate da `tests/fonti.test.ts` come le altre.
 
@@ -241,21 +241,20 @@ Fonti del formato: `credits.manual.json`, voci `three-iesloader`, `dialux-eulumd
 
 ### Contenuto attuale (2026-10-31)
 
-Il database contiene 39 lampadine, tutte con `verified: true` (aggiornato il 2026-12-14 con i 4 kit LED Kanlux). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
+Il database contiene 41 lampadine, tutte con `verified: true` (aggiornato il 2026-12-22: 6 voci di kit LED LEDVANCE al posto dei 4 Kanlux). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
 
 | Gruppo | N. | Prodotti |
 | --- | --- | --- |
 | Philips Hue | 7 | White and Color Ambiance A60, GU10 ed E14; White Ambiance A60 e Filament ST72; White A67; White Filament A60 |
 | Philips | 2 | WarmGlow GU10 (dim to warm); LED classic G93 |
 | IKEA | 6 | KAJPLATS: 3 a colori e 2 a bianco regolabile; SOLHETTA 4000 K |
-| LEDVANCE / OSRAM | 4 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO alogena G9, riferimento per i controlli termici |
+| LEDVANCE / OSRAM | 10 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO alogena G9, riferimento per i controlli termici; kit LED piatti MAG LED RING P 12, 16 e 22 W (Ø 130, 180 e 230 × 31 mm), ognuno a 3000 e 4000 K: viti o magneti, driver integrato, 230 V, classe II, dichiarazione UE 2026 / 9C1-4417229-EN-00 |
 | TP-Link Tapo | 3 | L530E, L510E, L630 |
 | Shelly | 2 | Duo Bulb Gen3, Multicolor Bulb Gen3 |
 | Nanoleaf | 4 | 3 lampadine e la striscia Essentials da 2 m |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
 | Generiche (V-TAC) | 3 | E27, GU10 con CRI 95, G9 |
-| Kanlux | 4 | Kit LED piatti MODv2 LED 12 W (Ø 125 mm, 1200 lm) e 19 W (Ø 165 mm, 1900 lm), 3000 e 4000 K, base magnetica, driver integrato, 230 V; CE dalla dichiarazione UE di conformità CE/EN/0974/V3/2025/0910; le istruzioni dicono di non coprirli, non montarli su superfici normalmente infiammabili e tenerli a 0,5 m dagli oggetti illuminati |
 
 I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione (per esempio 0,5 m per Govee e 1 m per Tapo), non alla striscia venduta. Per questo l'unica striscia del database (Nanoleaf) viene dalla scheda del produttore.
 

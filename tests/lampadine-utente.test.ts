@@ -236,8 +236,8 @@ describe('filtri dell’elenco', () => {
     const kit = filtraLampadine(LAMPADINE, { ...filtriVuoti(), base: 'MODULO_LED' });
     expect(kit.length).toBeGreaterThanOrEqual(4);
     expect(kit.every((l) => l.base === 'MODULO_LED' && l.modulo !== null)).toBe(true);
-    const f = scegliFiltro(filtriVuoti(), 'brand', 'Kanlux');
-    expect(opzioniFiltro(LAMPADINE, f, 'base')).toEqual(['MODULO_LED']);
+    const f = scegliFiltro(filtriVuoti(), 'brand', 'LEDVANCE');
+    expect(opzioniFiltro(LAMPADINE, f, 'base')).toContain('MODULO_LED');
   });
 
   it('il limite del cursore dei lumen copre la lampadina più potente', () => {

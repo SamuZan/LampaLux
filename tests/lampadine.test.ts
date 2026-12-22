@@ -45,6 +45,7 @@ const modulo: NonNullable<LampadinaDb['modulo']> = {
     nonCoprire: false,
     nonSuSuperficiInfiammabili: false,
     distanzaMinimaOggettiM: null,
+    nonVersoAlto: false,
     sourceIds: ['istruzioni-prova'],
   },
 };

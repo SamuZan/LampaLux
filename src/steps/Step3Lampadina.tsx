@@ -8,6 +8,7 @@ import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
 import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { Slider } from '../ui/Slider.tsx';
+import { Warning } from '../ui/Warning.tsx';
 import { BadgeLampadina } from './BadgeLampadina.tsx';
 import { ControlliLuce } from './ControlliLuce.tsx';
 import {
@@ -90,6 +91,12 @@ export function Step3Lampadina() {
   return (
     <section className="step" aria-labelledby="titolo-step-lampadina">
       <IntestazioneStep id="lampadina" />
+
+      {stato.bulbId !== null && !scelta && (
+        <Warning livello="problema" titolo={t.scheda.nonTrovata.titolo}>
+          {t.scheda.nonTrovata.testo}
+        </Warning>
+      )}
 
       <Richiudibile
         livello={3}

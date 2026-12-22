@@ -21,7 +21,7 @@ export const textureSchema = z.object({
    * Larghezza consigliata di una ripetizione. Scelta di progetto di Lampalux (disegno leggibile
    * con ugello da 0,4 mm), NON un dato della fonte né la misura reale del materiale fotografato.
    */
-  ripetizioneMm: z.number().min(20).max(60),
+  ripetizioneMm: z.number().min(20).max(90),
   /** Sporgenza consigliata. Anche questa è una scelta di progetto, NON un dato della fonte. */
   profonditaMm: z.number().min(0.4).max(3),
   origine: z.object({

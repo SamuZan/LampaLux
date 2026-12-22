@@ -102,7 +102,7 @@
       "id": "mattoni",
       "categoria": "muratura",
       "file": "mattoni.webp",
-      "ripetizioneMm": 60,
+      "ripetizioneMm": 90,
       "profonditaMm": 1,
       "origine": {
         "nome": "Red Brick",
@@ -116,7 +116,7 @@
       "id": "tegole",
       "categoria": "muratura",
       "file": "tegole.webp",
-      "ripetizioneMm": 60,
+      "ripetizioneMm": 90,
       "profonditaMm": 1.2,
       "origine": {
         "nome": "Grey Roof Tiles 02",

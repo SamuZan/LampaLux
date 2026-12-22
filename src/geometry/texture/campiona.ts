@@ -64,3 +64,28 @@ export function mappaMotivo(
     );
   return { larghezza, altezza, valori };
 }
+
+/**
+ * Riduce un'immagine facendo la media dei pixel, finché il lato lungo sta in `latoMassimo`. I bordi
+ * restano al loro posto: una texture ripetibile lo resta.
+ */
+export function riduci(mappa: MappaGrigi, latoMassimo: number): MappaGrigi {
+  const { larghezza: l, altezza: a, valori } = mappa;
+  const scala = latoMassimo / Math.max(l, a);
+  if (scala >= 1) return mappa;
+  const larghezza = Math.max(1, Math.round(l * scala));
+  const altezza = Math.max(1, Math.round(a * scala));
+  const nuovi = new Float32Array(larghezza * altezza);
+  for (let r = 0; r < altezza; r++) {
+    const r0 = Math.floor((r * a) / altezza);
+    const r1 = Math.floor(((r + 1) * a) / altezza);
+    for (let c = 0; c < larghezza; c++) {
+      const c0 = Math.floor((c * l) / larghezza);
+      const c1 = Math.floor(((c + 1) * l) / larghezza);
+      let somma = 0;
+      for (let y = r0; y < r1; y++) for (let x = c0; x < c1; x++) somma += valori[y * l + x] ?? 0;
+      nuovi[r * larghezza + c] = somma / ((r1 - r0) * (c1 - c0));
+    }
+  }
+  return { larghezza, altezza, valori: nuovi };
+}

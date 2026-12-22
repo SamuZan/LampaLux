@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { cercaNelGlossario, raggruppaPerCategoria, voceGlossario } from '../data/glossario.ts';
 import testi from '../i18n/testi.ts';
 import { useGlossario } from '../store/glossario.ts';
@@ -6,6 +7,7 @@ import { useGlossario } from '../store/glossario.ts';
 /**
  * Pannello laterale del glossario: a destra su desktop, dal basso su smartphone. Non blocca il
  * resto della pagina. Mostra una voce (aperta da <GlossaryTerm>) oppure l'elenco con ricerca.
+ * Una finestra modale copre tutto il resto: se ha `data-ospita-glossario` il pannello si apre lì dentro.
  * Esc, "Chiudi" o un clic fuori lo chiudono e riportano il focus dove si trovava.
  */
 export function PannelloGlossario() {
@@ -36,7 +38,10 @@ export function PannelloGlossario() {
   useEffect(() => {
     if (!aperto) return;
     const suTasto = (evento: KeyboardEvent) => {
-      if (evento.key === 'Escape') chiudi();
+      if (evento.key !== 'Escape') return;
+      // Dentro una finestra modale Esc chiude prima il glossario, non la finestra.
+      evento.preventDefault();
+      chiudi();
     };
     // Clic o tocco fuori dal pannello: si chiude. Non per i pulsanti che aprono il glossario
     // (termini e «Glossario»): quelli cambiano la voce mostrata.
@@ -59,7 +64,7 @@ export function PannelloGlossario() {
   const voce = idVoce ? voceGlossario(idVoce) : undefined;
   const risultati = voce ? [] : cercaNelGlossario(ricerca);
 
-  return (
+  const contenuto = (
     <aside
       ref={pannello}
       className="pannello-glossario"
@@ -148,4 +153,6 @@ export function PannelloGlossario() {
       )}
     </aside>
   );
+  const finestra = document.querySelector('dialog[open][data-ospita-glossario]');
+  return finestra ? createPortal(contenuto, finestra) : contenuto;
 }

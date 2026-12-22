@@ -152,6 +152,10 @@ describe('interfaccia', () => {
 
   beforeEach(() => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    // jsdom non ha le finestre modali: basta segnarla aperta.
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
     vi.stubGlobal('createImageBitmap', () =>
       Promise.resolve({ width: 4, height: 4, close: () => {} }),
     );
@@ -159,14 +163,25 @@ describe('interfaccia', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(png(50));
     elabora.mockImplementation((url: string) => {
       const grigia = url.startsWith(`${PNG}GRIG`) ? url : url.replace(PNG, `${PNG}GRIG`);
-      return Promise.resolve({ stato: 'pronto', risultato: { immagineDataUrl: grigia } });
+      const risultato = {
+        mappa: { larghezza: 2, altezza: 1, valori: Float32Array.of(0, 1) },
+        giunta: { orizzontale: 1, verticale: 1, siRipeteBene: true },
+        immagineDataUrl: grigia,
+      };
+      return Promise.resolve({ stato: 'pronto', risultato });
     });
   });
+  /** L'immagine passa dall'editor (editor-texture.test.tsx): qui si salva com'è. */
+  const salvaEUsa = async () => {
+    await screen.findByRole('group', { name: t.editor.partenze.legenda });
+    fireEvent.click(pulsante(t.editor.salva));
+  };
   const GRIGIA = `${PNG}GRIG${png(50).slice(PNG.length)}`;
 
   it('«Carica la tua» applica l’immagine in grigio, la salva e la seleziona', async () => {
     await apri();
     carica('Muro di casa.jpeg', 'image/jpeg');
+    await salvaEUsa();
     await screen.findByText(t.mie.salvata.replace('{nome}', 'Muro di casa'));
     expect(sorgente()).toEqual({ tipo: 'immagine', nome: 'Muro di casa', immagineDataUrl: GRIGIA });
     expect(prima().immagineDataUrl).toBe(GRIGIA);
@@ -187,7 +202,12 @@ describe('interfaccia', () => {
     await apri();
     elabora.mockResolvedValue({ stato: 'errore', errore: 'interno', dettagli: '' });
     carica('rotta.png');
-    expect((await screen.findByRole('alert')).textContent).toBe(t.mie.immagineNonLetta);
+    await screen.findByText(t.mie.immagineNonLetta);
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: t.editor.salva }).disabled).toBe(
+      true,
+    );
+    fireEvent.click(pulsante(t.editor.annulla));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(sorgente()).toEqual({ tipo: 'nessuna' });
     expect(voci()).toEqual([]);
   });
@@ -196,6 +216,8 @@ describe('interfaccia', () => {
     await riempi(MASSIMO_TEXTURE_PERSONALI);
     await apri();
     carica('muro.png');
+    await salvaEUsa();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect((await screen.findByRole('alert')).textContent).toContain('Hai già 30 texture');
     expect(sorgente()).toMatchObject({ immagineDataUrl: GRIGIA });
     expect(pulsante(t.mie.salva)).toBeTruthy();

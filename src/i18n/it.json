@@ -1126,7 +1126,7 @@
       "catalogo": "Texture",
       "nessuna": "Nessuna",
       "carica": "Carica la tua",
-      "aiutoCarica": "L'immagine si legge come [[mappa-altezza|mappa di altezza]]: il bianco sporge, il nero e le parti trasparenti restano lisci. Meglio se è una [[texture-ripetibile|texture ripetibile]], altrimenti si vede dove il disegno ricomincia.",
+      "aiutoCarica": "Qualsiasi immagine va bene: si apre una finestra per ritagliarla, regolare il rilievo e farla ripetere senza interruzioni. Diventa una [[mappa-altezza|mappa di altezza]]: il bianco sporge, il nero e le parti trasparenti restano lisci. Le più comode sono le [[texture-ripetibile|texture ripetibili]].",
       "scelta": "Texture scelta: {nome}",
       "misura": "Misura vera: ogni ripetizione è larga {larghezza} mm e alta {altezza} mm. Ripetizioni sul giro: {n}. La larghezza si adatta al giro, così il disegno si chiude senza interrompersi.",
       "fascia": "Il disegno occupa una fascia alta {fascia} mm; i bordi in alto e in basso restano lisci.",
@@ -1148,6 +1148,8 @@
         "senzaNome": "Senza nome",
         "salva": "Salva tra le mie",
         "salvata": "«{nome}» è tra le tue texture.",
+        "modifica": "Modifica",
+        "modificaVoce": "Modifica «{nome}»",
         "rinomina": "Rinomina",
         "rinominaVoce": "Rinomina «{nome}»",
         "nuovoNome": "Nuovo nome",
@@ -1166,6 +1168,101 @@
           "spazio": "Lo spazio del browser è finito e non ho potuto salvare. Elimina texture o progetti che non usi e riprova.",
           "archivio": "Non sono riuscito a salvare la modifica nel browser. Riprova."
         }
+      },
+      "editor": {
+        "titolo": "Crea una texture da un'immagine",
+        "riparti": "Riparti dal risultato salvato di «{nome}»: l'immagine originale e le regolazioni di allora non si conservano.",
+        "lettura": "Leggo l'immagine…",
+        "erroreCalcolo": "Non riesco a calcolare l'anteprima con queste regolazioni. Cambiane una e riprova.",
+        "spiegazione": "L'immagine diventa una [[mappa-altezza|mappa di altezza]]: ciò che è chiaro sporge, ciò che è scuro resta liscio. Perché il giro della lampada non mostri interruzioni serve una [[texture-ripetibile|texture ripetibile]].",
+        "originale": "La tua immagine",
+        "riquadro": "Riquadro del ritaglio",
+        "aiutoRiquadro": "Trascina il riquadro per spostarlo e gli angoli per ridimensionarlo. Da tastiera: frecce per spostarlo, con Maiusc a passi più lunghi.",
+        "posizione": "Ritaglio: {x} % da sinistra, {y} % dall'alto, largo {larghezza} %, alto {altezza} %.",
+        "anteprima": "Come si ripete",
+        "descrizioneAnteprima": "Anteprima del rilievo ripetuto tre volte per lato, illuminato di taglio.",
+        "partenze": {
+          "legenda": "Che immagine è?",
+          "consigliata": "{nome} (consigliata)",
+          "foto": {
+            "etichetta": "Foto di una superficie",
+            "descrizione": "Toglie le ombre, aumenta il contrasto e sfuma i bordi perché si ripeta."
+          },
+          "disegno": {
+            "etichetta": "Disegno o logo",
+            "descrizione": "Due sole altezze: sporge oppure è liscio."
+          },
+          "ripetibile": {
+            "etichetta": "Immagine già ripetibile",
+            "descrizione": "La usa così com'è."
+          }
+        },
+        "giunta": {
+          "buona": "Si ripete bene: i bordi combaciano.",
+          "lati": "La giunta si vede tra destra e sinistra. Prova a sfumare i bordi o a specchiare.",
+          "sopraSotto": "La giunta si vede tra sopra e sotto. Prova a sfumare i bordi o a specchiare.",
+          "ovunque": "La giunta si vede. Prova a sfumare i bordi o a specchiare."
+        },
+        "piatta": {
+          "titolo": "Non c'è rilievo",
+          "testo": "Il risultato è tutto alla stessa altezza. Sposta «Nero», «Bianco» o «Mezzitoni». Se è un disegno scuro su fondo trasparente, salvalo con lo sfondo bianco e ricaricalo."
+        },
+        "fini": {
+          "titolo": "Dettagli molto sottili",
+          "testo": "Una parte del disegno è più sottile dell'ugello da {ugello} mm e in stampa si perderà. Aumenta la larghezza della ripetizione, sfoca un po' o ritaglia una zona più piccola."
+        },
+        "ritaglio": {
+          "titolo": "Ritaglia",
+          "ruota": "Ruota di 90°",
+          "intera": "Tutta l'immagine",
+          "quadrato": "Ritaglio quadrato",
+          "larghezza": "Larghezza del ritaglio",
+          "altezza": "Altezza del ritaglio"
+        },
+        "rilievo": {
+          "titolo": "Rilievo",
+          "luce": "Uniforma la luce",
+          "aiutoLuce": "Toglie le ombre larghe della foto, che altrimenti diventerebbero gobbe. Il disegno più fine resta.",
+          "nero": "Nero",
+          "aiutoNero": "Tutto ciò che è più scuro di così diventa liscio. Alzalo per aumentare il contrasto.",
+          "bianco": "Bianco",
+          "aiutoBianco": "Tutto ciò che è più chiaro di così sporge al massimo. Abbassalo per aumentare il contrasto.",
+          "mezzitoni": "Mezzitoni",
+          "aiutoMezzitoni": "Sopra 1 i grigi sporgono di più, sotto 1 di meno. Con due altezze sposta il confine tra ciò che sporge e ciò che è liscio.",
+          "sfocatura": "Sfocatura",
+          "aiutoSfocatura": "Ammorbidisce il rilievo e toglie la grana e i dettagli troppo piccoli per la stampa.",
+          "inverti": "Scambia pieni e vuoti",
+          "aiutoInverti": "Fa sporgere le parti scure invece di quelle chiare: utile per un logo nero su fondo bianco.",
+          "gradini": "Rilievo a gradini",
+          "aiutoGradini": "Divide il rilievo in poche altezze nette, invece di una superficie continua.",
+          "altezze": "Numero di altezze"
+        },
+        "ripetizione": {
+          "titolo": "Ripetizione",
+          "legenda": "Come unire i bordi",
+          "modi": {
+            "sfuma": {
+              "etichetta": "Sfuma i bordi",
+              "descrizione": "Un bordo si confonde nell'altro. Adatto alle foto."
+            },
+            "specchio": {
+              "etichetta": "Specchia",
+              "descrizione": "L'immagine si alterna alla sua copia riflessa."
+            },
+            "nessuna": {
+              "etichetta": "Lascia così",
+              "descrizione": "Per immagini che si ripetono già."
+            }
+          },
+          "striscia": "Larghezza della sfumatura",
+          "aiutoStriscia": "Quanta parte dell'immagine si usa per unire i bordi. Più è larga, meno si nota l'unione, ma più immagine si perde.",
+          "notaSpecchio": "Una ripetizione contiene l'immagine due volte per lato: la sua larghezza raddoppia, finché può, per lasciare il disegno della stessa grandezza."
+        },
+        "siSalva": "Si salva il risultato, non l'immagine originale: riaprendolo riparti da lì.",
+        "sostituisce": "«Salva e usa» sostituisce «{nome}» tra le tue texture. I progetti già salvati tengono la loro copia.",
+        "annulla": "Annulla",
+        "salva": "Salva e usa",
+        "confermaChiudi": "Chiudere senza salvare? Le regolazioni fatte qui andranno perse."
       }
     },
     "stelo": {

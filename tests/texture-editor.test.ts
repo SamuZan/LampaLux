@@ -7,6 +7,7 @@ import { TEXTURE } from '../src/data/texture.ts';
 import { ClienteGeometria, type PortaWorker } from '../src/geometry/cliente.ts';
 import type { RichiestaGeometria } from '../src/geometry/protocollo.ts';
 import { mappaMotivo } from '../src/geometry/texture/campiona.ts';
+import { QUOTA_DETTAGLI_FINI, quotaDettagliFini } from '../src/geometry/texture/editor/dettagli.ts';
 import { punteggioGiunta } from '../src/geometry/texture/editor/giunta.ts';
 import {
   applicaRicetta,
@@ -323,6 +324,12 @@ describe('punteggio della giunta', () => {
       expect(punteggioGiunta(pezzo).siRipeteBene, `${t.id} ritagliata`).toBe(false);
       const sfumata = sfumaBordi(pezzo, STRISCIA_PREDEFINITA);
       expect(punteggioGiunta(sfumata).siRipeteBene, `${t.id} sfumata`).toBe(true);
+      // Alla ripetizione consigliata i dettagli si stampano, a 5 mm quasi mai. Solo «venature» è
+      // fine anche così (nota in 13.3); «assi» ha poche fughe sottili a ogni misura.
+      const fini = (mm: number) =>
+        quotaDettagliFini(m, (0.4 / mm) * m.larghezza) > QUOTA_DETTAGLI_FINI;
+      expect(fini(t.ripetizioneMm), `${t.id} alla sua misura`).toBe(t.id === 'venature');
+      expect(fini(5), `${t.id} a 5 mm`).toBe(t.id !== 'assi');
     }
   });
 

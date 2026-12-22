@@ -1,11 +1,9 @@
-import { memo, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import creditiManuali from '../data/credits.manual.json';
 import { CATEGORIE_TEXTURE, TEXTURE, urlTexture } from '../data/texture.ts';
 import { consiglioStrato } from '../export/3mf/guida.ts';
-import { clienteGeometria } from '../geometry/cliente.ts';
 import { BORDO_ZOCCOLO_MM } from '../geometry/supporto/parametri.ts';
 import { mappaMotivo } from '../geometry/texture/campiona.ts';
-import { RICETTA_NEUTRA } from '../geometry/texture/editor/ricetta.ts';
 import { MOTIVI } from '../geometry/texture/index.ts';
 import { onde, squame } from '../geometry/texture/motiviPropri.ts';
 import { MARGINE_LISCIO_MM } from '../geometry/texture/rilievo.ts';
@@ -22,12 +20,9 @@ import {
 } from '../store/schema.ts';
 import {
   eliminaTexturePersonale,
-  MASSIMO_TEXTURE_PERSONALI,
   ricaricaTexturePersonali,
   rinominaTexturePersonale,
-  salvaTexturePersonale,
   useTexturePersonali,
-  type ErroreRaccolta,
   type TexturePersonale,
 } from '../store/texturePersonali.ts';
 import { disegnaMappa } from '../ui/anteprimaLitofania.ts';
@@ -38,10 +33,15 @@ import { formattaNumero } from '../ui/numeri.ts';
 import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import type { ImmagineDaElaborare } from './EditorTexture.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
 import { NotaStampa } from './NotaStampa.tsx';
 import { SliderParametri, SliderParametro } from './SliderParametro.tsx';
+import { applicaESalva, cambiaTexture, testoErrore, type Esito } from './textureProgetto.ts';
 import './SezioneTexture.css';
+
+// Si carica solo aprendola: chi non carica immagini non la scarica.
+const EditorTexture = lazy(() => import('./EditorTexture.tsx'));
 
 const t = testi.passoTipo.texture;
 const NOMI: Readonly<Record<string, string | undefined>> = testi.texture.nomi;
@@ -55,6 +55,8 @@ const TEXGROVE = creditiManuali.riferimenti.find((r) => r.id === 'texgrove');
 const MOTIVI_PROPRI: readonly string[] = [squame.id, onde.id];
 
 const FORMATI_PROPRI = ['image/png', 'image/jpeg', 'image/webp'];
+/** Le foto dei telefoni passano spesso i 4 MB; l'immagine si riduce comunque subito. */
+const MASSIMO_MB_FOTO = 25;
 
 const FILTRI = ['tutte', 'mie', 'geometriche', ...CATEGORIE_TEXTURE] as const;
 type Filtro = (typeof FILTRI)[number];
@@ -123,45 +125,13 @@ const voceMia = ({ id, nome, immagineDataUrl }: TexturePersonale): VoceCatalogo 
   url: immagineDataUrl,
 });
 
-const testoErrore = (errore: ErroreRaccolta) =>
-  formatta(t.mie.errori[errore], { n: MASSIMO_TEXTURE_PERSONALI });
-
-// Leggono lo stato del momento: servono così alla griglia (sempre le stesse funzioni, non si
-// ridisegna mentre si trascina uno slider) e all'immagine, che arriva dopo la lettura del file.
 function cambiaBase(altezzaMm: number) {
   const { progetto, aggiornaSezione } = useApp.getState();
   aggiornaSezione('lampada', { base: { ...progetto.lampada.base, altezzaMm } });
 }
-function cambiaTexture(modifiche: Partial<TextureBase>) {
-  const { progetto, aggiornaSezione } = useApp.getState();
-  const { base } = progetto.lampada;
-  aggiornaSezione('lampada', { base: { ...base, texture: { ...base.texture, ...modifiche } } });
-}
 function scegliVoce(voce: VoceCatalogo | null) {
   if (!voce) cambiaTexture({ sorgente: { tipo: 'nessuna' } });
   else cambiaTexture({ sorgente: voce.sorgente, ...voce.consigliati });
-}
-
-interface Esito {
-  ok: boolean;
-  testo: string;
-}
-
-/**
- * Applica un'immagine al progetto e la mette nella raccolta. Prima passa dal worker, che la porta
- * in grigio, al massimo a 512 px e con il trasparente nero: progetto e raccolta hanno così la stessa
- * identica immagine. Se la raccolta non la accetta, nel progetto resta comunque.
- */
-async function applicaESalva(dataUrl: string, nomeScelto: string): Promise<Esito> {
-  const letta = await clienteGeometria('texture').elaboraTexture(dataUrl, RICETTA_NEUTRA);
-  if (letta.stato !== 'pronto') return { ok: false, testo: t.mie.immagineNonLetta };
-  const { immagineDataUrl } = letta.risultato;
-  const nome = nomeScelto.trim().slice(0, LUNGHEZZA_MASSIMA_NOME_TEXTURE).trim() || t.mie.senzaNome;
-  cambiaTexture({ sorgente: { tipo: 'immagine', nome, immagineDataUrl } });
-  const esito = await salvaTexturePersonale(nome, immagineDataUrl);
-  return esito.ok
-    ? { ok: true, testo: formatta(t.mie.salvata, { nome }) }
-    : { ok: false, testo: `${testoErrore(esito.errore)} ${t.mie.restaNelProgetto}` };
 }
 
 /** Due ripetizioni per lato: con una sola, righe e coste sembrerebbero una macchia. */
@@ -245,7 +215,13 @@ function Rinomina({
 const NESSUNA_MIA: TexturePersonale[] = [];
 
 /** Filtri e griglia: radio nativi, quindi frecce della tastiera e lettori di schermo funzionano. */
-const CatalogoTexture = memo(function CatalogoTexture({ scelta }: { scelta: string }) {
+const CatalogoTexture = memo(function CatalogoTexture({
+  scelta,
+  onModifica,
+}: {
+  scelta: string;
+  onModifica: (immagine: ImmagineDaElaborare) => void;
+}) {
   const [filtro, setFiltro] = useState<Filtro>('tutte');
   const mie = useTexturePersonali((s) => s.voci) ?? NESSUNA_MIA;
   const illeggibile = useTexturePersonali((s) => s.illeggibile);
@@ -344,6 +320,17 @@ const CatalogoTexture = memo(function CatalogoTexture({ scelta }: { scelta: stri
                   {casella(voceMia(m).chiave, voceMia(m))}
                   <button
                     type="button"
+                    aria-label={formatta(t.mie.modificaVoce, { nome: m.nome })}
+                    onClick={() => {
+                      setEsito(null);
+                      setInModifica(null);
+                      onModifica({ dataUrl: m.immagineDataUrl, nome: m.nome, id: m.id });
+                    }}
+                  >
+                    {t.mie.modifica}
+                  </button>
+                  <button
+                    type="button"
                     id={`rinomina-${m.id}`}
                     aria-label={formatta(t.mie.rinominaVoce, { nome: m.nome })}
                     onClick={() => {
@@ -408,6 +395,7 @@ export function SezioneTexture() {
   const dati = useEsitoGeometria((s) => s.datiSupporto);
   const mie = useTexturePersonali((s) => s.voci);
   const [esito, setEsito] = useState<Esito | null>(null);
+  const [inEditor, setInEditor] = useState<ImmagineDaElaborare | null>(null);
   const titoloScelta = useRef<HTMLParagraphElement>(null);
 
   const { texture } = lampada.base;
@@ -423,7 +411,6 @@ export function SezioneTexture() {
     () => (immagine ? mie?.find((m) => m.immagineDataUrl === immagine) : undefined),
     [immagine, mie],
   );
-  const salva = (dataUrl: string, nome: string) => void applicaESalva(dataUrl, nome).then(setEsito);
   const motivo =
     sorgente.tipo === 'motivo' && Object.hasOwn(MOTIVI, sorgente.id)
       ? MOTIVI[sorgente.id]
@@ -440,19 +427,26 @@ export function SezioneTexture() {
       <p className="nota">
         <TestoConTermini testo={t.introduzione} />
       </p>
-      <CatalogoTexture scelta={mia ? voceMia(mia).chiave : chiave(sorgente)} />
+      <CatalogoTexture
+        scelta={mia ? voceMia(mia).chiave : chiave(sorgente)}
+        onModifica={setInEditor}
+      />
       <CaricaImmagine
         etichetta={t.carica}
         valore={immagine}
         formati={FORMATI_PROPRI}
+        massimoMb={MASSIMO_MB_FOTO}
         onCambia={(dataUrl, nomeFile = '') => {
           setEsito(null);
-          if (dataUrl) salva(dataUrl, nomeFile.replace(/\.[^.]*$/, ''));
+          if (dataUrl) setInEditor({ dataUrl, nome: nomeFile.replace(/\.[^.]*$/, '') });
           else scegliVoce(null);
         }}
       />
       {sorgente.tipo === 'immagine' && immagine && mie && !mia && (
-        <button type="button" onClick={() => salva(immagine, sorgente.nome)}>
+        <button
+          type="button"
+          onClick={() => void applicaESalva(immagine, sorgente.nome).then(setEsito)}
+        >
           {t.mie.salva}
         </button>
       )}
@@ -460,6 +454,17 @@ export function SezioneTexture() {
         <p className={esito.ok ? 'nota' : 'texture-errore'} role={esito.ok ? 'status' : 'alert'}>
           {esito.testo}
         </p>
+      )}
+      {inEditor && (
+        <Suspense fallback={<p role="status">{testi.app.caricamento}</p>}>
+          <EditorTexture
+            immagine={inEditor}
+            onChiudi={(nuovo) => {
+              setInEditor(null);
+              setEsito(nuovo ?? null);
+            }}
+          />
+        </Suspense>
       )}
       <p className="nota">{t.mie.diritti}</p>
       <p className="nota">

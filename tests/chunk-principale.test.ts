@@ -58,6 +58,12 @@ describe('chunk principale (7.7)', () => {
     expect(file.has(resolve(RADICE, 'src/app/VistaConfronto.tsx'))).toBe(false);
   });
 
+  it('l’editor delle texture si carica solo con import() (13.5b)', () => {
+    const { file } = raggiungibili(resolve(RADICE, 'src/main.tsx'));
+    expect(file.has(resolve(RADICE, 'src/steps/SezioneTexture.tsx'))).toBe(true);
+    expect(file.has(resolve(RADICE, 'src/steps/EditorTexture.tsx'))).toBe(false);
+  });
+
   it('nessuna immagine delle texture entra nel codice iniziale (13.1a)', () => {
     const { file } = raggiungibili(resolve(RADICE, 'src/main.tsx'));
     const conImmagini = [...file].filter((f) => {

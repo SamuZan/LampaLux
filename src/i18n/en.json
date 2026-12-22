@@ -1126,7 +1126,7 @@
       "catalogo": "Texture",
       "nessuna": "None",
       "carica": "Upload your own",
-      "aiutoCarica": "The image is read as a [[mappa-altezza|height map]]: white sticks out, black and transparent parts stay smooth. A [[texture-ripetibile|seamless texture]] works best, otherwise you can see where the pattern starts again.",
+      "aiutoCarica": "Any image will do: a window opens where you can crop it, adjust the relief and make it repeat without breaks. It becomes a [[mappa-altezza|height map]]: white sticks out, black and transparent parts stay smooth. [[texture-ripetibile|Seamless textures]] are the easiest.",
       "scelta": "Chosen texture: {nome}",
       "misura": "Actual size: each repeat is {larghezza} mm wide and {altezza} mm high. Repeats around: {n}. The width adapts to the way round, so the pattern closes without a break.",
       "fascia": "The pattern fills a band {fascia} mm high; the top and bottom edges stay smooth.",
@@ -1148,6 +1148,8 @@
         "senzaNome": "Untitled",
         "salva": "Save to mine",
         "salvata": "“{nome}” is in your textures.",
+        "modifica": "Edit",
+        "modificaVoce": "Edit “{nome}”",
         "rinomina": "Rename",
         "rinominaVoce": "Rename “{nome}”",
         "nuovoNome": "New name",
@@ -1166,6 +1168,101 @@
           "spazio": "The browser has run out of space and nothing could be saved. Delete textures or projects you don't use and try again.",
           "archivio": "The change couldn't be saved in the browser. Try again."
         }
+      },
+      "editor": {
+        "titolo": "Create a texture from an image",
+        "riparti": "You start from the saved result of “{nome}”: the original image and the settings used then are not kept.",
+        "lettura": "Reading the image…",
+        "erroreCalcolo": "The preview can't be worked out with these settings. Change one and try again.",
+        "spiegazione": "The image becomes a [[mappa-altezza|height map]]: light parts stick out, dark parts stay smooth. A [[texture-ripetibile|seamless texture]] is needed so that no breaks show around the lamp.",
+        "originale": "Your image",
+        "riquadro": "Crop frame",
+        "aiutoRiquadro": "Drag the frame to move it and its corners to resize it. With the keyboard: arrow keys to move it, with Shift for longer steps.",
+        "posizione": "Crop: {x}% from the left, {y}% from the top, {larghezza}% wide, {altezza}% high.",
+        "anteprima": "How it repeats",
+        "descrizioneAnteprima": "Preview of the relief repeated three times each way, lit from the side.",
+        "partenze": {
+          "legenda": "What kind of image is it?",
+          "consigliata": "{nome} (recommended)",
+          "foto": {
+            "etichetta": "Photo of a surface",
+            "descrizione": "Removes the shadows, raises the contrast and blends the edges so it repeats."
+          },
+          "disegno": {
+            "etichetta": "Drawing or logo",
+            "descrizione": "Only two heights: it sticks out or it is smooth."
+          },
+          "ripetibile": {
+            "etichetta": "Already seamless image",
+            "descrizione": "Uses it as it is."
+          }
+        },
+        "giunta": {
+          "buona": "It repeats well: the edges match.",
+          "lati": "The seam shows between right and left. Try blending the edges or mirroring.",
+          "sopraSotto": "The seam shows between top and bottom. Try blending the edges or mirroring.",
+          "ovunque": "The seam shows. Try blending the edges or mirroring."
+        },
+        "piatta": {
+          "titolo": "There is no relief",
+          "testo": "The result is all at the same height. Move “Black”, “White” or “Midtones”. If it is a dark drawing on a transparent background, save it with a white background and upload it again."
+        },
+        "fini": {
+          "titolo": "Very thin details",
+          "testo": "Part of the pattern is thinner than the {ugello} mm nozzle and will be lost in print. Increase the repeat width, blur it a little or crop a smaller area."
+        },
+        "ritaglio": {
+          "titolo": "Crop",
+          "ruota": "Rotate by 90°",
+          "intera": "Whole image",
+          "quadrato": "Square crop",
+          "larghezza": "Crop width",
+          "altezza": "Crop height"
+        },
+        "rilievo": {
+          "titolo": "Relief",
+          "luce": "Even out the light",
+          "aiutoLuce": "Removes the wide shadows in the photo, which would otherwise become bumps. The finer pattern stays.",
+          "nero": "Black",
+          "aiutoNero": "Anything darker than this becomes smooth. Raise it for more contrast.",
+          "bianco": "White",
+          "aiutoBianco": "Anything lighter than this sticks out fully. Lower it for more contrast.",
+          "mezzitoni": "Midtones",
+          "aiutoMezzitoni": "Above 1 greys stick out more, below 1 less. With two heights it moves the border between what sticks out and what is smooth.",
+          "sfocatura": "Blur",
+          "aiutoSfocatura": "Softens the relief and removes grain and details too small to print.",
+          "inverti": "Swap high and low",
+          "aiutoInverti": "Makes the dark parts stick out instead of the light ones: useful for a black logo on a white background.",
+          "gradini": "Stepped relief",
+          "aiutoGradini": "Splits the relief into a few sharp heights instead of a continuous surface.",
+          "altezze": "Number of heights"
+        },
+        "ripetizione": {
+          "titolo": "Repeat",
+          "legenda": "How to join the edges",
+          "modi": {
+            "sfuma": {
+              "etichetta": "Blend the edges",
+              "descrizione": "One edge fades into the other. Good for photos."
+            },
+            "specchio": {
+              "etichetta": "Mirror",
+              "descrizione": "The image alternates with its mirrored copy."
+            },
+            "nessuna": {
+              "etichetta": "Leave as is",
+              "descrizione": "For images that already repeat."
+            }
+          },
+          "striscia": "Blend width",
+          "aiutoStriscia": "How much of the image is used to join the edges. The wider it is, the less the join shows, but the more of the image is lost.",
+          "notaSpecchio": "One repeat holds the image twice each way: its width doubles, as far as it can, to keep the pattern the same size."
+        },
+        "siSalva": "The result is saved, not the original image: when you open it again you start from there.",
+        "sostituisce": "“Save and use” replaces “{nome}” in your textures. Projects already saved keep their own copy.",
+        "annulla": "Cancel",
+        "salva": "Save and use",
+        "confermaChiudi": "Close without saving? The settings made here will be lost."
       }
     },
     "stelo": {

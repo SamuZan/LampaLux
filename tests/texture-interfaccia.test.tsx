@@ -23,7 +23,14 @@ vi.mock('../src/geometry/cliente.ts', async (originale) => ({
   ...(await originale<typeof import('../src/geometry/cliente.ts')>()),
   clienteGeometria: () => ({
     elaboraTexture: (immagineDataUrl: string) =>
-      Promise.resolve({ stato: 'pronto', risultato: { immagineDataUrl } }),
+      Promise.resolve({
+        stato: 'pronto',
+        risultato: {
+          mappa: { larghezza: 2, altezza: 1, valori: Float32Array.of(0, 1) },
+          giunta: { orizzontale: 1, verticale: 1, siRipeteBene: true },
+          immagineDataUrl,
+        },
+      }),
   }),
 }));
 
@@ -56,6 +63,10 @@ beforeEach(() => {
   // jsdom non disegna: basta che la miniatura non si rompa.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   useEsitoGeometria.setState({ datiSupporto: null });
+  // jsdom non ha le finestre modali: basta segnarla aperta.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
 });
 afterEach(() => {
   cleanup();
@@ -242,6 +253,8 @@ describe('controlli e aiuti', () => {
     fireEvent.change(document.querySelector('input[type=file]') as HTMLInputElement, {
       target: { files: [new File(['x'], nome, { type: 'image/png' })] },
     });
+    fireEvent.click(await screen.findByRole('radio', { name: /^Disegno/ }));
+    fireEvent.click(screen.getByRole('button', { name: t.editor.salva }));
     await waitFor(() => expect(base().texture.sorgente.tipo).toBe('immagine'));
     expect(base().texture.sorgente).toEqual({
       tipo: 'immagine',

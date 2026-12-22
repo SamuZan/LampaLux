@@ -82,10 +82,15 @@ async function modifica(
   return esito;
 }
 
-/** Aggiunge un'immagine. Se c'è già identica non la duplica e tiene il nome che ha. */
+/**
+ * Aggiunge un'immagine. Se c'è già identica non la duplica e tiene il nome che ha. Con `sostituisce`
+ * cambia invece l'immagine di quella voce, che tiene nome e data; se nel frattempo è sparita (altra
+ * scheda) l'immagine si aggiunge, così il lavoro non si perde.
+ */
 export async function salvaTexturePersonale(
   nome: string,
   immagineDataUrl: string,
+  sostituisce?: string,
 ): Promise<EsitoRaccolta> {
   const esito = await modifica(async (archivio) => {
     const nuova = texturePersonaleSchema.parse({
@@ -95,6 +100,11 @@ export async function salvaTexturePersonale(
       creataIl: new Date().toISOString(),
     });
     const voci = await leggiValide(archivio);
+    const vecchia = voci.find((v) => v.id === sostituisce);
+    if (vecchia) {
+      await promisifyRequest(archivio.put({ ...vecchia, immagineDataUrl }, vecchia.id));
+      return { ok: true };
+    }
     if (!voci.some((v) => v.immagineDataUrl === immagineDataUrl)) {
       if (voci.length >= MASSIMO_TEXTURE_PERSONALI) return { ok: false, errore: 'piena' };
       await promisifyRequest(archivio.put(nuova, nuova.id));

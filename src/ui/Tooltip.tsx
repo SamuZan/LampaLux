@@ -49,7 +49,10 @@ export function Tooltip({ children, argomento }: TooltipProps) {
       setPosizione(null);
     };
     const suTasto = (evento: KeyboardEvent) => {
-      if (evento.key === 'Escape') chiudi();
+      if (evento.key !== 'Escape') return;
+      // Dentro una finestra modale Esc chiude prima l'aiuto, non la finestra.
+      evento.preventDefault();
+      chiudi();
     };
     const suTocco = (evento: PointerEvent) => {
       const bersaglio = evento.target as Node;

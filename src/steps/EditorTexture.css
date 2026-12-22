@@ -1,0 +1,292 @@
+.editor-texture {
+  --altezza-viste: min(30svh, 20rem);
+
+  width: min(72rem, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  height: calc(100svh - 2rem);
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--bordo);
+  border-radius: calc(var(--raggio) * 1.5);
+  background: var(--superficie);
+  color: var(--testo);
+}
+
+.editor-texture[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-texture::backdrop {
+  background: rgb(var(--ombra) / 0.45);
+}
+
+.editor-texture > header,
+.editor-texture > footer {
+  flex: none;
+  padding: 0.75rem 1.25rem;
+}
+
+.editor-texture > header {
+  border-bottom: 1px solid var(--bordo);
+}
+
+.editor-texture h2 {
+  margin: 0;
+  font-size: var(--t-grande);
+}
+
+.editor-texture > header .nota {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.editor-texture > footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid var(--bordo);
+}
+
+.editor-texture > footer .nota {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.editor-texture-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem 1.25rem;
+  /* Le viste restano ferme in alto: il focus da tastiera non deve finirci sotto. */
+  scroll-padding-top: calc(var(--altezza-viste) + 8rem);
+}
+
+.editor-texture-errore {
+  margin: 0;
+  color: var(--pericolo);
+}
+
+.editor-texture-viste {
+  position: sticky;
+  z-index: 2;
+  top: -0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--bordo);
+  background: var(--superficie);
+}
+
+.editor-texture-originale {
+  grid-row: span 2;
+}
+
+.editor-texture-vista {
+  min-width: 0;
+  margin: 0;
+}
+
+.editor-texture-vista figcaption {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.editor-texture-vista .nota,
+.editor-texture-giudizio {
+  margin: 0.4rem 0 0;
+}
+
+/* Tutte e due le viste stanno nell'altezza scelta, con le proporzioni dell'immagine. */
+.editor-texture-immagine,
+.editor-texture-ripetuta canvas {
+  display: block;
+  width: min(100%, calc(var(--altezza-viste) * var(--proporzione)));
+  aspect-ratio: var(--proporzione);
+}
+
+.editor-texture-immagine {
+  position: relative;
+  overflow: hidden;
+}
+
+.editor-texture-immagine canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-texture-riquadro {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  /* La parte tagliata via si scurisce. */
+  box-shadow: 0 0 0 100vmax rgb(var(--ombra) / 0.65);
+  cursor: move;
+  touch-action: none;
+}
+
+/* Con tutta l'immagine non c'è niente da spostare: il dito deve poter scorrere la pagina. */
+.editor-texture-riquadro--intero {
+  cursor: default;
+  touch-action: auto;
+}
+
+/* Dentro il riquadro: fuori verrebbe tagliato dal bordo dell'immagine. */
+.editor-texture-riquadro:focus-visible {
+  outline: 3px solid var(--luce);
+  outline-offset: -5px;
+}
+
+.editor-texture-angolo {
+  position: absolute;
+  width: min(2.75rem, 45%);
+  height: min(2.75rem, 45%);
+  touch-action: none;
+}
+
+.editor-texture-angolo::after {
+  content: '';
+  position: absolute;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--su-luce);
+  background: var(--luce);
+}
+
+.alto-sinistra {
+  top: -2px;
+  left: -2px;
+  cursor: nwse-resize;
+}
+
+.alto-destra {
+  top: -2px;
+  right: -2px;
+  cursor: nesw-resize;
+}
+
+.basso-sinistra {
+  bottom: -2px;
+  left: -2px;
+  cursor: nesw-resize;
+}
+
+.basso-destra {
+  right: -2px;
+  bottom: -2px;
+  cursor: nwse-resize;
+}
+
+.alto-destra::after,
+.basso-destra::after {
+  right: 0;
+}
+
+.basso-sinistra::after,
+.basso-destra::after {
+  bottom: 0;
+}
+
+.editor-texture-giudizio {
+  font-weight: 600;
+  color: var(--attenzione);
+}
+
+.editor-texture-giudizio--buono {
+  color: var(--successo);
+}
+
+.editor-texture-giudizi .avviso {
+  margin: 0.4rem 0 0;
+}
+
+.editor-texture-gruppi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.editor-texture-gruppi h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--t-medio);
+}
+
+.editor-texture-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 800px) {
+  .editor-texture {
+    --altezza-viste: 26svh;
+
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .editor-texture > header,
+  .editor-texture > footer {
+    padding: 0.5rem 1rem;
+  }
+
+  .editor-texture > footer {
+    flex-wrap: wrap;
+  }
+
+  .editor-texture > footer .nota {
+    flex-basis: 100%;
+  }
+
+  .editor-texture > footer button {
+    flex: 1;
+  }
+
+  .editor-texture-corpo {
+    padding-inline: 1rem;
+    scroll-padding-top: calc(var(--altezza-viste) + 3rem);
+  }
+
+  /* Resta ferma solo l'anteprima, così si vede cosa fanno i controlli. */
+  .editor-texture-viste {
+    display: contents;
+  }
+
+  .editor-texture-ripetuta {
+    position: sticky;
+    z-index: 2;
+    top: -0.75rem;
+    margin-top: 1rem;
+    padding-block: 0.5rem;
+    background: var(--superficie);
+  }
+
+  .editor-texture-gruppi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Schermi bassi (telefono di traverso, ingrandimento): niente resta fermo sopra i controlli. */
+@media (max-height: 560px) {
+  .editor-texture {
+    --altezza-viste: 60svh;
+  }
+
+  .editor-texture-corpo {
+    scroll-padding-top: 0;
+  }
+
+  .editor-texture-viste,
+  .editor-texture-ripetuta {
+    position: static;
+  }
+}

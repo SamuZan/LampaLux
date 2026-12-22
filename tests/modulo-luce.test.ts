@@ -229,6 +229,64 @@ describe('controllo termico del kit LED', () => {
     expect(controlloTermico({ ...base, tgC: 60 }).motivi).toContain('modulo_sopra_tg');
   });
 
+  it('la parete del diffusore non è mai più calda del disco che la scalda', () => {
+    const disco = { d: 125, spessore: 30 };
+    for (const aerazione of [false, true]) {
+      const temperatura = (distanzaMm: number) =>
+        controlloTermico({
+          potenzaW: 12,
+          tecnologia: 'led',
+          distanzaMm: 150,
+          aerazione,
+          tgC: 60,
+          maxTempLampadinaC: null,
+          diffusore: { distanzaMm, tgC: 60, aerazione, disco },
+        }).temperaturaDiffusoreC ?? NaN;
+      const delDisco = temperaturaModuloStimata(12, disco, aerazione);
+      let prima = delDisco;
+      for (const r of [1, 5, 10, 37.6, 100, 300]) {
+        expect(temperatura(r)).toBeLessThan(prima);
+        prima = temperatura(r);
+      }
+      // Il caso trovato in R9 (kit da 12 W con cupola): era circa 160 °C.
+      if (!aerazione) expect(temperatura(37.6)).toBeCloseTo(98.3, 1);
+      // A contatto e senza ricambio d'aria la parete arriva alla temperatura del disco.
+      if (!aerazione) expect(temperatura(0.001)).toBeCloseTo(delDisco, 3);
+      // Lontano vale il picco lambertiano della faccia: q = P · (π a² / A) / (π r²).
+      const faccia = Math.PI * 0.0625 ** 2;
+      const area = faccia + Math.PI * 0.125 * 0.03;
+      const facce = aerazione ? 2 * 10 : 5;
+      const lontano = (12 * faccia) / area / (Math.PI * 10 ** 2) / facce;
+      expect((temperatura(10_000) - 25) / lontano).toBeCloseTo(1, 3);
+    }
+  });
+
+  it('dal progetto: kit con diffusore chiuso, parete più fresca del disco', () => {
+    const base = conMateriale(progettoKit(), pla.id);
+    for (const [chiusura, altezzaMm] of [
+      ['disco', 100],
+      ['cupola', 150],
+    ] as const) {
+      const d = datiTermici({
+        ...base,
+        paralume: {
+          ...base.paralume,
+          diffusore: {
+            ...base.paralume.diffusore,
+            attivo: true,
+            diametroMm: 150,
+            altezzaMm,
+            chiusura,
+          },
+        },
+      });
+      if (!d.ok || !d.modulo) throw new Error('dati mancanti');
+      expect(d.esito.temperaturaDiffusoreC).not.toBeNull();
+      expect(d.esito.temperaturaDiffusoreC ?? NaN).toBeLessThan(d.modulo.temperaturaC);
+      expect(d.esito.motivi).toContain('diffusore_sopra_tg');
+    }
+  });
+
   it('temperatura dichiarata dalla scheda al posto della stima', () => {
     const dichiarata: Lampadina = { ...kit, id: 'prova-kit-tc', maxTempC: 55 };
     const d = datiTermici(conMateriale(progettoKit(dichiarata), pla.id), [dichiarata]);

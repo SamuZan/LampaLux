@@ -51,6 +51,17 @@ export interface IngressoDiffusore {
    * diffusore è aperto in cima (con disco o cupola l'aria calda resta chiusa dentro).
    */
   aerazione: boolean;
+  /**
+   * Kit LED piatto: misure del disco (mm), perché da vicino non è un punto e `distanzaMm` parte
+   * dalla sua faccia. Assente o null per le lampadine (`distanzaMm` parte dal centro).
+   */
+  disco?: MisureDisco | null;
+}
+
+/** Disco di un kit LED piatto (mm). */
+export interface MisureDisco {
+  d: number;
+  spessore: number;
 }
 
 export interface IngressoModulo {
@@ -90,9 +101,42 @@ export function temperaturaParete(potenzaW: number, distanzaMm: number, aerazion
   if (!(distanzaMm > 0)) throw new RangeError('Distanza non positiva');
   const r = distanzaMm / 1000;
   const flussoWm2 = Math.max(0, potenzaW) / (4 * Math.PI * r * r);
+  return { flussoWm2, temperaturaC: temperaturaDaFlusso(flussoWm2, aerazione) };
+}
+
+/** Temperatura (°C) di una parete che assorbe `flussoWm2` e lo cede all'aria, modello sopra. */
+function temperaturaDaFlusso(flussoWm2: number, aerazione: boolean): number {
   const h = CONVEZIONE_NATURALE_W_M2K[aerazione ? 'aerato' : 'chiuso'];
   const facce = aerazione ? 2 : 1;
-  return { flussoWm2, temperaturaC: TEMPERATURA_AMBIENTE_C + flussoWm2 / (facce * h) };
+  return TEMPERATURA_AMBIENTE_C + flussoWm2 / (facce * h);
+}
+
+/** Flusso di calore (W/m²) che esce dal disco: tutta la potenza da faccia e bordo, non dal retro. */
+function flussoDisco(potenzaW: number, disco: MisureDisco): number {
+  const d = disco.d / 1000;
+  const area = (Math.PI * d * d) / 4 + Math.PI * d * (disco.spessore / 1000);
+  if (!(area > 0)) throw new RangeError('Disco senza superficie');
+  return Math.max(0, potenzaW) / area;
+}
+
+/**
+ * Temperatura (°C) di una parete a distanza z (mm) dalla faccia di un kit LED piatto. La faccia
+ * emette in modo lambertiano il flusso M di `temperaturaModuloStimata`; il punto più caldo della
+ * parete è sull'asse, dove arriva q = M · a² / (a² + z²) (a = raggio del disco). A contatto q = M,
+ * quindi a pari aerazione la parete non supera mai la temperatura stimata del disco; una sorgente
+ * puntiforme (`temperaturaParete`) invece da vicino diverge.
+ * sourceId: lampalux-stima-termica
+ */
+export function temperaturaPareteDavantiAlDisco(
+  potenzaW: number,
+  disco: MisureDisco,
+  distanzaMm: number,
+  aerazione: boolean,
+): number {
+  if (!(distanzaMm > 0)) throw new RangeError('Distanza non positiva');
+  const a = disco.d / 2;
+  const vista = (a * a) / (a * a + distanzaMm * distanzaMm);
+  return temperaturaDaFlusso(flussoDisco(potenzaW, disco) * vista, aerazione);
 }
 
 /**
@@ -105,14 +149,11 @@ export function temperaturaParete(potenzaW: number, distanzaMm: number, aerazion
  */
 export function temperaturaModuloStimata(
   potenzaW: number,
-  disco: { d: number; spessore: number },
+  disco: MisureDisco,
   aerazione: boolean,
 ): number {
-  const d = disco.d / 1000;
-  const area = (Math.PI * d * d) / 4 + Math.PI * d * (disco.spessore / 1000);
-  if (!(area > 0)) throw new RangeError('Disco senza superficie');
   const h = CONVEZIONE_NATURALE_W_M2K[aerazione ? 'aerato' : 'chiuso'];
-  return TEMPERATURA_AMBIENTE_C + Math.max(0, potenzaW) / (h * area);
+  return TEMPERATURA_AMBIENTE_C + flussoDisco(potenzaW, disco) / h;
 }
 
 const GRAVITA: Record<LivelloTermico, number> = {
@@ -160,11 +201,13 @@ export function controlloTermico(i: IngressoTermico): EsitoTermico {
   }
   if (m?.driverInVano) alza('attenzione', 'driver_vano_chiuso');
 
-  // Diffusore: stesso modello della parete, alla sua distanza e con la sua aerazione.
+  // Diffusore: modello della parete (o del disco, per un kit piatto), con la sua aerazione.
   const d = i.diffusore ?? null;
   let temperaturaDiffusoreC: number | null = null;
   if (d) {
-    temperaturaDiffusoreC = temperaturaParete(i.potenzaW, d.distanzaMm, d.aerazione).temperaturaC;
+    temperaturaDiffusoreC = d.disco
+      ? temperaturaPareteDavantiAlDisco(i.potenzaW, d.disco, d.distanzaMm, d.aerazione)
+      : temperaturaParete(i.potenzaW, d.distanzaMm, d.aerazione).temperaturaC;
     if (d.tgC === null) alza('sconosciuto', 'tg_diffusore_sconosciuta');
     else if (temperaturaDiffusoreC >= d.tgC) alza('problema', 'diffusore_sopra_tg');
     else if (temperaturaDiffusoreC >= d.tgC - MARGINE_TG_K)

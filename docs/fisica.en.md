@@ -626,7 +626,7 @@ The circular LED kit (holder `MODULO_LED`, schema in [database.en.md](database.e
 - Point-source gobo (above): room shadows too sharp.
 - Inside the shade light starts from a point at the centre of the face: wall parts near the edge of the disc receive light at a slightly different angle from the real one.
 - The disc temperature estimate hasn't been compared with measurements; a real kit with a metal heat sink may run cooler.
-- The wall thermal check ("Thermal check" section) still puts all the power at the centre of the source.
+- The shade wall thermal check ("Thermal check" section) still puts all the power at the centre of the source; the diffuser check uses the disc instead (section 18).
 
 | Case | Expected |
 | --- | --- |
@@ -672,6 +672,7 @@ With a Ø 60 mm diffuser in a Ø 200 mm shade (cubemap 32, Lp ≈ 112 mm, β ≈
 
 **Thermal check** (`controlloTermico`, field `diffusore`; data from `datiDiffusore`). The diffuser wall is closer to the bulb than the shade's and is compared with the Tg of its filament, with the same cautious model as the "Thermal check" section: T = T_amb + P / (4π r² · faces · h).
 - r = bulb radius (0 for the flat LED kit, which emits from its face) + `distanzaLampadinaDiffusore(...).distanzaMm` (minimum distance from the source surface to the mounted diffuser: horizontally, or towards the closure). Without a complete `sizeMm` (diameter and height) the distance isn't known: `DatiDiffusore.distanzaMm = null`, the diffuser check isn't done and the interface must say so. LED kit with an open diffuser: nothing close, no check.
+- **Flat LED kit** (`temperaturaPareteDavantiAlDisco`, fixed on 2026-12-22): up close the disc isn't a point, and with the formula above the wall came out hotter than the disc heating it (12 W with a dome: 160 °C against 125 °C). The face emits, in a Lambertian way, the same flux as the disc estimate, M = P / A (section 17); on the axis, the hottest point, q = M · a² / (a² + z²) arrives, with a = disc radius and z = distance from the face. Then T = T_amb + q / (faces · h). At contact q = M: the wall never exceeds the **estimated** disc temperature. Far away it becomes the Lambertian peak, higher than a point source because the disc only heats what is in front of it. Example: 12 W, Ø 125 × 30 mm, at 37.6 mm without ventilation → about 98 °C. Limits: the heat the disc edge sends to the side wall isn't counted; if the data sheet declares `maxTempC`, the disc shows that value but the wall is always computed from the power, so it can come out higher; never compared with measurements.
 - Ventilation (h = 10 and two faces) only if the holder has ventilation **and** the diffuser is open at the top: with disc or dome the hot air stays trapped inside (one face, h = 5). No sourced figure on this: it is the same cautious choice as the "Thermal check" section (`lampalux-stima-termica`).
 - Reasons: `diffusore_sopra_tg` (problem), `diffusore_vicino_tg` (caution, within 10 K), `tg_diffusore_sconosciuta` (unknown). Example: 10 W LED at 35 mm, without ventilation → about 155 °C, PLA problem; the same at 140 mm open with ventilation → about 27 °C.
 - The check is done when the diffuser is on, even if the guide can't be made (in that case the geometry reports it separately).

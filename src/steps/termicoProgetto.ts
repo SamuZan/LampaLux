@@ -90,7 +90,12 @@ export function datiTermici(
   const diffusore = datiDiffusore(lampadina, p);
   const ingressoDiffusore: IngressoDiffusore | null =
     diffusore?.distanzaMm != null && Number.isFinite(diffusore.distanzaMm)
-      ? { distanzaMm: diffusore.distanzaMm, tgC: diffusore.tgC, aerazione: diffusore.aerazione }
+      ? {
+          distanzaMm: diffusore.distanzaMm,
+          tgC: diffusore.tgC,
+          aerazione: diffusore.aerazione,
+          disco: lampadina.modulo?.discoMm ?? null,
+        }
       : null;
   const esito = controlloTermico({
     potenzaW: lampadina.watt,

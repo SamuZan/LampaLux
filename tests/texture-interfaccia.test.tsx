@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 // Texture a rilievo nello step 1 (compito 13.3): catalogo, filtri, consigliati, aiuti, tastiera.
+// La raccolta «Le mie» è in texture-personali.test.tsx.
+import 'fake-indexeddb/auto';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,6 +17,15 @@ import { useEsitoGeometria } from '../src/store/esitoGeometria.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 import { useApp } from '../src/store/progetto.ts';
 import type { Progetto, TextureBase } from '../src/store/schema.ts';
+
+// Il worker non esiste in jsdom: restituisce l'immagine com'è.
+vi.mock('../src/geometry/cliente.ts', async (originale) => ({
+  ...(await originale<typeof import('../src/geometry/cliente.ts')>()),
+  clienteGeometria: () => ({
+    elaboraTexture: (immagineDataUrl: string) =>
+      Promise.resolve({ stato: 'pronto', risultato: { immagineDataUrl } }),
+  }),
+}));
 
 const t = testi.passoTipo.texture;
 const base = () => useApp.getState().progetto.lampada.base;
@@ -237,7 +248,7 @@ describe('controlli e aiuti', () => {
       nome: 'a'.repeat(120),
       immagineDataUrl: png,
     });
-    expect(voci().some((v) => v.checked)).toBe(false);
+    await waitFor(() => expect(radio('a'.repeat(120)).checked).toBe(true));
     fireEvent.click(screen.getByRole('button', { name: testi.ui.immagine.rimuovi }));
     expect(base().texture.sorgente).toEqual({ tipo: 'nessuna' });
   });

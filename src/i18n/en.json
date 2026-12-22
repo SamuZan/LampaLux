@@ -288,7 +288,8 @@
       "anteprima": "Chosen image",
       "troppoGrande": "The image is too large ({mb} MB at most). Make it smaller and try again.",
       "formatoNonValido": "This file is not an image. Use a JPG, PNG or WebP file.",
-      "nota": "The image stays in the project, saved in the browser."
+      "nota": "The image stays in the project, saved in the browser.",
+      "formatoNonAccettato": "Format not accepted. Use a JPG, PNG or WebP file."
     },
     "interruttore": {
       "attivo": "on",
@@ -1118,6 +1119,7 @@
       "filtri": {
         "legenda": "Show",
         "tutte": "All",
+        "mie": "Mine",
         "geometriche": "Geometric"
       },
       "trovate": "Textures to choose from: {n}",
@@ -1139,7 +1141,32 @@
       "autore": "Author: {autore}. Licence:",
       "originale": "Original texture:",
       "formula": "Pattern formula adapted from:",
-      "propria": "Pattern by Lampalux."
+      "propria": "Pattern by Lampalux.",
+      "mie": {
+        "vuota": "Your own textures appear here. To add the first one, use “Upload your own” below.",
+        "diritti": "The images you upload stay on this device: Lampalux doesn't send them to anyone. If you publish or sell the lamp, make sure you have the right to use them.",
+        "senzaNome": "Untitled",
+        "salva": "Save to mine",
+        "salvata": "“{nome}” is in your textures.",
+        "rinomina": "Rename",
+        "rinominaVoce": "Rename “{nome}”",
+        "nuovoNome": "New name",
+        "conferma": "Save the name",
+        "annulla": "Cancel",
+        "rinominata": "Name changed to “{nome}”.",
+        "elimina": "Delete",
+        "eliminaVoce": "Delete “{nome}”",
+        "confermaElimina": "Delete “{nome}” from your textures? Projects that use it keep their own copy.",
+        "eliminata": "“{nome}” deleted from your textures.",
+        "illeggibile": "Your textures saved in the browser can't be read. Reload the page and try again.",
+        "immagineNonLetta": "This image can't be read. Try another one.",
+        "restaNelProgetto": "The image still stays in this project.",
+        "errori": {
+          "piena": "You already have {n} textures, the maximum. Delete one, then press “Save to mine”.",
+          "spazio": "The browser has run out of space and nothing could be saved. Delete textures or projects you don't use and try again.",
+          "archivio": "The change couldn't be saved in the browser. Try again."
+        }
+      }
     },
     "stelo": {
       "titolo": "Stem",

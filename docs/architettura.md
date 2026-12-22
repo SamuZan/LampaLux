@@ -31,6 +31,7 @@ Fonte di verità: `src/store/schema.ts` (zod). I tipi TypeScript si ricavano con
 | `src/store/progetto.ts` | Store Zustand `useApp`: progetto + stato dell'interfaccia + azioni; `ID_STEP` |
 | `src/store/fileProgetto.ts` | Validazione, migrazioni, export/import `.json` |
 | `src/store/archivio.ts` | IndexedDB (idb-keyval): salva, carica, elenca, elimina |
+| `src/store/texturePersonali.ts` | «Le mie texture»: raccolta in IndexedDB (salva, rinomina, elimina) e il suo stato |
 | `src/store/autosalvataggio.ts` | Salvataggio automatico dopo 800 ms di pausa |
 | `src/store/azioniProgetto.ts` | Operazioni dell'interfaccia: nuovo, apri, elimina, esporta, importa, ripristino all'avvio |
 
@@ -95,6 +96,7 @@ Unità: suffisso `Mm` = millimetri (lampada), `M` = metri (stanza), `Deg` = grad
 
 ### Salvataggio
 - **IndexedDB** (idb-keyval; due database perché idb-keyval usa un solo object store per database): `lampalux-progetti/progetti` (chiave `meta.id`, valore `Progetto`) e `lampalux-impostazioni/kv` (`ultimoProgettoId`).
+- **Texture personali** (13.4): database a parte `lampalux-texture/texture` (chiave `id`, valore `{ id, nome, immagineDataUrl, creataIl }`), massimo 30. Ogni modifica è una sola transazione; le voci non valide si saltano senza cancellarle. Il progetto ha sempre una **copia** dell'immagine, senza id: la voce della raccolta si riconosce perché l'immagine è identica. Per questo ogni immagine passa prima dal worker (`elaboraTexture` con `RICETTA_NEUTRA`), che la porta in grigio e a 512 px.
 - All'avvio si riapre l'ultimo progetto; se non c'è, si parte da uno nuovo, che non viene salvato finché non lo si modifica. Le modifiche si salvano da sole dopo 800 ms di pausa e quando la scheda viene nascosta o chiusa. Prima di aprire, creare o importare un altro progetto si salvano le modifiche in sospeso.
 - **File `.json`**: `{ "formato": "lampalux-progetto", "esportatoIl": "<ISO>", "progetto": { … } }`, nome `<nome-progetto>.lampalux.json`. All'importazione il progetto viene validato, riceve un id nuovo (non sovrascrive mai un progetto esistente), viene salvato e aperto. Errori: `json_non_valido`, `formato_sconosciuto`, `versione_futura`, `dati_non_validi` (messaggi in `it.json` → `progetto.errori`; i dettagli zod vanno in console).
 - Le immagini (pattern, rilievo) sono salvate come data URL dentro il progetto: se diventano pesanti, valutare un object store separato.

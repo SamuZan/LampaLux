@@ -1,9 +1,11 @@
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import creditiManuali from '../data/credits.manual.json';
 import { CATEGORIE_TEXTURE, TEXTURE, urlTexture } from '../data/texture.ts';
 import { consiglioStrato } from '../export/3mf/guida.ts';
+import { clienteGeometria } from '../geometry/cliente.ts';
 import { BORDO_ZOCCOLO_MM } from '../geometry/supporto/parametri.ts';
 import { mappaMotivo } from '../geometry/texture/campiona.ts';
+import { RICETTA_NEUTRA } from '../geometry/texture/editor/ricetta.ts';
 import { MOTIVI } from '../geometry/texture/index.ts';
 import { onde, squame } from '../geometry/texture/motiviPropri.ts';
 import { MARGINE_LISCIO_MM } from '../geometry/texture/rilievo.ts';
@@ -18,6 +20,16 @@ import {
   type SorgenteTexture,
   type TextureBase,
 } from '../store/schema.ts';
+import {
+  eliminaTexturePersonale,
+  MASSIMO_TEXTURE_PERSONALI,
+  ricaricaTexturePersonali,
+  rinominaTexturePersonale,
+  salvaTexturePersonale,
+  useTexturePersonali,
+  type ErroreRaccolta,
+  type TexturePersonale,
+} from '../store/texturePersonali.ts';
 import { disegnaMappa } from '../ui/anteprimaLitofania.ts';
 import { CaricaImmagine } from '../ui/CaricaImmagine.tsx';
 import { Interruttore } from '../ui/Interruttore.tsx';
@@ -42,18 +54,25 @@ const URL_CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 const TEXGROVE = creditiManuali.riferimenti.find((r) => r.id === 'texgrove');
 const MOTIVI_PROPRI: readonly string[] = [squame.id, onde.id];
 
-const FILTRI = ['tutte', 'geometriche', ...CATEGORIE_TEXTURE] as const;
+const FORMATI_PROPRI = ['image/png', 'image/jpeg', 'image/webp'];
+
+const FILTRI = ['tutte', 'mie', 'geometriche', ...CATEGORIE_TEXTURE] as const;
 type Filtro = (typeof FILTRI)[number];
 const NOMI_FILTRI: Readonly<Record<Filtro, string>> = {
   tutte: t.filtri.tutte,
+  mie: t.filtri.mie,
   geometriche: t.filtri.geometriche,
   ...testi.texture.categorie,
 };
 
 type Consigliati = Pick<TextureBase, 'profonditaMm' | 'ripetizioneMm'>;
 
-interface VoceCatalogo extends Consigliati {
-  sorgente: Extract<SorgenteTexture, { tipo: 'motivo' | 'catalogo' }>;
+interface VoceCatalogo {
+  /** Valore del radio, diverso per ogni voce. */
+  chiave: string;
+  sorgente: SorgenteTexture;
+  /** null = scegliendola le misure restano come sono (immagini proprie). */
+  consigliati: Consigliati | null;
   nome: string;
   filtro: Filtro;
   /** Indirizzo della miniatura; i motivi si disegnano. */
@@ -68,15 +87,16 @@ const PREDEFINITI: Consigliati = {
 
 const VOCI: readonly VoceCatalogo[] = [
   ...Object.keys(MOTIVI).map((id): VoceCatalogo => ({
-    ...PREDEFINITI,
+    chiave: `motivo:${id}`,
+    consigliati: PREDEFINITI,
     sorgente: { tipo: 'motivo', id, parametri: {} },
     nome: NOMI_MOTIVI[id] ?? id,
     filtro: 'geometriche',
     url: null,
   })),
   ...TEXTURE.map((voce): VoceCatalogo => ({
-    profonditaMm: voce.profonditaMm,
-    ripetizioneMm: voce.ripetizioneMm,
+    chiave: `catalogo:${voce.id}`,
+    consigliati: { profonditaMm: voce.profonditaMm, ripetizioneMm: voce.ripetizioneMm },
     sorgente: { tipo: 'catalogo', id: voce.id },
     nome: NOMI[voce.id] ?? voce.id,
     filtro: voce.categoria,
@@ -91,8 +111,20 @@ const chiave = (s: SorgenteTexture) =>
 function nomeSorgente(s: SorgenteTexture): string {
   if (s.tipo === 'nessuna') return t.nessuna;
   if (s.tipo === 'immagine') return s.nome;
-  return VOCI.find((v) => chiave(v.sorgente) === chiave(s))?.nome ?? s.id;
+  return VOCI.find((v) => v.chiave === chiave(s))?.nome ?? s.id;
 }
+
+const voceMia = ({ id, nome, immagineDataUrl }: TexturePersonale): VoceCatalogo => ({
+  chiave: `mia:${id}`,
+  sorgente: { tipo: 'immagine', nome, immagineDataUrl },
+  consigliati: null,
+  nome,
+  filtro: 'mie',
+  url: immagineDataUrl,
+});
+
+const testoErrore = (errore: ErroreRaccolta) =>
+  formatta(t.mie.errori[errore], { n: MASSIMO_TEXTURE_PERSONALI });
 
 // Leggono lo stato del momento: servono così alla griglia (sempre le stesse funzioni, non si
 // ridisegna mentre si trascina uno slider) e all'immagine, che arriva dopo la lettura del file.
@@ -107,21 +139,29 @@ function cambiaTexture(modifiche: Partial<TextureBase>) {
 }
 function scegliVoce(voce: VoceCatalogo | null) {
   if (!voce) cambiaTexture({ sorgente: { tipo: 'nessuna' } });
-  else {
-    const { sorgente, profonditaMm, ripetizioneMm } = voce;
-    cambiaTexture({ sorgente, profonditaMm, ripetizioneMm });
-  }
+  else cambiaTexture({ sorgente: voce.sorgente, ...voce.consigliati });
 }
-function scegliImmagine(immagineDataUrl: string | null, nomeFile = '') {
-  cambiaTexture({
-    sorgente: immagineDataUrl
-      ? {
-          tipo: 'immagine',
-          nome: nomeFile.slice(0, LUNGHEZZA_MASSIMA_NOME_TEXTURE),
-          immagineDataUrl,
-        }
-      : { tipo: 'nessuna' },
-  });
+
+interface Esito {
+  ok: boolean;
+  testo: string;
+}
+
+/**
+ * Applica un'immagine al progetto e la mette nella raccolta. Prima passa dal worker, che la porta
+ * in grigio, al massimo a 512 px e con il trasparente nero: progetto e raccolta hanno così la stessa
+ * identica immagine. Se la raccolta non la accetta, nel progetto resta comunque.
+ */
+async function applicaESalva(dataUrl: string, nomeScelto: string): Promise<Esito> {
+  const letta = await clienteGeometria('texture').elaboraTexture(dataUrl, RICETTA_NEUTRA);
+  if (letta.stato !== 'pronto') return { ok: false, testo: t.mie.immagineNonLetta };
+  const { immagineDataUrl } = letta.risultato;
+  const nome = nomeScelto.trim().slice(0, LUNGHEZZA_MASSIMA_NOME_TEXTURE).trim() || t.mie.senzaNome;
+  cambiaTexture({ sorgente: { tipo: 'immagine', nome, immagineDataUrl } });
+  const esito = await salvaTexturePersonale(nome, immagineDataUrl);
+  return esito.ok
+    ? { ok: true, testo: formatta(t.mie.salvata, { nome }) }
+    : { ok: false, testo: `${testoErrore(esito.errore)} ${t.mie.restaNelProgetto}` };
 }
 
 /** Due ripetizioni per lato: con una sola, righe e coste sembrerebbero una macchia. */
@@ -156,10 +196,95 @@ function Miniatura({ voce }: { voce: VoceCatalogo }) {
   );
 }
 
+/** Campo per il nuovo nome di una texture propria. */
+function Rinomina({
+  voce,
+  onFine,
+}: {
+  voce: TexturePersonale;
+  /** Senza nome: annullato. */
+  onFine: (nome?: string) => void;
+}) {
+  const [nome, setNome] = useState(voce.nome);
+  const campo = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    campo.current?.focus();
+    campo.current?.select();
+  }, []);
+  const invia = (evento: FormEvent) => {
+    evento.preventDefault();
+    if (nome.trim()) onFine(nome.trim());
+  };
+  return (
+    <form
+      className="texture-rinomina"
+      onSubmit={invia}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onFine();
+      }}
+    >
+      <label>
+        {t.mie.nuovoNome}
+        <input
+          ref={campo}
+          type="text"
+          value={nome}
+          required
+          maxLength={LUNGHEZZA_MASSIMA_NOME_TEXTURE}
+          onChange={(e) => setNome(e.target.value)}
+        />
+      </label>
+      <button type="submit">{t.mie.conferma}</button>
+      <button type="button" onClick={() => onFine()}>
+        {t.mie.annulla}
+      </button>
+    </form>
+  );
+}
+
+const NESSUNA_MIA: TexturePersonale[] = [];
+
 /** Filtri e griglia: radio nativi, quindi frecce della tastiera e lettori di schermo funzionano. */
 const CatalogoTexture = memo(function CatalogoTexture({ scelta }: { scelta: string }) {
   const [filtro, setFiltro] = useState<Filtro>('tutte');
-  const visibili = VOCI.filter((v) => filtro === 'tutte' || v.filtro === filtro);
+  const mie = useTexturePersonali((s) => s.voci) ?? NESSUNA_MIA;
+  const illeggibile = useTexturePersonali((s) => s.illeggibile);
+  const [inModifica, setInModifica] = useState<TexturePersonale | null>(null);
+  const [esito, setEsito] = useState<Esito | null>(null);
+  const avviso = useRef<HTMLParagraphElement>(null);
+
+  // La sezione monta il catalogo solo quando si apre: la raccolta si legge allora.
+  useEffect(() => void ricaricaTexturePersonali(), []);
+  // Il pulsante premuto è sparito: il focus va al messaggio, che così viene anche letto.
+  useEffect(() => {
+    if (esito) avviso.current?.focus();
+  }, [esito]);
+
+  const visibili = [...mie.map(voceMia), ...VOCI].filter(
+    (v) => filtro === 'tutte' || v.filtro === filtro,
+  );
+
+  const rinomina = async (voce: TexturePersonale, nome?: string) => {
+    setInModifica(null);
+    if (nome === undefined || nome === voce.nome) {
+      document.getElementById(`rinomina-${voce.id}`)?.focus();
+      return;
+    }
+    const r = await rinominaTexturePersonale(voce.id, nome);
+    setEsito({
+      ok: r.ok,
+      testo: r.ok ? formatta(t.mie.rinominata, { nome }) : testoErrore(r.errore),
+    });
+  };
+  const elimina = async ({ id, nome }: TexturePersonale) => {
+    if (!window.confirm(formatta(t.mie.confermaElimina, { nome }))) return;
+    if (inModifica?.id === id) setInModifica(null);
+    const r = await eliminaTexturePersonale(id);
+    setEsito({
+      ok: r.ok,
+      testo: r.ok ? formatta(t.mie.eliminata, { nome }) : testoErrore(r.errore),
+    });
+  };
 
   const casella = (valore: string, voce: VoceCatalogo | null) => (
     <label key={valore} className="scelta-opzione texture-voce">
@@ -182,19 +307,68 @@ const CatalogoTexture = memo(function CatalogoTexture({ scelta }: { scelta: stri
         aspetto="compatta"
         legenda={t.filtri.legenda}
         valore={filtro}
-        onCambia={setFiltro}
+        onCambia={(f) => {
+          setFiltro(f);
+          setInModifica(null);
+          setEsito(null);
+        }}
         opzioni={FILTRI.map((f) => ({ valore: f, etichetta: NOMI_FILTRI[f] }))}
       />
       <p className="nota" role="status">
         {formatta(t.trovate, { n: visibili.length })}
       </p>
+      {illeggibile && (
+        <p className="texture-errore" role="alert">
+          {t.mie.illeggibile}
+        </p>
+      )}
+      {esito && (
+        <p ref={avviso} tabIndex={-1} className={esito.ok ? 'nota' : 'texture-errore'}>
+          {esito.testo}
+        </p>
+      )}
+      {inModifica && (
+        <Rinomina
+          key={inModifica.id}
+          voce={inModifica}
+          onFine={(nome) => void rinomina(inModifica, nome)}
+        />
+      )}
       <fieldset className="scelta">
         <legend className="scelta-legenda">{t.catalogo}</legend>
         <div className="texture-griglia">
           {casella('nessuna', null)}
-          {visibili.map((v) => casella(chiave(v.sorgente), v))}
+          {filtro === 'mie'
+            ? mie.map((m) => (
+                <div key={m.id} className="texture-mia">
+                  {casella(voceMia(m).chiave, voceMia(m))}
+                  <button
+                    type="button"
+                    id={`rinomina-${m.id}`}
+                    aria-label={formatta(t.mie.rinominaVoce, { nome: m.nome })}
+                    onClick={() => {
+                      setEsito(null);
+                      setInModifica(m);
+                    }}
+                  >
+                    {t.mie.rinomina}
+                  </button>
+                  <button
+                    type="button"
+                    className="pericolo"
+                    aria-label={formatta(t.mie.eliminaVoce, { nome: m.nome })}
+                    onClick={() => void elimina(m)}
+                  >
+                    {t.mie.elimina}
+                  </button>
+                </div>
+              ))
+            : visibili.map((v) => casella(v.chiave, v))}
         </div>
       </fieldset>
+      {filtro === 'mie' && mie.length === 0 && !illeggibile && (
+        <p className="nota">{t.mie.vuota}</p>
+      )}
     </>
   );
 });
@@ -232,6 +406,8 @@ export function SezioneTexture() {
   const lampada = useApp((s) => s.progetto.lampada);
   const altezzaStratoMm = useApp((s) => s.progetto.materiale.stampa.altezzaStratoMm);
   const dati = useEsitoGeometria((s) => s.datiSupporto);
+  const mie = useTexturePersonali((s) => s.voci);
+  const [esito, setEsito] = useState<Esito | null>(null);
   const titoloScelta = useRef<HTMLParagraphElement>(null);
 
   const { texture } = lampada.base;
@@ -240,7 +416,14 @@ export function SezioneTexture() {
   // Lo zoccolo può essere più alto del valore scelto, se il cavo non ci passa: vale quello vero.
   const altezzaMm =
     zoccolo && dati ? dati.quotaParalumeMm + BORDO_ZOCCOLO_MM : lampada.base.altezzaMm;
-  const consigliati = VOCI.find((v) => chiave(v.sorgente) === chiave(sorgente)) ?? PREDEFINITI;
+  const consigliati = VOCI.find((v) => v.chiave === chiave(sorgente))?.consigliati ?? PREDEFINITI;
+  // Il progetto ha una copia: si riconosce la voce della raccolta dall'immagine, non da un id.
+  const immagine = sorgente.tipo === 'immagine' ? sorgente.immagineDataUrl : null;
+  const mia = useMemo(
+    () => (immagine ? mie?.find((m) => m.immagineDataUrl === immagine) : undefined),
+    [immagine, mie],
+  );
+  const salva = (dataUrl: string, nome: string) => void applicaESalva(dataUrl, nome).then(setEsito);
   const motivo =
     sorgente.tipo === 'motivo' && Object.hasOwn(MOTIVI, sorgente.id)
       ? MOTIVI[sorgente.id]
@@ -257,12 +440,28 @@ export function SezioneTexture() {
       <p className="nota">
         <TestoConTermini testo={t.introduzione} />
       </p>
-      <CatalogoTexture scelta={chiave(sorgente)} />
+      <CatalogoTexture scelta={mia ? voceMia(mia).chiave : chiave(sorgente)} />
       <CaricaImmagine
         etichetta={t.carica}
-        valore={sorgente.tipo === 'immagine' ? sorgente.immagineDataUrl : null}
-        onCambia={scegliImmagine}
+        valore={immagine}
+        formati={FORMATI_PROPRI}
+        onCambia={(dataUrl, nomeFile = '') => {
+          setEsito(null);
+          if (dataUrl) salva(dataUrl, nomeFile.replace(/\.[^.]*$/, ''));
+          else scegliVoce(null);
+        }}
       />
+      {sorgente.tipo === 'immagine' && immagine && mie && !mia && (
+        <button type="button" onClick={() => salva(immagine, sorgente.nome)}>
+          {t.mie.salva}
+        </button>
+      )}
+      {esito && (
+        <p className={esito.ok ? 'nota' : 'texture-errore'} role={esito.ok ? 'status' : 'alert'}>
+          {esito.testo}
+        </p>
+      )}
+      <p className="nota">{t.mie.diritti}</p>
       <p className="nota">
         <TestoConTermini testo={t.aiutoCarica} />
       </p>
@@ -270,7 +469,7 @@ export function SezioneTexture() {
       {sorgente.tipo !== 'nessuna' && (
         <>
           <p className="texture-scelta" ref={titoloScelta} tabIndex={-1}>
-            {formatta(t.scelta, { nome: nomeSorgente(sorgente) })}
+            {formatta(t.scelta, { nome: mia?.nome ?? nomeSorgente(sorgente) })}
           </p>
           <Origine sorgente={sorgente} />
           {altezzaMm < ALTEZZA_BASSA_MM && (

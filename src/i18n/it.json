@@ -288,7 +288,8 @@
       "anteprima": "Immagine scelta",
       "troppoGrande": "L'immagine è troppo grande (massimo {mb} MB). Riducila e riprova.",
       "formatoNonValido": "Questo file non è un'immagine. Usa un file JPG, PNG o WebP.",
-      "nota": "L'immagine resta nel progetto, salvata nel browser."
+      "nota": "L'immagine resta nel progetto, salvata nel browser.",
+      "formatoNonAccettato": "Formato non accettato. Usa un file JPG, PNG o WebP."
     },
     "interruttore": {
       "attivo": "attivo",
@@ -1118,6 +1119,7 @@
       "filtri": {
         "legenda": "Mostra",
         "tutte": "Tutte",
+        "mie": "Le mie",
         "geometriche": "Geometriche"
       },
       "trovate": "Texture da scegliere: {n}",
@@ -1139,7 +1141,32 @@
       "autore": "Autore: {autore}. Licenza:",
       "originale": "Texture originale:",
       "formula": "Formula del disegno adattata da:",
-      "propria": "Disegno di Lampalux."
+      "propria": "Disegno di Lampalux.",
+      "mie": {
+        "vuota": "Qui trovi le tue texture. Per aggiungere la prima usa «Carica la tua», qui sotto.",
+        "diritti": "Le immagini che carichi restano su questo dispositivo: Lampalux non le invia a nessuno. Se pubblichi o vendi la lampada, controlla di avere il diritto di usarle.",
+        "senzaNome": "Senza nome",
+        "salva": "Salva tra le mie",
+        "salvata": "«{nome}» è tra le tue texture.",
+        "rinomina": "Rinomina",
+        "rinominaVoce": "Rinomina «{nome}»",
+        "nuovoNome": "Nuovo nome",
+        "conferma": "Salva il nome",
+        "annulla": "Annulla",
+        "rinominata": "Nome cambiato in «{nome}».",
+        "elimina": "Elimina",
+        "eliminaVoce": "Elimina «{nome}»",
+        "confermaElimina": "Eliminare «{nome}» dalle tue texture? I progetti che la usano tengono la loro copia.",
+        "eliminata": "«{nome}» eliminata dalle tue texture.",
+        "illeggibile": "Non riesco a leggere le tue texture salvate nel browser. Ricarica la pagina e riprova.",
+        "immagineNonLetta": "Non riesco a leggere questa immagine. Provane un'altra.",
+        "restaNelProgetto": "L'immagine resta comunque in questo progetto.",
+        "errori": {
+          "piena": "Hai già {n} texture, il massimo. Eliminane una e poi premi «Salva tra le mie».",
+          "spazio": "Lo spazio del browser è finito e non ho potuto salvare. Elimina texture o progetti che non usi e riprova.",
+          "archivio": "Non sono riuscito a salvare la modifica nel browser. Riprova."
+        }
+      }
     },
     "stelo": {
       "titolo": "Stelo",

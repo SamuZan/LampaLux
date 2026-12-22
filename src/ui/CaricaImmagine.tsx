@@ -15,6 +15,8 @@ export interface CaricaImmagineProps {
    * progetto in IndexedDB e in ogni richiesta al worker, che comunque le legge a 512 px.
    */
   latoMassimoPx?: number;
+  /** Tipi MIME accettati; senza, qualsiasi immagine che il browser sa leggere. */
+  formati?: readonly string[];
 }
 
 /**
@@ -49,6 +51,7 @@ export function CaricaImmagine({
   onCambia,
   massimoMb = 4,
   latoMassimoPx = 512,
+  formati,
 }: CaricaImmagineProps) {
   const t = testi.ui.immagine;
   const id = useId();
@@ -61,6 +64,10 @@ export function CaricaImmagine({
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       setErrore(t.formatoNonValido);
+      return;
+    }
+    if (formati && !formati.includes(file.type)) {
+      setErrore(t.formatoNonAccettato);
       return;
     }
     if (file.size > massimoMb * 1024 * 1024) {
@@ -85,7 +92,7 @@ export function CaricaImmagine({
           ref={campo}
           id={id}
           type="file"
-          accept="image/*"
+          accept={formati?.join(',') ?? 'image/*'}
           className="solo-lettori"
           aria-labelledby={`${id}-etichetta`}
           onChange={suFile}

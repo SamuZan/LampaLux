@@ -33,6 +33,7 @@ Source of truth: `src/store/schema.ts` (zod). TypeScript types are derived with 
 | `src/store/progetto.ts` | Zustand store `useApp`: project + interface state + actions; `ID_STEP` |
 | `src/store/fileProgetto.ts` | Validation, migrations, `.json` export/import |
 | `src/store/archivio.ts` | IndexedDB (idb-keyval): save, load, list, delete |
+| `src/store/texturePersonali.ts` | "Mine" textures: collection in IndexedDB (save, rename, delete) and its state |
 | `src/store/autosalvataggio.ts` | Automatic save after an 800 ms pause |
 | `src/store/azioniProgetto.ts` | Interface operations: new, open, delete, export, import, restore at start-up |
 
@@ -97,6 +98,7 @@ Units: suffix `Mm` = millimetres (lamp), `M` = metres (room), `Deg` = degrees, `
 
 ### Saving
 - **IndexedDB** (idb-keyval; two databases because idb-keyval uses a single object store per database): `lampalux-progetti/progetti` (key `meta.id`, value `Progetto`) and `lampalux-impostazioni/kv` (`ultimoProgettoId`).
+- **Personal textures** (13.4): separate database `lampalux-texture/texture` (key `id`, value `{ id, nome, immagineDataUrl, creataIl }`), 30 at most. Every change is a single transaction; invalid entries are skipped without deleting them. The project always holds a **copy** of the image, without an id: the collection entry is recognised because the image is identical. That is why every image first goes through the worker (`elaboraTexture` with `RICETTA_NEUTRA`), which turns it to grey at 512 px.
 - At start-up the last project reopens; if there is none, a new one starts, which isn't saved until it is modified. Changes save themselves after an 800 ms pause and when the tab is hidden or closed. Before opening, creating or importing another project, pending changes are saved.
 - **`.json` file**: `{ "formato": "lampalux-progetto", "esportatoIl": "<ISO>", "progetto": { … } }`, name `<project-name>.lampalux.json`. On import the project is validated, gets a new id (it never overwrites an existing project), is saved and opened. Errors: `json_non_valido`, `formato_sconosciuto`, `versione_futura`, `dati_non_validi` (messages in `it.json` → `progetto.errori`; zod details go to the console).
 - Images (pattern, relief) are saved as data URLs inside the project: if they get heavy, consider a separate object store.

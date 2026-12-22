@@ -426,7 +426,39 @@
     "fontIcone": {
       "titolo": "Font e icone"
     },
+    "texture": {
+      "titolo": "Texture",
+      "intro": "Le texture a rilievo del catalogo vengono da Poly Haven e ambientCG. Sono di pubblico dominio (CC0), quindi citarle non è obbligatorio: grazie comunque ai due siti e agli autori, che le regalano a tutti. Lampalux usa solo la mappa di altezza, ridotta e con più contrasto.",
+      "origine": "Texture originale"
+    },
     "scarica": "Scarica tutte le licenze (.txt)"
+  },
+  "texture": {
+    "categorie": {
+      "legno": "Legno",
+      "pietra": "Pietra",
+      "muratura": "Mattoni, tegole e piastrelle",
+      "metallo": "Metallo",
+      "intreccio": "Tessuti e intrecci"
+    },
+    "nomi": {
+      "corteccia": "Corteccia",
+      "assi": "Assi di legno",
+      "venature": "Venature del legno",
+      "acciottolato": "Acciottolato",
+      "roccia-costiera": "Roccia costiera",
+      "roccia-stratificata": "Roccia a strati",
+      "pietre-irregolari": "Pietre irregolari",
+      "mattoni": "Mattoni",
+      "tegole": "Tegole piatte",
+      "spina-di-pesce": "Piastrelle a spina di pesce",
+      "lamiera-ondulata": "Lamiera ondulata",
+      "lamiera-mandorlata": "Lamiera mandorlata",
+      "cotta-di-maglia": "Cotta di maglia",
+      "intreccio-largo": "Intreccio largo",
+      "vimini": "Vimini",
+      "tessuto-di-lana": "Tessuto di lana"
+    }
   },
   "fonti": {
     "titolo": "Fonti dei dati",

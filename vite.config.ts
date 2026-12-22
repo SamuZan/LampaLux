@@ -68,9 +68,9 @@ export default defineConfig({
       includeAssets: ['icone/logo.svg', 'icone/apple-touch-icon-180.png'],
       workbox: {
         // Tutto quello che l'app può chiedere al server: pagina, chunk (anche pigri e worker),
-        // WASM di manifold, font, testo delle licenze. Nessuna risorsa esterna, nessuna cache a
+        // WASM di manifold, font, texture del catalogo, testo delle licenze. Nessuna risorsa esterna, nessuna cache a
         // runtime: offline funziona tutto tranne i link che l'utente apre (src/ui/LinkEsterno).
-        globPatterns: ['**/*.{html,js,css,wasm,woff2,txt}'],
+        globPatterns: ['**/*.{html,js,css,wasm,woff2,txt,webp}'],
         globIgnores: ['**/*.map'],
         // Limite per file lasciato ai 2 MiB predefiniti: il file più grande è il chunk di three.js
         // (737 kB), poi manifold.wasm (541 kB). Misure in docs/architettura.md, «App installabile e offline».

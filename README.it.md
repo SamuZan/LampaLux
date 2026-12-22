@@ -126,6 +126,7 @@ Apri http://localhost:5173. Per provarla dal telefono sulla stessa rete: `npm ru
 | `npm run lint` / `npm run format:check` | ESLint / Prettier |
 | `npm run licenses` | rigenera i dati della pagina Crediti e `public/THIRD_PARTY_LICENSES.txt` |
 | `npm run sources` | rigenera `docs/FONTI_DATI.md` da `src/data/sources.json` |
+| `npm run texture -- <cartella>` | riconverte le texture a rilievo di `src/data/texture/` dagli originali scaricati (fuori dal repository) |
 | `npm run icone` | rigenera le icone PNG dell'app installabile in `public/icone/` da `logo.svg` |
 | `npm run desktop` | avvia il guscio per Windows senza creare il pacchetto |
 | `npm run dist:win` | crea installatore e `.zip` per Windows in `release/` (prima, una volta: `node node_modules/electron/install.js`) |

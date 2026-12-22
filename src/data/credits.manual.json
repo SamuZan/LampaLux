@@ -99,6 +99,28 @@
       "consultatoIl": "2026-11-05",
       "verificato": true,
       "note": "Ripresi 9 dei 256 colori di _viridis_data (colormaps.py, ramo master) per la scala a falsi colori dei lux. Licenza CC0 letta in LICENSE.txt e nell'intestazione di colormaps.py."
+    },
+    {
+      "id": "bumpmesh",
+      "nome": "BumpMesh (stlTexturizer)",
+      "autore": "CNC Kitchen (Stefan Hermann)",
+      "url": "https://github.com/CNCKitchen/stlTexturizer",
+      "licenza": "AGPL-3.0-only",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-12-22",
+      "verificato": true,
+      "note": "Applica texture a rilievo a modelli 3D nel browser (https://bumpmesh.com). Guardato solo come prodotto, per le texture sulla base della lampada. Licenza AGPL: nessun codice né texture ripresi."
+    },
+    {
+      "id": "textureanystl",
+      "nome": "TextureAnySTL",
+      "autore": "LocalToolbox",
+      "url": "https://textureanystl.com/",
+      "licenza": null,
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-12-22",
+      "verificato": true,
+      "note": "Texture a rilievo su file STL nel browser: idea di partenza per le texture sulla base della lampada. Sul sito non è stata trovata una licenza aperta: nessun codice né texture ripresi."
     }
   ],
   "fontIcone": [

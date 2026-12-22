@@ -9,6 +9,7 @@ import {
   type Pacchetto,
 } from '../data/crediti.ts';
 import creditiManuali from '../data/credits.manual.json';
+import { TEXTURE } from '../data/texture.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { LinkEsterno } from '../ui/LinkEsterno.tsx';
@@ -18,7 +19,8 @@ import { PaginaInfo } from './PaginaInfo.tsx';
 
 /**
  * Pagina "Crediti e licenze" (docs/SPECIFICA.md, "Pagine informative", A).
- * Dati: src/data/generated/licenses.json (npm run licenses) e src/data/credits.manual.json.
+ * Dati: src/data/generated/licenses.json (npm run licenses), src/data/credits.manual.json e, per le
+ * texture, src/data/texture/catalogo.json.
  */
 
 // Il file generato può mancare (es. subito dopo il clone): con glob l'assenza non rompe la build.
@@ -31,6 +33,7 @@ const licenze = datiGenerati === undefined ? null : licenzeGenerateSchema.safePa
 const crediti = creditiManualiSchema.parse(creditiManuali);
 
 const t = testi.crediti;
+const nomiTexture: Readonly<Record<string, string>> = testi.texture.nomi;
 const formatoData = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeStyle: 'short' });
 const formatoGiorno = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long' });
 
@@ -287,7 +290,36 @@ export default function Crediti() {
         </section>
       )}
 
-      {/* 6. Scaricamento */}
+      {/* 6. Texture del catalogo */}
+      <section aria-labelledby="titolo-texture">
+        <h2 id="titolo-texture">{t.texture.titolo}</h2>
+        <p>{t.texture.intro}</p>
+        <ul className="schede">
+          {TEXTURE.map(({ id, origine }) => (
+            <li key={id} className="scheda">
+              <div className="scheda-testa">
+                <h3>{nomiTexture[id] ?? origine.nome}</h3>
+                <BadgeLicenza licenza={origine.licenza} />
+              </div>
+              <p className="scheda-riga">
+                {t.riferimenti.autore}: {origine.autore}
+              </p>
+              <p className="scheda-riga scheda-link">
+                <span>
+                  {t.texture.origine}: <LinkEsterno href={origine.url}>{origine.nome}</LinkEsterno>
+                </span>
+                <span className="nota">
+                  {formatta(t.riferimenti.consultato, {
+                    data: formatoGiorno.format(new Date(`${origine.consultatoIl}T12:00:00`)),
+                  })}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 7. Scaricamento */}
       {dati && (
         <p>
           <a

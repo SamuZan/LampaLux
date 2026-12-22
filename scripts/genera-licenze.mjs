@@ -3,7 +3,8 @@
  *
  * Uscite:
  *   - src/data/generated/licenses.json   dati per la pagina Crediti
- *   - public/THIRD_PARTY_LICENSES.txt    testo completo di tutte le licenze (scaricabile dall'app)
+ *   - public/THIRD_PARTY_LICENSES.txt    testo completo di tutte le licenze (scaricabile dall'app),
+ *     con in fondo le texture CC0 di src/data/texture/catalogo.json
  *
  * Strumento: license-checker-rseidelsohn (motivazione in docs/architettura.md, «Crediti e fonti: infrastruttura»).
  * Configurazione:
@@ -292,6 +293,7 @@ const blocco = (p) =>
 
 const distribuiti = pacchetti.filter((p) => p.distribuito);
 const nonDistribuiti = pacchetti.filter((p) => !p.distribuito);
+const { texture } = leggiJson(join(radice, 'src/data/texture/catalogo.json'));
 const txt = [
   `${pacchettoApp.name} ${pacchettoApp.version} – licenze dei componenti di terze parti`,
   `Generato il ${dati.generatoIl}${dati.app.commit ? ` dal commit ${dati.app.commit}` : ''}.`,
@@ -308,6 +310,13 @@ const txt = [
         ...nonDistribuiti.map(blocco),
       ]
     : []),
+  '',
+  riga,
+  `Texture a rilievo incluse nell'app (${texture.length}), mappe di altezza ridotte e convertite.`,
+  'Licenza: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).',
+  'Grazie a Poly Haven (https://polyhaven.com) e ambientCG (https://ambientcg.com) e ai loro autori.',
+  trattino,
+  ...texture.map(({ origine: o }) => `${o.nome} – ${o.autore} – ${o.licenza} – ${o.url}`),
   '',
 ].join('\n');
 

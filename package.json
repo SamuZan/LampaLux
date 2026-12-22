@@ -30,6 +30,7 @@
     "format:check": "prettier --check .",
     "licenses": "node scripts/genera-licenze.mjs",
     "sources": "node scripts/genera-fonti-md.mjs",
+    "texture": "node scripts/genera-texture.mjs",
     "icone": "node scripts/genera-icone.mjs",
     "anteprima": "node scripts/genera-anteprima.mjs"
   },

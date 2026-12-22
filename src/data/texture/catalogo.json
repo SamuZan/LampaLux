@@ -1,0 +1,228 @@
+{
+  "texture": [
+    {
+      "id": "corteccia",
+      "categoria": "legno",
+      "file": "corteccia.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Bark Brown 02",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/bark_brown_02",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "assi",
+      "categoria": "legno",
+      "file": "assi.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 0.8,
+      "origine": {
+        "nome": "Weathered Planks",
+        "autore": "Dario Barresi, Dimitrios Savva",
+        "url": "https://polyhaven.com/a/weathered_planks",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "venature",
+      "categoria": "legno",
+      "file": "venature.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 0.8,
+      "origine": {
+        "nome": "Wood 060",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Wood060",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "acciottolato",
+      "categoria": "pietra",
+      "file": "acciottolato.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Cobblestone Floor 04",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/cobblestone_floor_04",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "roccia-costiera",
+      "categoria": "pietra",
+      "file": "roccia-costiera.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Coast Sand Rocks 02",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/coast_sand_rocks_02",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "roccia-stratificata",
+      "categoria": "pietra",
+      "file": "roccia-stratificata.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 2,
+      "origine": {
+        "nome": "Rock 030",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Rock030",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "pietre-irregolari",
+      "categoria": "pietra",
+      "file": "pietre-irregolari.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Tiles 093",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Tiles093",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "mattoni",
+      "categoria": "muratura",
+      "file": "mattoni.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1,
+      "origine": {
+        "nome": "Red Brick",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/red_brick",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "tegole",
+      "categoria": "muratura",
+      "file": "tegole.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.2,
+      "origine": {
+        "nome": "Grey Roof Tiles 02",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/grey_roof_tiles_02",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "spina-di-pesce",
+      "categoria": "muratura",
+      "file": "spina-di-pesce.webp",
+      "ripetizioneMm": 50,
+      "profonditaMm": 1,
+      "origine": {
+        "nome": "Herringbone Concrete Tile",
+        "autore": "Charlotte Baglioni",
+        "url": "https://polyhaven.com/a/herringbone_concrete_tile",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "lamiera-ondulata",
+      "categoria": "metallo",
+      "file": "lamiera-ondulata.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.2,
+      "origine": {
+        "nome": "Corrugated Iron",
+        "autore": "Jenelle van Heerden, Dimitrios Savva",
+        "url": "https://polyhaven.com/a/corrugated_iron",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "lamiera-mandorlata",
+      "categoria": "metallo",
+      "file": "lamiera-mandorlata.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1,
+      "origine": {
+        "nome": "Metal Plate",
+        "autore": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/metal_plate",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "cotta-di-maglia",
+      "categoria": "metallo",
+      "file": "cotta-di-maglia.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1,
+      "origine": {
+        "nome": "Chainmail 004",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Chainmail004",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "intreccio-largo",
+      "categoria": "intreccio",
+      "file": "intreccio-largo.webp",
+      "ripetizioneMm": 40,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Wicker 009 A",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Wicker009A",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "vimini",
+      "categoria": "intreccio",
+      "file": "vimini.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1.2,
+      "origine": {
+        "nome": "Wicker 010 A",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Wicker010A",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "tessuto-di-lana",
+      "categoria": "intreccio",
+      "file": "tessuto-di-lana.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 0.8,
+      "origine": {
+        "nome": "Fabric 085",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Fabric085",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-22"
+      }
+    }
+  ]
+}

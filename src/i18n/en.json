@@ -426,7 +426,39 @@
     "fontIcone": {
       "titolo": "Fonts and icons"
     },
+    "texture": {
+      "titolo": "Textures",
+      "intro": "The relief textures in the catalogue come from Poly Haven and ambientCG. They are in the public domain (CC0), so credit is not required: thank you all the same to both sites and to the authors, who give them to everyone. Lampalux uses only the height map, scaled down and with more contrast.",
+      "origine": "Original texture"
+    },
     "scarica": "Download all licences (.txt)"
+  },
+  "texture": {
+    "categorie": {
+      "legno": "Wood",
+      "pietra": "Stone",
+      "muratura": "Bricks and tiles",
+      "metallo": "Metal",
+      "intreccio": "Fabrics and weaves"
+    },
+    "nomi": {
+      "corteccia": "Bark",
+      "assi": "Wooden planks",
+      "venature": "Wood grain",
+      "acciottolato": "Cobblestones",
+      "roccia-costiera": "Coastal rock",
+      "roccia-stratificata": "Layered rock",
+      "pietre-irregolari": "Irregular stones",
+      "mattoni": "Bricks",
+      "tegole": "Flat roof tiles",
+      "spina-di-pesce": "Herringbone tiles",
+      "lamiera-ondulata": "Corrugated iron",
+      "lamiera-mandorlata": "Diamond plate",
+      "cotta-di-maglia": "Chainmail",
+      "intreccio-largo": "Wide weave",
+      "vimini": "Wicker",
+      "tessuto-di-lana": "Wool fabric"
+    }
   },
   "fonti": {
     "titolo": "Data sources",

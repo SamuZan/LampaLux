@@ -144,6 +144,8 @@ Esempi dal vivo: `npm run dev`, poi http://localhost:5173/#esempi-ui (`src/pages
 | `scripts/licenze-chiarimenti.json` | Licenze dichiarate solo nel file LICENSE, con checksum (formato di license-checker) |
 | `scripts/licenze-eccezioni.json` | Pacchetti approvati dall'utente perché non distribuiti (oggi solo sharp) |
 | `src/data/credits.manual.json` + `src/data/crediti.ts` | Strumenti, progetti di riferimento, font e icone, con schema zod |
+| `src/data/texture/catalogo.json` + `src/data/texture.ts` | Unico posto con autore e licenza (solo CC0-1.0) delle texture a rilievo: lo leggono la pagina Crediti e `genera-licenze.mjs`, che le aggiunge in fondo a `THIRD_PARTY_LICENSES.txt` |
+| `scripts/genera-texture.mjs` | `npm run texture -- <cartella degli originali>`: mappe di altezza 1K a 16 bit → WebP in grigio a 8 bit, 512 px, contrasto disteso (taglio dello 0,2% per estremo). Riduzione a blocchi interi, così la ripetizione resta esatta. Usa `sharp`, già installata e non distribuita |
 | `src/data/sources.json` + `src/data/fonti.ts` | Registro delle fonti, schema zod e controlli puri (`controllaFonti`, `raccogliVoci`, `raccogliVociDaCodice`), riusabili dalla pagina Fonti |
 | `scripts/genera-fonti-md.mjs` | `npm run sources`: genera `docs/FONTI_DATI.md` (versionato), con il conteggio delle voci che usano ogni fonte |
 | `tsconfig.test.json` | I test usano `node:fs` per leggere `package-lock.json`: i tipi di Node valgono solo per `tests/`, non per `src/` |
@@ -555,9 +557,9 @@ Il verso dice se B è meglio o peggio di A. **Sotto il 5% di differenza relativa
 - Mentre `calcoloA/B` è `in_corso`: barra di avanzamento con `role="progressbar"` e `aria-valuenow`, le colonne già pronte restano visibili; annuncio a fine calcolo con `aria-live="polite"`.
 
 ## App installabile e offline
-- `vite.config.ts`: `VitePWA` con `registerType: 'prompt'` (gli aggiornamenti aspettano «Aggiorna») e `clientsClaim: true` (alla prima apertura la pagina è già controllata dal service worker, così i chunk pigri arrivano dalla cache anche offline). Precache di tutti i file di `dist/` (`html, js, css, wasm, woff2, txt` più icone e manifest), nessuna cache a runtime, nessuna risorsa esterna.
+- `vite.config.ts`: `VitePWA` con `registerType: 'prompt'` (gli aggiornamenti aspettano «Aggiorna») e `clientsClaim: true` (alla prima apertura la pagina è già controllata dal service worker, così i chunk pigri arrivano dalla cache anche offline). Precache di tutti i file di `dist/` (`html, js, css, wasm, woff2, txt, webp` più icone e manifest), nessuna cache a runtime, nessuna risorsa esterna.
 - `src/app/pwa.ts` → `avviaPwa()`: registra il service worker (solo in produzione e non nel programma per Windows), trattiene `beforeinstallprompt`, ascolta `appinstalled`.
-- **Misure della precache** (build del 2026-11-12): 47 voci, 4,39 MiB. File più grandi: `three-*.js` 737 278 byte, `manifold-*.wasm` 541 470, `index-*.js` 430 555, `Crediti-*.js` 260 197. Nessuno supera i 2 MiB predefiniti di `maximumFileSizeToCacheInBytes`, che quindi non è stato alzato. Con la versione per Windows (fase 11) la precache è di 57 voci, circa 4,8 MiB.
+- **Misure della precache** (build del 2026-11-12): 47 voci, 4,39 MiB. File più grandi: `three-*.js` 737 278 byte, `manifold-*.wasm` 541 470, `index-*.js` 430 555, `Crediti-*.js` 260 197. Nessuno supera i 2 MiB predefiniti di `maximumFileSizeToCacheInBytes`, che quindi non è stato alzato. Con la versione per Windows (fase 11) la precache è di 57 voci, circa 4,8 MiB. Con il catalogo delle texture (13.1a, build del 2026-12-22) è di **73 voci, 5,70 MiB**: 16 immagini in più, 0,84 MiB.
 
 ## App web online
 

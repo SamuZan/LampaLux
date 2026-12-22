@@ -126,6 +126,7 @@ Open http://localhost:5173. To try it from a phone on the same network: `npm run
 | `npm run lint` / `npm run format:check` | ESLint / Prettier |
 | `npm run licenses` | regenerates the Credits page data and `public/THIRD_PARTY_LICENSES.txt` |
 | `npm run sources` | regenerates `docs/FONTI_DATI.md` from `src/data/sources.json` |
+| `npm run texture -- <folder>` | converts the relief textures in `src/data/texture/` again from the downloaded originals (outside the repository) |
 | `npm run icone` | regenerates the installable app's PNG icons in `public/icone/` from `logo.svg` |
 | `npm run desktop` | runs the Windows shell without packaging |
 | `npm run dist:win` | builds the Windows installer and `.zip` in `release/` (first run `node node_modules/electron/install.js` once) |

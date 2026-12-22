@@ -58,6 +58,15 @@ describe('chunk principale (7.7)', () => {
     expect(file.has(resolve(RADICE, 'src/app/VistaConfronto.tsx'))).toBe(false);
   });
 
+  it('nessuna immagine delle texture entra nel codice iniziale (13.1a)', () => {
+    const { file } = raggiungibili(resolve(RADICE, 'src/main.tsx'));
+    const conImmagini = [...file].filter((f) => {
+      const testo = readFileSync(f, 'utf8');
+      return /\.webp\b/.test(testo) && !testo.includes("query: '?url&no-inline'");
+    });
+    expect(conImmagini).toEqual([]);
+  });
+
   it('il controllo trova three.js quando c’è (anteprima 3D)', () => {
     const { pacchetti } = raggiungibili(resolve(RADICE, 'src/render/Anteprima3D.tsx'));
     expect([...pacchetti.keys()].some((p) => PESANTI.test(p))).toBe(true);

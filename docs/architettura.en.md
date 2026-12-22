@@ -336,7 +336,7 @@ The author's brief: a modern yellow as the main colour, recalling warm, welcomin
   - Original contour vertices are kept, so rim and footprint don't change. Whole number of repeats around; actual sizes in `RisultatoSupporto.texture`.
   - **Re-entrant corners**: the relief is at most 0.8 × the radius of the largest circle touching the side from outside at that point, so the surface can't cross itself.
   - **Overhangs**: going up in print direction, the relief grows at most as much as the height (45°).
-  - **Weight** (`PASSO_TEXTURE` in pipeline.ts): 1.75 mm step in preview, 0.5 mm for print, finer if the pattern needs it; caps of 80,000 and 900,000 triangles. `texture_poco_definita` always uses the print step.
+  - **Weight** (`PASSO_TEXTURE` in pipeline.ts): 1.75 mm step in preview, 0.5 mm for print, finer if the pattern needs it (images: detail assumed to be 1/60 of the width); caps of 80,000 and 900,000 triangles. `texture_poco_definita` always uses the print step.
   - **Times** with a base or plinth of about 360 mm, 80 mm high: preview 90–165 ms, print 0.9–1.6 s.
 
 ### Vase mode

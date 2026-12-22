@@ -85,6 +85,18 @@ describe('catalogo delle texture: immagini', () => {
     }
   });
 
+  it('nessun dislivello largo: le zone hanno tutte circa la stessa altezza media', () => {
+    const ZONE = 4;
+    for (const [file, pixel] of immagini) {
+      const medie = new Array<number>(ZONE ** 2).fill(0);
+      pixel.forEach((p, i) => {
+        const zona = Math.floor((i % 512) / 128) + ZONE * Math.floor(i / 512 / 128);
+        medie[zona] = (medie[zona] ?? 0) + p / 128 ** 2;
+      });
+      expect(Math.max(...medie) - Math.min(...medie), file).toBeLessThan(25);
+    }
+  });
+
   it('si ripetono: il salto alla giunta non supera quello più grande dentro l’immagine', () => {
     const L = 512;
     for (const [file, pixel] of immagini) {

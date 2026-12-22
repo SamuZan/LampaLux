@@ -1,6 +1,7 @@
 /**
  * Converte le mappe di altezza originali (Poly Haven, ambientCG) nelle immagini del catalogo delle
- * texture (src/data/texture/): grigio a 8 bit, 512 px, contrasto disteso su 0-1 (1 = sporge).
+ * texture (src/data/texture/): grigio a 8 bit, 512 px, senza i dislivelli larghi, contrasto disteso
+ * su 0-1 (1 = sporge).
  *
  * Uso: npm run texture -- <cartella degli originali>
  * Gli originali stanno fuori dal repository. L'elenco viene da catalogo.json; il nome del file
@@ -20,6 +21,12 @@ const LATO = 512;
 const QUALITA_WEBP = 95;
 /** Quota di pixel tagliata a ogni estremo: pochi punti isolati non devono schiacciare il resto. */
 const TAGLIO = 0.002;
+/**
+ * Raggio (sigma, in pixel) della sfocatura che isola i dislivelli larghi da togliere. Nelle scansioni
+ * occupano buona parte dell'altezza e il disegno risulterebbe più basso della profondità scelta.
+ * Scelto a occhio: più piccolo svuota le pietre grandi, più grande lascia ondulati i mattoni.
+ */
+const SIGMA_DISLIVELLI = 24;
 const LIMITE_BYTE = 1.5 * 1024 * 1024;
 
 const DESTINAZIONE = fileURLToPath(new URL('../src/data/texture/', import.meta.url));
@@ -65,6 +72,30 @@ function riduci({ pixel, lato, canali, fattore }) {
   return ridotta;
 }
 
+/** Sfocatura gaussiana lungo un verso; l'immagine continua dall'altro lato, come quando si ripete. */
+function sfoca(altezze, passo, passoAltro) {
+  const raggio = 3 * SIGMA_DISLIVELLI;
+  const pesi = Array.from({ length: 2 * raggio + 1 }, (_, i) =>
+    Math.exp(-((i - raggio) ** 2) / (2 * SIGMA_DISLIVELLI ** 2)),
+  );
+  const somma = pesi.reduce((a, b) => a + b);
+  const sfocata = new Float64Array(altezze.length);
+  for (let j = 0; j < LATO; j++)
+    for (let i = 0; i < LATO; i++) {
+      let h = 0;
+      for (const [k, peso] of pesi.entries())
+        h += peso * altezze[j * passoAltro + ((i + k - raggio + LATO) % LATO) * passo];
+      sfocata[j * passoAltro + i * passo] = h / somma;
+    }
+  return sfocata;
+}
+
+/** Toglie i dislivelli larghi: resta il disegno. */
+function appiattisci(altezze) {
+  const larghe = sfoca(sfoca(altezze, 1, LATO), LATO, 1);
+  return altezze.map((h, i) => h - larghe[i]);
+}
+
 function distendi(altezze) {
   const ordinate = Float64Array.from(altezze).sort();
   const minimo = ordinate[Math.floor(TAGLIO * (ordinate.length - 1))];
@@ -87,7 +118,7 @@ if (mancanti.length > 0) {
 
 let totale = 0;
 for (const [i, t] of texture.entries()) {
-  const grigi = distendi(riduci(await leggiAltezze(originali[i])));
+  const grigi = distendi(appiattisci(riduci(await leggiAltezze(originali[i]))));
   const immagine = await sharp(grigi, { raw: { width: LATO, height: LATO, channels: 1 } })
     .webp({ quality: QUALITA_WEBP, effort: 6 })
     .toBuffer();

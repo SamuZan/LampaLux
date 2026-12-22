@@ -146,7 +146,7 @@ Esempi dal vivo: `npm run dev`, poi http://localhost:5173/#esempi-ui (`src/pages
 | `scripts/licenze-eccezioni.json` | Pacchetti approvati dall'utente perché non distribuiti (oggi solo sharp) |
 | `src/data/credits.manual.json` + `src/data/crediti.ts` | Strumenti, progetti di riferimento, font e icone, con schema zod |
 | `src/data/texture/catalogo.json` + `src/data/texture.ts` | Unico posto con autore e licenza (solo CC0-1.0) delle texture a rilievo: lo leggono la pagina Crediti e `genera-licenze.mjs`, che le aggiunge in fondo a `THIRD_PARTY_LICENSES.txt` |
-| `scripts/genera-texture.mjs` | `npm run texture -- <cartella degli originali>`: mappe di altezza 1K a 16 bit → WebP in grigio a 8 bit, 512 px, contrasto disteso (taglio dello 0,2% per estremo). Riduzione a blocchi interi, così la ripetizione resta esatta. Usa `sharp`, già installata e non distribuita |
+| `scripts/genera-texture.mjs` | `npm run texture -- <cartella degli originali>`: mappe di altezza 1K a 16 bit → WebP in grigio a 8 bit, 512 px, senza i dislivelli larghi (si sottrae una sfocatura di 24 px che continua oltre il bordo), contrasto disteso (taglio dello 0,2% per estremo). Riduzione a blocchi interi, così la ripetizione resta esatta. Usa `sharp`, già installata e non distribuita |
 | `scripts/licenze-codice-adattato/<id>.txt` | Testo della licenza del codice adattato da progetti che non sono pacchetti npm (oggi Texgrove, MIT); `<id>` è quello della voce in credits.manual.json. `genera-licenze.mjs` lo copia in `THIRD_PARTY_LICENSES.txt` |
 | `src/data/sources.json` + `src/data/fonti.ts` | Registro delle fonti, schema zod e controlli puri (`controllaFonti`, `raccogliVoci`, `raccogliVociDaCodice`), riusabili dalla pagina Fonti |
 | `scripts/genera-fonti-md.mjs` | `npm run sources`: genera `docs/FONTI_DATI.md` (versionato), con il conteggio delle voci che usano ogni fonte |
@@ -339,7 +339,7 @@ Richiesta dell'utente: colore principale un giallo moderno che ricordi la luce c
   - **Contorno**: ogni lato si divide in parti uguali e i vertici originali restano, così bordo e impronta non cambiano. Giro con un numero intero di ripetizioni; le misure vere sono in `RisultatoSupporto.texture`.
   - **Angoli rientranti**: la sporgenza è al massimo 0,8 volte il raggio del cerchio più grande che tocca il fianco da fuori in quel punto (`sporgenzaMassima`), così la superficie non si incrocia.
   - **Sbalzi**: `limitaSbalzi` fa crescere il rilievo al massimo di quanto si sale nel verso di stampa. Vale lungo le colonne della mesh, e ogni triangolo del fianco ha un lato su una colonna: quindi vale ovunque.
-  - **Peso** (`PASSO_TEXTURE` in pipeline.ts): passo 1,75 mm in anteprima e 0,5 mm in stampa, più fitto se il disegno lo chiede (metà del dettaglio, un quarto della ripetizione), tetto 80 000 e 900 000 triangoli. `texture_poco_definita` si calcola sempre con il passo di stampa: riguarda il pezzo, non l'anteprima.
+  - **Peso** (`PASSO_TEXTURE` in pipeline.ts): passo 1,75 mm in anteprima e 0,5 mm in stampa, più fitto se il disegno lo chiede (metà del dettaglio, per le immagini supposto 1/60 della larghezza, un quarto della ripetizione), tetto 80 000 e 900 000 triangoli. `texture_poco_definita` si calcola sempre con il passo di stampa: riguarda il pezzo, non l'anteprima.
   - **Tempi** con base o zoccolo da circa 360 mm, alti 80 mm: anteprima 90-165 ms, stampa 0,9-1,6 s.
 
 ### Vase mode

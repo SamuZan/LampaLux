@@ -228,14 +228,11 @@ export function passoMesh(
   vertici: readonly Punto2[],
   altezzaBaseMm: number,
   ripetizione: Pick<TextureApplicata, 'larghezzaMm' | 'altezzaMm'>,
-  dettaglioMm: number | null,
+  dettaglioMm: number,
   { passoMm, passoMinimoMm, triangoliMassimi }: PassoTexture,
 ): Campionamento {
   const quarto = Math.min(ripetizione.larghezzaMm, ripetizione.altezzaMm) / 4;
-  const voluto = Math.max(
-    passoMinimoMm,
-    Math.min(passoMm, quarto, dettaglioMm === null ? Infinity : dettaglioMm / 2),
-  );
+  const voluto = Math.max(passoMinimoMm, Math.min(passoMm, quarto, dettaglioMm / 2));
   const triangoli = (passo: number) =>
     2 * contaPunti(vertici, passo) * (quoteAnelli(altezzaBaseMm, passo).length - 1);
   let passo = voluto;
@@ -336,10 +333,7 @@ export function estrudiConTexture(
   const ripetizione = ripetizioniSulGiro(giro, impostazioni, texture.aspetto);
   const { larghezzaMm, altezzaMm: altezzaRipetizione } = ripetizione;
   // Il dettaglio è in frazioni della larghezza del disegno, che ruotato sta in verticale.
-  const dettaglioMm =
-    texture.dettaglio === null
-      ? null
-      : texture.dettaglio * (ruotata ? altezzaRipetizione : larghezzaMm);
+  const dettaglioMm = texture.dettaglio * (ruotata ? altezzaRipetizione : larghezzaMm);
   const passoCon = (p: PassoTexture) => passoMesh(vertici, altezzaMm, ripetizione, dettaglioMm, p);
   const { passoMm } = passoCon(passo);
 

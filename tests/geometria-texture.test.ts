@@ -45,11 +45,11 @@ beforeAll(async () => {
 const progetto = creaProgettoPredefinito('Prova');
 const frazione = (x: number) => x - Math.floor(x);
 
-/** Texture sintetica quadrata, senza dettaglio dichiarato. */
+/** Texture sintetica quadrata, senza parti fini: il passo segue la ripetizione. */
 const sintetica = (campiona: TextureRisolta['campiona'], aspetto = 1): TextureRisolta => ({
   campiona,
   aspetto,
-  dettaglio: null,
+  dettaglio: 1,
 });
 /** Fasce orizzontali con il bordo netto: il caso peggiore per gli sbalzi. */
 const gradini = sintetica((_u, v) => (frazione(v) < 0.5 ? 1 : 0));
@@ -317,14 +317,14 @@ describe('sbalzi, ripetizioni e passo', () => {
     const rip = (mm: number) => ({ larghezzaMm: mm, altezzaMm: mm });
     const { stampa } = PASSO_TEXTURE;
     const largo = { ...stampa, triangoliMassimi: 1e9 };
-    expect(passoMesh(quadrato, 80, rip(20), null, largo).passoMm).toBe(0.5);
+    expect(passoMesh(quadrato, 80, rip(20), 20, largo).passoMm).toBe(0.5);
     expect(passoMesh(quadrato, 80, rip(20), 0.8, largo).passoMm).toBeCloseTo(0.4, 9);
     expect(passoMesh(quadrato, 80, rip(20), 0.01, largo).passoMm).toBe(stampa.passoMinimoMm);
     const stretto = { ...stampa, triangoliMassimi: 20_000 };
-    const largaBene = passoMesh(quadrato, 80, rip(100), null, stretto);
+    const largaBene = passoMesh(quadrato, 80, rip(100), 100, stretto);
     expect(largaBene.passoMm).toBeGreaterThan(0.5);
     expect(largaBene.pocoDefinita).toBe(false);
-    expect(passoMesh(quadrato, 80, rip(5), null, stretto).pocoDefinita).toBe(true);
+    expect(passoMesh(quadrato, 80, rip(5), 5, stretto).pocoDefinita).toBe(true);
   });
 });
 

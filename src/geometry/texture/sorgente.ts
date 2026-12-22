@@ -17,9 +17,9 @@ export interface TextureRisolta {
   aspetto: number;
   /**
    * Dettaglio più fine in frazione della larghezza della ripetizione (la mesh dovrebbe avere un
-   * passo di circa la metà). null per le immagini, dove non si conosce.
+   * passo di circa la metà).
    */
-  dettaglio: number | null;
+  dettaglio: number;
 }
 
 export interface EsitoTexture {
@@ -28,10 +28,17 @@ export interface EsitoTexture {
   avvisi: CodiceAvviso[];
 }
 
+/**
+ * Dettaglio supposto per le immagini, dove non si conosce. Scelto guardando il catalogo: con le
+ * ripetizioni consigliate l'anteprima usa il suo passo minimo, e il disegno si riconosce, mentre la
+ * stampa resta vicina al suo passo normale.
+ */
+const DETTAGLIO_IMMAGINI = 1 / 60;
+
 const daMappa = (mappa: MappaGrigi): TextureRisolta => ({
   campiona: campionaMappa(mappa),
   aspetto: mappa.altezza / mappa.larghezza,
-  dettaglio: null,
+  dettaglio: DETTAGLIO_IMMAGINI,
 });
 
 /** Immagine del catalogo dai file dell'app. Riceve un id: nessun indirizzo arriva da fuori. */

@@ -6,6 +6,7 @@ import creditiManuali from '../src/data/credits.manual.json';
 import { TEXTURE } from '../src/data/texture.ts';
 import { decodificaImmagine, IMMAGINI_IN_MEMORIA } from '../src/geometry/decodificaImmagine.ts';
 import { mappaDaRgba } from '../src/geometry/immagine.ts';
+import { PASSO_TEXTURE } from '../src/geometry/pipeline.ts';
 import { campionaMappa, campionaMotivo, mappaMotivo } from '../src/geometry/texture/campiona.ts';
 import { MOTIVI } from '../src/geometry/texture/index.ts';
 import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
@@ -290,7 +291,10 @@ describe('sorgente della texture', () => {
       const { texture, avvisi } = await risolviTexture({ tipo: 'catalogo', id });
       expect(avvisi, id).toEqual([]);
       expect(texture?.aspetto).toBe(1);
-      expect(texture?.dettaglio).toBeNull();
+      // Alla ripetizione tipica (60 mm) l'anteprima usa il passo minimo, la stampa quello normale.
+      const mezzoDettaglioMm = ((texture?.dettaglio ?? 0) * 60) / 2;
+      expect(mezzoDettaglioMm).toBeLessThanOrEqual(PASSO_TEXTURE.anteprima.passoMinimoMm);
+      expect(mezzoDettaglioMm).toBeGreaterThanOrEqual(PASSO_TEXTURE.stampa.passoMm);
       const altezza = texture?.campiona(0.3, 0.7) ?? -1;
       expect(altezza).toBeGreaterThanOrEqual(0);
       expect(altezza).toBeLessThanOrEqual(1);

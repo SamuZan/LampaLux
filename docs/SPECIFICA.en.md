@@ -46,13 +46,18 @@ Each step contains:
 - **With a stand / stem**: adjustable stem height, base diameter and shape. The stem can be printed in segments with a threaded or bayonet joint, or be a commercial tube with a diameter of choice.
 - (extra) **Table** and **pendant** (height from the ceiling, cable length).
 - **Stability** check: calculation of the centre of gravity (considering the estimated weight of filament, holder and bulb) and a tipping warning. If the base is too light, suggest increasing its diameter or adding ballast (for example a cavity to fill with sand).
+- **Relief textures** on the **side** of the base (table, stand) or plinth (floor); the top face and the stem stay smooth.
+  - Catalogue included in the app: geometric motifs drawn by the code and **CC0-only** height maps (Poly Haven, ambientCG), with author and licence next to the choice and in the credits. No network requests.
+  - Settings: depth (0.2–2 mm), repeat width (5–100 mm, adapted to a whole number of repeats around: no seam), quarter turn, inversion, motif parameters.
+  - **Own textures**: an editor turns a photo or a logo into a repeatable pattern (crop, even light, levels, steps, "make it repeat"). They stay in the browser, in a collection of 30 at most, and the project keeps a copy; the photo's metadata, location included, is dropped.
+  - Printability: the relief only sticks out (walls never get thinner), grows at most at 45° in print direction, leaves 1 mm smooth at the top and bottom and the cable exit clear. Weight, cost, stability and size take it into account.
 
 ### Step 2 – Shade shape (parametric generator)
 - Profile: cylinder, cone, sphere, barrel, hourglass, or a **free curve** with draggable control points (spline).
 - Section: circle, N-sided polygon, star, superellipse.
 - Combinable modifiers: twist, vertical and horizontal waves, ribs, facets, organic noise.
 - **Hole/cut-out patterns**: grid, hexagons, Voronoi, spirals, motifs from a greyscale image, with density and size varying along the height.
-- **Variable thickness** (relief texture): allows lithophane effects, because more thickness means less light.
+- **Variable thickness** (lithophane): layers of images, texts and textures (the same catalogue as the base) on the **inner** surface; the outside stays smooth. More thickness means less light.
 - **Vase mode** (single wall) or a wall with a set thickness.
 - Integrated **lamp holder**: E27, E14, GU10, G9, LED strip, **flat circular LED module** (kit with CE marking, see step 3). It includes cable passage, ventilation and minimum distance between bulb and wall. For the LED module the holder is a printed **insert**: seat for the disc with clearance, fixing as provided by the kit (screws, magnets on a steel plate, clips), space and exit for the driver if it is external, ventilation behind the circuit, emitting side facing down or up.
 - **Diffuser** (optional): a hollow cylinder printed separately, open or closed at the top, that fits onto a **circular guide** made on the holder or on the LED module insert. It softens the light and the shadows of the shade. Parameters: diameter, height, thickness (vase mode recommended), top closure, fit clearance, its own filament (usually translucent). Checks: the diffuser sits between bulb and shade with the minimum distance from both, fits the A1 plate, and the estimated temperature at its wall stays below the Tg of its filament.

@@ -33,7 +33,7 @@ export interface EsitoTexture {
  * ripetizioni consigliate l'anteprima usa il suo passo minimo, e il disegno si riconosce, mentre la
  * stampa resta vicina al suo passo normale.
  */
-const DETTAGLIO_IMMAGINI = 1 / 60;
+export const DETTAGLIO_IMMAGINI = 1 / 60;
 
 const daMappa = (mappa: MappaGrigi): TextureRisolta => ({
   campiona: campionaMappa(mappa),

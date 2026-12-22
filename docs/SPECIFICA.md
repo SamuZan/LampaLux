@@ -44,13 +44,18 @@ Ogni step contiene:
 - **Con piantana / stelo**: altezza dello stelo regolabile, diametro e forma della base. Lo stelo può essere stampato a segmenti con incastro filettato o a baionetta, oppure essere un tubo commerciale con diametro a scelta.
 - (extra) **Da tavolo** e **a sospensione** (altezza dal soffitto, lunghezza del cavo).
 - Controllo di **stabilità**: calcolo del baricentro (considerando il peso stimato di filamento, portalampada e lampadina) e avviso di ribaltamento. Se la base è troppo leggera, suggerisci di aumentarne il diametro o di aggiungere zavorra (per esempio una cavità da riempire di sabbia).
+- **Texture a rilievo** sul **fianco** della base (tavolo, piantana) o dello zoccolo (terra); faccia superiore e stelo restano lisci.
+  - Catalogo incluso nell'app: motivi geometrici disegnati dal codice e mappe di altezza **solo CC0** (Poly Haven, ambientCG), con autore e licenza accanto alla scelta e nei crediti. Nessuna richiesta di rete.
+  - Regolazioni: profondità (0,2-2 mm), larghezza della ripetizione (5-100 mm, adattata a un numero intero sul giro: nessuna giunta), quarto di giro, inversione, parametri del motivo.
+  - **Texture proprie**: un editor trasforma una foto o un logo in un disegno ripetibile (ritaglio, luce uniforme, livelli, gradini, «rendi ripetibile»). Restano nel browser, in una raccolta di 30 al massimo, e il progetto ne tiene una copia; i metadati della foto, posizione compresa, si perdono.
+  - Stampabilità: il rilievo sporge soltanto (le pareti non si assottigliano), cresce al massimo a 45° nel verso di stampa, lascia 1 mm liscio in alto e in basso e l'uscita del cavo libera. Peso, costo, stabilità e ingombro ne tengono conto.
 
 ### Step 2 – Forma del paralume (generatore parametrico)
 - Profilo: cilindro, cono, sfera, botte, a clessidra, oppure **curva libera** con punti di controllo trascinabili (spline).
 - Sezione: cerchio, poligono a N lati, stella, superellisse.
 - Modificatori combinabili: torsione, onde verticali e orizzontali, nervature, sfaccettature, rumore organico.
 - **Pattern di fori/trafori**: griglia, esagoni, Voronoi, spirali, motivi da immagine in scala di grigi, con densità e dimensione variabili lungo l'altezza.
-- **Spessore variabile** (texture a rilievo): permette effetti litofania, perché più spessore significa meno luce.
+- **Spessore variabile** (litofania): livelli di immagini, testi e texture (lo stesso catalogo della base) sulla superficie **interna**; l'esterno resta liscio. Più spessore significa meno luce.
 - Modalità **vase mode** (parete singola) oppure parete con spessore impostato.
 - **Attacco portalampada** integrato: E27, E14, GU10, G9, striscia LED, **modulo LED circolare piatto** (kit con marcatura CE, vedi step 3). Include passacavo, aerazione e distanza minima tra lampadina e parete. Per il modulo LED l'attacco è un **inserto** stampato: sede del disco con gioco, fissaggio come previsto dal kit (viti, magneti su piastrina d'acciaio, clip), spazio e uscita per il driver se è esterno, aerazione dietro il circuito, lato di emissione verso il basso o verso l'alto.
 - **Diffusore** (facoltativo): cilindro cavo stampato a parte, aperto o chiuso in cima, che si incastra su una **guida circolare** ricavata sull'attacco o sull'inserto del modulo LED. Ammorbidisce la luce e le ombre del paralume. Parametri: diametro, altezza, spessore (vase mode consigliato), chiusura in cima, gioco dell'incastro, filamento proprio (di solito traslucido). Controlli: il diffusore sta tra lampadina e paralume con la distanza minima da entrambi, entra nel piatto della A1, la temperatura stimata alla sua parete resta sotto la Tg del suo filamento.

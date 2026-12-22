@@ -515,6 +515,8 @@ export function generaSupporto(
       texture,
       impostazioni: lampada.base.texture,
       capovolta,
+      // Stesse misure di canaleCavo, punta del cielo compresa.
+      uscitaCavo: { semilarghezzaMm: m.passacavo / 2, altezzaMm: 1.5 * m.passacavo },
       passo: impostazioni.texture ?? PASSO_TEXTURE.anteprima,
       passoStampa: PASSO_TEXTURE.stampa,
     });

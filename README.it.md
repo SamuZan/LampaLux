@@ -39,6 +39,7 @@ La storia del progetto è in [How Lampalux came about](docs/HOW_IT_STARTED.md) (
 |---|---|
 | **Wizard in 7 step** | tipo di lampada, forma del paralume, lampadina, materiale e colori, stanza di notte, stanza di giorno, export |
 | **Forme parametriche** | profili, sezioni, pattern, litofania a livelli, filetti e baionette, base e piantana, kit LED circolari e diffusore |
+| **Texture a rilievo** | mattoni, legno, pietra, intrecci e motivi geometrici sul fianco della base o dentro il paralume; un editor crea una texture da una tua foto, che resta sul dispositivo |
 | **Lampadine e filamenti veri** | un database in cui ogni valore ha una fonte (EPREL, schede dei produttori); puoi aggiungere la tua lampadina |
 | **Stanza di notte** | luce attraverso il paralume, ombre sulle pareti (gobo), mappa dell'illuminamento in lux, rendering realistico facoltativo |
 | **Stanza di giorno** | posizione del sole per il tuo luogo e la data, cielo CIE, luce dalle finestre |

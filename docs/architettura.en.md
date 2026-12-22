@@ -149,6 +149,9 @@ Live examples: `npm run dev`, then http://localhost:5173/#esempi-ui (`src/pages/
 | `scripts/licenze-chiarimenti.json` | Licences declared only in the LICENSE file, with checksum (license-checker format) |
 | `scripts/licenze-eccezioni.json` | Packages approved by the author because they are not distributed (today only sharp) |
 | `src/data/credits.manual.json` + `src/data/crediti.ts` | Tools, reference projects, fonts and icons, with a zod schema |
+| `src/data/texture/catalogo.json` + `src/data/texture.ts` | Only place with author and licence (CC0-1.0 only) of the relief textures: read by the Credits page and by `genera-licenze.mjs`, which adds them at the end of `THIRD_PARTY_LICENSES.txt` |
+| `scripts/genera-texture.mjs` | `npm run texture -- <folder of the originals>`: 16-bit 1K height maps → 8-bit grey WebP, 512 px, without the broad height differences and with stretched contrast. Same originals, same files. Uses `sharp`, already installed and not distributed |
+| `scripts/licenze-codice-adattato/<id>.txt` | Licence text of code adapted from projects that aren't npm packages (today Texgrove and img2texture, MIT); `<id>` is that of the entry in credits.manual.json. `genera-licenze.mjs` copies it to `THIRD_PARTY_LICENSES.txt` with the entry's note (source file and commit) |
 | `src/data/sources.json` + `src/data/fonti.ts` | Source registry, zod schema and pure checks (`controllaFonti`, `raccogliVoci`, `raccogliVociDaCodice`), reusable by the Sources page |
 | `scripts/genera-fonti-md.mjs` | `npm run sources`: generates `docs/FONTI_DATI.md` (versioned), with the count of entries using each source |
 | `tsconfig.test.json` | Tests use `node:fs` to read `package-lock.json`: Node types apply only to `tests/`, not to `src/` |
@@ -342,6 +345,7 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
   - **Own mesh**, not `extrude` + `warpBatch`: manifold-3d keeps collinear points but reorders vertices and rounds coordinates (about 1e-9), so finding each contour point again would be fragile.
   - Original contour vertices are kept, so rim and footprint don't change. Whole number of repeats around; actual sizes in `RisultatoSupporto.texture`.
   - **Re-entrant corners**: the relief is at most 0.8 × the radius of the largest circle touching the side from outside at that point, so the surface can't cross itself.
+  - **Cable exit** (`uscitaCavo`, review R13): points of the side inside the opening stay smooth. Where the side is oblique (the tip of a star) relief starting there would stick out past the edge and, once the material below is removed, leave a loose sliver. `tests/texture-catalogo-geometria.test.ts` tries the whole catalogue and every motif on round, square and star shapes.
   - **Overhangs**: going up in print direction, the relief grows at most as much as the height (45°).
   - **Weight** (`PASSO_TEXTURE` in pipeline.ts): 1.75 mm step in preview, 0.5 mm for print, finer if the pattern needs it (images: detail assumed to be 1/60 of the width); caps of 80,000 and 900,000 triangles. `texture_poco_definita` always uses the print step.
   - **Times** with a base or plinth of about 360 mm, 80 mm high: preview 90–165 ms, print 0.9–1.6 s.
@@ -580,9 +584,9 @@ The direction says whether B is better or worse than A. **Below a 5% relative di
 - While `calcoloA/B` is `in_corso`: progress bar with `role="progressbar"` and `aria-valuenow`, the columns already done stay visible; announcement at the end of the calculation with `aria-live="polite"`.
 
 ## Installable and offline app
-- `vite.config.ts`: `VitePWA` with `registerType: 'prompt'` (updates wait for "Update") and `clientsClaim: true` (on first opening the page is already controlled by the service worker, so lazy chunks come from the cache even offline). Precache of all files in `dist/` (`html, js, css, wasm, woff2, txt` plus icons and manifest), no runtime cache, no external resources.
+- `vite.config.ts`: `VitePWA` with `registerType: 'prompt'` (updates wait for "Update") and `clientsClaim: true` (on first opening the page is already controlled by the service worker, so lazy chunks come from the cache even offline). Precache of all files in `dist/` (`html, js, css, wasm, woff2, txt, webp` plus icons and manifest), no runtime cache, no external resources.
 - `src/app/pwa.ts` → `avviaPwa()`: registers the service worker (only in production and not in the Windows program), holds `beforeinstallprompt`, listens for `appinstalled`.
-- **Precache size** (build of 2026-11-12): 47 entries, 4.39 MiB. Largest files: `three-*.js` 737,278 bytes, `manifold-*.wasm` 541,470, `index-*.js` 430,555, `Crediti-*.js` 260,197. None exceeds the default 2 MiB of `maximumFileSizeToCacheInBytes`, which was therefore not raised. With the Windows version the precache is 57 entries, about 4.8 MiB.
+- **Precache size** (build of 2026-11-12): 47 entries, 4.39 MiB. Largest files: `three-*.js` 737,278 bytes, `manifold-*.wasm` 541,470, `index-*.js` 430,555, `Crediti-*.js` 260,197. None exceeds the default 2 MiB of `maximumFileSizeToCacheInBytes`, which was therefore not raised. With the Windows version the precache is 57 entries, about 4.8 MiB. At the end of phase 13 (R13, build of 2026-12-22) it is **78 entries, 5.91 MiB**, 0.96 MiB of which are the 16 texture images.
 
 ## Online web app
 

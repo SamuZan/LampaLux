@@ -2,6 +2,7 @@ import Module, { type ManifoldToplevel } from 'manifold-3d';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { masseComponentiSchema, voceMassa } from '../src/data/masseComponenti.ts';
 import dati from '../src/data/masseComponenti.json';
+import { PROFILO_PREDEFINITO } from '../src/data/stampante.ts';
 import { FONTI } from '../src/data/registroFonti.ts';
 import { generaParalume } from '../src/geometry/pipeline.ts';
 import {
@@ -16,6 +17,7 @@ import {
   sommaMasse,
 } from '../src/geometry/stabilita.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
+import type { TextureRisolta } from '../src/geometry/texture/sorgente.ts';
 import type { DatiParalume, DatiSupporto } from '../src/store/esitoGeometria.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 import type { Progetto } from '../src/store/schema.ts';
@@ -129,12 +131,20 @@ describe('lampada montata', () => {
 
   const qualita = { segmenti: 48, passoVerticaleMm: 10 };
 
-  function prova(modifica: (p: Progetto) => void) {
+  function prova(modifica: (p: Progetto) => void, texture: TextureRisolta | null = null) {
     const p = creaProgettoPredefinito('Prova');
     p.materiale.filamentId = 'bambu-pla-basic-jade-white';
     modifica(p);
     const paralume = generaParalume(wasm, p.paralume, qualita);
-    const supporto = generaSupporto(wasm, p.lampada, p.paralume, qualita);
+    const supporto = generaSupporto(
+      wasm,
+      p.lampada,
+      p.paralume,
+      qualita,
+      PROFILO_PREDEFINITO,
+      null,
+      texture,
+    );
     const datiParalume: DatiParalume = {
       volumeMm3: paralume.volumeMm3,
       pareteFisica: paralume.pareteFisica,
@@ -188,6 +198,23 @@ describe('lampada montata', () => {
       p.lampada.tipo = 'sospensione';
     });
     expect(appesa.r.stato).toBe('non_serve');
+  });
+
+  it('il rilievo della texture entra nel peso; l’impronta a terra resta quella', () => {
+    const tavolo = (p: Progetto) => {
+      p.lampada.tipo = 'tavolo';
+      p.lampada.base.texture.profonditaMm = 2;
+    };
+    const piena: TextureRisolta = { campiona: () => 1, aspetto: 1, dettaglio: 1 };
+    const liscia = prova(tavolo);
+    const lavorata = prova(tavolo, piena);
+    const base = ({ supporto }: typeof liscia) => supporto.parti.find((p) => p.tipo === 'base');
+    const inPiuMm3 = (base(lavorata)?.volumeMm3 ?? 0) - (base(liscia)?.volumeMm3 ?? 0);
+    expect(inPiuMm3).toBeGreaterThan(1000);
+    if (liscia.r.stato !== 'calcolato' || lavorata.r.stato !== 'calcolato')
+      throw new Error('stabilità non calcolata');
+    expect(lavorata.r.massaTotaleG).toBeGreaterThan(liscia.r.massaTotaleG);
+    expect(lavorata.r.angoloGradi).toBeGreaterThanOrEqual(liscia.r.angoloGradi);
   });
 
   it('senza materiale non si calcola', () => {

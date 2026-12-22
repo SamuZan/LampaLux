@@ -134,6 +134,17 @@
       "note": "Applica texture a rilievo a modelli 3D nel browser (https://bumpmesh.com). Guardato solo come prodotto, per le texture sulla base della lampada. Licenza AGPL: nessun codice né texture ripresi."
     },
     {
+      "id": "meshtexture",
+      "nome": "MeshTexture",
+      "autore": "feridun35",
+      "url": "https://github.com/feridun35/MeshTexture",
+      "licenza": "GPL-3.0",
+      "uso": "Consultato come riferimento, nessun codice copiato",
+      "consultatoIl": "2026-12-22",
+      "verificato": true,
+      "note": "Applica texture a rilievo a file STL nel browser (https://www.meshtexture.com). Guardato solo come prodotto. Licenza GPL letta nel file LICENSE: nessun codice né texture ripresi."
+    },
+    {
       "id": "textureanystl",
       "nome": "TextureAnySTL",
       "autore": "LocalToolbox",

@@ -628,7 +628,7 @@
       "id": "texture-a-rilievo",
       "termine": "Relief texture",
       "categoria": "stampa",
-      "definizione": "A pattern that repeats over a surface and that you can also feel, because some parts stick out by a few tenths of a millimetre or a little more. In Lampalux it decorates the side of the base or socket, or the inside of the shade, where it shows with the lamp on. It is real plastic, not a colour.",
+      "definizione": "A pattern that repeats over a surface and that you can also feel, because some parts stick out by a few tenths of a millimetre or a little more. In Lampalux it decorates the side of the base or plinth, or the inside of the shade, where it shows with the lamp on. It is real plastic, not a colour.",
       "esempio": "With the “Bricks” texture the side of the base looks like a small wall: the bricks stick out and the joints stay further back.",
       "correlati": ["texture-ripetibile", "mappa-altezza"]
     },

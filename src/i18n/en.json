@@ -770,7 +770,7 @@
       },
       "spessorePareteBaseMm": {
         "etichetta": "Ballast walls",
-        "aiuto": "Thickness of the walls around the sand cavity, and of the socket around the shade."
+        "aiuto": "Thickness of the walls around the sand cavity, and of the plinth around the shade."
       },
       "apertura": {
         "etichetta": "Opening at bottom and top",
@@ -949,7 +949,7 @@
     "parti": {
       "base": "Base",
       "coperchio_zavorra": "Ballast cover",
-      "zoccolo": "Socket",
+      "zoccolo": "Plinth",
       "segmento_stelo": "Stem segment",
       "segmento_stelo_alto": "Top stem segment",
       "adattatore_tubo": "Tube adapter",
@@ -1083,7 +1083,7 @@
       "legenda": "Lamp type",
       "terra": {
         "nome": "Floor",
-        "descrizione": "The shade rests directly on the floor, on a small socket."
+        "descrizione": "The shade rests directly on the floor, on a small plinth."
       },
       "piantana": {
         "nome": "With stand",
@@ -1114,7 +1114,7 @@
     },
     "texture": {
       "titolo": "Base texture",
-      "titoloZoccolo": "Socket texture",
+      "titoloZoccolo": "Plinth texture",
       "introduzione": "A [[texture-a-rilievo|relief texture]] decorates the side all the way round: the top stays smooth. Your choice shows straight away in the 3D preview.",
       "filtri": {
         "legenda": "Show",
@@ -1136,7 +1136,7 @@
       "aiutoInverti": "Swaps high and low: what stuck out goes in and vice versa.",
       "strati": "Even a light relief hides the lines of the print layers, which show more on a smooth side.",
       "baseBassa": "The base is {altezza} mm high: only a thin band of the pattern will show.",
-      "zoccoloBasso": "The socket is {altezza} mm high: only a thin band of the pattern will show.",
+      "zoccoloBasso": "The plinth is {altezza} mm high: only a thin band of the pattern will show.",
       "alza": "Raise to {altezza} mm",
       "autore": "Author: {autore}. Licence:",
       "originale": "Original texture:",
@@ -1304,7 +1304,7 @@
         "zavorra": "Or choose the “Cavity to fill with sand” ballast.",
         "sabbia": "Put at least {grammi} g of dry sand in the cavity (it holds about {capacita} g).",
         "sabbiaNonBasta": "Even full (about {capacita} g of sand) the cavity is not enough.",
-        "terra": "Widen the bottom of the shade or lower it: the socket follows its shape."
+        "terra": "Widen the bottom of the shade or lower it: the plinth follows its shape."
       },
       "sabbiaPiena": "The calculation assumes the cavity is full of dry sand (about {capacita} g).",
       "masse": "Weights used in the calculation",
@@ -1313,7 +1313,7 @@
       "massaPortalampada": "Lamp holder weight",
       "massaPortalampadaAiuto": "Default: a bare E27 lamp holder. With a ring nut or fitting it weighs more: if you can, weigh it.",
       "riempimento": "Base [[riempimento|infill]]",
-      "riempimentoAiuto": "How much plastic there is in the base (or socket) compared with a solid part. For a precise value: grams of the base estimated by the slicer ÷ grams of the solid base ({pieni} g) × 100. The default is cautious: a lighter base is less stable.",
+      "riempimentoAiuto": "How much plastic there is in the base (or plinth) compared with a solid part. For a precise value: grams of the base estimated by the slicer ÷ grams of the solid base ({pieni} g) × 100. The default is cautious: a lighter base is less stable.",
       "fonteCavo": "H03VV-F 2 × 0.75 mm² cable from the lamp holder to the floor.",
       "nota": "Estimate: the real weight depends on the slicer settings. Flat floor, lamp still, no pull from the cable."
     },

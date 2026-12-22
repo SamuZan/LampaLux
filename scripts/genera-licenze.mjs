@@ -332,6 +332,8 @@ const txt = [
       `Autore / copyright: ${r.autore}`,
       `Repository: ${r.url}`,
       r.uso.replaceAll('`', ''),
+      // La nota dice file e commit di partenza e cosa è cambiato.
+      r.note,
       trattino,
       r.testo,
     ].join('\n'),

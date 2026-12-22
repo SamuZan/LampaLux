@@ -225,6 +225,29 @@ describe('crediti manuali', () => {
     }
   });
 
+  it('THIRD_PARTY_LICENSES.txt dice commit e copyright del codice adattato fuori da npm', () => {
+    const txt = readFileSync(join(radice, 'public/THIRD_PARTY_LICENSES.txt'), 'utf-8');
+    for (const id of ['texgrove', 'img2texture']) {
+      const voce = creditiManuali.riferimenti.find((r) => r.id === id);
+      const inizio = txt.indexOf(`\n${voce?.nome}\n`);
+      expect(inizio, `${id}: eseguire \`npm run licenses\``).toBeGreaterThan(0);
+      const blocco = txt.slice(inizio, txt.indexOf('Permission is hereby granted', inizio));
+      const commit = /commit ([0-9a-f]{40})/.exec(voce?.note ?? '')?.[1];
+      expect(commit, id).toBeDefined();
+      expect(blocco, id).toContain(commit);
+      expect(blocco, id).toMatch(/^Copyright \(c\) \d{4} /m);
+    }
+  });
+
+  it('i progetti con licenza non ammessa sono solo un riferimento', () => {
+    const riferimenti = new Map(creditiManuali.riferimenti.map((r) => [r.id, r]));
+    for (const id of ['bumpmesh', 'meshtexture', 'textureanystl'])
+      expect(riferimenti.get(id)?.uso, id).toBe(USO_SOLO_RIFERIMENTO);
+    for (const r of creditiManuali.riferimenti)
+      if (r.uso !== USO_SOLO_RIFERIMENTO)
+        expect(valutaLicenza(r.licenza ?? ''), r.id).toBe('ammessa');
+  });
+
   it('una voce verificata ha URL e autore', () => {
     for (const riferimento of creditiManuali.riferimenti.filter((r) => r.verificato)) {
       expect(riferimento.url, riferimento.id).not.toBeNull();

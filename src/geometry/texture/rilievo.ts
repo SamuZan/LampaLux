@@ -308,6 +308,12 @@ export interface RichiestaRilievo {
   /** La parte si stampa con la faccia superiore sul piatto (la base). */
   capovolta: boolean;
   passo: PassoTexture;
+  /**
+   * Uscita del cavo, dal pavimento sul lato +x: lì il fianco resta liscio. Il rilievo nato dentro
+   * l'apertura, dove il fianco è di sbieco (punta di una stella), ne supererebbe il bordo e, tolto
+   * il materiale sotto, resterebbe una scheggia sospesa.
+   */
+  uscitaCavo: { semilarghezzaMm: number; altezzaMm: number };
   /** Passo dell'export: l'avviso riguarda il pezzo stampato, anche mentre si guarda l'anteprima. */
   passoStampa: PassoTexture;
 }
@@ -320,7 +326,7 @@ export function estrudiConTexture(
   wasm: ManifoldToplevel,
   contorno: CrossSection,
   altezzaMm: number,
-  { texture, impostazioni, capovolta, passo, passoStampa }: RichiestaRilievo,
+  { texture, impostazioni, capovolta, uscitaCavo, passo, passoStampa }: RichiestaRilievo,
 ): { solido: Manifold; applicata: TextureApplicata; pocoDefinita: boolean } {
   const poligoni = contorno.toPolygons().map((p) => p.map(([x, y]) => ({ x, y })));
   const esterno = poligoni.reduce((a, b) => (areaDoppia(b) > areaDoppia(a) ? b : a));
@@ -347,8 +353,10 @@ export function estrudiConTexture(
   punti.forEach((p, j) => {
     const colonna = sporgenze.subarray(j * anelli, (j + 1) * anelli);
     const giroU = p.s / larghezzaMm;
+    const suUscita = p.x > 0 && Math.abs(p.y) <= uscitaCavo.semilarghezzaMm;
     // I due anelli in basso e i due in alto delimitano i margini lisci e restano a zero.
     for (let i = 2; i < anelli - 2; i++) {
+      if (suUscita && (quote[i] ?? 0) <= uscitaCavo.altezzaMm) continue;
       const giuV = (altezzaMm - (quote[i] ?? 0)) / altezzaRipetizione;
       // Ruotata: un quarto di giro in senso orario visto da fuori (il disegno non si specchia).
       const h = ruotata ? texture.campiona(giuV, -giroU) : texture.campiona(giroU, giuV);

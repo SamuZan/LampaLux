@@ -158,7 +158,7 @@
     "export": {
       "nome": "Esporta",
       "titolo": "Esporta e stampa",
-      "introduzione": "Scarica i file per stampare il paralume e le altre parti, il progetto da riaprire più tardi e una scheda riassuntiva con l'elenco dei pezzi da comprare. Puoi anche esportare un file [[ies|IES]] con la distribuzione della luce, da usare nei programmi di progettazione dell'illuminazione."
+      "introduzione": "Scarica i file per stampare il paralume e le altre parti, con le istruzioni di stampa, e il progetto da riaprire più tardi. Puoi anche esportare un file [[ies|IES]] con la distribuzione della luce, da usare nei programmi di progettazione dell'illuminazione."
     }
   },
   "anteprima": {
@@ -3063,7 +3063,7 @@
       "funziona": [
         "progettare la lampada, l'anteprima 3D e la simulazione della luce;",
         "salvare, riaprire, esportare e importare i progetti;",
-        "scaricare STL, 3MF, IES e la scheda di stampa;",
+        "scaricare STL, 3MF, IES e le istruzioni di stampa;",
         "glossario, crediti e fonti dei dati."
       ],
       "nonFunziona": "Non funzionano solo i link verso altri siti (schede delle fonti, OpenStreetMap): sono segnati con «serve internet per aprire questa pagina». L'app non scarica mai nulla da server di terzi, nemmeno con la rete.",

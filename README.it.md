@@ -44,7 +44,7 @@ La storia del progetto è in [How Lampalux came about](docs/HOW_IT_STARTED.md) (
 | **Stanza di notte** | luce attraverso il paralume, ombre sulle pareti (gobo), mappa dell'illuminamento in lux, rendering realistico facoltativo |
 | **Stanza di giorno** | posizione del sole per il tuo luogo e la data, cielo CIE, luce dalle finestre |
 | **Controlli di sicurezza** | calore vicino alla lampadina rispetto alla temperatura di rammollimento del filamento, stabilità della lampada |
-| **Pronta da stampare** | STL, 3MF multimateriale per gli slicer più diffusi (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, scheda riepilogativa da stampare |
+| **Pronta da stampare** | STL, 3MF multimateriale per gli slicer più diffusi (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, guida alla stampa e al montaggio |
 | **Extra** | confronto A/B, link del progetto, indicatore circadiano, «ricrea l'ombra», realtà aumentata, video del giorno |
 | **Funziona offline** | app installabile; dopo la prima apertura funziona anche senza internet |
 

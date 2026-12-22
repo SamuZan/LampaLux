@@ -44,7 +44,7 @@ The story behind the project is in [How Lampalux came about](docs/HOW_IT_STARTED
 | **Room at night** | light through the shade, shadows on the walls (gobo), illuminance map in lux, optional realistic rendering |
 | **Room by day** | sun position for your place and date, CIE sky, light from windows |
 | **Safety checks** | heat near the bulb versus the filament's softening temperature, lamp stability |
-| **Ready to print** | STL, multi-material 3MF for the common slicers (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, a printable summary sheet |
+| **Ready to print** | STL, multi-material 3MF for the common slicers (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, a printing and assembly guide |
 | **Extras** | A/B comparison, project link, circadian indicator, "recreate the shadow", augmented reality, video of the day |
 | **Works offline** | installable web app; after the first visit it also works without internet |
 

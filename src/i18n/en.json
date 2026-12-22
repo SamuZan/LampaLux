@@ -158,7 +158,7 @@
     "export": {
       "nome": "Export",
       "titolo": "Export and print",
-      "introduzione": "Download the files to print the shade and the other parts, the project to reopen later and a summary sheet with the list of parts to buy. You can also export an [[ies|IES]] file with the light distribution, for use in lighting design software."
+      "introduzione": "Download the files to print the shade and the other parts, with printing instructions, and the project to reopen later. You can also export an [[ies|IES]] file with the light distribution, for use in lighting design software."
     }
   },
   "anteprima": {
@@ -3063,7 +3063,7 @@
       "funziona": [
         "designing the lamp, the 3D preview and the light simulation;",
         "saving, reopening, exporting and importing projects;",
-        "downloading STL, 3MF, IES and the print sheet;",
+        "downloading STL, 3MF, IES and the printing instructions;",
         "glossary, credits and data sources."
       ],
       "nonFunziona": "Only links to other websites (source pages, OpenStreetMap) do not work: they are marked with “you need internet to open this page”. The app never downloads anything from third-party servers, not even with the network on.",

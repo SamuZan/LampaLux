@@ -146,6 +146,7 @@ Esempi dal vivo: `npm run dev`, poi http://localhost:5173/#esempi-ui (`src/pages
 | `src/data/credits.manual.json` + `src/data/crediti.ts` | Strumenti, progetti di riferimento, font e icone, con schema zod |
 | `src/data/texture/catalogo.json` + `src/data/texture.ts` | Unico posto con autore e licenza (solo CC0-1.0) delle texture a rilievo: lo leggono la pagina Crediti e `genera-licenze.mjs`, che le aggiunge in fondo a `THIRD_PARTY_LICENSES.txt` |
 | `scripts/genera-texture.mjs` | `npm run texture -- <cartella degli originali>`: mappe di altezza 1K a 16 bit → WebP in grigio a 8 bit, 512 px, contrasto disteso (taglio dello 0,2% per estremo). Riduzione a blocchi interi, così la ripetizione resta esatta. Usa `sharp`, già installata e non distribuita |
+| `scripts/licenze-codice-adattato/<id>.txt` | Testo della licenza del codice adattato da progetti che non sono pacchetti npm (oggi Texgrove, MIT); `<id>` è quello della voce in credits.manual.json. `genera-licenze.mjs` lo copia in `THIRD_PARTY_LICENSES.txt` |
 | `src/data/sources.json` + `src/data/fonti.ts` | Registro delle fonti, schema zod e controlli puri (`controllaFonti`, `raccogliVoci`, `raccogliVociDaCodice`), riusabili dalla pagina Fonti |
 | `scripts/genera-fonti-md.mjs` | `npm run sources`: genera `docs/FONTI_DATI.md` (versionato), con il conteggio delle voci che usano ogni fonte |
 | `tsconfig.test.json` | I test usano `node:fs` per leggere `package-lock.json`: i tipi di Node valgono solo per `tests/`, non per `src/` |
@@ -322,9 +323,15 @@ Richiesta dell'utente: colore principale un giallo moderno che ricordi la luce c
 - Si combina con i fori. Senza immagine: avviso `immagine_mancante` e spessore uniforme.
 
 ### Immagini (pattern e rilievo)
-- Nel progetto restano data URL (`pattern.immagineDataUrl`, `immagineDataUrl` dei livelli immagine del rilievo). Il **worker** le decodifica in `MappaGrigi` (`decodificaImmagine.ts`: `createImageBitmap` + `OffscreenCanvas`, ridotte a 512 px di lato, con memoria delle ultime 13: pattern + 12 livelli). La pipeline riceve solo numeri (`generaParalume(…, immagini)`), così i test girano in Node con mappe sintetiche.
+- Nel progetto restano data URL (`pattern.immagineDataUrl`, `immagineDataUrl` dei livelli immagine del rilievo). Il **worker** le decodifica in `MappaGrigi` (`decodificaImmagine.ts`: `createImageBitmap` + `OffscreenCanvas`, ridotte a 512 px di lato, con memoria delle ultime 14 usate: pattern + 12 livelli + texture della base). La pipeline riceve solo numeri (`generaParalume(…, immagini)`), così i test girano in Node con mappe sintetiche.
 - Grigio = media dei tre canali (le immagini previste sono già in scala di grigi); le parti trasparenti contano come bianco. Un'immagine illeggibile non blocca la forma: avviso `immagine_non_leggibile`.
 - Al caricamento conviene ridurre l'immagine (es. 512 px) prima di salvarla nel progetto, per non appesantire IndexedDB e i messaggi al worker.
+
+### Texture a rilievo (base e zoccolo)
+- **Convenzione**: 1 = sporge, 0 = liscio, trasparente = 0 (il contrario del rilievo del paralume). `u` da sinistra a destra, `v` dall'alto in basso, una ripetizione = 1 nei due versi.
+- `src/geometry/texture/motivi.ts`: 9 formule adattate da Texgrove (MIT); `motiviPropri.ts`: squame e onde, scritte in casa; `index.ts`: registro `MOTIVI` per id. Ogni `DefinizioneMotivo` ha `altezza(u, v, valori)`, `aspetto` (altezza / larghezza della ripetizione), `dettaglio(valori)` (parte più fine, in frazione della larghezza) e al massimo due parametri.
+- `campiona.ts`: `CampionatoreTexture` = `(u, v) → 0-1` periodico nei due versi, da un motivo (`campionaMotivo`) o da un'immagine (`campionaMappa`, bilineare); `mappaMotivo` disegna una ripetizione per le miniature, da mostrare con `disegnaMappa` (`src/ui/anteprimaLitofania.ts`).
+- `sorgente.ts`: `risolviTexture(sorgente)` nel worker → `{ texture: { campiona, aspetto, dettaglio } | null, avvisi }`. Il catalogo si legge per **id**, dai file dell'app; le immagini proprie solo da data URL. Ciò che non si trova o non si legge dà fianco liscio e avviso `texture_non_disponibile`.
 
 ### Vase mode
 - `mesh.ts → chiudiPieno`: superficie esterna chiusa da fondo e coperchio piatti (ventagli dal centro sull'asse), cioè un solido pieno di genus 0. Lo slicer stampa solo il contorno a spirale; per un paralume aperto servono 0 strati di fondo e di coperchio (da spiegare nello step 7).

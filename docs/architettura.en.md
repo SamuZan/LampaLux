@@ -322,7 +322,7 @@ The author's brief: a modern yellow as the main colour, recalling warm, welcomin
 - It combines with holes. Without an image: warning `immagine_mancante` and uniform thickness.
 
 ### Images (pattern and relief)
-- In the project they stay as data URLs (`pattern.immagineDataUrl`, `immagineDataUrl` of the relief's image layers). The **worker** decodes them into a `MappaGrigi` (`decodificaImmagine.ts`: `createImageBitmap` + `OffscreenCanvas`, reduced to 512 px per side, remembering the last 13: pattern + 12 layers). The pipeline only receives numbers (`generaParalume(…, immagini)`), so the tests run in Node with synthetic maps.
+- In the project they stay as data URLs (`pattern.immagineDataUrl`, `immagineDataUrl` of the relief's image layers). The **worker** decodes them into a `MappaGrigi` (`decodificaImmagine.ts`: `createImageBitmap` + `OffscreenCanvas`, reduced to 512 px per side, remembering the last 14 used: pattern + 12 layers + base texture). The pipeline only receives numbers (`generaParalume(…, immagini)`), so the tests run in Node with synthetic maps.
 - Grey = average of the three channels (the expected images are already greyscale); transparent parts count as white. An unreadable image doesn't block the shape: warning `immagine_non_leggibile`.
 - On upload it is worth reducing the image (e.g. 512 px) before saving it in the project, so as not to weigh down IndexedDB and the messages to the worker.
 

@@ -24,12 +24,13 @@ export function grigio(mappa: MappaGrigi, u: number, v: number): number {
 /**
  * Da pixel RGBA (come quelli di ImageData) a MappaGrigi. Il grigio è la media dei tre canali: le
  * immagini previste sono già in scala di grigi, dove i canali sono uguali. Le parti trasparenti
- * contano come bianco (nessun effetto).
+ * contano come `trasparente`: bianco (1) per il paralume, 0 per le texture, dove il nero è liscio.
  */
 export function mappaDaRgba(
   rgba: Uint8ClampedArray,
   larghezza: number,
   altezza: number,
+  trasparente: 0 | 1 = 1,
 ): MappaGrigi {
   const valori = new Float32Array(larghezza * altezza);
   for (let k = 0; k < valori.length; k++) {
@@ -37,7 +38,7 @@ export function mappaDaRgba(
     const g = rgba[k * 4 + 1] ?? 0;
     const b = rgba[k * 4 + 2] ?? 0;
     const alfa = (rgba[k * 4 + 3] ?? 255) / 255;
-    valori[k] = ((r + g + b) / 765) * alfa + (1 - alfa);
+    valori[k] = ((r + g + b) / 765) * alfa + trasparente * (1 - alfa);
   }
   return { larghezza, altezza, valori };
 }

@@ -9,15 +9,16 @@ import type { MappaGrigi } from './tipi.ts';
 
 export const LATO_MASSIMO = 512;
 
-/** Immagini tenute pronte: quella del pattern più tutti i livelli del rilievo (MASSIMO_LIVELLI = 12). */
-export const IMMAGINI_IN_MEMORIA = 13;
+/**
+ * Immagini tenute pronte: quella del pattern, tutti i livelli del rilievo (MASSIMO_LIVELLI = 12) e
+ * la texture della base. Al massimo circa 1 MiB l'una.
+ */
+export const IMMAGINI_IN_MEMORIA = 14;
 
 const memoria = new Map<string, Promise<MappaGrigi>>();
 
-async function decodifica(dataUrl: string): Promise<MappaGrigi> {
-  // Lo schema del progetto accetta solo data URL: qui si ricontrolla prima di chiamare fetch.
-  if (!dataUrl.startsWith('data:image/')) throw new Error('Immagine non incorporata nel progetto');
-  const blob = await (await fetch(dataUrl)).blob();
+/** Da file immagine a MappaGrigi. `trasparente`: valore delle parti trasparenti (immagine.ts). */
+export async function mappaDaBlob(blob: Blob, trasparente: 0 | 1): Promise<MappaGrigi> {
   const bitmap = await createImageBitmap(blob);
   try {
     const scala = Math.min(1, LATO_MASSIMO / Math.max(bitmap.width, bitmap.height));
@@ -27,23 +28,42 @@ async function decodifica(dataUrl: string): Promise<MappaGrigi> {
     const ctx = tela.getContext('2d');
     if (!ctx) throw new Error('OffscreenCanvas 2D non disponibile');
     ctx.drawImage(bitmap, 0, 0, larghezza, altezza);
-    return mappaDaRgba(ctx.getImageData(0, 0, larghezza, altezza).data, larghezza, altezza);
+    const { data } = ctx.getImageData(0, 0, larghezza, altezza);
+    return mappaDaRgba(data, larghezza, altezza, trasparente);
   } finally {
     bitmap.close();
   }
 }
 
-/** Decodifica con memoria: le ultime immagini restano pronte mentre si muovono gli slider. */
-export function decodificaImmagine(dataUrl: string): Promise<MappaGrigi> {
-  let promessa = memoria.get(dataUrl);
-  if (!promessa) {
-    promessa = decodifica(dataUrl);
-    memoria.set(dataUrl, promessa);
-    promessa.catch(() => memoria.delete(dataUrl));
-    while (memoria.size > IMMAGINI_IN_MEMORIA)
-      memoria.delete(memoria.keys().next().value as string);
+async function decodifica(dataUrl: string, trasparente: 0 | 1): Promise<MappaGrigi> {
+  // Lo schema del progetto accetta solo data URL: qui si ricontrolla prima di chiamare fetch.
+  if (!dataUrl.startsWith('data:image/')) throw new Error('Immagine non incorporata nel progetto');
+  return mappaDaBlob(await (await fetch(dataUrl)).blob(), trasparente);
+}
+
+/**
+ * Le ultime immagini usate restano pronte mentre si muovono gli slider; esce quella usata meno di
+ * recente. Una lettura fallita non resta in memoria: la volta dopo si riprova.
+ */
+export function conMemoria(chiave: string, carica: () => Promise<MappaGrigi>): Promise<MappaGrigi> {
+  let promessa = memoria.get(chiave);
+  if (promessa) memoria.delete(chiave);
+  else {
+    promessa = carica();
+    promessa.catch(() => memoria.delete(chiave));
   }
+  memoria.set(chiave, promessa);
+  while (memoria.size > IMMAGINI_IN_MEMORIA) memoria.delete(memoria.keys().next().value as string);
   return promessa;
+}
+
+/**
+ * Decodifica con memoria un'immagine incorporata nel progetto. `trasparente`: 1 (bianco, nessun
+ * effetto) per il paralume, 0 (liscio) per le texture.
+ */
+export function decodificaImmagine(dataUrl: string, trasparente: 0 | 1 = 1): Promise<MappaGrigi> {
+  const chiave = trasparente ? dataUrl : `trasparente-0:${dataUrl}`;
+  return conMemoria(chiave, () => decodifica(dataUrl, trasparente));
 }
 
 /**

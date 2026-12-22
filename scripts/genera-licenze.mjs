@@ -4,7 +4,9 @@
  * Uscite:
  *   - src/data/generated/licenses.json   dati per la pagina Crediti
  *   - public/THIRD_PARTY_LICENSES.txt    testo completo di tutte le licenze (scaricabile dall'app),
- *     con in fondo le texture CC0 di src/data/texture/catalogo.json
+ *     con in fondo il codice adattato da altri progetti (testi in scripts/licenze-codice-adattato/,
+ *     un file <id>.txt per voce di src/data/credits.manual.json) e le texture CC0 di
+ *     src/data/texture/catalogo.json
  *
  * Strumento: license-checker-rseidelsohn (motivazione in docs/architettura.md, «Crediti e fonti: infrastruttura»).
  * Configurazione:
@@ -294,6 +296,14 @@ const blocco = (p) =>
 const distribuiti = pacchetti.filter((p) => p.distribuito);
 const nonDistribuiti = pacchetti.filter((p) => !p.distribuito);
 const { texture } = leggiJson(join(radice, 'src/data/texture/catalogo.json'));
+// Codice adattato da progetti che non sono pacchetti npm: la loro licenza chiede di riportarne il
+// testo. Quello ripreso da pacchetti npm (three.js) è già coperto sopra.
+const adattati = leggiJson(join(radice, 'src/data/credits.manual.json'))
+  .riferimenti.map((r) => ({
+    ...r,
+    testo: leggiTesto(join(radice, `scripts/licenze-codice-adattato/${r.id}.txt`)),
+  }))
+  .filter((r) => r.testo);
 const txt = [
   `${pacchettoApp.name} ${pacchettoApp.version} – licenze dei componenti di terze parti`,
   `Generato il ${dati.generatoIl}${dati.app.commit ? ` dal commit ${dati.app.commit}` : ''}.`,
@@ -310,6 +320,22 @@ const txt = [
         ...nonDistribuiti.map(blocco),
       ]
     : []),
+  '',
+  riga,
+  `Codice adattato da altri progetti (${adattati.length}).`,
+  '',
+  ...adattati.map((r) =>
+    [
+      riga,
+      r.nome,
+      `Licenza: ${r.licenza}`,
+      `Autore / copyright: ${r.autore}`,
+      `Repository: ${r.url}`,
+      r.uso.replaceAll('`', ''),
+      trattino,
+      r.testo,
+    ].join('\n'),
+  ),
   '',
   riga,
   `Texture a rilievo incluse nell'app (${texture.length}), mappe di altezza ridotte e convertite.`,

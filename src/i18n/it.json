@@ -708,6 +708,18 @@
         "etichetta": "Numero di strisce",
         "aiuto": "Quante strisce LED verticali si incollano intorno alla colonna, ognuna nella sua scanalatura."
       },
+      "larghezzaFuga": {
+        "etichetta": "Larghezza delle fughe",
+        "aiuto": "Quanto sono larghi i solchi tra un elemento e l'altro, rispetto alla larghezza del disegno. Se sono più stretti di una passata dell'ugello (0,4 mm) in stampa si chiudono."
+      },
+      "larghezzaRilievo": {
+        "etichetta": "Larghezza delle strisce",
+        "aiuto": "Quanta parte del disegno è in rilievo: a metà, strisce e solchi sono larghi uguali."
+      },
+      "ampiezzaOnda": {
+        "etichetta": "Ampiezza delle onde",
+        "aiuto": "Quanto serpeggiano le creste, rispetto alla larghezza del disegno. A zero diventano righe orizzontali dritte."
+      },
       "larghezzaStrisciaMm": {
         "etichetta": "Larghezza della striscia",
         "aiuto": "Le larghezze più comuni delle strisce LED sono 8, 10 e 12 mm: misura la tua."
@@ -884,6 +896,7 @@
       "paralume_diviso": "Il paralume è stato diviso in pezzi che entrano nel piatto: incollali con le linguette di giunzione.",
       "giunzioni_omesse": "Il paralume è troppo stretto per le linguette di giunzione: i pezzi vanno incollati di testa.",
       "attacco_ignorato_modello": "Il modello importato non riceve l'attacco del portalampada: prevedi tu nel modello come fissarlo, oppure usa la lampada a sospensione con un portalampada a ghiera.",
+      "texture_non_disponibile": "La texture scelta non è disponibile o la sua immagine non si legge: il fianco è generato liscio. Scegline un'altra o carica di nuovo l'immagine.",
       "modello_non_entra": "Il modello importato non entra nel piatto della stampante scelta ({x} × {y} × {z} mm) e non si può dividere in automatico: riducilo o dividilo nel programma con cui l'hai fatto.",
       "diffusore_senza_guida": "Il diffusore non ha dove incastrarsi, quindi non viene generato. Serve l'attacco stampato con il paralume (non in vase mode, non con un modello importato), con spazio tra il centro (portalampada, colonna o inserto) e la parete per la guida ad anello; con il kit LED piatto la luce deve uscire verso l'interno del paralume. Cambia il diametro del diffusore o allarga il paralume.",
       "diffusore_vicino_paralume": "Tra il diffusore e la parete del paralume restano meno di 3 linee: possono toccarsi. Riduci il diametro del diffusore o allarga il paralume.",

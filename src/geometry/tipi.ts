@@ -156,6 +156,24 @@ export interface DefinizionePattern {
   disponi(contesto: ContestoPattern, valori: ValoriParametri): Foro[];
 }
 
+/**
+ * Motivo geometrico per le texture a rilievo di base e zoccolo (src/geometry/texture/): una
+ * formula che dà l'altezza (0 = liscio, 1 = sporge) e si ripete con periodo 1 in `u` e in `v`.
+ */
+export interface DefinizioneMotivo {
+  id: string;
+  /** Altezza / larghezza di una ripetizione. */
+  aspetto: number;
+  parametri: readonly DefinizioneParametro[];
+  /**
+   * Dettaglio più fine (solco, fuga, bordo arrotondato) in frazione della larghezza della
+   * ripetizione: per vederlo bene la mesh deve avere un passo di circa la metà.
+   */
+  dettaglio(valori: ValoriParametri): number;
+  /** `u` da sinistra a destra, `v` dall'alto in basso. I `valori` sono già risolti. */
+  altezza(u: number, v: number, valori: ValoriParametri): number;
+}
+
 export interface Registri {
   profili: Readonly<Record<string, DefinizioneProfilo>>;
   sezioni: Readonly<Record<string, DefinizioneSezione>>;
@@ -220,7 +238,8 @@ export type CodiceAvviso =
   | 'giunzioni_omesse'
   | 'spessore_limitato'
   | 'attacco_ignorato_modello'
-  | 'modello_non_entra';
+  | 'modello_non_entra'
+  | 'texture_non_disponibile';
 
 /** Errori bloccanti: non c'è una geometria valida. Testi in it.json → geometria.errori. */
 export type CodiceErrore =

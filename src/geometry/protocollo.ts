@@ -1,8 +1,11 @@
 import type { ModuloLed } from '../data/schemaLampadina.ts';
 import type { ProfiloStampa } from '../data/stampante.ts';
 import type { ParametriOmbra, RisultatoOmbra, ScenaOmbra } from './ombraInversa.ts';
+import type { PunteggioGiunta } from './texture/editor/giunta.ts';
+import type { RicettaTexture } from './texture/editor/ricetta.ts';
 import type {
   CodiceErrore,
+  MappaGrigi,
   OpzioniParalume,
   ParametriLampada,
   ParametriParalume,
@@ -21,9 +24,17 @@ export interface RisultatoOmbraWorker extends RisultatoOmbra {
   immagineDataUrl: string | null;
 }
 
+/** Texture ricavata da un'immagine con l'editor (compito 13.5a). */
+export interface RisultatoTextureWorker {
+  mappa: MappaGrigi;
+  giunta: PunteggioGiunta;
+  /** La mappa in PNG, da salvare come immagine propria. */
+  immagineDataUrl: string;
+}
+
 /**
- * Cosa generare: il paralume, le altre parti (base, zoccolo, stelo) o la maschera dei fori per
- * ricreare un'ombra.
+ * Cosa generare: il paralume, le altre parti (base, zoccolo, stelo), la maschera dei fori per
+ * ricreare un'ombra o una texture da un'immagine.
  */
 export type LavoroGeometria =
   | { tipo: 'paralume'; parametri: ParametriParalume; opzioni: OpzioniParalume }
@@ -35,7 +46,8 @@ export type LavoroGeometria =
       /** Kit LED piatto della lampadina scelta (inserto del `MODULO_LED`). */
       modulo: ModuloLed | null;
     }
-  | { tipo: 'ombra'; paralume: ParametriParalume; scena: ScenaOmbra; ombra: ParametriOmbra };
+  | { tipo: 'ombra'; paralume: ParametriParalume; scena: ScenaOmbra; ombra: ParametriOmbra }
+  | { tipo: 'texture'; immagineDataUrl: string; ricetta: RicettaTexture };
 
 export interface RichiestaGeometria {
   id: number;
@@ -43,11 +55,14 @@ export interface RichiestaGeometria {
   qualita: Qualita;
 }
 
+export type RisultatoLavoro =
+  RisultatoGeometria | RisultatoSupporto | RisultatoOmbraWorker | RisultatoTextureWorker;
+
 export type RispostaGeometria =
   | {
       id: number;
       ok: true;
-      risultato: RisultatoGeometria | RisultatoSupporto | RisultatoOmbraWorker;
+      risultato: RisultatoLavoro;
     }
   | { id: number; ok: false; errore: CodiceErrore | 'interno'; dettagli: string };
 

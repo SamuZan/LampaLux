@@ -4,16 +4,18 @@ import type { ParametriOmbra, ScenaOmbra } from './ombraInversa.ts';
 import type {
   EsitoGeometria,
   LavoroGeometria,
+  RisultatoLavoro,
   RisultatoOmbraWorker,
+  RisultatoTextureWorker,
   RichiestaGeometria,
   RispostaGeometria,
 } from './protocollo.ts';
+import type { RicettaTexture } from './texture/editor/ricetta.ts';
 import type {
   OpzioniParalume,
   ParametriLampada,
   ParametriParalume,
   Qualita,
-  RisultatoGeometria,
   RisultatoSupporto,
 } from './tipi.ts';
 
@@ -33,8 +35,7 @@ export interface PortaWorker {
   terminate(): void;
 }
 
-type Risultato = RisultatoGeometria | RisultatoSupporto | RisultatoOmbraWorker;
-type Risolvi = (esito: EsitoGeometria<Risultato>) => void;
+type Risolvi = (esito: EsitoGeometria<RisultatoLavoro>) => void;
 
 export class ClienteGeometria {
   private ultimoId = 0;
@@ -90,7 +91,23 @@ export class ClienteGeometria {
     >;
   }
 
-  private richiedi(lavoro: LavoroGeometria, qualita: Qualita): Promise<EsitoGeometria<Risultato>> {
+  /**
+   * Texture da un'immagine con la ricetta dell'editor (compito 13.5a), sul canale `texture`.
+   * Un'immagine che non si legge o una ricetta non valida danno `errore: 'interno'`.
+   */
+  elaboraTexture(
+    immagineDataUrl: string,
+    ricetta: RicettaTexture,
+  ): Promise<EsitoGeometria<RisultatoTextureWorker>> {
+    return this.richiedi({ tipo: 'texture', immagineDataUrl, ricetta }, 'stampa') as Promise<
+      EsitoGeometria<RisultatoTextureWorker>
+    >;
+  }
+
+  private richiedi(
+    lavoro: LavoroGeometria,
+    qualita: Qualita,
+  ): Promise<EsitoGeometria<RisultatoLavoro>> {
     return new Promise((risolvi) => {
       const richiesta = { id: ++this.ultimoId, lavoro, qualita };
       if (this.inCorso) {
@@ -140,9 +157,10 @@ export class ClienteGeometria {
  * parte: cambiare l'altezza dello stelo non deve annullare il paralume in calcolo (e viceversa).
  * Ogni worker parte alla prima richiesta e resta attivo. I controlli lenti (isole sospese) hanno
  * un worker loro: mentre girano l'anteprima continua a seguire gli slider. Anche la maschera di
- * «ricrea l'ombra» ha il suo (`ombra`).
+ * «ricrea l'ombra» ha il suo (`ombra`), come l'editor delle texture (`texture`).
  */
-export type CanaleGeometria = 'anteprima' | 'export' | 'supporto' | 'controlli' | 'ombra';
+export type CanaleGeometria =
+  'anteprima' | 'export' | 'supporto' | 'controlli' | 'ombra' | 'texture';
 
 const clienti: Partial<Record<CanaleGeometria, ClienteGeometria>> = {};
 

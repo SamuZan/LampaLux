@@ -112,6 +112,17 @@
       "note": "Formule di 9 motivi geometrici per le texture a rilievo (crates/texgrove-core/src/pattern.rs, commit 6c4c05a7a1f0ae945ed424ed73d15a380777c299), riscritte in TypeScript. Il progetto è MIT OR Apache-2.0: qui si usa la MIT, il cui testo è in THIRD_PARTY_LICENSES.txt. Il suo elenco di texture Poly Haven è servito come traccia per il catalogo; nessuna immagine ripresa."
     },
     {
+      "id": "img2texture",
+      "nome": "img2texture",
+      "autore": "Artёm iG",
+      "url": "https://github.com/rtmigo/img2texture",
+      "licenza": "MIT",
+      "uso": "Codice adattato in: `src/geometry/texture/editor/ripetibile.ts`",
+      "consultatoIl": "2026-12-22",
+      "verificato": true,
+      "note": "Sfumatura dei bordi opposti che rende ripetibile un'immagine (img2texture/_texturizing.py, commit 71987fff89b9b6d0f17aa2332eb986522c9c7a87), riscritta in TypeScript su valori decimali. Licenza MIT letta nel file LICENSE a quel commit: il testo è in THIRD_PARTY_LICENSES.txt."
+    },
+    {
       "id": "bumpmesh",
       "nome": "BumpMesh (stlTexturizer)",
       "autore": "CNC Kitchen (Stefan Hermann)",

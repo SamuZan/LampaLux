@@ -5,6 +5,8 @@ import { mappaRilievo, sviluppoParalume, type Contesto2D } from './livelli.ts';
 import { ricreaOmbra } from './ombraInversa.ts';
 import { generaParalume, REGISTRI } from './pipeline.ts';
 import { generaSupporto } from './supporto/index.ts';
+import { punteggioGiunta } from './texture/editor/giunta.ts';
+import { applicaRicetta } from './texture/editor/ricetta.ts';
 import { risolviTexture } from './texture/sorgente.ts';
 import type { RichiestaGeometria, RispostaGeometria } from './protocollo.ts';
 import { ErroreGeometria, type CodiceAvviso, type MappaGrigi } from './tipi.ts';
@@ -55,6 +57,15 @@ ambito.onmessage = async ({ data }) => {
         risultato.maschera.valori.buffer,
         risultato.ponti.buffer,
       ]);
+      return;
+    }
+    if (lavoro.tipo === 'texture') {
+      // Trasparente = 0, come in risolviTexture: per le texture il nero è liscio.
+      const originale = await decodificaImmagine(lavoro.immagineDataUrl, 0);
+      const mappa = applicaRicetta(originale, lavoro.ricetta);
+      const immagineDataUrl = await codificaMappaPng(mappa);
+      const risultato = { mappa, giunta: punteggioGiunta(mappa), immagineDataUrl };
+      ambito.postMessage({ id: data.id, ok: true, risultato }, [mappa.valori.buffer]);
       return;
     }
     const wasm = await caricaManifold();

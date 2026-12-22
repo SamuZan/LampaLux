@@ -58,6 +58,7 @@ import {
 } from './misure.ts';
 import { patternConOmbra, patternSenzaOmbra, scenaOmbra } from './ombraProgetto.ts';
 import { PannelloOmbra } from './PannelloOmbra.tsx';
+import { PannelloTextureParalume } from './PannelloTextureParalume.tsx';
 import { SliderParametri, SliderParametro } from './SliderParametro.tsx';
 
 type Paralume = Progetto['paralume'];
@@ -442,6 +443,14 @@ export function Step2Forma() {
                       livelli={p.parete.rilievo.livelli}
                       sviluppo={sviluppoParalume(p)}
                       azioni={AZIONI_LIVELLI}
+                      pannelloTexture={(livello, modifica) => (
+                        <PannelloTextureParalume
+                          livello={livello}
+                          profonditaMm={p.parete.rilievo.profonditaMm}
+                          sviluppo={sviluppoParalume(p)}
+                          modifica={modifica}
+                        />
+                      )}
                     />
                   </>
                 )}

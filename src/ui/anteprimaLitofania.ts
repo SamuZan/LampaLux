@@ -1,5 +1,6 @@
 import { decodificaImmagine } from '../geometry/decodificaImmagine.ts';
 import { mappaRilievo, type Sviluppo } from '../geometry/livelli.ts';
+import { risolviTexture } from '../geometry/texture/sorgente.ts';
 import type { MappaGrigi } from '../geometry/tipi.ts';
 import type { LivelloRilievo } from '../store/schema.ts';
 
@@ -37,6 +38,7 @@ export async function calcolaAnteprima(
     decodifica: decodificaImmagine,
     creaContesto,
     famigliaFont: famigliaPronta,
+    texture: risolviTexture,
   });
   return mappa;
 }

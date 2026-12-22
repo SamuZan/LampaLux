@@ -1,9 +1,12 @@
 import { mappaDaRgba } from './immagine.ts';
+import { campionaMappa } from './texture/campiona.ts';
+import { ripetizioniSulGiro } from './texture/rilievo.ts';
+import type { EsitoTexture, TextureRisolta } from './texture/sorgente.ts';
 import type { CodiceAvviso, MappaGrigi, ParametriParalume } from './tipi.ts';
 
 /**
- * Livelli del rilievo (litofania): immagini e testi messi sul paralume sviluppato e composti in
- * una sola MappaGrigi, che la pipeline usa come prima usava l'immagine unica
+ * Livelli del rilievo (litofania): immagini, testi e texture messi sul paralume sviluppato e
+ * composti in una sola MappaGrigi, che la pipeline usa come prima usava l'immagine unica
  * (`spessoreMm + profonditaMm · (1 − grigio)`).
  *
  * - **Paralume sviluppato**: rettangolo `giroMm × altezzaMm` (giro del diametro massimo). `u` va
@@ -13,6 +16,8 @@ import type { CodiceAvviso, MappaGrigi, ParametriParalume } from './tipi.ts';
  * - **Composizione**: si parte dal bianco (nessun effetto); dove i livelli si sovrappongono vince
  *   il più scuro, quindi l'ordine dei livelli non cambia il risultato (serve solo all'editor).
  *   Un livello che attraversa la cucitura continua dall'altra parte.
+ * - **Texture** (compito 13.6): copre tutto il paralume con un numero intero di ripetizioni sul
+ *   giro. Come sulla base 1 = sporge; qui ciò che sporge è scuro (parete più spessa).
  * - **Rasterizzazione** (immagini decodificate, testi disegnati su un canvas): le funzioni che
  *   toccano il browser arrivano come `DipendenzeLivelli`, così i test girano in Node. Nel worker:
  *   `decodificaImmagine.ts` e `fontLivelli.ts`.
@@ -22,6 +27,7 @@ import type { CodiceAvviso, MappaGrigi, ParametriParalume } from './tipi.ts';
 
 export type LivelloRilievo = ParametriParalume['parete']['rilievo']['livelli'][number];
 type LivelloTesto = Extract<LivelloRilievo, { tipo: 'testo' }>;
+type LivelloTexture = Extract<LivelloRilievo, { tipo: 'texture' }>;
 
 /** Dimensioni vere del paralume sviluppato. */
 export interface Sviluppo {
@@ -44,6 +50,13 @@ export const PX_PER_MM_MASSIMI = 2;
 /** I testi si disegnano a una risoluzione doppia della mappa, poi si ricampionano. */
 const SOVRACAMPIONAMENTO_TESTO = 2;
 const LATO_MASSIMO_TESTO = 2048;
+/** Letture per pixel, in ogni verso, di una ripetizione: fa la media dei dettagli più fini. */
+const LETTURE_TEXTURE = 4;
+/**
+ * Parte della profondità che usa una texture insieme a immagini o testi: vince il più scuro, quindi
+ * con la profondità intera un testo sparirebbe dove la texture sporge.
+ */
+export const QUOTA_TEXTURE_CON_ALTRI = 0.5;
 
 export function dimensioniComposizione(sviluppo: Sviluppo) {
   const pxPerMm = Math.min(
@@ -159,6 +172,8 @@ export interface DipendenzeLivelli {
   creaContesto: (larghezza: number, altezza: number) => Contesto2D;
   /** Nome della famiglia CSS pronta da usare; se fallisce si usa un font generico. */
   famigliaFont: (font: LivelloTesto['font']) => Promise<string>;
+  /** La texture scelta (`risolviTexture`); null con un avviso se non è disponibile. */
+  texture: (sorgente: LivelloTexture['sorgente']) => Promise<EsitoTexture>;
 }
 
 /** Ripiego se il font del progetto non si carica. */
@@ -206,8 +221,51 @@ export function rasterizzaTesto(
 }
 
 /**
- * Dai livelli del progetto alla mappa composta: salta i nascosti, le immagini mancanti e i testi
- * vuoti. Un'immagine illeggibile non blocca la forma (avviso `immagine_non_leggibile`), un font
+ * Texture su tutto il paralume, nella mappa di grigi della composizione. Prima si disegna una sola
+ * ripetizione alla risoluzione della mappa, facendo la media di più letture per pixel (un'immagine
+ * di 512 px finisce spesso in 40), poi la si ripete: giro e giunta sono esatti.
+ * `quota`: parte della profondità da usare (0–1).
+ */
+export function rasterizzaTexture(
+  { ripetizioneMm, ruotata, invertita }: LivelloTexture,
+  { campiona: altezzaTexture, aspetto }: TextureRisolta,
+  sviluppo: Sviluppo,
+  { larghezza: W, altezza: H }: { larghezza: number; altezza: number },
+  quota = 1,
+): MappaGrigi {
+  const { giroMm, altezzaMm } = sviluppo;
+  const giro = ripetizioniSulGiro(giroMm, { ripetizioneMm, ruotata }, aspetto);
+  const lato = (mm: number, pxPerMm: number) =>
+    Math.min(LATO_COMPOSIZIONE, Math.max(1, Math.round(mm * pxPerMm)));
+  const l = lato(giro.larghezzaMm, W / giroMm);
+  const a = lato(giro.altezzaMm, H / altezzaMm);
+  const n = LETTURE_TEXTURE;
+  const una = new Float32Array(l * a);
+  for (let k = 0; k < una.length; k++) {
+    let somma = 0;
+    for (let q = 0; q < n * n; q++) {
+      const u = ((k % l) + ((q % n) + 0.5) / n) / l;
+      const v = (Math.floor(k / l) + (Math.floor(q / n) + 0.5) / n) / a;
+      // Ruotata come sulla base: un quarto di giro in senso orario visto da fuori.
+      somma += ruotata ? altezzaTexture(v, -u) : altezzaTexture(u, v);
+    }
+    const h = Math.min(1, Math.max(0, somma / (n * n)));
+    una[k] = 1 - quota * (invertita ? 1 - h : h);
+  }
+  const ripeti = campionaMappa({ larghezza: l, altezza: a, valori: una });
+  const valori = new Float32Array(W * H);
+  for (let k = 0; k < valori.length; k++)
+    valori[k] = ripeti(
+      (((k % W) + 0.5) / W) * giro.ripetizioni,
+      (((Math.floor(k / W) + 0.5) / H) * altezzaMm) / giro.altezzaMm,
+    );
+  return { larghezza: W, altezza: H, valori };
+}
+
+/**
+ * Dai livelli del progetto alla mappa composta: salta i nascosti, le immagini mancanti, i testi
+ * vuoti e le texture «nessuna». Se ci sono anche immagini o testi, le texture usano solo
+ * `QUOTA_TEXTURE_CON_ALTRI` della profondità. Un'immagine illeggibile non blocca la forma (avviso `immagine_non_leggibile`), un font
  * che non si carica nemmeno (avviso `font_non_disponibile`, si scrive con un font generico).
  * Restituisce null se non resta nessun livello da disegnare.
  */
@@ -219,8 +277,15 @@ export async function mappaRilievo(
   const avvisi = new Set<CodiceAvviso>();
   const dimensioni = dimensioniComposizione(sviluppo);
   const raster: LivelloRaster[] = [];
+  const texture: { livello: LivelloTexture; risolta: TextureRisolta }[] = [];
   for (const livello of livelli) {
     if (!livello.visibile) continue;
+    if (livello.tipo === 'texture') {
+      const esito = await dipendenze.texture(livello.sorgente);
+      esito.avvisi.forEach((a) => avvisi.add(a));
+      if (esito.texture) texture.push({ livello, risolta: esito.texture });
+      continue;
+    }
     let mappa: MappaGrigi;
     if (livello.tipo === 'immagine') {
       if (!livello.immagineDataUrl) continue;
@@ -248,6 +313,11 @@ export async function mappaRilievo(
     }
     const { u, v, larghezza, altezza, rotazioneDeg } = livello;
     raster.push({ mappa, u, v, larghezza, altezza, rotazioneDeg });
+  }
+  const quota = raster.length > 0 ? QUOTA_TEXTURE_CON_ALTRI : 1;
+  for (const { livello, risolta } of texture) {
+    const mappa = rasterizzaTexture(livello, risolta, sviluppo, dimensioni, quota);
+    raster.push({ mappa, u: 0.5, v: 0.5, larghezza: 1, altezza: 1, rotazioneDeg: 0 });
   }
   return { mappa: componiLivelli(raster, sviluppo, dimensioni), avvisi: [...avvisi] };
 }

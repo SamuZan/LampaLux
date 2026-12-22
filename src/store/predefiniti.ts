@@ -8,6 +8,7 @@ import {
   VERSIONE_SCHEMA,
   type LivelloImmagine,
   type LivelloTesto,
+  type LivelloTexture,
   type Progetto,
 } from './schema.ts';
 
@@ -71,6 +72,20 @@ export function nuovoLivelloTesto(contenuto: string): LivelloTesto {
     grassetto: true,
     allineamento: 'centro',
     interlinea: 1.2,
+  };
+}
+
+/** Livello texture nuovo: un motivo che si vede subito, da cambiare nel catalogo. */
+export function nuovoLivelloTexture(): LivelloTexture {
+  const { ripetizioneMm, ruotata, invertita } = TEXTURE_BASE_PREDEFINITA;
+  return {
+    tipo: 'texture',
+    id: nuovoId(),
+    visibile: true,
+    sorgente: { tipo: 'motivo', id: 'godronatura', parametri: {} },
+    ripetizioneMm,
+    ruotata,
+    invertita,
   };
 }
 

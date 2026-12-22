@@ -111,6 +111,10 @@ export const MIGRAZIONI: Readonly<Record<number, Migrazione>> = {
       paralume: { ...paralume, pattern: { ombra: null, ...paralume['pattern'] } },
     };
   },
+  // 6 → 7: livelli `texture` nel rilievo (compito 13.6). I progetti esistenti non ne hanno e
+  // restano uguali: la versione cambia perché un'app vecchia dica «versione più recente» invece di
+  // «dati non validi».
+  6: (dati) => dati,
 };
 
 /**

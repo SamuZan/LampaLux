@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useId,
   useMemo,
@@ -7,6 +8,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
 } from 'react';
 import type { Sviluppo } from '../geometry/livelli.ts';
 import testi from '../i18n/testi.ts';
@@ -17,14 +19,20 @@ import {
   type conLivelloModificato,
   type EsitoLivelli,
 } from '../store/azioniLivelli.ts';
-import { livelloImmagineIntero, nuovoLivelloTesto } from '../store/predefiniti.ts';
+import {
+  livelloImmagineIntero,
+  nuovoLivelloTesto,
+  nuovoLivelloTexture,
+} from '../store/predefiniti.ts';
 import {
   ALLINEAMENTI_TESTO,
   FONT_LIVELLO,
   LUNGHEZZA_MASSIMA_TESTO,
   MASSIMO_LIVELLI,
+  type LivelloPosizionato,
   type LivelloRilievo,
   type LivelloTesto,
+  type LivelloTexture,
 } from '../store/schema.ts';
 import {
   calcolaAnteprima,
@@ -35,6 +43,7 @@ import {
 import { CaricaImmagine } from './CaricaImmagine.tsx';
 import { Interruttore } from './Interruttore.tsx';
 import { formattaNumero } from './numeri.ts';
+import { nomeTexture } from './nomiTexture.ts';
 import { SceltaOpzioni } from './SceltaOpzioni.tsx';
 import { Slider } from './Slider.tsx';
 import { TestoConTermini } from './TestoConTermini.tsx';
@@ -70,6 +79,14 @@ export interface EditorLivelliProps {
   /** Misure vere del paralume aperto (sviluppoParalume). */
   sviluppo: Sviluppo;
   azioni: AzioniLivelli;
+  /**
+   * Catalogo e regolazioni di un livello texture. `applica` lo modifica subito e dice se si è
+   * potuto (false: immagini troppo pesanti, il messaggio lo mostra l'editor).
+   */
+  pannelloTexture: (
+    livello: LivelloTexture,
+    applica: (id: string, modifiche: ModificheLivello) => boolean,
+  ) => ReactNode;
 }
 
 /** Margine intorno al rettangolo, in px: lascia spazio alle maniglie. */
@@ -105,20 +122,20 @@ const ANGOLI = [
 ] as const;
 
 type Gesto =
-  | { tipo: 'sposta'; id: string; inizio: PuntoMm; livello: LivelloRilievo }
-  | { tipo: 'scala'; id: string; angolo: { sx: number; sy: number }; livello: LivelloRilievo }
-  | { tipo: 'ruota'; id: string; livello: LivelloRilievo }
+  | { tipo: 'sposta'; id: string; inizio: PuntoMm; livello: LivelloPosizionato }
+  | { tipo: 'scala'; id: string; angolo: { sx: number; sy: number }; livello: LivelloPosizionato }
+  | { tipo: 'ruota'; id: string; livello: LivelloPosizionato }
   | {
       tipo: 'pizzico';
       id: string;
       da: [PuntoMm, PuntoMm];
       ids: [number, number];
-      livello: LivelloRilievo;
+      livello: LivelloPosizionato;
     }
   | { tipo: 'vuoto' };
 
 /** I campi che l'editor cambia, da passare a `modifica` (id e tipo non si cambiano). */
-function campiModificabili(l: LivelloRilievo): ModificheLivello {
+function campiModificabili(l: LivelloPosizionato): ModificheLivello {
   const comuni = {
     u: l.u,
     v: l.v,
@@ -142,12 +159,16 @@ function leggiDimensioni(dataUrl: string): Promise<{ l: number; a: number }> {
   });
 }
 
+/** Le texture coprono tutto il paralume: non hanno un riquadro da spostare. */
+const conPosizione = (l: LivelloRilievo): l is LivelloPosizionato => l.tipo !== 'texture';
+
 const adatta = (l: LivelloTesto, s: Sviluppo) => adattaAlTesto(l, s, rigaPiuLungaSuCorpo(l));
 
 /**
  * Editor 2D dei livelli del rilievo (litofania): il paralume aperto come rettangolo giro × altezza
  * con le proporzioni vere e la cucitura ai bordi. Sopra l'anteprima in scala di grigi si
- * scelgono, spostano, ridimensionano e ruotano immagini e testi, con il mouse, con le dita
+ * scelgono, spostano, ridimensionano e ruotano immagini e testi (le texture, che coprono tutto, si
+ * scelgono dall'elenco e si regolano con `pannelloTexture`), con il mouse, con le dita
  * (pizzico e rotazione a due dita), con la tastiera o con i campi numerici.
  *
  * Durante un gesto le modifiche restano in una bozza locale (anteprima 2D subito); vanno alle
@@ -156,17 +177,18 @@ const adatta = (l: LivelloTesto, s: Sviluppo) => adattaAlTesto(l, s, rigaPiuLung
  *
  * Esempio:
  *   <EditorLivelli livelli={rilievo.livelli} sviluppo={sviluppoParalume(paralume)}
- *     azioni={{ aggiungi: aggiungiLivello, modifica: modificaLivello, … }} />
+ *     azioni={{ aggiungi: aggiungiLivello, modifica: modificaLivello, … }}
+ *     pannelloTexture={(livello, applica) => …} />
  */
-export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps) {
+export function EditorLivelli({ livelli, sviluppo, azioni, pannelloTexture }: EditorLivelliProps) {
   const t = testi.passoForma.parete.livelli;
   const { mm, gradi: unitaGradi } = testi.geometria.unita;
   const id = useId();
   const { giroMm: G, altezzaMm: A } = sviluppo;
 
   const [selezionato, setSelezionato] = useState<string | null>(null);
-  const [bozza, setBozzaStato] = useState<LivelloRilievo | null>(null);
-  const bozzaRef = useRef<LivelloRilievo | null>(null);
+  const [bozza, setBozzaStato] = useState<LivelloPosizionato | null>(null);
+  const bozzaRef = useRef<LivelloPosizionato | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
   const [mmPerPx, setMmPerPx] = useState(G / 600);
   const [, setFontPronti] = useState(false);
@@ -179,7 +201,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
   const timerTesto = useRef<number | undefined>(undefined);
   const daScrivere = useRef(false);
 
-  const setBozza = (l: LivelloRilievo | null) => {
+  const setBozza = (l: LivelloPosizionato | null) => {
     bozzaRef.current = l;
     setBozzaStato(l);
   };
@@ -188,7 +210,12 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
     () => livelli.map((l) => (bozza && l.id === bozza.id ? bozza : l)),
     [livelli, bozza],
   );
-  const scelto = visualizzati.find((l) => l.id === selezionato) ?? null;
+  const posizionati = visualizzati.filter(conPosizione);
+  const livelloDi = (idLivello: string) => posizionati.find((l) => l.id === idLivello) ?? null;
+  const scelto = selezionato === null ? null : livelloDi(selezionato);
+  const textureScelta = visualizzati.find(
+    (l): l is LivelloTexture => l.id === selezionato && l.tipo === 'texture',
+  );
 
   useEffect(() => {
     let attivo = true;
@@ -210,11 +237,12 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
     return () => osserva.disconnect();
   }, [G]);
 
-  // Anteprima in scala di grigi: un calcolo alla volta, sempre con gli ultimi livelli.
+  // Anteprima in scala di grigi: un calcolo alla volta, sempre con gli ultimi livelli. Se cambiano
+  // mentre un calcolo è in corso, alla sua fine parte quello nuovo: per questo l'effetto non si
+  // annulla (senza componente la tela non c'è e non si disegna).
   const richiesta = useRef<{ livelli: readonly LivelloRilievo[]; sviluppo: Sviluppo } | null>(null);
   const inCorso = useRef(false);
   useEffect(() => {
-    let vivo = true;
     richiesta.current = { livelli: visualizzati, sviluppo };
     const avvia = () => {
       const r = richiesta.current;
@@ -223,26 +251,32 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
       inCorso.current = true;
       calcolaAnteprima(r.livelli, r.sviluppo)
         .then((mappa) => {
-          if (vivo && tela.current) disegnaMappa(tela.current, mappa);
+          if (tela.current) disegnaMappa(tela.current, mappa);
         })
         .catch(() => undefined)
         .finally(() => {
           inCorso.current = false;
-          if (vivo) avvia();
+          avvia();
         });
     };
     avvia();
-    return () => {
-      vivo = false;
-    };
   }, [visualizzati, sviluppo]);
 
   // ── Azioni ────────────────────────────────────────────────────────────────
 
-  const esito = (e: EsitoLivelli) => {
-    setErrore(e.ok ? null : formatta(t.esiti[e.motivo], { massimo: MASSIMO_LIVELLI }));
-    return e;
-  };
+  const esito = useCallback(
+    (e: EsitoLivelli) => {
+      setErrore(e.ok ? null : formatta(t.esiti[e.motivo], { massimo: MASSIMO_LIVELLI }));
+      return e;
+    },
+    [t],
+  );
+  // Sempre la stessa funzione: il catalogo delle texture non si ridisegna a ogni modifica.
+  const applicaTexture = useCallback(
+    (idLivello: string, modifiche: ModificheLivello) =>
+      esito(azioni.modifica(idLivello, modifiche)).ok,
+    [azioni, esito],
+  );
 
   /** Manda la bozza alle azioni (fine del gesto). */
   const conferma = () => {
@@ -259,7 +293,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
   };
 
   /** Cambia la bozza del livello scelto; `definitivo` la conferma subito. */
-  const cambia = (l: LivelloRilievo, definitivo = false) => {
+  const cambia = (l: LivelloPosizionato, definitivo = false) => {
     setBozza(l);
     if (definitivo) conferma();
   };
@@ -283,6 +317,12 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
       daScrivere.current = true;
       setSelezionato(livello.id);
     }
+  };
+
+  const aggiungiTexture = () => {
+    const livello = nuovoLivelloTexture();
+    conferma();
+    if (esito(azioni.aggiungi(livello)).ok) setSelezionato(livello.id);
   };
 
   // Un testo appena aggiunto si scrive subito: il campo prende il fuoco con il testo selezionato.
@@ -326,8 +366,6 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
     const p = new DOMPoint(clientX, clientY).matrixTransform(matrice.inverse());
     return { x: p.x, y: A - p.y };
   };
-
-  const livelloDi = (idLivello: string) => visualizzati.find((l) => l.id === idLivello) ?? null;
 
   const iniziaPizzico = (idLivello: string) => {
     const voci = [...puntatori.current.entries()].slice(0, 2);
@@ -431,7 +469,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
     const passo = PASSO_MM[grande];
     const scala = PASSO_SCALA[grande];
     const gradi = PASSO_GRADI[grande];
-    const azioniTasti: Record<string, () => LivelloRilievo> = {
+    const azioniTasti: Record<string, () => LivelloPosizionato> = {
       ArrowLeft: () => spostaDi(livello, sviluppo, -passo, 0),
       ArrowRight: () => spostaDi(livello, sviluppo, passo, 0),
       ArrowUp: () => spostaDi(livello, sviluppo, 0, passo),
@@ -482,12 +520,13 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
     if (l.tipo === 'immagine') contaImmagini.set(l.id, contaImmagini.size + 1);
   });
   const nome = (l: LivelloRilievo) => {
+    if (l.tipo === 'texture') return formatta(t.texture, { nome: nomeTexture(l.sorgente) });
     if (l.tipo === 'immagine') return formatta(t.immagine, { n: contaImmagini.get(l.id) ?? 1 });
     const riga = l.contenuto.split('\n')[0]?.trim() ?? '';
     if (!riga) return t.testoVuoto;
     return formatta(t.testo, { testo: riga.length > 24 ? `${riga.slice(0, 23)}…` : riga });
   };
-  const descrizione = (l: LivelloRilievo) => {
+  const descrizione = (l: LivelloPosizionato) => {
     const g = geometriaMm(l, sviluppo);
     const testo = formatta(t.livelloSulDisegno, {
       nome: nome(l),
@@ -501,7 +540,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
   };
 
   /** Trasformazione SVG del livello (y verso il basso, rotazione antioraria → segno meno). */
-  const trasforma = (l: LivelloRilievo, spostamento = 0) => {
+  const trasforma = (l: LivelloPosizionato, spostamento = 0) => {
     const g = geometriaMm(l, sviluppo);
     return `translate(${g.cx + spostamento} ${A - g.cy}) rotate(${-l.rotazioneDeg})`;
   };
@@ -578,7 +617,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
           </g>
 
           <g clipPath={`url(#${id}-taglio)`}>
-            {visualizzati.map((l) => {
+            {posizionati.map((l) => {
               const g = geometriaMm(l, sviluppo);
               const classe = `editor-livelli-livello${l.visibile ? '' : ' editor-livelli-livello--nascosto'}${l.id === selezionato ? ' editor-livelli-livello--scelto' : ''}`;
               // Copie a ± giro: un livello che passa la cucitura si vede anche dall'altra parte.
@@ -657,6 +696,9 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
         <button type="button" onClick={aggiungiTesto}>
           {t.aggiungiTesto}
         </button>
+        <button type="button" onClick={aggiungiTexture}>
+          {t.aggiungiTexture}
+        </button>
       </div>
       {errore && <Warning livello="attenzione">{errore}</Warning>}
 
@@ -722,6 +764,14 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
         </ol>
       )}
 
+      {textureScelta && (
+        <div className="editor-livelli-proprieta" key={textureScelta.id}>
+          <p className="editor-livelli-sottotitolo">
+            {formatta(t.selezionato, { nome: nome(textureScelta) })}
+          </p>
+          {pannelloTexture(textureScelta, applicaTexture)}
+        </div>
+      )}
       {scelto ? (
         <div className="editor-livelli-proprieta">
           <p className="editor-livelli-sottotitolo">
@@ -872,7 +922,7 @@ export function EditorLivelli({ livelli, sviluppo, azioni }: EditorLivelliProps)
           )}
         </div>
       ) : (
-        visualizzati.length > 0 && <p className="nota">{t.nessunoSelezionato}</p>
+        !textureScelta && visualizzati.length > 0 && <p className="nota">{t.nessunoSelezionato}</p>
       )}
     </div>
   );

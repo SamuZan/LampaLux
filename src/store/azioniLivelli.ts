@@ -1,3 +1,4 @@
+import { LIMITI_TEXTURE } from '../geometry/texture/rilievo.ts';
 import { nuovoId } from './predefiniti.ts';
 import { useApp } from './progetto.ts';
 import {
@@ -9,6 +10,7 @@ import {
   type LivelloImmagine,
   type LivelloRilievo,
   type LivelloTesto,
+  type LivelloTexture,
 } from './schema.ts';
 
 /**
@@ -47,6 +49,11 @@ const normalizzaAngolo = (gradi: number) => {
 
 /** Un livello con tutti i campi numerici nei limiti; `u` fa il giro (1,2 → 0,2). */
 export function limitaLivello<L extends LivelloRilievo>(livello: L): L {
+  if (livello.tipo === 'texture')
+    return {
+      ...livello,
+      ripetizioneMm: limita(livello.ripetizioneMm, { ...LIMITI_TEXTURE.ripetizioneMm, passo: 1 }),
+    };
   const u = Number.isFinite(livello.u) ? ((livello.u % 1) + 1) % 1 : 0.5;
   const comuni = {
     u,
@@ -85,7 +92,8 @@ export function conLivelloAggiunto(livelli: readonly LivelloRilievo[], livello: 
 }
 
 type ModificheLivello = Partial<Omit<LivelloImmagine, 'id' | 'tipo'>> &
-  Partial<Omit<LivelloTesto, 'id' | 'tipo'>>;
+  Partial<Omit<LivelloTesto, 'id' | 'tipo'>> &
+  Partial<Omit<LivelloTexture, 'id' | 'tipo'>>;
 
 /** Modifica un livello; i campi che non appartengono al suo tipo si ignorano. */
 export function conLivelloModificato(
@@ -96,6 +104,16 @@ export function conLivelloModificato(
   return controlla(
     livelli.map((l) => {
       if (l.id !== id) return l;
+      if (l.tipo === 'texture') {
+        const {
+          visibile = l.visibile,
+          sorgente = l.sorgente,
+          ripetizioneMm = l.ripetizioneMm,
+          ruotata = l.ruotata,
+          invertita = l.invertita,
+        } = modifiche;
+        return limitaLivello({ ...l, visibile, sorgente, ripetizioneMm, ruotata, invertita });
+      }
       const {
         u = l.u,
         v = l.v,
@@ -146,17 +164,20 @@ export function conLivelloSpostato(
   return [...resto.slice(0, a), livello, ...resto.slice(a)];
 }
 
-/** Copia subito sopra l'originale, un po' spostata in basso a destra perché si veda. */
+/** Copia subito sopra l'originale, un po' spostata in basso a destra perché si veda (non le texture). */
 export function conLivelloDuplicato(livelli: readonly LivelloRilievo[], id: string) {
   const da = livelli.findIndex((l) => l.id === id);
   const originale = livelli[da];
   if (!originale) return controlla([...livelli]);
-  const copia = limitaLivello({
-    ...originale,
-    id: nuovoId(),
-    u: originale.u + 0.02,
-    v: originale.v - 0.02,
-  });
+  const copia =
+    originale.tipo === 'texture'
+      ? { ...originale, id: nuovoId() }
+      : limitaLivello({
+          ...originale,
+          id: nuovoId(),
+          u: originale.u + 0.02,
+          v: originale.v - 0.02,
+        });
   return controlla([...livelli.slice(0, da + 1), copia, ...livelli.slice(da + 1)]);
 }
 

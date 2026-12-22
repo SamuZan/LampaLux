@@ -1,6 +1,6 @@
 import type { Sviluppo } from '../geometry/livelli.ts';
 import { limitaLivello, LIMITI_LIVELLO } from '../store/azioniLivelli.ts';
-import type { LivelloRilievo } from '../store/schema.ts';
+import type { LivelloPosizionato } from '../store/schema.ts';
 
 /**
  * Trasformazioni dei livelli del rilievo per l'editor 2D (EditorLivelli.tsx): spostare,
@@ -20,7 +20,7 @@ export interface PuntoMm {
 const RAD = Math.PI / 180;
 
 /** Centro e misure del livello in mm. */
-export function geometriaMm(livello: LivelloRilievo, s: Sviluppo) {
+export function geometriaMm(livello: LivelloPosizionato, s: Sviluppo) {
   return {
     cx: livello.u * s.giroMm,
     cy: livello.v * s.altezzaMm,
@@ -30,7 +30,7 @@ export function geometriaMm(livello: LivelloRilievo, s: Sviluppo) {
 }
 
 /** Da coordinate del livello (centro, assi ruotati) a coordinate del paralume. */
-export function localeAMondo(livello: LivelloRilievo, s: Sviluppo, p: PuntoMm): PuntoMm {
+export function localeAMondo(livello: LivelloPosizionato, s: Sviluppo, p: PuntoMm): PuntoMm {
   const { cx, cy } = geometriaMm(livello, s);
   const c = Math.cos(livello.rotazioneDeg * RAD);
   const n = Math.sin(livello.rotazioneDeg * RAD);
@@ -38,7 +38,7 @@ export function localeAMondo(livello: LivelloRilievo, s: Sviluppo, p: PuntoMm): 
 }
 
 /** Il contrario di `localeAMondo`. */
-export function mondoALocale(livello: LivelloRilievo, s: Sviluppo, p: PuntoMm): PuntoMm {
+export function mondoALocale(livello: LivelloPosizionato, s: Sviluppo, p: PuntoMm): PuntoMm {
   const { cx, cy } = geometriaMm(livello, s);
   const c = Math.cos(livello.rotazioneDeg * RAD);
   const n = Math.sin(livello.rotazioneDeg * RAD);
@@ -48,7 +48,7 @@ export function mondoALocale(livello: LivelloRilievo, s: Sviluppo, p: PuntoMm): 
 }
 
 /** Livello con centro, misure in mm e rotazione dati (poi riportato nei limiti). */
-function conGeometria<L extends LivelloRilievo>(
+function conGeometria<L extends LivelloPosizionato>(
   livello: L,
   s: Sviluppo,
   g: { cx: number; cy: number; w: number; h: number; rotazioneDeg?: number },
@@ -64,13 +64,13 @@ function conGeometria<L extends LivelloRilievo>(
 }
 
 /** Testi: con le proporzioni bloccate anche le lettere crescono dello stesso fattore. */
-function conLettereScalate<L extends LivelloRilievo>(livello: L, fattore: number): L {
+function conLettereScalate<L extends LivelloPosizionato>(livello: L, fattore: number): L {
   if (livello.tipo !== 'testo') return livello;
   return { ...livello, dimensioneMm: livello.dimensioneMm * fattore };
 }
 
 /** Sposta di (dx, dy) mm; lungo il giro si passa la cucitura e si ricompare dall'altra parte. */
-export function spostaDi<L extends LivelloRilievo>(
+export function spostaDi<L extends LivelloPosizionato>(
   livello: L,
   s: Sviluppo,
   dx: number,
@@ -87,7 +87,7 @@ const minimi = (s: Sviluppo) => ({
 });
 
 /** Scala intorno al centro dello stesso fattore in larghezza e in altezza (+ e −, pizzico). */
-export function scalaDi<L extends LivelloRilievo>(livello: L, s: Sviluppo, fattore: number): L {
+export function scalaDi<L extends LivelloPosizionato>(livello: L, s: Sviluppo, fattore: number): L {
   const g = geometriaMm(livello, s);
   const min = minimi(s);
   const f = Math.max(fattore, min.w / g.w, min.h / g.h);
@@ -99,7 +99,7 @@ export function scalaDi<L extends LivelloRilievo>(livello: L, s: Sviluppo, fatto
  * l'angolo opposto resta fermo. Con `bloccate` il rapporto tra le misure in mm non cambia e il
  * puntatore si proietta sulla diagonale; i testi bloccati scalano anche le lettere.
  */
-export function ridimensionaDaAngolo<L extends LivelloRilievo>(
+export function ridimensionaDaAngolo<L extends LivelloPosizionato>(
   iniziale: L,
   s: Sviluppo,
   angolo: { sx: number; sy: number },
@@ -135,7 +135,7 @@ export function ridimensionaDaAngolo<L extends LivelloRilievo>(
 export const agganciaAngolo = (gradi: number, passo: number) => Math.round(gradi / passo) * passo;
 
 /** Ruota il livello in modo che la maniglia (sopra il centro) punti verso il puntatore. */
-export function ruotaVerso<L extends LivelloRilievo>(
+export function ruotaVerso<L extends LivelloPosizionato>(
   livello: L,
   s: Sviluppo,
   puntatore: PuntoMm,
@@ -147,7 +147,7 @@ export function ruotaVerso<L extends LivelloRilievo>(
   return limitaLivello({ ...livello, rotazioneDeg });
 }
 
-export function ruotaDi<L extends LivelloRilievo>(livello: L, gradi: number): L {
+export function ruotaDi<L extends LivelloPosizionato>(livello: L, gradi: number): L {
   return limitaLivello({ ...livello, rotazioneDeg: livello.rotazioneDeg + gradi });
 }
 
@@ -155,7 +155,7 @@ export function ruotaDi<L extends LivelloRilievo>(livello: L, gradi: number): L 
  * Due dita: da (a0, b0) a (a, b). Il livello segue le dita come una foto: si sposta con il punto
  * medio, scala con la distanza e ruota con l'angolo tra le due dita (proporzioni sempre bloccate).
  */
-export function pizzica<L extends LivelloRilievo>(
+export function pizzica<L extends LivelloPosizionato>(
   iniziale: L,
   s: Sviluppo,
   da: readonly [PuntoMm, PuntoMm],
@@ -195,7 +195,7 @@ export function pizzica<L extends LivelloRilievo>(
  * Nuove misure da un campo numerico (in mm). Con le proporzioni bloccate l'altra misura segue
  * nello stesso rapporto e le lettere dei testi scalano.
  */
-export function conMisura<L extends LivelloRilievo>(
+export function conMisura<L extends LivelloPosizionato>(
   livello: L,
   s: Sviluppo,
   lato: 'larghezza' | 'altezza',
@@ -214,7 +214,7 @@ const MARGINE_TESTO = 0.15;
  * Rettangolo che contiene il testo, dato il rapporto tra la riga più lunga e l'altezza delle
  * lettere (misurato con `measureText`, vedi EditorLivelli). Centro e rotazione non cambiano.
  */
-export function adattaAlTesto<L extends LivelloRilievo>(
+export function adattaAlTesto<L extends LivelloPosizionato>(
   livello: L,
   s: Sviluppo,
   rigaPiuLungaSuCorpo: number,

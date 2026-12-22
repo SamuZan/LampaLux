@@ -25,9 +25,10 @@ import { sceltaStampanteSchema } from '../data/stampante.ts';
  * `export.slicer`).
  * Versione 5: variante di un altro progetto (`meta.variante`, confronto A/B, compito 8.3a).
  * Versione 6: «ricrea l'ombra» (`paralume.pattern.ombra`, compito 8.5a).
+ * Versione 7: livelli `texture` nel rilievo del paralume (compito 13.6).
  * Migrazioni in fileProgetto.ts.
  */
-export const VERSIONE_SCHEMA = 6;
+export const VERSIONE_SCHEMA = 7;
 
 const frazione = z.number().min(0).max(1);
 const positivo = z.number().positive();
@@ -233,17 +234,34 @@ export const livelloTestoSchema = z.object({
   interlinea: z.number().min(0.5).max(4),
 });
 
+/**
+ * Texture che copre tutto il paralume (compito 13.6): niente posizione né misure, solo la larghezza
+ * di una ripetizione. Come sulla base il bianco sporge; qui «sporge» vuol dire parete più spessa.
+ * La profondità è quella del rilievo, comune a tutti i livelli.
+ */
+export const livelloTextureSchema = z.object({
+  tipo: z.literal('texture'),
+  id: livelloBase.id,
+  visibile: livelloBase.visibile,
+  ...textureBaseSchema.omit({ profonditaMm: true }).shape,
+});
+
 export const livelloRilievoSchema = z.discriminatedUnion('tipo', [
   livelloImmagineSchema,
   livelloTestoSchema,
+  livelloTextureSchema,
 ]);
+
+/** Immagine incorporata in un livello, o null: ce l'hanno le immagini e le texture proprie. */
+export function immagineLivello(l: z.infer<typeof livelloRilievoSchema>): string | null {
+  if (l.tipo === 'immagine') return l.immagineDataUrl;
+  if (l.tipo === 'texture' && l.sorgente.tipo === 'immagine') return l.sorgente.immagineDataUrl;
+  return null;
+}
 
 /** Peso delle immagini dei livelli, da confrontare con PESO_MASSIMO_IMMAGINI_LIVELLI. */
 export function pesoImmaginiLivelli(livelli: readonly z.infer<typeof livelloRilievoSchema>[]) {
-  return livelli.reduce(
-    (somma, l) => somma + (l.tipo === 'immagine' ? (l.immagineDataUrl?.length ?? 0) : 0),
-    0,
-  );
+  return livelli.reduce((somma, l) => somma + (immagineLivello(l)?.length ?? 0), 0);
 }
 
 export const livelliRilievoSchema = z
@@ -357,7 +375,7 @@ export const paralumeSchema = z.object({
     rilievo: z.object({
       attivo: z.boolean(),
       profonditaMm: nonNegativo,
-      /** Immagini e testi composti in una sola mappa di grigi (src/geometry/livelli.ts). */
+      /** Immagini, testi e texture composti in una sola mappa di grigi (src/geometry/livelli.ts). */
       livelli: livelliRilievoSchema,
     }),
   }),
@@ -579,6 +597,9 @@ export type Arredo = z.infer<typeof arredoSchema>;
 export type LivelloRilievo = z.infer<typeof livelloRilievoSchema>;
 export type LivelloImmagine = z.infer<typeof livelloImmagineSchema>;
 export type LivelloTesto = z.infer<typeof livelloTestoSchema>;
+export type LivelloTexture = z.infer<typeof livelloTextureSchema>;
+/** I livelli con una posizione e un riquadro sul paralume. */
+export type LivelloPosizionato = LivelloImmagine | LivelloTesto;
 
 /** Le sezioni modificabili dagli step (tutto tranne versione e metadati). */
 export type SezioneProgetto = Exclude<keyof Progetto, 'versioneSchema' | 'meta'>;

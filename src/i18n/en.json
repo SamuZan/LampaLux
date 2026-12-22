@@ -898,7 +898,7 @@
       "pattern_non_disponibile": "This hole pattern is not available: the shade is generated without holes.",
       "pattern_ignorato_vase_mode": "In [[vase-mode|vase mode]] the wall is a single continuous pass: holes cannot be printed and are not applied.",
       "rilievo_ignorato_vase_mode": "In [[vase-mode|vase mode]] the wall thickness is always the same: the relief is not applied.",
-      "immagine_mancante": "The image is missing: upload a greyscale image (or, for the relief, type a text) to see the result.",
+      "immagine_mancante": "The image is missing: upload a greyscale image (or, for the relief, type a text or choose a texture) to see the result.",
       "immagine_non_leggibile": "The image could not be read. Try a PNG or JPG file.",
       "font_non_disponibile": "The chosen font did not load: the relief text is written with a generic font.",
       "nessun_foro": "With these settings there is no room for any hole: increase the density or reduce the solid border.",
@@ -920,7 +920,7 @@
       "paralume_diviso": "The shade has been split into parts that fit on the plate: glue them with the joining tabs.",
       "giunzioni_omesse": "The shade is too narrow for the joining tabs: the parts must be butt-glued.",
       "attacco_ignorato_modello": "The imported model does not get the lamp holder mount: plan in your model how to fix it, or use the pendant lamp with a ring-nut lamp holder.",
-      "texture_non_disponibile": "The chosen texture is not available or its image cannot be read: the side is generated smooth. Choose another one or upload the image again.",
+      "texture_non_disponibile": "The chosen texture is not available or its image cannot be read: the surface is generated without that pattern. Choose another one or upload the image again.",
       "texture_poco_definita": "The texture pattern is too small for such a large base: it would come out blurred in the printed part. Increase the repeat width.",
       "modello_non_entra": "The imported model does not fit on the chosen printer's plate ({x} × {y} × {z} mm) and cannot be split automatically: shrink it or split it in the program you made it with.",
       "diffusore_senza_guida": "The diffuser has nowhere to fit, so it is not generated. It needs the mount printed with the shade (not in vase mode, not with an imported model), with room between the centre (lamp holder, column or insert) and the wall for the ring guide; with the flat LED kit the light must come out towards the inside of the shade. Change the diffuser diameter or widen the shade.",
@@ -1481,12 +1481,18 @@
         "diSerie": "{ugello} mm (stock)",
         "nota": "The thickness below goes in multiples of the nozzle: each step is one more line. Before choosing a nozzle other than the stock one, check that it exists for your printer and remember to fit it."
       },
-      "rilievo": "Relief from an image (lithophane)",
-      "aiutoRilievo": "The wall gets thicker where the image is dark: with the lamp on, the image shows against the light.",
+      "rilievo": "Relief with images, texts and textures (lithophane)",
+      "aiutoRilievo": "The wall gets thicker, towards the inside, where the design is dark: with the lamp on it shows against the light, with the lamp off the outside stays smooth. The deeper the relief, the less light comes out.",
       "livelli": {
-        "titolo": "Relief images and texts",
+        "titolo": "Relief images, texts and textures",
         "aggiungiImmagine": "Add an image",
         "aggiungiTesto": "Add a text",
+        "aggiungiTexture": "Add a texture",
+        "texture": "Texture “{nome}”",
+        "pannelloTexture": {
+          "spiegazione": "The [[texture-a-rilievo|texture]] covers the whole shade, on its inner face: from outside it only shows with the lamp on. What sticks out is thicker wall and looks darker: more relief means less light. To adjust it use “Relief depth”, above. With visible images or texts the texture uses half of the depth, so they stay readable.",
+          "misura": "Actual size: each repeat is {larghezza} mm wide. Repeats around: {n}. The width adapts to the way round, so the pattern closes without a break."
+        },
         "testoNuovo": "Text",
         "immagine": "Image {n}",
         "testo": "Text “{testo}”",
@@ -1519,14 +1525,14 @@
         "interlinea": "Line spacing",
         "cucitura": "Seam: the loop closes here",
         "notaCucitura": "The rectangle is the shade opened out flat, at true size. The dashed edges on the left and right are the [[cucitura|seam]]: whatever goes off one side continues on the other.",
-        "anteprima": "Below is the greyscale preview of the [[litofania|lithophane]]: where it is darker the wall is thicker and looks darker against the light. The 3D shape updates when you leave the layer.",
+        "anteprima": "Below is the greyscale preview of the [[litofania|lithophane]]: where it is darker the wall is thicker and looks darker against the light. The 3D shape updates when you leave the layer. Textures cover the whole shade: choose them from the list.",
         "istruzioni": "Drag a layer to move it, a corner to resize it (with Shift the proportions stay the same) and the dot at the top to rotate it. With the keyboard, on the chosen layer: arrows to move it, + and − to enlarge or shrink it, [ and ] to rotate it (with Shift the step is bigger), Delete to remove it, Esc to leave it. With your fingers: pinch to enlarge, twist two fingers to rotate.",
         "tela": "Unrolled shade: {giro} × {altezza} mm",
         "livelloSulDisegno": "{nome}: centre {u} mm around and {v} mm from the bottom, {larghezza} × {altezza} mm, rotated {rotazione}°",
         "nascostoSulDisegno": "{nome} (hidden)",
         "statoNascosto": "hidden",
         "elenco": "Layers (the one at the top of the list is on top)",
-        "vuoto": "There are no images or texts yet: add one.",
+        "vuoto": "There are no images, texts or textures yet: add one.",
         "selezionato": "Editing: {nome}",
         "nessunoSelezionato": "Tap a layer on the drawing or in the list to edit it.",
         "seleziona": "Choose {nome}",
@@ -1537,7 +1543,7 @@
         "aiutoMisure": "Dimensions of the frame on the shade. With the padlock closed, width and height change together and, for texts, the letter height changes too.",
         "aiutoTesto": "Each line breaks where you press Enter. The frame adapts to the text.",
         "esiti": {
-          "troppi_livelli": "You can have at most {massimo} images and texts.",
+          "troppi_livelli": "You can have at most {massimo} layers among images, texts and textures.",
           "immagini_troppo_pesanti": "The images together are too heavy: remove one or use smaller ones."
         }
       },
@@ -1546,7 +1552,7 @@
     "stampa": {
       "titolo": "How will you print it?",
       "introduzione": "First choose how you will print the shade: what you can add in the sections below depends on this choice.",
-      "conSpessore": "With the wall with thickness you can add holes, a relief from an image and the lamp holder mount printed together with the shade.",
+      "conSpessore": "With the wall with thickness you can add holes, a relief from images, texts and textures and the lamp holder mount printed together with the shade.",
       "conVase": "In [[vase-mode|vase mode]] the wall is a single continuous pass: holes, relief and integrated mount cannot be printed and do not appear below. If you had already set them, they stay saved and come back when you choose the wall with thickness again. The lamp holder must be fixed with a spider printed separately."
     },
     "attacco": {

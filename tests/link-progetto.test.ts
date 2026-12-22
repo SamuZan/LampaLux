@@ -14,7 +14,11 @@ import type { MaterialePersonale } from '../src/data/materialePersonale.ts';
 import { leggiIes } from '../src/import/ies.ts';
 import { FORMATO_FILE } from '../src/store/fileProgetto.ts';
 import { bozzaConFotometria, bozzaVuota, creaLampadina } from '../src/store/lampadineUtente.ts';
-import { creaProgettoPredefinito, livelloImmagineIntero } from '../src/store/predefiniti.ts';
+import {
+  creaProgettoPredefinito,
+  livelloImmagineIntero,
+  nuovoLivelloTexture,
+} from '../src/store/predefiniti.ts';
 import { VERSIONE_SCHEMA, type Progetto } from '../src/store/schema.ts';
 
 const APP = 'https://lampalux.example/app/';
@@ -156,6 +160,33 @@ describe('link del progetto: cosa si toglie', () => {
     expect(letto.progetto.lampada.base.texture).toMatchObject({
       sorgente: { tipo: 'immagine', nome: 'tela.png', immagineDataUrl: null },
       profonditaMm: 1.4,
+    });
+  });
+
+  it('texture del paralume: il catalogo resta, l’immagine propria si toglie dal livello', async () => {
+    const p = creaProgettoPredefinito('Texture');
+    p.paralume.parete.rilievo = {
+      attivo: true,
+      profonditaMm: 1,
+      livelli: [
+        { ...nuovoLivelloTexture(), sorgente: { tipo: 'catalogo', id: 'mattoni' } },
+        {
+          ...nuovoLivelloTexture(),
+          sorgente: { tipo: 'immagine', nome: 'tela', immagineDataUrl: PNG },
+          ruotata: true,
+        },
+      ],
+    };
+    const creato = await creaLink(p, APP);
+    if (!creato.ok) throw new Error('link non creato');
+    const letto = await leggiLink(hashDi(creato.link));
+    if (!letto.ok) throw new Error(letto.errore);
+    expect(letto.tolti).toEqual([{ cosa: 'immagini_livelli', quanti: 1 }]);
+    const { livelli } = letto.progetto.paralume.parete.rilievo;
+    expect(livelli[0]).toEqual(p.paralume.parete.rilievo.livelli[0]);
+    expect(livelli[1]).toMatchObject({
+      sorgente: { tipo: 'immagine', nome: 'tela', immagineDataUrl: null },
+      ruotata: true,
     });
   });
 

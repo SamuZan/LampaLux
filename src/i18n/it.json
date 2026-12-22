@@ -898,7 +898,7 @@
       "pattern_non_disponibile": "Questo disegno di fori non è disponibile: il paralume è generato senza fori.",
       "pattern_ignorato_vase_mode": "In [[vase-mode|vase mode]] la parete è una sola passata continua: i fori non si possono stampare e non vengono applicati.",
       "rilievo_ignorato_vase_mode": "In [[vase-mode|vase mode]] lo spessore della parete è sempre lo stesso: il rilievo non viene applicato.",
-      "immagine_mancante": "Manca l'immagine: carica un'immagine in scala di grigi (o, per il rilievo, scrivi un testo) per vedere il risultato.",
+      "immagine_mancante": "Manca l'immagine: carica un'immagine in scala di grigi (o, per il rilievo, scrivi un testo o scegli una texture) per vedere il risultato.",
       "immagine_non_leggibile": "Non è stato possibile leggere l'immagine. Prova con un file PNG o JPG.",
       "font_non_disponibile": "Il font scelto non si è caricato: il testo del rilievo è scritto con un font generico.",
       "nessun_foro": "Con queste impostazioni non c'è spazio per nessun foro: aumenta la densità o riduci il bordo pieno.",
@@ -920,7 +920,7 @@
       "paralume_diviso": "Il paralume è stato diviso in pezzi che entrano nel piatto: incollali con le linguette di giunzione.",
       "giunzioni_omesse": "Il paralume è troppo stretto per le linguette di giunzione: i pezzi vanno incollati di testa.",
       "attacco_ignorato_modello": "Il modello importato non riceve l'attacco del portalampada: prevedi tu nel modello come fissarlo, oppure usa la lampada a sospensione con un portalampada a ghiera.",
-      "texture_non_disponibile": "La texture scelta non è disponibile o la sua immagine non si legge: il fianco è generato liscio. Scegline un'altra o carica di nuovo l'immagine.",
+      "texture_non_disponibile": "La texture scelta non è disponibile o la sua immagine non si legge: la superficie è generata senza quel disegno. Scegline un'altra o carica di nuovo l'immagine.",
       "texture_poco_definita": "Il disegno della texture è troppo piccolo per una base così grande: nel pezzo stampato verrebbe confuso. Aumenta la larghezza della ripetizione.",
       "modello_non_entra": "Il modello importato non entra nel piatto della stampante scelta ({x} × {y} × {z} mm) e non si può dividere in automatico: riducilo o dividilo nel programma con cui l'hai fatto.",
       "diffusore_senza_guida": "Il diffusore non ha dove incastrarsi, quindi non viene generato. Serve l'attacco stampato con il paralume (non in vase mode, non con un modello importato), con spazio tra il centro (portalampada, colonna o inserto) e la parete per la guida ad anello; con il kit LED piatto la luce deve uscire verso l'interno del paralume. Cambia il diametro del diffusore o allarga il paralume.",
@@ -1481,12 +1481,18 @@
         "diSerie": "{ugello} mm (di serie)",
         "nota": "Lo spessore qui sotto va a multipli dell'ugello: ogni passo è una linea in più. Prima di scegliere un ugello diverso da quello di serie controlla che esista per la tua stampante e ricordati di montarlo."
       },
-      "rilievo": "Rilievo da un'immagine (litofania)",
-      "aiutoRilievo": "La parete diventa più spessa dove l'immagine è scura: a lampada accesa l'immagine si vede in controluce.",
+      "rilievo": "Rilievo con immagini, testi e texture (litofania)",
+      "aiutoRilievo": "La parete diventa più spessa, verso l'interno, dove il disegno è scuro: a lampada accesa si vede in controluce, da spenta l'esterno resta liscio. Più il rilievo è profondo, meno luce esce.",
       "livelli": {
-        "titolo": "Immagini e testi del rilievo",
+        "titolo": "Immagini, testi e texture del rilievo",
         "aggiungiImmagine": "Aggiungi un'immagine",
         "aggiungiTesto": "Aggiungi un testo",
+        "aggiungiTexture": "Aggiungi una texture",
+        "texture": "Texture «{nome}»",
+        "pannelloTexture": {
+          "spiegazione": "La [[texture-a-rilievo|texture]] copre tutto il paralume, sulla faccia interna: da fuori si vede solo a lampada accesa. Ciò che sporge è parete più spessa e appare più scuro: più rilievo significa meno luce. Per regolarlo usa «Profondità del rilievo», qui sopra. Con immagini o testi visibili la texture usa metà della profondità, così loro restano leggibili.",
+          "misura": "Misura vera: ogni ripetizione è larga {larghezza} mm. Ripetizioni sul giro: {n}. La larghezza si adatta al giro, così il disegno si chiude senza interrompersi."
+        },
         "testoNuovo": "Testo",
         "immagine": "Immagine {n}",
         "testo": "Testo «{testo}»",
@@ -1519,14 +1525,14 @@
         "interlinea": "Distanza tra le righe",
         "cucitura": "Cucitura: qui il giro si chiude",
         "notaCucitura": "Il rettangolo è il paralume aperto e steso, con le misure vere. I bordi tratteggiati a sinistra e a destra sono la [[cucitura]]: ciò che esce da un lato continua dall'altro.",
-        "anteprima": "Sotto vedi l'anteprima della [[litofania]] in scala di grigi: dove è più scuro la parete è più spessa e in controluce appare più scura. La forma 3D si aggiorna quando lasci il livello.",
+        "anteprima": "Sotto vedi l'anteprima della [[litofania]] in scala di grigi: dove è più scuro la parete è più spessa e in controluce appare più scura. La forma 3D si aggiorna quando lasci il livello. Le texture coprono tutto il paralume: si scelgono dall'elenco.",
         "istruzioni": "Trascina un livello per spostarlo, un angolo per cambiarne la misura (con Maiusc le proporzioni restano uguali) e il pallino in alto per ruotarlo. Con la tastiera, sul livello scelto: frecce per spostarlo, + e − per ingrandirlo o rimpicciolirlo, [ e ] per ruotarlo (con Maiusc il passo è più grande), Canc per eliminarlo, Esc per lasciarlo. Con le dita: pizzica per ingrandire, gira due dita per ruotare.",
         "tela": "Paralume sviluppato: {giro} × {altezza} mm",
         "livelloSulDisegno": "{nome}: centro a {u} mm lungo il giro e {v} mm dal basso, {larghezza} × {altezza} mm, ruotato di {rotazione}°",
         "nascostoSulDisegno": "{nome} (nascosto)",
         "statoNascosto": "nascosto",
         "elenco": "Livelli (quello in cima all'elenco sta sopra)",
-        "vuoto": "Non ci sono ancora immagini né testi: aggiungine uno.",
+        "vuoto": "Non ci sono ancora immagini, testi o texture: aggiungine uno.",
         "selezionato": "Modifica: {nome}",
         "nessunoSelezionato": "Tocca un livello sul disegno o nell'elenco per modificarlo.",
         "seleziona": "Scegli {nome}",
@@ -1537,7 +1543,7 @@
         "aiutoMisure": "Misure del riquadro sul paralume. Con il lucchetto chiuso larghezza e altezza cambiano insieme e, nei testi, cambia anche l'altezza delle lettere.",
         "aiutoTesto": "Ogni riga va a capo dove premi Invio. Il riquadro si adatta al testo.",
         "esiti": {
-          "troppi_livelli": "Puoi avere al massimo {massimo} immagini e testi.",
+          "troppi_livelli": "Puoi avere al massimo {massimo} livelli tra immagini, testi e texture.",
           "immagini_troppo_pesanti": "Le immagini insieme sono troppo pesanti: togline una o usane di più piccole."
         }
       },
@@ -1546,7 +1552,7 @@
     "stampa": {
       "titolo": "Come lo stamperai?",
       "introduzione": "Scegli per prima cosa come stamperai il paralume: da questa scelta dipende cosa puoi aggiungere nelle sezioni qui sotto.",
-      "conSpessore": "Con la parete con spessore puoi aggiungere fori, rilievo da un’immagine e l’attacco per il portalampada stampato insieme al paralume.",
+      "conSpessore": "Con la parete con spessore puoi aggiungere fori, rilievo da immagini, testi e texture e l’attacco per il portalampada stampato insieme al paralume.",
       "conVase": "In [[vase-mode|vase mode]] la parete è una sola passata continua: fori, rilievo e attacco integrato non si possono stampare e qui sotto non compaiono. Se li avevi già impostati restano salvati e tornano quando scegli di nuovo la parete con spessore. Il portalampada va fissato con una crociera stampata a parte."
     },
     "attacco": {

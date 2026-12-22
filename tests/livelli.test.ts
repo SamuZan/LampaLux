@@ -13,6 +13,7 @@ import {
   type Sviluppo,
 } from '../src/geometry/livelli.ts';
 import { generaParalume, REGISTRI } from '../src/geometry/pipeline.ts';
+import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MappaGrigi, ParametriParalume } from '../src/geometry/tipi.ts';
 import {
   conLivelloAggiunto,
@@ -119,6 +120,7 @@ const dipendenze = (modifiche: Partial<DipendenzeLivelli> = {}): DipendenzeLivel
   decodifica: () => Promise.resolve(uniforme(0)),
   creaContesto: contestoFinto(),
   famigliaFont: (font) => Promise.resolve(`Font ${font}`),
+  texture: risolviTexture,
   ...modifiche,
 });
 

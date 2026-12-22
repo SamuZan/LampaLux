@@ -1,6 +1,6 @@
 import { formatta } from '../i18n/formatta.ts';
 import { FORMATO_FILE, progettoDaDatiFile } from '../store/fileProgetto.ts';
-import type { Progetto } from '../store/schema.ts';
+import { immagineLivello, type Progetto } from '../store/schema.ts';
 
 /**
  * Link del progetto: l'indirizzo dell'app con il progetto dentro il frammento (dopo #), che il
@@ -84,8 +84,8 @@ const voce = (cosa: CosaTolta, quanti: number): VoceTolta[] =>
   quanti > 0 ? [{ cosa, quanti }] : [];
 
 /**
- * Immagine del motivo dei fori, immagini dei livelli del rilievo (litofania) e texture propria
- * della base. Motivi geometrici e texture del catalogo sono solo un id: restano.
+ * Immagine del motivo dei fori, immagini dei livelli del rilievo (litofania, comprese le
+ * texture proprie) e texture propria della base. Motivi geometrici e texture del catalogo sono solo un id: restano.
  */
 const togliImmagini: Riduzione = (p) => {
   const { pattern, parete } = p.paralume;
@@ -96,9 +96,11 @@ const togliImmagini: Riduzione = (p) => {
   const conImmagine = (pattern.immagineDataUrl !== null ? 1 : 0) + (ombra?.immagineDataUrl ? 1 : 0);
   let livelliTolti = 0;
   const livelli = parete.rilievo.livelli.map((l) => {
-    if (l.tipo !== 'immagine' || l.immagineDataUrl === null) return l;
+    if (immagineLivello(l) === null) return l;
     livelliTolti += 1;
-    return { ...l, immagineDataUrl: null };
+    if (l.tipo === 'texture' && l.sorgente.tipo === 'immagine')
+      return { ...l, sorgente: { ...l.sorgente, immagineDataUrl: null } };
+    return l.tipo === 'immagine' ? { ...l, immagineDataUrl: null } : l;
   });
   return {
     progetto: {

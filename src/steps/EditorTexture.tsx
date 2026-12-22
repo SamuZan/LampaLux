@@ -48,7 +48,7 @@ import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
 import { SliderParametro } from './SliderParametro.tsx';
-import { applicaESalva, type Esito } from './textureProgetto.ts';
+import { applicaESalva, type ApplicaTexture, type Esito } from './textureProgetto.ts';
 import './EditorTexture.css';
 
 const t = testi.passoTipo.texture.editor;
@@ -231,12 +231,13 @@ function RiquadroRitaglio({
 function AnteprimaRipetuta({
   risultato: { mappa, giunta },
   ripetizioneMm,
+  profonditaMm,
 }: {
   risultato: RisultatoTextureWorker;
   ripetizioneMm: number;
+  profonditaMm: number;
 }) {
   const tela = useRef<HTMLCanvasElement>(null);
-  const profonditaMm = useApp((s) => s.progetto.lampada.base.texture.profonditaMm);
   const ugelloMm = useApp((s) => profiloStampa(s.progetto.export.stampante).ugelloMm);
 
   useEffect(() => {
@@ -493,6 +494,9 @@ export interface ImmagineDaElaborare {
 
 interface EditorTextureProps {
   immagine: ImmagineDaElaborare;
+  /** Misure della texture nel progetto: la ripetizione da cui partire e la profondità. */
+  misure: { ripetizioneMm: number; profonditaMm: number };
+  applica: ApplicaTexture;
   /** Con l'esito se si è salvato, senza se si è annullato. */
   onChiudi: (esito?: Esito) => void;
 }
@@ -502,15 +506,13 @@ interface EditorTextureProps {
  * carica a parte. Finché non si preme «Salva e usa» tutto resta qui dentro: progetto e raccolta non
  * cambiano. I calcoli sono quelli di src/geometry/texture/editor/, nel worker.
  */
-export default function EditorTexture({ immagine, onChiudi }: EditorTextureProps) {
+export default function EditorTexture({ immagine, misure, applica, onChiudi }: EditorTextureProps) {
   const { dataUrl, nome, id } = immagine;
   const finestra = useRef<HTMLDialogElement>(null);
   const titolo = useRef<HTMLHeadingElement>(null);
   const avviso = useRef<HTMLParagraphElement>(null);
   const [prima] = useState(() => document.activeElement);
-  const [ripetizioneIniziale] = useState(
-    () => useApp.getState().progetto.lampada.base.texture.ripetizioneMm,
-  );
+  const [ripetizioneIniziale] = useState(misure.ripetizioneMm);
   const [ripetizioneMm, setRipetizioneMm] = useState(ripetizioneIniziale);
   /** L'immagine com'è, con la partenza che le si addice; null finché il worker non l'ha letta. */
   const [analisi, setAnalisi] = useState<{
@@ -616,7 +618,7 @@ export default function EditorTexture({ immagine, onChiudi }: EditorTextureProps
 
   const salva = async () => {
     setSalvando(true);
-    const { applicata, ...esito } = await applicaESalva(dataUrl, nome, {
+    const { applicata, ...esito } = await applicaESalva(applica, dataUrl, nome, {
       ricetta,
       sostituisce: id,
       // Rotazione e inversione sono già nell'immagine: sulla lampada si vede ciò che si vede qui.
@@ -685,7 +687,11 @@ export default function EditorTexture({ immagine, onChiudi }: EditorTextureProps
                 onCambia={(ritaglio) => cambia({ ritaglio })}
               />
               {risultato && (
-                <AnteprimaRipetuta risultato={risultato} ripetizioneMm={ripetizioneMm} />
+                <AnteprimaRipetuta
+                  risultato={risultato}
+                  ripetizioneMm={ripetizioneMm}
+                  profonditaMm={misure.profonditaMm}
+                />
               )}
             </div>
             <p className="nota">

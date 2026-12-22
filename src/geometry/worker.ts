@@ -91,13 +91,13 @@ ambito.onmessage = async ({ data }) => {
     }
     const { pattern, parete } = lavoro.parametri;
     const avvisi: CodiceAvviso[] = [];
-    // Livelli del rilievo (immagini e testi) composti in una sola mappa di grigi.
+    // Livelli del rilievo (immagini, testi e texture) composti in una sola mappa di grigi.
     let rilievo: MappaGrigi | null = null;
     if (parete.rilievo.attivo && parete.modalita === 'spessore') {
       const composto = await mappaRilievo(
         parete.rilievo.livelli,
         sviluppoParalume(lavoro.parametri),
-        { decodifica: decodificaImmagine, creaContesto, famigliaFont },
+        { decodifica: decodificaImmagine, creaContesto, famigliaFont, texture: risolviTexture },
       );
       rilievo = composto.mappa;
       avvisi.push(...composto.avvisi);

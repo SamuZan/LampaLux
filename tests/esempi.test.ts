@@ -229,6 +229,7 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
               decodifica: (url) => Promise.resolve(decodificaPngGrigio(url)),
               creaContesto: contestoFinto,
               famigliaFont: (font) => Promise.resolve(font),
+              texture: risolviTexture,
             })
           ).mappa
         : null;

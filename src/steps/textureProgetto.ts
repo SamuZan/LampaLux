@@ -11,19 +11,26 @@ import {
   type ErroreRaccolta,
 } from '../store/texturePersonali.ts';
 
-/** Texture della base nel progetto aperto: azioni comuni alla sezione dello step 1 e all'editor. */
+/** Texture nel progetto aperto: azioni comuni a base (step 1), paralume (step 2) ed editor. */
 
 const t = testi.passoTipo.texture.mie;
 
 /**
- * Legge lo stato del momento: serve così alla griglia (sempre la stessa funzione, non si ridisegna
+ * Scrive le modifiche nel progetto, sulla base o su un livello del paralume; false se non si può
+ * (immagini dei livelli troppo pesanti).
+ */
+export type ApplicaTexture = (modifiche: Partial<TextureBase>) => boolean;
+
+/**
+ * Texture della base. Legge lo stato del momento: serve così alla griglia (sempre la stessa funzione, non si ridisegna
  * mentre si trascina uno slider) e all'immagine, che arriva dopo la lettura del file.
  */
-export function cambiaTexture(modifiche: Partial<TextureBase>) {
+export const cambiaTexture: ApplicaTexture = (modifiche) => {
   const { progetto, aggiornaSezione } = useApp.getState();
   const { base } = progetto.lampada;
   aggiornaSezione('lampada', { base: { ...base, texture: { ...base.texture, ...modifiche } } });
-}
+  return true;
+};
 
 export const testoErrore = (errore: ErroreRaccolta) =>
   formatta(t.errori[errore], { n: MASSIMO_TEXTURE_PERSONALI });
@@ -48,6 +55,7 @@ export interface OpzioniSalvataggio {
  * (`applicata`).
  */
 export async function applicaESalva(
+  applica: ApplicaTexture,
   dataUrl: string,
   nomeScelto: string,
   { ricetta = RICETTA_NEUTRA, sostituisce, misure }: OpzioniSalvataggio = {},
@@ -63,7 +71,12 @@ export async function applicaESalva(
   if (letta.stato !== 'pronto') return { applicata: false, ok: false, testo: t.immagineNonLetta };
   const { immagineDataUrl } = letta.risultato;
   const nome = nomeScelto.trim().slice(0, LUNGHEZZA_MASSIMA_NOME_TEXTURE).trim() || t.senzaNome;
-  cambiaTexture({ ...misure, sorgente: { tipo: 'immagine', nome, immagineDataUrl } });
+  if (!applica({ ...misure, sorgente: { tipo: 'immagine', nome, immagineDataUrl } }))
+    return {
+      applicata: false,
+      ok: false,
+      testo: testi.passoForma.parete.livelli.esiti.immagini_troppo_pesanti,
+    };
   const esito = await salvaTexturePersonale(nome, immagineDataUrl, sostituisce);
   return esito.ok
     ? { applicata: true, ok: true, testo: formatta(t.salvata, { nome }) }

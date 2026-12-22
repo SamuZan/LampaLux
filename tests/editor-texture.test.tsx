@@ -18,6 +18,7 @@ import {
 import { ritaglia, ruota, type Ritaglio } from '../src/geometry/texture/editor/ritaglio.ts';
 import type { MappaGrigi } from '../src/geometry/tipi.ts';
 import testi from '../src/i18n/it.json';
+import { cambiaTexture } from '../src/steps/textureProgetto.ts';
 import EditorTexture from '../src/steps/EditorTexture.tsx';
 import { SezioneTexture } from '../src/steps/SezioneTexture.tsx';
 import { useGlossario } from '../src/store/glossario.ts';
@@ -202,7 +203,12 @@ describe('finestra', () => {
   async function apri(id?: string) {
     const onChiudi = vi.fn();
     render(
-      <EditorTexture immagine={{ dataUrl: ORIGINALE, nome: 'Muro', id }} onChiudi={onChiudi} />,
+      <EditorTexture
+        immagine={{ dataUrl: ORIGINALE, nome: 'Muro', id }}
+        misure={useApp.getState().progetto.lampada.base.texture}
+        applica={cambiaTexture}
+        onChiudi={onChiudi}
+      />,
     );
     await screen.findByRole('img', { name: e.descrizioneAnteprima });
     return onChiudi;

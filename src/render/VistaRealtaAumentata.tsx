@@ -10,11 +10,16 @@ import { moduloScelto } from './luceLampadina.ts';
 import { misureLampada } from './misureLampada.ts';
 import { ModelloLampada } from './ModelloLampada.tsx';
 import { Protezione3D } from './Protezione3D.tsx';
-import { opzioniSessione, quotaOrigineAR, realtaAumentataDisponibile } from './realtaAumentata.ts';
+import {
+  opzioniSessione,
+  quotaOrigineAR,
+  realtaAumentataDisponibile,
+  scegliAppoggio,
+} from './realtaAumentata.ts';
 import type { StatoSupporto } from './useSupportoLampada.ts';
 
 /**
- * «Vedi nella tua stanza» (compito 8.6): la lampada a grandezza reale sul pavimento ripreso dalla
+ * «Vedi nella tua stanza» (compito 8.6): la lampada a grandezza reale sul pavimento o sul mobile ripreso dalla
  * fotocamera, con WebXR `immersive-ar` e hit-test (Chrome su Android). Il pulsante compare solo se
  * il browser dice di saper aprire la sessione. La ripresa la mostra il browser dietro la tela: la
  * pagina non riceve i pixel della fotocamera (realtaAumentata.ts), quindi non salva né invia nulla.
@@ -39,7 +44,10 @@ function ScenaAR({ sessione, geometriaParalume, supporto, onAppoggiata }: ScenaA
   const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
   const origine = quotaOrigineAR(lampada.tipo, misure, altezzaStanzaM);
 
-  const sorgente = useRef<XRHitTestSource | null>(null);
+  // Le sospensioni si misurano dal pavimento: per loro i punti sui mobili non servono.
+  const sulMobile = lampada.tipo !== 'sospensione';
+  const sorgentePiani = useRef<XRHitTestSource | null>(null);
+  const sorgentePunti = useRef<XRHitTestSource | null>(null);
   const mirino = useRef<Group>(null);
   const gruppo = useRef<Group>(null);
   const puntoMirino = useRef<Vector3 | null>(null);
@@ -50,10 +58,19 @@ function ScenaAR({ sessione, geometriaParalume, supporto, onAppoggiata }: ScenaA
     gl.xr.setReferenceSpaceType('local');
     void gl.xr.setSession(sessione);
     void sessione.requestReferenceSpace('viewer').then(async (spazio) => {
-      const s = await sessione.requestHitTestSource?.({ space: spazio });
-      if (!s) return;
-      if (attiva) sorgente.current = s;
-      else s.cancel();
+      const chiedi = async (tipo: XRHitTestTrackableType, dove: typeof sorgentePiani) => {
+        const s = await sessione.requestHitTestSource?.({ space: spazio, entityTypes: [tipo] });
+        if (!s) return;
+        if (attiva) dove.current = s;
+        else s.cancel();
+      };
+      await chiedi('plane', sorgentePiani);
+      // Facoltativi: se il browser non offre i punti, restano i piani.
+      if (sulMobile) {
+        await chiedi('point', sorgentePunti).catch((e: unknown) =>
+          console.warn('Punti per la realtà aumentata non disponibili:', e),
+        );
+      }
     });
     // Un tocco sullo schermo (evento «select») appoggia la lampada dove punta il mirino.
     const suTocco = () => {
@@ -68,25 +85,28 @@ function ScenaAR({ sessione, geometriaParalume, supporto, onAppoggiata }: ScenaA
     return () => {
       attiva = false;
       sessione.removeEventListener('select', suTocco);
-      sorgente.current?.cancel();
-      sorgente.current = null;
+      for (const s of [sorgentePiani, sorgentePunti]) {
+        s.current?.cancel();
+        s.current = null;
+      }
     };
-  }, [gl, sessione, onAppoggiata]);
+  }, [gl, sessione, onAppoggiata, sulMobile]);
 
   const matrice = useRef(new Matrix4());
   useFrame((_stato, _delta, frame?: XRFrame) => {
     const spazio = gl.xr.getReferenceSpace();
-    const risultato =
-      frame && sorgente.current && spazio
-        ? frame.getHitTestResults(sorgente.current)[0]?.getPose(spazio)
+    const posa = (sorgente: XRHitTestSource | null) =>
+      frame && sorgente && spazio
+        ? frame.getHitTestResults(sorgente)[0]?.getPose(spazio)?.transform.matrix
         : undefined;
+    const risultato = scegliAppoggio(posa(sorgentePiani.current), posa(sorgentePunti.current));
     if (!mirino.current) return;
     if (!risultato) {
       mirino.current.visible = false;
       puntoMirino.current = null;
       return;
     }
-    matrice.current.fromArray(risultato.transform.matrix);
+    matrice.current.fromArray(risultato);
     mirino.current.visible = true;
     mirino.current.matrix.copy(matrice.current);
     puntoMirino.current = new Vector3().setFromMatrixPosition(matrice.current);

@@ -93,8 +93,14 @@ export function App() {
       primoRender.current = false;
       return;
     }
-    pannello.current?.scrollTo({ top: 0 });
-    pannello.current?.focus({ preventScroll: true });
+    const elemento = pannello.current;
+    if (!elemento) return;
+    elemento.scrollTo({ top: 0 });
+    // Telefono e tablet: scorre la pagina, non il pannello. Se il suo inizio è finito dietro
+    // l'anteprima fissa (scroll-padding in app.css), ci si torna; altrimenti la pagina sta ferma.
+    const margine = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    if (elemento.getBoundingClientRect().top < margine) elemento.scrollIntoView();
+    elemento.focus({ preventScroll: true });
   }, [stepCorrente]);
 
   if (rotta.pagina !== 'app' && (rotta.pagina !== 'esempi' || EsempiUI)) {

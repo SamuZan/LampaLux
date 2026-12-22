@@ -196,8 +196,8 @@
     },
     "realtaAumentata": {
       "pulsante": "See it in your room",
-      "istruzione": "Frame the floor by moving the phone slowly. When the white circle appears, tap the screen to place the lamp at real size.",
-      "istruzioneSposta": "Tap another spot on the floor to move it. Walk around it to see it from all sides.",
+      "istruzione": "Frame the floor or a piece of furniture by moving the phone slowly. When the white circle appears, tap the screen to place the lamp at real size.",
+      "istruzioneSposta": "Tap another spot to move it. Walk around it to see it from all sides.",
       "privacy": "The camera feed stays on the phone: Lampalux does not save it or send it.",
       "esci": "Exit",
       "errore": "[[realta-aumentata|Augmented reality]] did not start: check that Chrome may use the camera and that Google Play Services for AR is installed on the phone."

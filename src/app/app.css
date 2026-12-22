@@ -559,8 +559,6 @@ button.pericolo {
  */
 .anteprima {
   position: relative;
-  height: 40svh;
-  min-height: 220px;
   color: var(--testo-tenue);
   background:
     radial-gradient(
@@ -852,6 +850,53 @@ button.pericolo {
   justify-content: space-between;
   gap: 1rem;
   margin-top: 2rem;
+}
+
+/* Telefono e tablet: è la pagina a scorrere, quindi l'anteprima resta fissa in alto e si vede cosa
+   cambia mentre si usano i controlli. Lo scroll-padding tiene titoli e campi con il focus sotto
+   l'anteprima, non dietro (WCAG 2.4.11). */
+@media (max-width: 899.98px) {
+  :root {
+    --altezza-anteprima: max(220px, 40svh);
+  }
+
+  :root:has(.area-lavoro) {
+    scroll-padding-top: var(--altezza-anteprima);
+  }
+
+  .anteprima {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: var(--altezza-anteprima);
+  }
+
+  /* Aperto, il riquadro scorre al suo interno: più alto resterebbe sempre sopra i controlli. */
+  .anteprima-realistica {
+    max-height: calc(var(--altezza-anteprima) - 5rem);
+  }
+}
+
+/* Telefono in orizzontale: in alto lascerebbe troppo poco posto ai controlli, quindi sta di lato. */
+@media (max-width: 899.98px) and (min-width: 560px) and (max-height: 500px) {
+  :root {
+    --altezza-anteprima: 100svh;
+  }
+
+  :root:has(.area-lavoro) {
+    scroll-padding-top: 0px;
+  }
+
+  .area-lavoro {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .anteprima,
+  .pannello {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
 }
 
 /* Desktop: anteprima affiancata a sinistra, pannello a destra che scorre da solo. */

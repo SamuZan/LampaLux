@@ -4,6 +4,7 @@ import {
   opzioniSessione,
   quotaOrigineAR,
   realtaAumentataDisponibile,
+  scegliAppoggio,
 } from '../src/render/realtaAumentata.ts';
 
 describe('realtà aumentata (8.6)', () => {
@@ -58,6 +59,22 @@ describe('realtà aumentata (8.6)', () => {
     ]) {
       expect(codice).not.toContain(vietato);
     }
+  });
+
+  it('scrivania non riconosciuta come piano: vince il punto sul mobile', () => {
+    // Matrice per colonne: normale (0, ny, …) e quota y.
+    const posa = (y: number, ny = 1) => [1, 0, 0, 0, 0, ny, 0, 0, 0, 0, 1, 0, 0, y, 0, 1];
+    const pavimento = posa(-1.4);
+    const scrivania = posa(-0.65);
+    expect(scegliAppoggio(pavimento, scrivania)).toBe(scrivania);
+    expect(scegliAppoggio(undefined, scrivania)).toBe(scrivania);
+    // Sul pavimento il piano, più stabile, vince sul punto (anche se il punto è rumoroso).
+    expect(scegliAppoggio(pavimento, posa(-1.35))).toBe(pavimento);
+    expect(scegliAppoggio(scrivania, pavimento)).toBe(scrivania);
+    // Una parete o uno spigolo non reggono una lampada.
+    expect(scegliAppoggio(pavimento, posa(-0.5, 0.1))).toBe(pavimento);
+    expect(scegliAppoggio(undefined, posa(-0.5, 0.1))).toBeUndefined();
+    expect(scegliAppoggio(undefined, undefined)).toBeUndefined();
   });
 
   it('lampade appoggiate: origine sul pavimento', () => {

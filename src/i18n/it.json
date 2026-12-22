@@ -196,8 +196,8 @@
     },
     "realtaAumentata": {
       "pulsante": "Vedi nella tua stanza",
-      "istruzione": "Inquadra il pavimento muovendo piano il telefono. Quando compare il cerchio bianco, tocca lo schermo per appoggiare la lampada a grandezza reale.",
-      "istruzioneSposta": "Tocca un altro punto del pavimento per spostarla. Girale intorno per vederla da tutti i lati.",
+      "istruzione": "Inquadra il pavimento o un mobile muovendo piano il telefono. Quando compare il cerchio bianco, tocca lo schermo per appoggiare la lampada a grandezza reale.",
+      "istruzioneSposta": "Tocca un altro punto per spostarla. Girale intorno per vederla da tutti i lati.",
       "privacy": "La ripresa della fotocamera resta nel telefono: Lampalux non la salva e non la invia.",
       "esci": "Esci",
       "errore": "La [[realta-aumentata|realtà aumentata]] non si è avviata: controlla che Chrome possa usare la fotocamera e che sul telefono siano installati i Google Play Services per AR."

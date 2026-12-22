@@ -943,7 +943,14 @@
             "forma": "rotonda",
             "diametroMm": 240,
             "altezzaMm": 30,
-            "zavorra": "cavita_sabbia"
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": { "tipo": "motivo", "id": "millerighe", "parametri": {} },
+              "profonditaMm": 1.2,
+              "ripetizioneMm": 10,
+              "ruotata": false,
+              "invertita": false
+            }
           },
           "piantana": {
             "altezzaSteloMm": 1200,

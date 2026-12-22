@@ -443,6 +443,19 @@
       "metallo": "Metal",
       "intreccio": "Fabrics and weaves"
     },
+    "motivi": {
+      "godronatura": "Knurling",
+      "righe": "V grooves",
+      "millerighe": "Round ribs",
+      "strisce": "Flat stripes",
+      "bolle": "Bubbles",
+      "esagoni": "Hexagons",
+      "cellule": "Cells",
+      "mattoni": "Small bricks",
+      "intreccio": "Woven threads",
+      "squame": "Scales",
+      "onde": "Waves"
+    },
     "nomi": {
       "corteccia": "Bark",
       "assi": "Wooden planks",
@@ -709,6 +722,14 @@
       "strisce": {
         "etichetta": "Number of strips",
         "aiuto": "How many vertical LED strips are glued around the column, each in its own groove."
+      },
+      "profonditaTextureMm": {
+        "etichetta": "Relief depth",
+        "aiuto": "How far the pattern sticks out from the side at most. The part becomes wider by twice this amount."
+      },
+      "ripetizioneTextureMm": {
+        "etichetta": "Repeat width",
+        "aiuto": "How wide the pattern is before it starts again. The smaller it is, the denser the pattern."
       },
       "larghezzaFuga": {
         "etichetta": "Joint width",
@@ -1052,7 +1073,9 @@
     "fori": "The top edge of each hole is printed over empty space: with wide holes it may sag a little. Before printing look at the [[slicer|slicer]]'s layer preview.",
     "spessore": "With the {ugello} mm nozzle this thickness corresponds to about {linee} lines side by side: in the [[slicer|slicer]] set enough walls to fill it.",
     "capovolto": "With the mount at the top the shade is printed upside down, with the mount resting on the plate: the exported files are already turned this way.",
-    "pezzi": "The shade is split into parts: they join with the tabs and must be glued after printing."
+    "pezzi": "The shade is split into parts: they join with the tabs and must be glued after printing.",
+    "texture": "The textured side prints without supports: the relief's [[sbalzo|overhangs]] are already limited to 45°. If the slicer puts any there, remove them from the side.",
+    "textureStrato": "The relief on the side is thin: to see it better use a smaller [[altezza-strato|layer height]], down to {mm} mm. Printing takes longer."
   },
   "passoTipo": {
     "tipi": {
@@ -1087,6 +1110,36 @@
         "cavita_sabbia": "Cavity to fill with sand"
       },
       "aiutoZavorra": "A cavity closed by a cover, to fill with sand or pellets to make the lamp more stable."
+    },
+    "texture": {
+      "titolo": "Base texture",
+      "titoloZoccolo": "Socket texture",
+      "introduzione": "A [[texture-a-rilievo|relief texture]] decorates the side all the way round: the top stays smooth. Your choice shows straight away in the 3D preview.",
+      "filtri": {
+        "legenda": "Show",
+        "tutte": "All",
+        "geometriche": "Geometric"
+      },
+      "trovate": "Textures to choose from: {n}",
+      "catalogo": "Texture",
+      "nessuna": "None",
+      "carica": "Upload your own",
+      "aiutoCarica": "The image is read as a [[mappa-altezza|height map]]: white sticks out, black and transparent parts stay smooth. A [[texture-ripetibile|seamless texture]] works best, otherwise you can see where the pattern starts again.",
+      "scelta": "Chosen texture: {nome}",
+      "misura": "Actual size: each repeat is {larghezza} mm wide and {altezza} mm high. Repeats around: {n}. The width adapts to the way round, so the pattern closes without a break.",
+      "fascia": "The pattern fills a band {fascia} mm high; the top and bottom edges stay smooth.",
+      "ruota": "Rotate by 90°",
+      "aiutoRuota": "Turns the pattern by a quarter turn: for example vertical ribs become horizontal.",
+      "inverti": "Invert the relief",
+      "aiutoInverti": "Swaps high and low: what stuck out goes in and vice versa.",
+      "strati": "Even a light relief hides the lines of the print layers, which show more on a smooth side.",
+      "baseBassa": "The base is {altezza} mm high: only a thin band of the pattern will show.",
+      "zoccoloBasso": "The socket is {altezza} mm high: only a thin band of the pattern will show.",
+      "alza": "Raise to {altezza} mm",
+      "autore": "Author: {autore}. Licence:",
+      "originale": "Original texture:",
+      "formula": "Pattern formula adapted from:",
+      "propria": "Pattern by Lampalux."
     },
     "stelo": {
       "titolo": "Stem",
@@ -2739,7 +2792,7 @@
       "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down, with the mount at the top resting on the plate.",
       "clessidra-onde": "Hourglass table lamp with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
       "litofania": "Table [[litofania|lithophane]]: a night landscape with the moon and the word “Buonanotte” (goodnight) appear when the lamp is on. Image drawn by Lampalux, no photos.",
-      "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base with room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together."
+      "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base, with raised round ribs and room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together."
     }
   },
   "inizio": {

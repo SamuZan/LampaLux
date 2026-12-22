@@ -144,6 +144,7 @@ describe('lampada montata', () => {
       improntaMm: supporto.improntaMm,
       zavorra: supporto.zavorra,
       quotaParalumeMm: supporto.quotaParalumeMm,
+      texture: supporto.texture,
     };
     return { p, r: calcolaStabilita(p, datiParalume, datiSupporto), supporto };
   }

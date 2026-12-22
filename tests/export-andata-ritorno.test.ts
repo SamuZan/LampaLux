@@ -8,6 +8,7 @@ import { creaZip, creaZipCompresso } from '../src/export/zip.ts';
 import { verificaVarieta, volumeMesh } from '../src/geometry/mesh.ts';
 import { generaParalume } from '../src/geometry/pipeline.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
+import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MeshIndicizzata } from '../src/geometry/tipi.ts';
 import { codificaMesh, leggiStl } from '../src/import/stl.ts';
 import { ESEMPI, progettoDaEsempio } from '../src/store/esempi.ts';
@@ -239,6 +240,58 @@ describe('3MF', () => {
     );
     // Coordinate scritte con 4 decimali (0,1 µm).
     expect(volumeLetto / atteso).toBeCloseTo(1, 4);
+  });
+});
+
+describe('fianco con la texture (13.3)', () => {
+  const texturizzato = (tipo: Progetto['lampada']['tipo']) => {
+    const p = creaProgettoPredefinito('Texture', DATA_FISSA);
+    p.materiale.filamentId = 'bambu-pla-basic-jade-white';
+    p.lampada.tipo = tipo;
+    p.lampada.base.texture = {
+      ...p.lampada.base.texture,
+      sorgente: { tipo: 'motivo', id: 'esagoni', parametri: {} },
+      profonditaMm: 1.2,
+    };
+    return p;
+  };
+  /** Come `genera`, con la texture risolta come fa il worker; `lavorata` è base o zoccolo. */
+  const conTexture = async (tipo: Progetto['lampada']['tipo']) => {
+    const p = texturizzato(tipo);
+    const liscia = genera(p);
+    const { texture } = await risolviTexture(p.lampada.base.texture.sorgente);
+    expect(texture).not.toBeNull();
+    const stampa = profiloStampa(p.export.stampante);
+    const supporto = generaSupporto(wasm, p.lampada, p.paralume, qualita, stampa, null, texture);
+    const trova = (s: typeof supporto) => s.parti.find((x) => /^(base|zoccolo)$/.test(x.tipo));
+    const lavorata = trova(supporto);
+    const originale = trova(liscia.supporto);
+    if (!lavorata || !originale) throw new Error('manca la base');
+    return { p, paralume: liscia.paralume, supporto, lavorata, originale };
+  };
+
+  it.each(['tavolo', 'piantana', 'terra'] as const)('%s: STL e 3MF chiusi', async (tipo) => {
+    const { p, paralume, supporto, lavorata, originale } = await conTexture(tipo);
+    // Il rilievo c'è: due volte la profondità in larghezza e più plastica del liscio.
+    expect(ingombro(lavorata)[1] - ingombro(originale)[1]).toBeGreaterThan(1.2);
+    expect(volumeMesh(lavorata)).toBeGreaterThan(volumeMesh(originale));
+
+    const girata = orientaPerStampa(lavorata, tipo !== 'terra');
+    const stl = meshInStlBinario(girata);
+    controllaStl(stl, girata);
+    const letto = leggiStl(stl);
+    expect(letto.ok && verificaVarieta(letto.modello).manifold).toBe(true);
+
+    const { zip } = await crea3mf({ progetto: p, paralume, supporto, nomeBase: 'texture' });
+    const mesh = [...leggiZip(zip)]
+      .filter(([nome]) => nome.endsWith('.3mf'))
+      .flatMap(([, dati]) => {
+        const xml = new TextDecoder().decode(leggiZip(dati).get('3D/3dmodel.model'));
+        return [...leggiModello3mf(xml).oggetti.values()].flatMap((o) => (o.mesh ? [o.mesh] : []));
+      });
+    for (const m of mesh) expect(verificaVarieta(m).manifold).toBe(true);
+    const atteso = volumeMesh(lavorata);
+    expect(mesh.some((m) => Math.abs(volumeMesh(m) / atteso - 1) < 1e-4)).toBe(true);
   });
 });
 

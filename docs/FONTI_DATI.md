@@ -12,9 +12,9 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 165 (affidabilità alta 138, media 15, bassa 12)
+- Fonti registrate: 166 (affidabilità alta 139, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
-- Fonti non ancora usate da nessuna voce: 8
+- Fonti non ancora usate da nessuna voce: 9
 
 ## Lampadine
 
@@ -2167,6 +2167,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Cappucci per portalampade G9 con «External thread 28x2 IEC 60399» e raccordo «female nipple: M10x1» |
 | Voci che la usano | 3 |
 | Note | Stessa serie di catalogo della pagina 184. Il filetto 28×2 della norma IEC 60399 è quello delle ghiere E14: la norma copre solo E14 ed E27. |
+
+### <a id="fonte-prusa-help-altezza-strato"></a>Layers and perimeters
+
+| Campo | Valore |
+|---|---|
+| Id | `prusa-help-altezza-strato` |
+| Editore | Prusa Research a.s. (Prusa Knowledge Base) |
+| Link | <https://help.prusa3d.com/article/layers-and-perimeters_1748> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-22 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Altezza dello strato piccola per avere più dettaglio in verticale: 0,10 mm, con tempi di stampa più lunghi; sotto 0,10 mm il miglioramento è piccolo e la pagina lo sconsiglia |
+| Voci che la usano | nessuna (per ora) |
+| Note | Pagina letta il 2026-12-22. Consiglio generale, non scritto per i rilievi sul fianco: Lampalux lo applica alle texture sottili perché l'altezza dello strato decide il dettaglio in verticale. |
 
 ### <a id="fonte-prusa-help-mmu3-compatibilita"></a>MMU3 compatibility
 

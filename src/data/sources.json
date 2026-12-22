@@ -1834,6 +1834,19 @@
       "note": "Pagina letta da un agente di lettura web il 2026-11-06. Letto solo il titolo e il collegamento; i dettagli del formato vengono dal codice (prusaslicer-3mf-sorgente)."
     },
     {
+      "id": "prusa-help-altezza-strato",
+      "categoria": "componenti_stampa",
+      "titolo": "Layers and perimeters",
+      "editore": "Prusa Research a.s. (Prusa Knowledge Base)",
+      "url": "https://help.prusa3d.com/article/layers-and-perimeters_1748",
+      "tipo": "documentazione_produttore",
+      "consultatoIl": "2026-12-22",
+      "licenzaOTermini": "Da verificare – singoli valori citati.",
+      "datiUsati": "Altezza dello strato piccola per avere più dettaglio in verticale: 0,10 mm, con tempi di stampa più lunghi; sotto 0,10 mm il miglioramento è piccolo e la pagina lo sconsiglia",
+      "affidabilita": "alta",
+      "note": "Pagina letta il 2026-12-22. Consiglio generale, non scritto per i rilievi sul fianco: Lampalux lo applica alle texture sottili perché l'altezza dello strato decide il dettaglio in verticale."
+    },
+    {
       "id": "prusa-help-color-change",
       "categoria": "componenti_stampa",
       "titolo": "Color change",

@@ -9,6 +9,7 @@ import { profiloStampa } from '../src/data/stampante.ts';
 import { mappaRilievo, sviluppoParalume, type Contesto2D } from '../src/geometry/livelli.ts';
 import { generaParalume, REGISTRI } from '../src/geometry/pipeline.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
+import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MappaGrigi } from '../src/geometry/tipi.ts';
 import testi from '../src/i18n/it.json';
 import { caricaEsempi, ESEMPI, progettoDaEsempio, type Esempio } from '../src/store/esempi.ts';
@@ -100,6 +101,11 @@ describe('file degli esempi', () => {
     expect(rilievo.livelli.map((l) => l.tipo).sort()).toEqual(['immagine', 'testo']);
     expect(p('piantana-segmenti').lampada.tipo).toBe('piantana');
     expect(p('piantana-segmenti').lampada.piantana.stelo).toMatch(/^segmenti_/);
+    // Un solo esempio con la texture a rilievo sulla base (13.3).
+    const conTexture = ESEMPI.filter(
+      (e) => e.progetto.lampada.base.texture.sorgente.tipo !== 'nessuna',
+    );
+    expect(conTexture.map((e) => e.id)).toEqual(['piantana-segmenti']);
   });
 
   it('progettoDaEsempio: id nuovo, date di oggi, resto uguale', () => {
@@ -253,8 +259,13 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
     },
   );
 
-  it('il supporto si genera e ogni parte entra nel piatto', { timeout: 120_000 }, () => {
-    const s = generaSupporto(wasm, progetto.lampada, progetto.paralume, 'stampa', stampa);
+  it('il supporto si genera e ogni parte entra nel piatto', { timeout: 120_000 }, async () => {
+    const { lampada, paralume } = progetto;
+    // Un esempio con la texture usa un motivo: si risolve anche in Node, senza file.
+    const { texture, avvisi } = await risolviTexture(lampada.base.texture.sorgente);
+    expect(avvisi).toEqual([]);
+    const s = generaSupporto(wasm, lampada, paralume, 'stampa', stampa, null, texture);
+    expect(s.texture !== null).toBe(lampada.base.texture.sorgente.tipo !== 'nessuna');
     expect(s.avvisi).not.toContain('non_entra_nel_piatto');
     expect(s.avvisi).not.toContain('stelo_troppo_sottile');
     for (const parte of s.parti) expect(parte.stampa.entraNelPiatto, parte.tipo).toBe(true);

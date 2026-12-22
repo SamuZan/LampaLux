@@ -39,6 +39,8 @@ export interface DatiSupporto {
   improntaMm: RisultatoSupporto['improntaMm'];
   zavorra: RisultatoSupporto['zavorra'];
   quotaParalumeMm: number;
+  /** Misure vere della texture del fianco; null se è liscio (src/steps/SezioneTexture.tsx). */
+  texture: RisultatoSupporto['texture'];
 }
 
 interface StatoEsitoGeometria {

@@ -939,7 +939,10 @@
 
 /* ── CaricaImmagine ──────────────────────────────────────────────────── */
 
+/* `relative`: il campo del file è fuori vista in posizione assoluta e senza un riferimento vicino
+   allungava tutta la pagina, con una zona vuota in fondo. */
 .carica-immagine {
+  position: relative;
   margin: 0.75rem 0;
 }
 

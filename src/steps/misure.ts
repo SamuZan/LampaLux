@@ -1,3 +1,4 @@
+import { LIMITI_TEXTURE } from '../geometry/texture/rilievo.ts';
 import type { CodiceAvviso, DefinizioneParametro } from '../geometry/tipi.ts';
 import { creaProgettoPredefinito } from '../store/predefiniti.ts';
 import { arrotondaAlPasso } from '../ui/numeri.ts';
@@ -60,6 +61,20 @@ export const MISURE_LAMPADA = {
   altezzaStelo: mm('altezzaSteloMm', nuovo.lampada.piantana.altezzaSteloMm, 200, 1800, 10),
   diametroStelo: mm('diametroSteloMm', nuovo.lampada.piantana.diametroSteloMm, 12, 40, 1),
   lunghezzaCavo: mm('lunghezzaCavoMm', nuovo.lampada.sospensione.lunghezzaCavoMm, 100, 3000, 50),
+  profonditaTexture: mm(
+    'profonditaTextureMm',
+    nuovo.lampada.base.texture.profonditaMm,
+    LIMITI_TEXTURE.profonditaMm.min,
+    LIMITI_TEXTURE.profonditaMm.max,
+    0.1,
+  ),
+  ripetizioneTexture: mm(
+    'ripetizioneTextureMm',
+    nuovo.lampada.base.texture.ripetizioneMm,
+    LIMITI_TEXTURE.ripetizioneMm.min,
+    LIMITI_TEXTURE.ripetizioneMm.max,
+    1,
+  ),
 } as const;
 
 /** Il multiplo dell'ugello più grande entro il massimo dello slider generico. */

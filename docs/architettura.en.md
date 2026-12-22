@@ -330,6 +330,7 @@ The author's brief: a modern yellow as the main colour, recalling warm, welcomin
 ### Relief textures (base and plinth)
 - **Convention**: 1 = sticks out, 0 = smooth, transparent = 0 (the opposite of the shade relief). `u` left to right seen from outside, `v` top to bottom, one repeat = 1 both ways.
 - `sorgente.ts → risolviTexture` (in the worker) turns the saved choice into `{ campiona, aspetto, dettaglio }`; what can't be found or read gives a smooth side and `texture_non_disponibile`.
+- `src/steps/SezioneTexture.tsx` (step 1): catalogue, own image and sizes; it only writes `lampada.base`. Actual sizes come from `useEsitoGeometria → datiSupporto.texture`. The grid is in `memo`: sliders don't redraw it.
 - `rilievo.ts → estrudiConTexture` builds the outer solid instead of `extrude(contour, height)`; cavities, cable channel, seats and joints are subtracted afterwards. Without a texture it isn't called and the mesh is unchanged.
   - **Own mesh**, not `extrude` + `warpBatch`: manifold-3d keeps collinear points but reorders vertices and rounds coordinates (about 1e-9), so finding each contour point again would be fragile.
   - Original contour vertices are kept, so rim and footprint don't change. Whole number of repeats around; actual sizes in `RisultatoSupporto.texture`.

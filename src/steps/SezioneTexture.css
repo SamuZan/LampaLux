@@ -1,0 +1,61 @@
+/* La griglia scorre da sola: così filtri, misure e aiuti restano a portata anche su smartphone. */
+.texture-griglia {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 0.5rem;
+  max-height: 23rem;
+  overflow-y: auto;
+  /* Spazio per il contorno del focus, che altrimenti si taglia. */
+  padding: 5px;
+}
+
+/* Due classi: deve vincere su .scelta-opzione di ui.css qualunque sia l'ordine dei file. */
+.scelta-opzione.texture-voce {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.4rem;
+}
+
+.texture-miniatura {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--superficie-2);
+}
+
+.texture-nome {
+  font-size: var(--t-piccolo);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.texture-voce:has(input:checked) .texture-nome {
+  font-weight: 700;
+}
+
+.texture-scelta {
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.texture-bassa {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--attenzione);
+  border-radius: var(--raggio);
+}
+
+.texture-bassa p {
+  margin: 0 0 0.5rem;
+}
+
+.texture-origine a {
+  color: var(--accento);
+}

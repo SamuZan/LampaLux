@@ -623,6 +623,30 @@
       "definizione": "Un anello stampato insieme all'attacco, dentro il paralume, in cui si incastra il bordo di un pezzo stampato a parte, come il diffusore. Può essere a pressione (il bordo entra in una scanalatura, a volte con un dentino che scatta) o a baionetta (due denti entrano in due scanalature e si bloccano con un piccolo giro).",
       "esempio": "Per montare il diffusore lo si infila dall'apertura del paralume e lo si preme nella guida fino allo scatto, oppure lo si appoggia e lo si ruota se l'incastro è a baionetta.",
       "correlati": ["diffusore"]
+    },
+    {
+      "id": "texture-a-rilievo",
+      "termine": "Texture a rilievo",
+      "categoria": "stampa",
+      "definizione": "Un disegno che si ripete su una superficie e si sente anche al tatto, perché alcune parti sporgono di qualche decimo di millimetro o poco più. In Lampalux decora il fianco della base o dello zoccolo ed è plastica vera, non un colore.",
+      "esempio": "Con la texture «Mattoni» il fianco della base sembra un muretto: i mattoni sporgono e le fughe restano più indietro.",
+      "correlati": ["texture-ripetibile", "mappa-altezza"]
+    },
+    {
+      "id": "texture-ripetibile",
+      "termine": "Texture ripetibile",
+      "categoria": "stampa",
+      "definizione": "Un'immagine fatta in modo che il bordo destro continui nel sinistro e quello in basso continui in alto. Messa più volte una accanto all'altra non mostra dove finisce e dove ricomincia.",
+      "esempio": "Una foto qualsiasi di un muro ripetuta intorno alla base mostra una riga verticale a ogni ripetizione; una texture ripetibile no.",
+      "correlati": ["texture-a-rilievo"]
+    },
+    {
+      "id": "mappa-altezza",
+      "termine": "Mappa di altezza",
+      "categoria": "stampa",
+      "definizione": "Un'immagine in bianco e nero in cui la luminosità indica quanto una superficie sporge, non il suo colore. Nelle texture della base il bianco sporge di più, il nero resta liscio e i grigi stanno in mezzo.",
+      "esempio": "Un cerchio bianco su fondo nero diventa un bottone in rilievo sul fianco della base; con i bordi sfumati diventa una cupola.",
+      "correlati": ["texture-a-rilievo", "litofania"]
     }
   ]
 }

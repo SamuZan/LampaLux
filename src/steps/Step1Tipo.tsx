@@ -10,6 +10,7 @@ import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { SceltaStampanteGruppo } from './SceltaStampante.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
 import { PannelloStabilita } from './PannelloStabilita.tsx';
+import { SezioneTexture } from './SezioneTexture.tsx';
 import { SliderParametri, SliderParametro } from './SliderParametro.tsx';
 
 type Lampada = Progetto['lampada'];
@@ -98,6 +99,8 @@ export function Step1Tipo() {
           <p className="nota">{t.base.aiutoZavorra}</p>
         </Richiudibile>
       )}
+
+      {lampada.tipo !== 'sospensione' && <SezioneTexture />}
 
       {lampada.tipo === 'piantana' && (
         <Richiudibile

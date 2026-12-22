@@ -48,6 +48,11 @@ export interface IngressoGuida {
   diffusoreStampato: boolean;
 }
 
+/** Sotto questa profondità un rilievo è «sottile» e si consigliano strati più bassi: scelta di progetto. */
+const RILIEVO_SOTTILE_MM = 1;
+/** Fonte: `prusa-help-altezza-strato` (sources.json); sotto questa misura la pagina lo sconsiglia. */
+const STRATO_FINE_MM = 0.1;
+
 const t3 = testi.esportazione3mf;
 const tp = testi.precauzioni;
 const mm = (v: number) => formattaNumero(v, 2);
@@ -163,6 +168,7 @@ export function guidaStampa({
   if (piatti.some((p) => p.piatto.impostazioni.vaseMode)) precauzioni.push(riga(tp.vaseMode));
   if (capovolta) precauzioni.push(riga(tp.capovolto));
   if (diviso) precauzioni.push(riga(tp.pezzi));
+  precauzioni.push(...precauzioniTexture(progetto));
   if (lunghezzaTuboMm) {
     precauzioni.push(riga(formatta(testi.esportazione.tubo, { mm: Math.round(lunghezzaTuboMm) })));
   }
@@ -170,6 +176,21 @@ export function guidaStampa({
   sezioni.push({ titolo: t3.sezionePrecauzioni, righe: precauzioni, precauzioni: true });
 
   return { nomeProgetto: progetto.meta.nome, sezioni };
+}
+
+/** Texture sul fianco di base o zoccolo: niente supporti e, se è sottile, strati più bassi (13.3). */
+function precauzioniTexture({ lampada, materiale }: Progetto): RigaGuida[] {
+  const { sorgente, profonditaMm } = lampada.base.texture;
+  if (lampada.tipo === 'sospensione' || sorgente.tipo === 'nessuna') return [];
+  const strato = consiglioStrato(profonditaMm, materiale.stampa.altezzaStratoMm);
+  return [riga(tp.texture), ...(strato ? [riga(strato)] : [])];
+}
+
+/** Consiglio sull'altezza dello strato per un rilievo sottile; null se non serve. */
+export function consiglioStrato(profonditaMm: number, altezzaStratoMm: number): string | null {
+  return profonditaMm < RILIEVO_SOTTILE_MM && altezzaStratoMm > STRATO_FINE_MM
+    ? formatta(tp.textureStrato, { mm: mm(STRATO_FINE_MM) })
+    : null;
 }
 
 /** Testo senza i marcatori del glossario: `[[id|parola]]` → «parola». */

@@ -443,6 +443,19 @@
       "metallo": "Metallo",
       "intreccio": "Tessuti e intrecci"
     },
+    "motivi": {
+      "godronatura": "Zigrinatura",
+      "righe": "Solchi a V",
+      "millerighe": "Coste tonde",
+      "strisce": "Strisce piatte",
+      "bolle": "Bolle",
+      "esagoni": "Esagoni",
+      "cellule": "Cellule",
+      "mattoni": "Mattoncini",
+      "intreccio": "Intreccio di fili",
+      "squame": "Squame",
+      "onde": "Onde"
+    },
     "nomi": {
       "corteccia": "Corteccia",
       "assi": "Assi di legno",
@@ -709,6 +722,14 @@
       "strisce": {
         "etichetta": "Numero di strisce",
         "aiuto": "Quante strisce LED verticali si incollano intorno alla colonna, ognuna nella sua scanalatura."
+      },
+      "profonditaTextureMm": {
+        "etichetta": "Profondità del rilievo",
+        "aiuto": "Quanto sporge al massimo il disegno dal fianco. Il pezzo diventa più largo di due volte questa misura."
+      },
+      "ripetizioneTextureMm": {
+        "etichetta": "Larghezza della ripetizione",
+        "aiuto": "Quanto è largo il disegno prima di ricominciare. Più è piccola, più il disegno è fitto."
       },
       "larghezzaFuga": {
         "etichetta": "Larghezza delle fughe",
@@ -1052,7 +1073,9 @@
     "fori": "Il bordo superiore di ogni foro si stampa sopra il vuoto: con fori larghi può incurvarsi un po'. Prima di stampare guarda l'anteprima a strati dello [[slicer|slicer]].",
     "spessore": "Con l'ugello da {ugello} mm questo spessore corrisponde a circa {linee} linee affiancate: nello [[slicer|slicer]] imposta abbastanza pareti da riempirlo.",
     "capovolto": "Con l'attacco in alto il paralume si stampa capovolto, con l'attacco appoggiato sul piatto: i file esportati sono già girati così.",
-    "pezzi": "Il paralume è diviso in pezzi: si uniscono con le linguette e vanno incollati dopo la stampa."
+    "pezzi": "Il paralume è diviso in pezzi: si uniscono con le linguette e vanno incollati dopo la stampa.",
+    "texture": "Il fianco con la texture si stampa senza supporti: gli [[sbalzo|sbalzi]] del rilievo sono già limitati a 45°. Se lo slicer li mette lì, toglili dal fianco.",
+    "textureStrato": "Il rilievo del fianco è sottile: per vederlo meglio usa un'[[altezza-strato|altezza dello strato]] più piccola, fino a {mm} mm. La stampa dura di più."
   },
   "passoTipo": {
     "tipi": {
@@ -1087,6 +1110,36 @@
         "cavita_sabbia": "Cavità da riempire di sabbia"
       },
       "aiutoZavorra": "Una cavità chiusa da un coperchio, da riempire di sabbia o pallini per rendere la lampada più stabile."
+    },
+    "texture": {
+      "titolo": "Texture della base",
+      "titoloZoccolo": "Texture dello zoccolo",
+      "introduzione": "Una [[texture-a-rilievo|texture a rilievo]] decora il fianco tutto intorno: la parte superiore resta liscia. La scelta si vede subito nell'anteprima 3D.",
+      "filtri": {
+        "legenda": "Mostra",
+        "tutte": "Tutte",
+        "geometriche": "Geometriche"
+      },
+      "trovate": "Texture da scegliere: {n}",
+      "catalogo": "Texture",
+      "nessuna": "Nessuna",
+      "carica": "Carica la tua",
+      "aiutoCarica": "L'immagine si legge come [[mappa-altezza|mappa di altezza]]: il bianco sporge, il nero e le parti trasparenti restano lisci. Meglio se è una [[texture-ripetibile|texture ripetibile]], altrimenti si vede dove il disegno ricomincia.",
+      "scelta": "Texture scelta: {nome}",
+      "misura": "Misura vera: ogni ripetizione è larga {larghezza} mm e alta {altezza} mm. Ripetizioni sul giro: {n}. La larghezza si adatta al giro, così il disegno si chiude senza interrompersi.",
+      "fascia": "Il disegno occupa una fascia alta {fascia} mm; i bordi in alto e in basso restano lisci.",
+      "ruota": "Ruota di 90°",
+      "aiutoRuota": "Gira il disegno di un quarto di giro: per esempio le coste verticali diventano orizzontali.",
+      "inverti": "Inverti il rilievo",
+      "aiutoInverti": "Scambia pieni e vuoti: ciò che sporgeva rientra e viceversa.",
+      "strati": "Anche un rilievo leggero nasconde le righe degli strati di stampa, che su un fianco liscio si vedono di più.",
+      "baseBassa": "La base è alta {altezza} mm: del disegno si vedrà solo una fascia sottile.",
+      "zoccoloBasso": "Lo zoccolo è alto {altezza} mm: del disegno si vedrà solo una fascia sottile.",
+      "alza": "Alza a {altezza} mm",
+      "autore": "Autore: {autore}. Licenza:",
+      "originale": "Texture originale:",
+      "formula": "Formula del disegno adattata da:",
+      "propria": "Disegno di Lampalux."
     },
     "stelo": {
       "titolo": "Stelo",
@@ -2739,7 +2792,7 @@
       "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta, con l’attacco in alto appoggiato sul piatto.",
       "clessidra-onde": "Clessidra da tavolo con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
       "litofania": "[[litofania|Litofania]] da tavolo: un paesaggio notturno con la luna e la scritta «Buonanotte» appaiono quando la lampada è accesa. Immagine disegnata da Lampalux, nessuna foto.",
-      "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base con lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare."
+      "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base, con coste tonde a rilievo e lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare."
     }
   },
   "inizio": {

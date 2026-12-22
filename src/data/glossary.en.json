@@ -623,6 +623,30 @@
       "definizione": "A ring printed together with the mount, inside the shade, into which the rim of a separately printed part, such as the diffuser, fits. It can be press-fit (the rim goes into a groove, sometimes with a tab that snaps) or bayonet (two teeth go into two grooves and lock with a small turn).",
       "esempio": "To fit the diffuser you slide it in through the shade opening and press it into the guide until it clicks, or place it and turn it if the fit is a bayonet.",
       "correlati": ["diffusore"]
+    },
+    {
+      "id": "texture-a-rilievo",
+      "termine": "Relief texture",
+      "categoria": "stampa",
+      "definizione": "A pattern that repeats over a surface and that you can also feel, because some parts stick out by a few tenths of a millimetre or a little more. In Lampalux it decorates the side of the base or socket, and it is real plastic, not a colour.",
+      "esempio": "With the “Bricks” texture the side of the base looks like a small wall: the bricks stick out and the joints stay further back.",
+      "correlati": ["texture-ripetibile", "mappa-altezza"]
+    },
+    {
+      "id": "texture-ripetibile",
+      "termine": "Seamless texture",
+      "categoria": "stampa",
+      "definizione": "An image made so that its right edge continues into the left one and its bottom edge into the top one. Placed side by side several times, it does not show where it ends and starts again.",
+      "esempio": "An ordinary photo of a wall repeated around the base shows a vertical line at each repeat; a seamless texture does not.",
+      "correlati": ["texture-a-rilievo"]
+    },
+    {
+      "id": "mappa-altezza",
+      "termine": "Height map",
+      "categoria": "stampa",
+      "definizione": "A black and white image in which brightness says how far a surface sticks out, not its colour. In base textures white sticks out the most, black stays smooth and greys are in between.",
+      "esempio": "A white circle on a black background becomes a raised button on the side of the base; with soft edges it becomes a dome.",
+      "correlati": ["texture-a-rilievo", "litofania"]
     }
   ]
 }

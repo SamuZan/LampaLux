@@ -6,7 +6,8 @@ export interface CaricaImmagineProps {
   etichetta: string;
   /** Immagine attuale come data URL (come è salvata nel progetto), o null. */
   valore: string | null;
-  onCambia: (dataUrl: string | null) => void;
+  /** `nomeFile` c'è solo quando si sceglie un file. */
+  onCambia: (dataUrl: string | null, nomeFile?: string) => void;
   /** Dimensione massima del file scelto. */
   massimoMb?: number;
   /**
@@ -67,7 +68,10 @@ export function CaricaImmagine({
       return;
     }
     setErrore('');
-    leggiRidotta(file, latoMassimoPx).then(onCambia, () => setErrore(t.formatoNonValido));
+    leggiRidotta(file, latoMassimoPx).then(
+      (dataUrl) => onCambia(dataUrl, file.name),
+      () => setErrore(t.formatoNonValido),
+    );
   };
 
   return (

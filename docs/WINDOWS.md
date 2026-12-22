@@ -30,7 +30,7 @@ Il programma non è firmato digitalmente (vedi «Firma del codice» più sotto),
 1. Apri **PowerShell**: menu Start, scrivi `PowerShell`, premi Invio.
 2. Scrivi questo comando, con il percorso del file scaricato:
    ```powershell
-   Get-FileHash "$env:USERPROFILE\Downloads\Lampalux-Setup-0.1.0.exe" -Algorithm SHA256
+   Get-FileHash "$env:USERPROFILE\Downloads\Lampalux-Setup-0.2.0.exe" -Algorithm SHA256
    ```
 3. Confronta la lunga sequenza nella colonna `Hash` con la riga dello stesso file in `SHA256SUMS.txt`. Maiuscole e minuscole non contano; **tutto il resto deve essere uguale**, carattere per carattere.
 

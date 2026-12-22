@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "author": "Samuel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Progetta lampade parametriche stampabili in 3D e simula la luce che producono in una stanza.",
   "type": "module",
   "main": "desktop/dist/main.js",

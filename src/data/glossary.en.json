@@ -679,6 +679,14 @@
       "definizione": "A bulb with a normal cap (E27 or E14) and a battery inside, which lights up even if the lampholder is not connected to anything. When it is flat you unscrew it and recharge it, with a USB cable or in a powered lampholder; on battery it may give less light than on mains power. It is not an “emergency” bulb, which usually only lights up in a power cut.",
       "esempio": "With a rechargeable bulb a table lamp can stand on a shelf with no socket nearby: no cable, and the base stays closed.",
       "correlati": ["lumen", "dimmerabile"]
+    },
+    {
+      "id": "usb-5v",
+      "termine": "5 V USB",
+      "categoria": "lampadine",
+      "definizione": "The low-voltage power of USB sockets: those of a computer, a charger or a power bank. A 5 V light connects only there, never to the 230 V mains; conversely, a normal bulb does not light up from a USB socket. The current, in amps, matters too: the socket must supply at least as much as the light needs.",
+      "esempio": "A 1.5 W LED strip at 5 V needs 0.3 A: any power bank can run it.",
+      "correlati": ["lampadina-ricaricabile", "driver-led"]
     }
   ]
 }

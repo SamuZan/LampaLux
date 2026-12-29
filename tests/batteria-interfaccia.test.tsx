@@ -118,6 +118,28 @@ describe('step 3', () => {
     expect(schede()).toEqual([]);
   });
 
+  it('una luce USB non è una lampadina da rete: lo dicono gli step 1 e 3 (14.4b)', () => {
+    const usb = LAMPADINE.find((l) => l.alimentazione?.tipo === 'usb_5V')?.id ?? '';
+    const inizio = 'Questa luce va con la';
+    prepara(conLampadina(usb));
+    render(<Step3Lampadina />);
+    expect(screen.getByText(/non collegarla mai alla rete a 230 V/)).toBeTruthy();
+    // La base con il power bank arriva con il 14.4d: per ora si può solo cambiare luce.
+    expect(pulsante(luce.alimentazione.mostraTutte)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: c.cambiaAlimentazione.filo })).toBeNull();
+    expect(lampada().alimentazione.tipo).toBe('filo');
+    cleanup();
+    render(<Step1Tipo />);
+    expect(regola('luce')?.textContent).toContain(inizio);
+    cleanup();
+    prepara((p) => {
+      aBatteria(p);
+      conLampadina(usb)(p);
+    });
+    render(<Step1Tipo />);
+    expect(regola('luce')?.textContent).toContain(inizio);
+  });
+
   it('la lampadina che non va d’accordo ha due uscite', () => {
     prepara(conLampadina(LAPERA));
     render(<Step3Lampadina />);

@@ -39,7 +39,10 @@ const numero = (v: EsitoRegola['valore'], arrotonda: (n: number) => number) =>
 /** Misure e limiti arrotondati in modo che la differenza si legga sempre («meno di» resta meno). */
 function testoFuori({ id, valore, limite }: EsitoRegola): string {
   const { fuori } = t.regole[id];
-  if (id === 'luce') return valore === 'filo' ? t.luceAFilo : fuori;
+  if (id === 'luce') {
+    if (limite === 'power_bank') return t.luceUsb;
+    return valore === 'filo' ? t.luceAFilo : fuori;
+  }
   if (id === 'pareti')
     return formatta(fuori, { limite: typeof limite === 'number' ? formattaNumero(limite, 1) : '' });
   const oltre = id === 'sbalzi' || id === 'piatto';

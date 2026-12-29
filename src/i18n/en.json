@@ -1338,7 +1338,8 @@
         "cambiaAlimentazione": {
           "filo": "Back to wired",
           "lampadina_ricaricabile": "Switch to battery"
-        }
+        },
+        "luceUsb": "This light runs from a [[usb-5v|5 V USB socket]]: it does not connect to the mains and has no battery of its own. The base with a power bank is not available yet: choose another light."
       },
       "fianchi": {
         "dritto": "Straight",
@@ -1981,7 +1982,8 @@
         "autonomia": "Runtime at full brightness",
         "ricarica": "How it recharges",
         "telecomando": "Remote control",
-        "massa": "Weight"
+        "massa": "Weight",
+        "comando": "How it turns on"
       },
       "kit": {
         "disco": "⌀ {d} mm, thickness {s} mm",
@@ -2031,7 +2033,9 @@
       "nonTrovata": {
         "titolo": "This project's bulb is no longer in the database",
         "testo": "The rest of the project is intact, but light, temperature and the kit insert are not calculated until you choose another bulb from the list. The Kanlux MODv2 LED kits were removed because their instructions forbid covering them."
-      }
+      },
+      "usb": "[[usb-5v|5 V USB]], {corrente}",
+      "usbSenzaCorrente": "current not declared"
     },
     "form": {
       "titolo": "Add a bulb",
@@ -2258,6 +2262,22 @@
           "aiuto": "The bulb's weight in grams: used by the stability check.",
           "errore": "Weight: a number greater than zero.",
           "unita": "g"
+        },
+        "usb": {
+          "etichetta": "Powered from 5 V USB",
+          "aiuto": "Turn on if the strip has a USB plug or the data sheet declares 5 V: it is the kind that works with a power bank. Leave off if it has its own mains adapter.",
+          "errore": ""
+        },
+        "corrente": {
+          "etichetta": "Current needed",
+          "aiuto": "The current at 5 V written on the data sheet, in milliamps (1 A = 1000 mA). Leave empty if it is not there.",
+          "errore": "Current: a number greater than zero.",
+          "unita": "mA"
+        },
+        "comando": {
+          "etichetta": "How it turns on",
+          "aiuto": "With the remote control included, with the buttons on the cable, or with no control at all.",
+          "errore": ""
         }
       },
       "modulo": {
@@ -2295,7 +2315,8 @@
           "no": "No"
         },
         "ricarica": "I don't know"
-      }
+      },
+      "comando": "I don't know"
     },
     "fotometria": {
       "titolo": "Light distribution (IES or EULUMDAT file)",
@@ -2356,12 +2377,18 @@
       "mostraRicaricabili": "Show rechargeable bulbs",
       "mostraTutte": "Show all bulbs",
       "lumenIgnoti": "The data sheet does not say how much light it gives on battery: the simulation uses the declared [[lumen|lumens]], but many of these bulbs give less on battery.",
-      "lumenABatteria": "On battery the simulation uses {lumen} lm, the value declared for this use."
+      "lumenABatteria": "On battery the simulation uses {lumen} lm, the value declared for this use.",
+      "usb": "This light runs from a [[usb-5v|5 V USB socket]] and has no battery of its own: never connect it to the 230 V mains. The base with a power bank is not available yet: for now choose another light."
     },
     "ricariche": {
       "usb": "with a USB cable",
       "nel_portalampada": "in a powered lampholder",
       "entrambe": "with a USB cable or in a powered lampholder"
+    },
+    "comandi": {
+      "telecomando": "with the remote control",
+      "cavo": "with the buttons on the cable",
+      "nessuno": "it lights up as soon as it gets power"
     }
   },
   "passoMateriale": {

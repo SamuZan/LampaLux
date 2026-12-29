@@ -2,6 +2,7 @@ import { LOCALE } from '../i18n/lingua.ts';
 import {
   ALIMENTAZIONI_MODULO,
   ATTACCHI,
+  COMANDI_USB,
   CONTROLLI,
   CONTROLLI_CON_INTERVALLO,
   DRIVER_MODULO,
@@ -57,6 +58,10 @@ export interface Bozza {
   volt: string;
   /** Il kit porta la marcatura CE (lo dice l'utente: non è verificato). */
   ce: boolean;
+  /** Striscia alimentata dalla USB a 5 V (compito 14.4b). */
+  usb: boolean;
+  corrente: string;
+  comando: '' | (typeof COMANDI_USB)[number];
   /** Batteria interna (compito 14.4a): i campi vuoti restano «non dichiarato». */
   ricaricabile: boolean;
   autonomia: string;
@@ -105,6 +110,9 @@ export function bozzaVuota(): Bozza {
     alimentazione: 'rete_230V',
     volt: '',
     ce: false,
+    usb: false,
+    corrente: '',
+    comando: '',
     ricaricabile: false,
     autonomia: '',
     lumenABatteria: '',
@@ -141,6 +149,7 @@ const CAMPO_DA_PERCORSO: Record<string, CampoBozza> = {
   'modulo.driver.dimensioniMm.h': 'driverH',
   'modulo.driver.cavoMm': 'cavo',
   'modulo.alimentazione.volt': 'volt',
+  'alimentazione.correnteMa': 'corrente',
   'ricaricabile.autonomiaH': 'autonomia',
   'ricaricabile.lumenABatteria': 'lumenABatteria',
   'ricaricabile.massaG': 'massa',
@@ -180,6 +189,8 @@ export function creaLampadina(b: Bozza, id: string, oggi: string): EsitoBozza {
   const diametro = numero('diametro', false);
   const altezza = numero('altezza', false);
   if (diametro === null && altezza !== null) errori.add('diametro');
+  const ricaricabile =
+    b.ricaricabile && puoEssereRicaricabile(b.base) ? ricaricabileDaBozza(b, numero) : null;
 
   const candidata = {
     id,
@@ -199,9 +210,19 @@ export function creaLampadina(b: Bozza, id: string, oggi: string): EsitoBozza {
     beamAngleDeg: numero('beamAngleDeg', false),
     sizeMm: diametro === null ? null : { d: diametro, h: altezza },
     lengthM: striscia ? numero('lengthM', true) : null,
+    // Kit LED e lampadine solo a batteria lo dicono già nei loro campi.
+    alimentazione:
+      modulo || ricaricabile?.ricarica === 'usb'
+        ? null
+        : striscia && b.usb
+          ? {
+              tipo: 'usb_5V' as const,
+              correnteMa: numero('corrente', false),
+              comando: b.comando === '' ? null : b.comando,
+            }
+          : { tipo: 'rete_230V' as const },
     modulo,
-    ricaricabile:
-      b.ricaricabile && puoEssereRicaricabile(b.base) ? ricaricabileDaBozza(b, numero) : null,
+    ricaricabile,
     maxTempC: null,
     checkedOn: oggi,
     origine: 'misura_utente' as const,

@@ -21,6 +21,9 @@
         "h": 107
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": 88.6,
       "note": "Ra ≥ 80. maxTempC è la temperatura massima al punto di prova tc dichiarata nella scheda. EPREL 1351499.",
@@ -48,6 +51,9 @@
         "h": 52
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": 90,
       "note": "Ra ≥ 80. maxTempC è la temperatura massima al punto di prova tc dichiarata nella scheda. EPREL 522947.",
@@ -75,6 +81,9 @@
         "h": 115
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "Scheda del 2021 (versione WiFi, colori RGB + bianco 2700–6500 K). Il codice è l'EAN della scheda.",
@@ -102,6 +111,9 @@
         "h": 43
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "Versione a 240 V: in Italia (230 V) la stessa lampada rende valori leggermente diversi. Inclusa come esempio di lampada alogena: scalda molto più di una LED.",
@@ -129,6 +141,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 130,
@@ -188,6 +201,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 130,
@@ -247,6 +261,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 180,
@@ -306,6 +321,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 180,
@@ -365,6 +381,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 230,
@@ -424,6 +441,7 @@
         "h": 31
       },
       "lengthM": null,
+      "alimentazione": null,
       "modulo": {
         "discoMm": {
           "d": 230,
@@ -462,6 +480,70 @@
       "sourceIds": ["ledvance-mag-led-ring-p-22w-scheda", "ledvance-mag-led-ring-p-istruzioni"],
       "verified": true,
       "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "ledvance-flex-cob-usb-1-5m-830",
+      "brand": "LEDVANCE",
+      "model": "Flex COB USB 1.5M 830",
+      "code": "4099854448874",
+      "base": "LED_STRIP",
+      "technology": "led",
+      "watt": 1.5,
+      "lumen": 80,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 3000,
+      "cctRangeK": null,
+      "cri": null,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 8,
+        "h": 1.8
+      },
+      "lengthM": 1.5,
+      "alimentazione": {
+        "tipo": "usb_5V",
+        "correnteMa": 300,
+        "comando": null
+      },
+      "modulo": null,
+      "maxTempC": null,
+      "note": "EAN 4099854448874 con spina USB-A, 4099854448898 con USB-C: stessi dati. Cavo di 1 m. Fascio di ogni tratto 120°. Le istruzioni vietano di usarla coperta o incassata in una superficie, e avvolta sulla bobina: nella lampada lasciala in vista sulla colonna, con aria attorno. Il foglio non parla di regolazione, quindi vale come luce fissa; telecomando e CRI non sono dichiarati.",
+      "sourceIds": ["ledvance-flex-cob-usb-foglio"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "ledvance-flex-tv-mood-light-3500k-usb",
+      "brand": "LEDVANCE",
+      "model": "FLEX TV Mood Light 3500K USB",
+      "code": "4058075666894",
+      "base": "LED_STRIP",
+      "technology": "led",
+      "watt": 2.7,
+      "lumen": 110,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 3500,
+      "cctRangeK": null,
+      "cri": 80,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 8,
+        "h": 2.9
+      },
+      "lengthM": 1.5,
+      "alimentazione": {
+        "tipo": "usb_5V",
+        "correnteMa": 640,
+        "comando": null
+      },
+      "modulo": null,
+      "maxTempC": null,
+      "note": "La scheda dà due flussi: 110 lm per il prodotto e 200 lm per i soli LED; qui vale il primo, il più prudente. L'efficienza scritta (110 lm/W) non torna con nessuno dei due. Anche la corrente (640 mA) è più alta di 2,7 W ÷ 5 V. Ra > 80, fascio di ogni tratto 120°, non dimmerabile; telecomando o pulsante non dichiarati.",
+      "sourceIds": ["ledvance-flex-tv-mood-light-usb-scheda"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
     }
   ]
 }

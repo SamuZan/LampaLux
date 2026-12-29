@@ -79,6 +79,17 @@ function driver(m: ModuloLed): string {
   });
 }
 
+/** Righe di una luce USB a 5 V (compito 14.4b): i kit LED hanno già la loro riga. */
+function righeUsb(l: Lampadina): (readonly [ReactNode, ReactNode])[] {
+  if (l.alimentazione?.tipo !== 'usb_5V') return [];
+  const { correnteMa, comando } = l.alimentazione;
+  const corrente = correnteMa === null ? t.scheda.usbSenzaCorrente : valore(correnteMa, 'mA');
+  return [
+    [c.alimentazione, <TestoConTermini key="usb" testo={formatta(t.scheda.usb, { corrente })} />],
+    [c.comando, comando ? t.comandi[comando] : t.scheda.nonDichiarato],
+  ];
+}
+
 function alimentazione(m: ModuloLed): string {
   const a = m.alimentazione;
   return a.tipo === 'rete_230V'
@@ -162,6 +173,7 @@ export function SchedaLampadina({ lampadina: l, onElimina }: SchedaLampadinaProp
     [<TestoConTermini key="r" testo={c.cri} />, valore(l.cri, '')],
     [<TestoConTermini key="a" testo={c.fascio} />, valore(l.beamAngleDeg, '°')],
     ...(l.modulo ? righeKit(l.modulo, utente) : ([[c.ingombro, ingombro(l)]] as const)),
+    ...righeUsb(l),
     ...(l.ricaricabile ? righeRicaricabile(l.ricaricabile) : []),
     ...(l.lengthM === null ? [] : ([[c.lunghezza, valore(l.lengthM, 'm', 1)]] as const)),
     ...(l.maxTempC === null ? [] : ([[c.temperatura, valore(l.maxTempC, '°C', 1)]] as const)),

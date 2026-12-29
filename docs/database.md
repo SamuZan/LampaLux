@@ -6,7 +6,7 @@ I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le 
 
 ## Lampadine (`src/data/bulbs`)
 
-- Un file per produttore o gruppo: `philips.json` (Philips e Philips Hue), `ledvance.json` (LEDVANCE e OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `generiche.json`.
+- Un file per produttore o gruppo: `philips.json` (Philips e Philips Hue), `ledvance.json` (LEDVANCE e OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `paulmann.json`, `parmida.json`, `generiche.json`.
 - Ogni file ha la forma `{ "descrizione": "…", "lampadine": [ … ] }`.
 - Validazione:
   - `src/data/schemaLampadina.ts`: `lampadinaDbSchema` valida una voce del database, `lampadinaUtenteSchema` una lampadina inserita dall'utente. Le regole di coerenza sono le stesse. Il modulo non dipende dal resto dell'app, così lo usa anche lo schema del progetto.
@@ -32,9 +32,10 @@ I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le 
 | `cctK` | intero o null | Temperatura di colore fissa (K). |
 | `cctRangeK` | `[min, max]` o null | Intervallo di temperatura di colore (K), con min < max. |
 | `cri` | 0–100 o null | Indice di resa cromatica Ra. «≥ 80» si scrive 80. |
-| `beamAngleDeg` | 0–360 o null | Angolo del fascio. EPREL lo dà solo per le lampade direzionali (faretti). Altrimenti si prende dalla scheda del produttore, oppure resta null. |
+| `beamAngleDeg` | 0–360 o null | Angolo del fascio. EPREL lo dà solo per le lampade direzionali (faretti). Altrimenti si prende dalla scheda del produttore, oppure resta null. Sempre null per le strisce LED: il valore della scheda vale per ogni tratto e la simulazione lo leggerebbe come il fascio di un faretto, quindi va nella `note`. |
 | `sizeMm` | `{ d, h }` o null | Diametro massimo e altezza (con l'attacco) in mm. Per le strisce: `d` = larghezza, `h` = spessore (null se non dichiarato). |
 | `lengthM` | numero o null | Lunghezza della striscia (m). È obbligatoria per `LED_STRIP` e null per tutte le altre lampadine. |
+| `alimentazione` | `{ tipo: "rete_230V" }`, `{ tipo: "usb_5V", correnteMa, comando }` o null | Cosa alimenta la luce (compito 14.4b). `usb_5V` solo per le strisce LED: `correnteMa` è la corrente richiesta, `comando` è `telecomando`, `cavo` (tasti sul cavo) o `nessuno`; null = non dichiarato. Null per i kit LED (lo dice `modulo.alimentazione`) e per le ricaricabili solo USB (lo dice `ricaricabile`); in ogni altra voce del database è obbligatoria. Nel codice si legge sempre con `alimentazioneLuce(lampadina)` (`src/store/alimentazione.ts`). In EPREL è il campo `mains` (`MLS` = tensione di rete), controllato per tutte le voci il 2026-12-29. |
 | `modulo` | oggetto o null | Disco, fissaggio, driver, alimentazione e marcatura CE del kit LED piatto. È obbligatorio per `MODULO_LED` e null per tutte le altre lampadine. |
 | `ricaricabile` | `{ autonomiaH, lumenABatteria, ricarica, telecomando, massaG, sourceIds }` o null | Lampadina con la batteria dentro (compito 14.4a). Null anche se il campo manca. `ricarica`: `usb` (l'attacco la regge soltanto), `nel_portalampada` o `entrambe`. Dentro l'oggetto, null = la scheda non lo dichiara. `lumenABatteria` è il flusso alimentata dalla batteria, spesso più basso di `lumen`: lo usa solo la lampada a batteria. Mai per strisce e kit LED. Le lampade «di emergenza» entrano solo se la scheda dice che si accendono anche fuori da un portalampada alimentato. |
 | `maxTempC` | numero o null | Temperatura massima dichiarata dal produttore (°C). Le schede LEDVANCE danno la temperatura al punto di prova *tc*. Quasi sempre è null: la stima termica è compito della fase 4. |
@@ -243,23 +244,41 @@ Fonti del formato: `credits.manual.json`, voci `three-iesloader`, `dialux-eulumd
 
 ### Contenuto attuale (2026-10-31)
 
-Il database contiene 42 lampadine, tutte con `verified: true` (aggiornato il 2026-12-22: 6 voci di kit LED LEDVANCE al posto dei 4 Kanlux; il 2026-12-29: la prima ricaricabile). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
+Il database contiene 46 lampadine, tutte con `verified: true` (aggiornato il 2026-12-22: 6 voci di kit LED LEDVANCE al posto dei 4 Kanlux; il 2026-12-29: la prima ricaricabile e 4 luci USB a 5 V). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
 
 | Gruppo | N. | Prodotti |
 | --- | --- | --- |
 | Philips Hue | 7 | White and Color Ambiance A60, GU10 ed E14; White Ambiance A60 e Filament ST72; White A67; White Filament A60 |
 | Philips | 2 | WarmGlow GU10 (dim to warm); LED classic G93 |
 | IKEA | 6 | KAJPLATS: 3 a colori e 2 a bianco regolabile; SOLHETTA 4000 K |
-| LEDVANCE / OSRAM | 10 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO alogena G9, riferimento per i controlli termici; kit LED piatti MAG LED RING P 12, 16 e 22 W (Ø 130, 180 e 230 × 31 mm), ognuno a 3000 e 4000 K: viti o magneti, driver integrato, 230 V, classe II, dichiarazione UE 2026 / 9C1-4417229-EN-00 |
+| LEDVANCE / OSRAM | 12 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO alogena G9, riferimento per i controlli termici; kit LED piatti MAG LED RING P 12, 16 e 22 W (Ø 130, 180 e 230 × 31 mm), ognuno a 3000 e 4000 K: viti o magneti, driver integrato, 230 V, classe II, dichiarazione UE 2026 / 9C1-4417229-EN-00; strisce USB a 5 V Flex COB (80 lm) e FLEX TV Mood Light (110 lm) |
 | TP-Link Tapo | 3 | L530E, L510E, L630 |
 | Shelly | 2 | Duo Bulb Gen3, Multicolor Bulb Gen3 |
 | Nanoleaf | 4 | 3 lampadine e la striscia Essentials da 2 m |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
 | New Garden | 1 | Lapera E27: ricaricabile via USB, 350 lm, telecomando |
+| Paulmann | 1 | Function USB-Strip 30 cm: USB a 5 V, 60 lm |
+| Parmida | 1 | Striscia COB USB a 5 V da 2 m: 600 lm, tasti sul cavo, senza CE dichiarata |
 | Generiche (V-TAC) | 3 | E27, GU10 con CRI 95, G9 |
 
 I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione (per esempio 0,5 m per Govee e 1 m per Tapo), non alla striscia venduta. Per questo l'unica striscia del database (Nanoleaf) viene dalla scheda del produttore.
+
+## Power bank (`src/data/powerbank.json`)
+
+Modelli comuni e piatti per la base a batteria (compito 14.4b). Schema e autonomia in `src/data/powerbank.ts`, test in `tests/powerbank.test.ts`.
+
+| Campo | Significato |
+| --- | --- |
+| `misureMm` | `{ l, w, h }`: lunghezza, larghezza, spessore, in ordine decrescente. |
+| `massaG` | Massa (g). |
+| `capacitaNominaleMah` | Capacità **in uscita a 5 V**, o null se non dichiarata. Non è il numero grande sulla scatola, che è quello delle celle a 3,7 V. |
+| `correnteMaxMa` | Corrente massima a 5 V da una sola presa, o null. |
+| `bassoConsumo` | `{ modo, sourceIds }` o null. `si_spegne`: il produttore dichiara che si spegne da solo con un consumo piccolo. `modalita_dedicata`: ha una modalità per i piccoli consumi, da attivare a mano. Null = non dichiarato: va provato. |
+
+- **Autonomia**: `autonomiaPowerBankH(capacitaNominaleMah, watt)` = mAh × 5 V ÷ 1000 ÷ watt. Senza capacità nominale è null, nessuna stima.
+- Le misure proprie dell'utente stanno nel progetto, in `lampada.alimentazione` (`energia` = capacità nominale).
+- **Contenuto (2026-12-29)**: Varta Energy 5000, 10000 e 15000; Xiaomi 22.5W Lite e Mi Power Bank 3 Ultra Compact; TP-Link TL-PB10000 (senza capacità nominale). Nessuno dichiara `si_spegne`.
 
 ## Stampanti (`src/data/stampante.json`)
 

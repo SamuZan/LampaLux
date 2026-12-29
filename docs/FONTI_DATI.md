@@ -12,11 +12,26 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 167 (affidabilità alta 140, media 15, bassa 12)
+- Fonti registrate: 183 (affidabilità alta 156, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
 - Fonti non ancora usate da nessuna voce: 9
 
 ## Lampadine
+
+### <a id="fonte-parmida-cob-usb-scheda"></a>6.5 FT 5V USB COB LED Strip Light Kit – specification sheet
+
+| Campo | Valore |
+|---|---|
+| Id | `parmida-cob-usb-scheda` |
+| Editore | Parmida LED Technologies |
+| Link | <https://cdn.shopify.com/s/files/1/0023/4225/6707/files/Strip_Lights_-_USB_kit_-_specification_sheet.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Codici, potenza, flusso, tensione, corrente della presa USB, temperatura di colore, angolo del fascio, misure, tasti sul cavo |
+| Voci che la usano | 1 |
+| Note | PDF letto il 2026-12-29. Misure in pollici convertite in millimetri. I tasti sul cavo si vedono nella foto della scheda. |
 
 ### <a id="fonte-newgarden-catalogo-2026"></a>Catalogo New Garden 2026 – Lapera
 
@@ -62,6 +77,36 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Conformità UE (2014/35/UE, 2014/30/UE, 2009/125/CE, 2011/65/UE) dei modelli AC89944 (12 W), AC89943 (16 W) e AC89942 (22 W) |
 | Voci che la usano | 6 |
 | Note | PDF letto il 2026-12-22, dichiarazione del 29 gennaio 2026. Il tipo di prodotto indicato è «LED emergency luminaire». |
+
+### <a id="fonte-paulmann-70455-fiche"></a>Fiche technique 70455 – Strip USB LED 0,3m 1,5W 200lm/m 6000K
+
+| Campo | Valore |
+|---|---|
+| Id | `paulmann-70455-fiche` |
+| Editore | Paulmann Licht GmbH |
+| Link | <https://materielelectrique.com/content/fichiers_produits/paulmann/fiche-technique-70455-fr-d41bc36c.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Conferma di flusso, potenza, tensione a 5 V e misure |
+| Voci che la usano | 1 |
+| Note | Scheda del produttore distribuita dal rivenditore materielelectrique.com. |
+
+### <a id="fonte-ledvance-flex-cob-usb-foglio"></a>FLEX COB USB TYPE A / TYPE C 1.5M 830 – foglio di istruzioni
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-flex-cob-usb-foglio` |
+| Editore | LEDVANCE GmbH |
+| Link | <https://www.ledvance.com/media/resource/original/asset-13301215> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Codici EAN, potenza, flusso, temperatura di colore, tensione, corrente, angolo del fascio, misure, divieto di uso coperta o incassata |
+| Voci che la usano | 1 |
+| Note | PDF letto il 2026-12-29. Le schede prodotto sul sito LEDVANCE rifiutano la lettura automatica (403). |
 
 ### <a id="fonte-philips-led-classic-g93-e27-806-scheda"></a>Foglio prodotto Philips LED classic 60W G93 E27 (EAN 8718696742457)
 
@@ -332,6 +377,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Luminosità media, potenza per 2 m, intervallo CCT, larghezza e lunghezza della striscia, configurazione dei colori |
 | Voci che la usano | 1 |
 
+### <a id="fonte-ledvance-flex-tv-mood-light-usb-scheda"></a>Product datasheet – FLEX TV Mood Light 3500K USB
+
+| Campo | Valore |
+|---|---|
+| Id | `ledvance-flex-tv-mood-light-usb-scheda` |
+| Editore | LEDVANCE GmbH |
+| Link | <https://blob-cdn.lampa.lv/b9/b9fecf1fd6623899549a3a2047fa70aff6914c35.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Codice, potenza, tensione, corrente, flusso, temperatura di colore, CRI, angolo del fascio, misure, dimmerabilità |
+| Voci che la usano | 1 |
+| Note | Scheda del produttore (11 ottobre 2023) distribuita dal rivenditore lampa.lv. Flusso, potenza ed efficienza dichiarati non sono coerenti tra loro: vedi la nota della voce. |
+
 ### <a id="fonte-ledvance-mag-led-ring-p-12w-scheda"></a>Product datasheet – MAG LED RING P 12W ML 83040 AC
 
 | Campo | Valore |
@@ -418,6 +478,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Potenza, flusso, intervallo CCT, Ra, dimensioni, colori RGBW, dimmerabilità |
 | Voci che la usano | 1 |
 
+### <a id="fonte-paulmann-70455-foglio"></a>Produktdatenblatt 70455 – Function USB-Strip 30cm Tageslichtweiß
+
+| Campo | Valore |
+|---|---|
+| Id | `paulmann-70455-foglio` |
+| Editore | Paulmann Licht GmbH |
+| Link | <https://static.toom.de/produkte/docs/PDB/produktdatenblatt_9210127.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Codice, potenza, flusso, temperatura di colore, tensione, spina USB, misure, dimmerabilità |
+| Voci che la usano | 1 |
+| Note | Foglio del produttore (20 settembre 2017) distribuito dal rivenditore toom. |
+
 ### <a id="fonte-ledvance-mag-led-ring-p-sicurezza"></a>Safety Insert G11266700
 
 | Campo | Valore |
@@ -444,7 +519,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1021250). Versione 2. |
 
@@ -459,7 +534,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1218798). Versione 2. |
 
@@ -474,7 +549,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1227657). Versione 1. |
 
@@ -489,7 +564,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1227765). Versione 2. |
 
@@ -504,7 +579,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1343226). Versione 2. |
 
@@ -519,7 +594,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1403021). Versione 2. |
 
@@ -534,7 +609,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1438602). Versione 3. |
 
@@ -549,7 +624,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1522883). Versione 2. |
 
@@ -564,7 +639,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1539583). Versione 3. |
 
@@ -579,7 +654,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1559024). Versione 4. |
 
@@ -594,7 +669,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1730157). Versione 3. |
 
@@ -609,7 +684,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1805047). Versione 1. |
 
@@ -624,7 +699,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/1825194). Versione 3. |
 
@@ -639,7 +714,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2029501). Versione 2. |
 
@@ -654,7 +729,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2187069). Versione 1. |
 
@@ -669,7 +744,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2300633). Versione 1. |
 
@@ -684,7 +759,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2320819). Versione 1. |
 
@@ -699,7 +774,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2320837). Versione 1. |
 
@@ -714,7 +789,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2320902). Versione 1. |
 
@@ -729,7 +804,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2320936). Versione 1. |
 
@@ -744,7 +819,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2320945). Versione 1. |
 
@@ -759,7 +834,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2476111). Versione 1. |
 
@@ -774,7 +849,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2726276). Versione 1. |
 
@@ -789,7 +864,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/2726296). Versione 1. |
 
@@ -804,7 +879,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/296918). Versione 5. |
 
@@ -819,7 +894,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/387455). Versione 3. |
 
@@ -834,7 +909,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/400278). Versione 3. |
 
@@ -849,7 +924,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/429840). Versione 2. |
 
@@ -864,7 +939,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/942277). Versione 2. |
 
@@ -879,7 +954,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Affidabilità | alta |
 | Consultata il | 2026-10-31 |
 | Licenza o termini | Da verificare – singoli valori citati. Dati pubblicati dalla Commissione europea nella banca dati EPREL (Reg. UE 2017/1369); i documenti della Commissione sono in genere riutilizzabili citando la fonte (Decisione 2011/833/UE). |
-| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali |
+| Dati usati | Flusso luminoso, potenza in modo acceso, temperatura di colore (o intervallo), CRI, dimensioni, attacco, dimmerabilità, sorgente connessa (smart), angolo del fascio per le lampade direzionali; alimentazione a tensione di rete («MLS», letta il 2026-12-29) |
 | Voci che la usano | 1 |
 | Note | Scheda del fornitore ai sensi del Reg. (UE) 2019/2015. Valori letti dall'API pubblica EPREL (eprel.ec.europa.eu/api/products/lightsources/982252). Versione 1. |
 
@@ -1763,6 +1838,34 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Portalampada, componenti e stampa
 
+### <a id="fonte-xiaomi-mi-pb3-ultra-compact-panoramica"></a>10000mAh Mi Power Bank 3 Ultra Compact – Overview
+
+| Campo | Valore |
+|---|---|
+| Id | `xiaomi-mi-pb3-ultra-compact-panoramica` |
+| Editore | Xiaomi |
+| Link | <https://www.mi.com/global/product/10000mah-mi-power-bank-3-ultra-compact/> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Massa (circa 200 g), modalità per i piccoli consumi |
+| Voci che la usano | 2 |
+
+### <a id="fonte-xiaomi-mi-pb3-ultra-compact-specifiche"></a>10000mAh Mi Power Bank 3 Ultra Compact – Specs
+
+| Campo | Valore |
+|---|---|
+| Id | `xiaomi-mi-pb3-ultra-compact-specifiche` |
+| Editore | Xiaomi |
+| Link | <https://www.mi.com/global/product/10000mah-mi-power-bank-3-ultra-compact/specs/> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Misure, capacità nominale a 5 V, corrente in uscita |
+| Voci che la usano | 1 |
+
 ### <a id="fonte-3mf-core-spec"></a>3MF Core Specification (versione 1.4.0)
 
 | Campo | Valore |
@@ -2122,6 +2225,48 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | AMS (prima generazione): «The AMS has 4 filament slots»; con l'AMS Hub «connect four AMS units, which in turn can supply 16 different filament spools»; slicer «Bambu Studio» |
 | Voci che la usano | 2 |
 | Note | Pagina letta nel browser integrato il 2026-11-06 (testo caricato dalla pagina). |
+
+### <a id="fonte-varta-energy-10000-istruzioni"></a>Istruzioni del VARTA Power Bank Energy 10000
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-10000-istruzioni` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57976_524308_a770978727e51a4385f4de6c27a45e65895b4898.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
+| Voci che la usano | 1 |
+
+### <a id="fonte-varta-energy-15000-istruzioni"></a>Istruzioni del VARTA Power Bank Energy 15000
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-15000-istruzioni` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57977_524308_50399db12c3028c9dc7a506eb5d600475342594c.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
+| Voci che la usano | 1 |
+
+### <a id="fonte-varta-energy-5000-istruzioni"></a>Istruzioni del VARTA Power Bank Energy 5000
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-5000-istruzioni` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57975_524308_cd53e1bbf46452402bd2df0dfbd9a88a2353d5cc.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
+| Voci che la usano | 1 |
 
 ### <a id="fonte-creality-k1c-pagina"></a>K1C Carbon Fiber 3D Printer
 
@@ -2498,6 +2643,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Voci che la usano | 2 |
 | Note | Pagina letta da un agente di lettura web il 2026-11-06. |
 
+### <a id="fonte-tp-link-tl-pb10000-pagina"></a>TL-PB10000 – 10000mAh Power Bank
+
+| Campo | Valore |
+|---|---|
+| Id | `tp-link-tl-pb10000-pagina` |
+| Editore | TP-Link |
+| Link | <https://www.tp-link.com/baltic/products/details/tl-pb10000.html> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Misure, massa, corrente in uscita |
+| Voci che la usano | 1 |
+| Note | Dichiara solo la capacità delle celle a 3,7 V. |
+
 ### <a id="fonte-qidi-box-guida"></a>Tutorial for Multi-Color Printing: Connection and Use of QIDI BOX
 
 | Campo | Valore |
@@ -2513,6 +2673,51 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Voci che la usano | 1 |
 | Note | Pagina letta da un agente di lettura web il 2026-11-06. |
 
+### <a id="fonte-varta-energy-10000-pagina"></a>VARTA Power Bank Energy 10000 (tipo 57976)
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-10000-pagina` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-10000> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
+| Voci che la usano | 1 |
+| Note | Lo spegnimento automatico a basso consumo non è dichiarato. |
+
+### <a id="fonte-varta-energy-15000-pagina"></a>VARTA Power Bank Energy 15000 (tipo 57977)
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-15000-pagina` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-15000> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
+| Voci che la usano | 1 |
+| Note | Lo spegnimento automatico a basso consumo non è dichiarato. |
+
+### <a id="fonte-varta-energy-5000-pagina"></a>VARTA Power Bank Energy 5000 (tipo 57975)
+
+| Campo | Valore |
+|---|---|
+| Id | `varta-energy-5000-pagina` |
+| Editore | VARTA Consumer Batteries |
+| Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-5000> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
+| Voci che la usano | 1 |
+| Note | Lo spegnimento automatico a basso consumo non è dichiarato. |
+
 ### <a id="fonte-superlightingled-larghezze-strisce"></a>What LED Strip Widths Are Available?
 
 | Campo | Valore |
@@ -2527,6 +2732,34 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Larghezze più comuni delle strisce LED: «The three common widths of led strip lights are 8mm, 10mm, and 12mm» |
 | Voci che la usano | 1 |
 | Note | Articolo di un produttore di strisce LED (aggiornato il 3 gennaio 2025), non una scheda tecnica: le larghezze sono valori tipici. |
+
+### <a id="fonte-xiaomi-pb-22w-lite-panoramica"></a>Xiaomi Power Bank 10000mAh 22.5W Lite – Overview
+
+| Campo | Valore |
+|---|---|
+| Id | `xiaomi-pb-22w-lite-panoramica` |
+| Editore | Xiaomi |
+| Link | <https://www.mi.com/global/product/xiaomi-power-bank-10000mah-22w-lite/> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Massa, modalità per i piccoli consumi |
+| Voci che la usano | 2 |
+
+### <a id="fonte-xiaomi-pb-22w-lite-specifiche"></a>Xiaomi Power Bank 10000mAh 22.5W Lite – Specs
+
+| Campo | Valore |
+|---|---|
+| Id | `xiaomi-pb-22w-lite-specifiche` |
+| Editore | Xiaomi |
+| Link | <https://www.mi.com/global/product/xiaomi-power-bank-10000mah-22w-lite/specs/> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Modello, misure, capacità nominale a 5 V, corrente in uscita |
+| Voci che la usano | 1 |
 
 ## Limiti e precisione
 

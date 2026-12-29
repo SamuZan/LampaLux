@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react
 import {
   ALIMENTAZIONI_MODULO,
   ATTACCHI,
+  COMANDI_USB,
   CONTROLLI,
   DRIVER_MODULO,
   FISSAGGI_MODULO,
@@ -298,6 +299,26 @@ export function FormLampadina({ onAggiungi }: FormLampadinaProps) {
             onCambia={(ce) => cambia('ce', ce)}
           />
         </fieldset>
+      )}
+
+      {bozza.base === 'LED_STRIP' && (
+        <Interruttore
+          etichetta={CAMPI.usb.etichetta}
+          aiuto={CAMPI.usb.aiuto}
+          attivo={bozza.usb}
+          onCambia={(usb) => cambia('usb', usb)}
+        />
+      )}
+      {bozza.base === 'LED_STRIP' && bozza.usb && (
+        <div className="form-lampadina-campi">
+          {campo('corrente', { numerico: true })}
+          {campo('comando', {
+            opzioni: [
+              ['', t.form.comando] as const,
+              ...COMANDI_USB.map((v) => [v, t.comandi[v]] as const),
+            ],
+          })}
+        </div>
       )}
 
       {puoEssereRicaricabile(bozza.base) && (

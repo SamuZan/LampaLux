@@ -21,6 +21,9 @@
         "h": 110
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "EPREL la dichiara «colour tuneable», ma Shelly la descrive come bianco regolabile 2700–6500 K: si segue il produttore. La pagina indica 800 lm, EPREL 806 lm.",
@@ -48,6 +51,9 @@
         "h": 110
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-2726296"],

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LAMPADINE } from '../src/data/lampadine.ts';
-import { LIMITI_NON_DICHIARATI } from '../src/data/schemaLampadina.ts';
+import { lampadinaUtenteSchema, LIMITI_NON_DICHIARATI } from '../src/data/schemaLampadina.ts';
 import { leggiIes } from '../src/import/ies.ts';
 import {
   elencoVisibile,
@@ -66,6 +66,38 @@ describe('form della lampadina personalizzata', () => {
       'massa',
     ]);
     expect(di({ ricaricabile: true, base: 'LED_STRIP', lengthM: '2' })).toBeNull();
+  });
+
+  it('alimentazione: rete, USB solo per le strisce, mai doppia (14.4b)', () => {
+    const di = (modifiche: Partial<Bozza>) => {
+      const esito = crea(modifiche);
+      return esito.ok ? esito.lampadina.alimentazione : esito.errori;
+    };
+    const striscia = { base: 'LED_STRIP', lengthM: '1,5' } as const;
+    expect(di({})).toEqual({ tipo: 'rete_230V' });
+    expect(di({ usb: true })).toEqual({ tipo: 'rete_230V' });
+    expect(di({ ...striscia, usb: true })).toEqual({
+      tipo: 'usb_5V',
+      correnteMa: null,
+      comando: null,
+    });
+    expect(di({ ...striscia, usb: true, corrente: '300', comando: 'cavo' })).toEqual({
+      tipo: 'usb_5V',
+      correnteMa: 300,
+      comando: 'cavo',
+    });
+    expect(di({ ...striscia, usb: true, corrente: '-3' })).toEqual(['corrente']);
+    expect(di({ ricaricabile: true, ricarica: 'usb' })).toBeNull();
+  });
+
+  it('una lampadina salvata prima del 14.4b resta valida', () => {
+    const esito = crea({});
+    if (!esito.ok) throw new Error('bozza non valida');
+    // `undefined` sparisce dal JSON, come il campo che manca nei progetti vecchi.
+    const vecchia = JSON.parse(
+      JSON.stringify({ ...esito.lampadina, alimentazione: undefined }),
+    ) as unknown;
+    expect(lampadinaUtenteSchema.parse(vecchia).alimentazione).toBeNull();
   });
 
   it('crea una lampadina valida, con la virgola decimale e i facoltativi vuoti a null', () => {

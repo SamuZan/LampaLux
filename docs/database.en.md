@@ -8,7 +8,7 @@ Field names and enumerated values are in the code as written (partly English, pa
 
 ## Bulbs (`src/data/bulbs`)
 
-- One file per manufacturer or group: `philips.json` (Philips and Philips Hue), `ledvance.json` (LEDVANCE and OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `generiche.json` (generic).
+- One file per manufacturer or group: `philips.json` (Philips and Philips Hue), `ledvance.json` (LEDVANCE and OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `paulmann.json`, `parmida.json`, `generiche.json` (generic).
 - Each file has the shape `{ "descrizione": "…", "lampadine": [ … ] }`.
 - Validation:
   - `src/data/schemaLampadina.ts`: `lampadinaDbSchema` validates a database entry, `lampadinaUtenteSchema` a bulb entered by the user. The consistency rules are the same. The module doesn't depend on the rest of the app, so the project schema uses it too.
@@ -34,9 +34,10 @@ Field names and enumerated values are in the code as written (partly English, pa
 | `cctK` | integer or null | Fixed colour temperature (K). |
 | `cctRangeK` | `[min, max]` or null | Colour temperature range (K), with min < max. |
 | `cri` | 0–100 or null | Colour rendering index Ra. "≥ 80" is written as 80. |
-| `beamAngleDeg` | 0–360 or null | Beam angle. EPREL gives it only for directional lamps (spotlights). Otherwise it is taken from the manufacturer's data sheet, or stays null. |
+| `beamAngleDeg` | 0–360 or null | Beam angle. EPREL gives it only for directional lamps (spotlights). Otherwise it is taken from the manufacturer's data sheet, or stays null. Always null for LED strips: the declared value applies to each stretch and the simulation would read it as a spotlight beam, so it goes in the `note`. |
 | `sizeMm` | `{ d, h }` or null | Maximum diameter and height (including the base) in mm. For strips: `d` = width, `h` = thickness (null if not declared). |
 | `lengthM` | number or null | Strip length (m). Required for `LED_STRIP` and null for all other bulbs. |
+| `alimentazione` | `{ tipo: "rete_230V" }`, `{ tipo: "usb_5V", correnteMa, comando }` or null | What powers the light (task 14.4b). `usb_5V` only for LED strips: `correnteMa` is the current needed, `comando` is `telecomando` (remote), `cavo` (buttons on the cable) or `nessuno` (none); null = not declared. Null for LED kits (`modulo.alimentazione` says it) and for USB-only rechargeable bulbs (`ricaricabile` says it); required in every other database entry. The code always reads it through `alimentazioneLuce(lampadina)` (`src/store/alimentazione.ts`). In EPREL it is the `mains` field (`MLS` = mains voltage), checked for all entries on 2026-12-29. |
 | `modulo` | object or null | Disc, fixing, driver, power supply and CE marking of the flat LED kit. Required for `MODULO_LED` and null for all other bulbs. |
 | `ricaricabile` | `{ autonomiaH, lumenABatteria, ricarica, telecomando, massaG, sourceIds }` or null | Bulb with the battery inside (task 14.4a). Also null if the field is missing. `ricarica` (charging): `usb` (the cap only holds it), `nel_portalampada` (in the lampholder) or `entrambe` (both). Inside the object, null = not declared by the data sheet. `lumenABatteria` is the flux on battery, often lower than `lumen`: only the battery lamp uses it. Never for LED strips and kits. "Emergency" lamps are accepted only if the data sheet says they also light up outside a powered lampholder. |
 | `maxTempC` | number or null | Maximum temperature declared by the manufacturer (°C). LEDVANCE data sheets give the temperature at the *tc* test point. Almost always null: the thermal estimate is done by the physics. |
@@ -244,23 +245,41 @@ Format sources: `credits.manual.json`, entries `three-iesloader`, `dialux-eulumd
 
 ### Current content (2026-10-31)
 
-The database contains 42 bulbs, all with `verified: true` (updated on 2026-12-22: 6 LEDVANCE LED kit entries instead of the 4 Kanlux ones; on 2026-12-29: the first rechargeable one). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
+The database contains 46 bulbs, all with `verified: true` (updated on 2026-12-22: 6 LEDVANCE LED kit entries instead of the 4 Kanlux ones; on 2026-12-29: the first rechargeable one and 4 lights powered from 5 V USB). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
 
 | Group | No. | Products |
 | --- | --- | --- |
 | Philips Hue | 7 | White and Color Ambiance A60, GU10 and E14; White Ambiance A60 and Filament ST72; White A67; White Filament A60 |
 | Philips | 2 | WarmGlow GU10 (dim to warm); LED classic G93 |
 | IKEA | 6 | KAJPLATS: 3 colour and 2 tunable white; SOLHETTA 4000 K |
-| LEDVANCE / OSRAM | 10 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO halogen G9, reference for thermal checks; flat LED kits MAG LED RING P 12, 16 and 22 W (Ø 130, 180 and 230 × 31 mm), each at 3000 and 4000 K: screws or magnets, integrated driver, 230 V, class II, EU declaration 2026 / 9C1-4417229-EN-00 |
+| LEDVANCE / OSRAM | 12 | Classic A60; PAR16 GU10; SMART+ WiFi Multicolour; HALOPIN PRO halogen G9, reference for thermal checks; flat LED kits MAG LED RING P 12, 16 and 22 W (Ø 130, 180 and 230 × 31 mm), each at 3000 and 4000 K: screws or magnets, integrated driver, 230 V, class II, EU declaration 2026 / 9C1-4417229-EN-00; 5 V USB strips Flex COB (80 lm) and FLEX TV Mood Light (110 lm) |
 | TP-Link Tapo | 3 | L530E, L510E, L630 |
 | Shelly | 2 | Duo Bulb Gen3, Multicolor Bulb Gen3 |
 | Nanoleaf | 4 | 3 bulbs and the 2 m Essentials strip |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
 | New Garden | 1 | Lapera E27: USB rechargeable, 350 lm, remote control |
+| Paulmann | 1 | Function USB-Strip 30 cm: 5 V USB, 60 lm |
+| Parmida | 1 | 2 m 5 V USB COB strip: 600 lm, buttons on the cable, no CE declared |
 | Generic (V-TAC) | 3 | E27, GU10 with CRI 95, G9 |
 
 LED strip data in EPREL records refers to a sample length (for example 0.5 m for Govee and 1 m for Tapo), not to the strip as sold. That is why the only strip in the database (Nanoleaf) comes from the manufacturer's data sheet.
+
+## Power banks (`src/data/powerbank.json`)
+
+Common, flat models for the battery base (task 14.4b). Schema and runtime in `src/data/powerbank.ts`, tests in `tests/powerbank.test.ts`.
+
+| Field | Meaning |
+| --- | --- |
+| `misureMm` | `{ l, w, h }`: length, width, thickness, in decreasing order. |
+| `massaG` | Mass (g). |
+| `capacitaNominaleMah` | Capacity **at the 5 V output**, or null if not declared. It is not the big number on the box, which refers to the 3.7 V cells. |
+| `correnteMaxMa` | Maximum current at 5 V from a single socket, or null. |
+| `bassoConsumo` | `{ modo, sourceIds }` or null. `si_spegne`: the manufacturer declares that it switches off by itself with a small load. `modalita_dedicata`: it has a mode for small loads, to be activated by hand. Null = not declared: try it. |
+
+- **Runtime**: `autonomiaPowerBankH(capacitaNominaleMah, watt)` = mAh × 5 V ÷ 1000 ÷ watts. Without the rated capacity it is null, no estimate.
+- The user's own measures live in the project, in `lampada.alimentazione` (`energia` = rated capacity).
+- **Content (2026-12-29)**: Varta Energy 5000, 10000 and 15000; Xiaomi 22.5W Lite and Mi Power Bank 3 Ultra Compact; TP-Link TL-PB10000 (no rated capacity). None declares `si_spegne`.
 
 ## Printers (`src/data/stampante.json`)
 

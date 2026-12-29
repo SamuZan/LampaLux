@@ -1,4 +1,4 @@
-import type { Lampadina } from '../data/schemaLampadina.ts';
+import type { AlimentazioneSorgente, Lampadina } from '../data/schemaLampadina.ts';
 import type { Alimentazione, Progetto } from './schema.ts';
 
 /**
@@ -12,13 +12,35 @@ type Lampada = Pick<Progetto['lampada'], 'tipo' | 'alimentazione'>;
 export const alimentazioneInUso = ({ tipo, alimentazione }: Lampada): Alimentazione['tipo'] =>
   tipo === 'sospensione' ? 'filo' : alimentazione.tipo;
 
+/**
+ * Cosa alimenta la luce, per tutte le lampadine (compito 14.4b): unico posto che legge i campi della
+ * scheda. `batteria` = solo la sua batteria interna, perché l'attacco la regge e basta.
+ */
+export function alimentazioneLuce(l: Lampadina): AlimentazioneSorgente | { tipo: 'batteria' } {
+  if (l.modulo) {
+    const { alimentazione, driver } = l.modulo;
+    // Con il driver esterno il kit, com'è venduto, va alla rete anche se al disco arrivano 5 V.
+    return alimentazione.tipo === 'bassa_tensione' &&
+      alimentazione.volt === 5 &&
+      driver.tipo === 'integrato'
+      ? { tipo: 'usb_5V', correnteMa: null, comando: null }
+      : { tipo: 'rete_230V' };
+  }
+  // Se si ricarica solo dalla presa USB, il cavo di rete della lampada non le serve.
+  if (l.ricaricabile?.ricarica === 'usb') return { tipo: 'batteria' };
+  return l.alimentazione ?? { tipo: 'rete_230V' };
+}
+
 /** Alimentazioni con cui la lampadina funziona, dalla preferita. */
 export function alimentazioniLampadina(l: Lampadina): Alimentazione['tipo'][] {
-  if (!l.ricaricabile) return ['filo'];
-  // Se si ricarica solo dalla presa USB, il cavo di rete della lampada non le serve.
-  return l.ricaricabile.ricarica === 'usb'
-    ? ['lampadina_ricaricabile']
-    : ['lampadina_ricaricabile', 'filo'];
+  switch (alimentazioneLuce(l).tipo) {
+    case 'usb_5V':
+      return ['power_bank'];
+    case 'batteria':
+      return ['lampadina_ricaricabile'];
+    case 'rete_230V':
+      return l.ricaricabile ? ['lampadina_ricaricabile', 'filo'] : ['filo'];
+  }
 }
 
 /** Lampadina con il flusso che dà davvero con l'alimentazione scelta. */

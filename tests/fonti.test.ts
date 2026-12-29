@@ -37,6 +37,7 @@ function vociDelProgetto(): VoceConFonti[] {
       '../src/data/attacchi.json',
       '../src/data/stampante.json',
       '../src/data/multimateriale.json',
+      '../src/data/powerbank.json',
     ],
     { import: 'default', eager: true },
   );

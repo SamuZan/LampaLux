@@ -1,0 +1,128 @@
+{
+  "descrizione": "Power bank comuni e piatti per la base a batteria (compito 14.4b). misureMm: lunghezza, larghezza, spessore. capacitaNominaleMah: in uscita a 5 V, non quella delle celle a 3,7 V scritta in grande sulla scatola. correnteMaxMa: a 5 V, da una sola presa. null = non dichiarato.",
+  "powerbank": [
+    {
+      "id": "varta-energy-5000",
+      "brand": "Varta",
+      "model": "Power Bank Energy 5000",
+      "code": "57975",
+      "misureMm": {
+        "l": 137.5,
+        "w": 72.5,
+        "h": 10.5
+      },
+      "massaG": 150,
+      "capacitaNominaleMah": 2960,
+      "correnteMaxMa": 2400,
+      "bassoConsumo": null,
+      "note": "Corrente a 5 V della presa USB-C; anche la USB-A dà 2,4 A, in tutto al massimo 12 W.",
+      "sourceIds": ["varta-energy-5000-pagina", "varta-energy-5000-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "varta-energy-10000",
+      "brand": "Varta",
+      "model": "Power Bank Energy 10000",
+      "code": "57976",
+      "misureMm": {
+        "l": 138,
+        "w": 73,
+        "h": 15
+      },
+      "massaG": 233,
+      "capacitaNominaleMah": 5920,
+      "correnteMaxMa": 3000,
+      "bassoConsumo": null,
+      "note": "Corrente a 5 V della presa USB-C; la USB-A dà 2,4 A, in tutto al massimo 15 W.",
+      "sourceIds": ["varta-energy-10000-pagina", "varta-energy-10000-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "varta-energy-15000",
+      "brand": "Varta",
+      "model": "Power Bank Energy 15000",
+      "code": "57977",
+      "misureMm": {
+        "l": 138,
+        "w": 73.5,
+        "h": 21
+      },
+      "massaG": 337,
+      "capacitaNominaleMah": 8880,
+      "correnteMaxMa": 3000,
+      "bassoConsumo": null,
+      "note": "Corrente a 5 V della presa USB-C; la USB-A dà 2,4 A, in tutto al massimo 15 W.",
+      "sourceIds": ["varta-energy-15000-pagina", "varta-energy-15000-istruzioni"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "xiaomi-10000-22w-lite",
+      "brand": "Xiaomi",
+      "model": "Power Bank 10000mAh 22.5W Lite",
+      "code": "P16ZM",
+      "misureMm": {
+        "l": 148.4,
+        "w": 73,
+        "h": 15
+      },
+      "massaG": 227,
+      "capacitaNominaleMah": 5500,
+      "correnteMaxMa": 3000,
+      "bassoConsumo": {
+        "modo": "modalita_dedicata",
+        "sourceIds": ["xiaomi-pb-22w-lite-panoramica"]
+      },
+      "note": "La modalità per i piccoli consumi si attiva con due pressioni del pulsante di controllo della carica; quanto dura non è dichiarato.",
+      "sourceIds": ["xiaomi-pb-22w-lite-specifiche", "xiaomi-pb-22w-lite-panoramica"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "xiaomi-mi-pb3-ultra-compact",
+      "brand": "Xiaomi",
+      "model": "10000mAh Mi Power Bank 3 Ultra Compact",
+      "code": null,
+      "misureMm": {
+        "l": 90,
+        "w": 63.9,
+        "h": 24.4
+      },
+      "massaG": 200,
+      "capacitaNominaleMah": 5500,
+      "correnteMaxMa": 3000,
+      "bassoConsumo": {
+        "modo": "modalita_dedicata",
+        "sourceIds": ["xiaomi-mi-pb3-ultra-compact-panoramica"]
+      },
+      "note": "Corto ma spesso. Peso dichiarato «circa 200 g». Corrente della presa USB-C; la USB-A dà 2,4 A. La modalità per i piccoli consumi si attiva con due pressioni del pulsante di controllo della carica; quanto dura non è dichiarato.",
+      "sourceIds": [
+        "xiaomi-mi-pb3-ultra-compact-specifiche",
+        "xiaomi-mi-pb3-ultra-compact-panoramica"
+      ],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "tp-link-tl-pb10000",
+      "brand": "TP-Link",
+      "model": "TL-PB10000",
+      "code": "TL-PB10000",
+      "misureMm": {
+        "l": 153.8,
+        "w": 65.5,
+        "h": 13.7
+      },
+      "massaG": 213,
+      "capacitaNominaleMah": null,
+      "correnteMaxMa": 2100,
+      "bassoConsumo": null,
+      "note": "La pagina dichiara solo la capacità delle celle (10000 mAh a 3,7 V): senza quella in uscita l'autonomia non si stima.",
+      "sourceIds": ["tp-link-tl-pb10000-pagina"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    }
+  ]
+}

@@ -21,6 +21,9 @@
         "h": 110
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "Il «1100» fa parte del nome commerciale, non è il flusso: la pagina Hue («1.055 lm a 4.000 K») e la scheda EPREL dichiarano 1055 lm.",
@@ -48,6 +51,9 @@
         "h": 110
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-2476111", "hue-wa-a60-e27-1100-pagina"],
@@ -74,6 +80,9 @@
         "h": 57
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1805047", "hue-wca-gu10-pagina"],
@@ -100,6 +109,9 @@
         "h": 77
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1403021", "hue-wca-sferetta-e14-pagina"],
@@ -126,6 +138,9 @@
         "h": 115
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "La pagina Hue indica 550 lm, la scheda EPREL 580 lm: si usa il valore EPREL.",
@@ -153,6 +168,9 @@
         "h": 131
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-2187069", "hue-white-a67-e27-1600-pagina"],
@@ -179,6 +197,9 @@
         "h": 164
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-400278", "hue-wa-filament-st72-e27-pagina"],
@@ -205,6 +226,9 @@
         "h": 54
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-387455", "philips-warmglow-gu10-345-scheda"],
@@ -231,6 +255,9 @@
         "h": 140
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1825194", "philips-led-classic-g93-e27-806-scheda"],

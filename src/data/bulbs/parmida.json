@@ -1,0 +1,37 @@
+{
+  "descrizione": "Luci USB a 5 V Parmida LED Technologies, da alimentare con un power bank. Valori dalla scheda del produttore.",
+  "lampadine": [
+    {
+      "id": "parmida-cob-usb-2m-3000k",
+      "brand": "Parmida",
+      "model": "5V USB COB LED Strip Light Kit 6.5 ft",
+      "code": "PLED-CSTR3K-5V-USB",
+      "base": "LED_STRIP",
+      "technology": "led",
+      "watt": 10,
+      "lumen": 600,
+      "control": "dimmable",
+      "smart": false,
+      "cctK": 3000,
+      "cctRangeK": null,
+      "cri": null,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 10.2,
+        "h": null
+      },
+      "lengthM": 1.98,
+      "alimentazione": {
+        "tipo": "usb_5V",
+        "correnteMa": 2000,
+        "comando": "cavo"
+      },
+      "modulo": null,
+      "maxTempC": null,
+      "note": "Stessi watt e lumen dichiarati per le versioni da 2700, 4000, 5000 e 6000 K. Tasti sul cavo per accendere e regolare. La scheda chiede una presa USB da 5 V e 2 A. Misure convertite dai pollici: 6,5 piedi × 0,4 pollici (nel testo la scheda parla però di 6 piedi di luce). Fascio di ogni tratto 160°. Prodotto per il mercato americano, certificato UL: la marcatura CE non è dichiarata.",
+      "sourceIds": ["parmida-cob-usb-scheda"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    }
+  ]
+}

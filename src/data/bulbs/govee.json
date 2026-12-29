@@ -21,6 +21,9 @@
         "h": 120
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "note": "EPREL non indica l'attacco: E27 dalla pagina Govee.",
@@ -48,6 +51,9 @@
         "h": 122
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1730157"],

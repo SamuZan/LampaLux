@@ -1,7 +1,12 @@
 import type { Lampadina } from '../data/schemaLampadina.ts';
 import testi from '../i18n/testi.ts';
-import { alimentazioneInUso, alimentazioniLampadina } from '../store/alimentazione.ts';
+import {
+  alimentazioneInUso,
+  alimentazioneLuce,
+  alimentazioniLampadina,
+} from '../store/alimentazione.ts';
 import { useApp } from '../store/progetto.ts';
+import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 
 const t = testi.passoLampadina.alimentazione;
@@ -21,12 +26,19 @@ export function AvvisoAlimentazione({ lampadina, onMostra }: AvvisoAlimentazione
   const lampada = useApp((s) => s.progetto.lampada);
   const aggiorna = useApp((s) => s.aggiornaSezione);
   const adatte = alimentazioniLampadina(lampadina);
-  if (adatte.includes(alimentazioneInUso(lampada))) return null;
+  const inUso = alimentazioneInUso(lampada);
+  if (adatte.includes(inUso)) return null;
   const adatta = adatte.find((a) => a !== 'power_bank');
-  const servonoRicaricabili = lampadina.ricaricabile === null;
+  const usb = alimentazioneLuce(lampadina).tipo === 'usb_5V';
+  const servonoRicaricabili = usb
+    ? inUso === 'lampadina_ricaricabile'
+    : lampadina.ricaricabile === null;
+  const testo = usb ? t.usb : servonoRicaricabili ? t.nonRicaricabile : t.soloBatteria;
   return (
     <Warning livello="attenzione" titolo={t.titolo}>
-      <p>{servonoRicaricabili ? t.nonRicaricabile : t.soloBatteria}</p>
+      <p>
+        <TestoConTermini testo={testo} />
+      </p>
       <div className="lampadina-uscite">
         <button type="button" onClick={() => onMostra(servonoRicaricabili)}>
           {servonoRicaricabili ? t.mostraRicaricabili : t.mostraTutte}

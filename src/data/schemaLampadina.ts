@@ -21,6 +21,9 @@ export const ALIMENTAZIONI_MODULO = ['rete_230V', 'bassa_tensione'] as const;
 /** Come si ricarica una lampadina con la batteria dentro (compito 14.4a). */
 export const RICARICHE = ['usb', 'nel_portalampada', 'entrambe'] as const;
 
+/** Come si accende una luce USB: telecomando compreso, tasti sul cavo o nessun comando suo. */
+export const COMANDI_USB = ['telecomando', 'cavo', 'nessuno'] as const;
+
 export const TECNOLOGIE = ['led', 'led_filament', 'halogen', 'incandescent'] as const;
 
 export const CONTROLLI = [
@@ -44,7 +47,7 @@ export const CONTROLLI_CON_INTERVALLO: readonly Controllo[] = [
 /** Controlli con un bianco fisso, che quindi deve essere dichiarato. */
 export const CONTROLLI_CON_CCT_FISSA: readonly Controllo[] = ['fixed', 'dimmable'];
 
-const dataIso = z
+export const dataIso = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data attesa nel formato AAAA-MM-GG')
   .refine((testo) => !Number.isNaN(Date.parse(testo)), 'Data inesistente');
@@ -72,7 +75,10 @@ const campi = {
   cctRangeK: z.tuple([kelvin, kelvin]).nullable(),
   /** Indice di resa cromatica (Ra) dichiarato; «≥ 80» si scrive 80. */
   cri: z.number().min(0).max(100).nullable(),
-  /** Angolo del fascio (°); null per le lampadine che la scheda non dichiara. */
+  /**
+   * Angolo del fascio (°); null per le lampadine che la scheda non dichiara. Per una striscia LED
+   * vale per ogni tratto, non per la striscia avvolta attorno alla colonna: si scrive nella nota.
+   */
   beamAngleDeg: z.number().positive().max(360).nullable(),
   /**
    * Ingombro (mm): `d` diametro massimo, `h` altezza compreso l'attacco. Per le strisce LED
@@ -87,6 +93,26 @@ const campi = {
   note: z.string().optional(),
   checkedOn: dataIso,
 };
+
+/**
+ * Cosa alimenta la luce (compito 14.4b). null per i kit LED, che lo dicono in `modulo.alimentazione`,
+ * e per le lampadine che vanno solo con la loro batteria. Si legge con `alimentazioneLuce`
+ * (store/alimentazione.ts), che risponde per tutte.
+ */
+const alimentazioneSorgente = z
+  .discriminatedUnion('tipo', [
+    /** Dalla rete, anche con il suo alimentatore. */
+    z.object({ tipo: z.literal('rete_230V') }),
+    z.object({
+      tipo: z.literal('usb_5V'),
+      /** Corrente richiesta (mA); null = non dichiarata. */
+      correnteMa: z.number().positive().nullable(),
+      /** null = non dichiarato. */
+      comando: z.enum(COMANDI_USB).nullable(),
+    }),
+  ])
+  .nullable();
+export type AlimentazioneSorgente = NonNullable<z.infer<typeof alimentazioneSorgente>>;
 
 const mm = z.number().positive();
 
@@ -209,9 +235,13 @@ const ricaricabileUtenteSchema = ricaricabileSchema(z.array(z.string().min(1)).m
 export type Ricaricabile = z.infer<typeof ricaricabileDbSchema>;
 
 type Campi = z.infer<z.ZodObject<typeof campi>> & {
+  alimentazione: AlimentazioneSorgente | null;
   modulo: ModuloLed | null;
   ricaricabile: Ricaricabile | null;
 };
+
+/** Kit LED e lampadine che vanno solo con la loro batteria: l'alimentazione la dice un altro campo. */
+const alimentazioneAltrove = (l: Campi) => l.modulo !== null || l.ricaricabile?.ricarica === 'usb';
 
 /** Regole di coerenza tra i campi, uguali per il database e per le lampadine dell'utente. */
 function regole(l: Campi, ctx: z.RefinementCtx) {
@@ -225,6 +255,12 @@ function regole(l: Campi, ctx: z.RefinementCtx) {
   }
   if (l.ricaricabile && (l.base === 'LED_STRIP' || l.base === 'MODULO_LED')) {
     errore('ricaricabile', 'Solo una lampadina con attacco può avere la batteria dentro');
+  }
+  if (l.alimentazione && alimentazioneAltrove(l)) {
+    errore('alimentazione', "L'alimentazione è già scritta in modulo o ricaricabile");
+  }
+  if (l.alimentazione?.tipo === 'usb_5V' && l.base !== 'LED_STRIP') {
+    errore('alimentazione', 'Solo una striscia LED si alimenta dalla USB a 5 V');
   }
   if (l.cctK !== null && l.cctRangeK !== null) {
     errore('cctK', 'Indica cctK oppure cctRangeK, non entrambi');
@@ -244,6 +280,8 @@ function regole(l: Campi, ctx: z.RefinementCtx) {
 export const lampadinaDbSchema = z
   .object({
     ...campi,
+    /** Nel database va sempre scritta, dopo averla controllata sulla fonte. */
+    alimentazione: alimentazioneSorgente,
     /** Kit LED circolare: obbligatorio per MODULO_LED, null per le altre. */
     modulo: moduloDbSchema.nullable(),
     /** Batteria interna: si scrive solo per le lampadine ricaricabili. */
@@ -252,7 +290,12 @@ export const lampadinaDbSchema = z
     /** true solo se ogni valore non nullo è letto da una fonte ufficiale. */
     verified: z.boolean(),
   })
-  .superRefine(regole);
+  .superRefine((l, ctx) => {
+    regole(l, ctx);
+    if (l.alimentazione === null && !alimentazioneAltrove(l)) {
+      ctx.addIssue({ code: 'custom', path: ['alimentazione'], message: 'Alimentazione mancante' });
+    }
+  });
 
 /**
  * Lampadina inserita dall'utente («misura dell'utente», SPECIFICA «Fonti dei dati»): resta nel
@@ -262,6 +305,8 @@ export const lampadinaDbSchema = z
 export const lampadinaUtenteSchema = z
   .object({
     ...campi,
+    /** Default null, cioè dalla rete: le lampadine salvate prima del compito 14.4b restano valide. */
+    alimentazione: alimentazioneSorgente.default(null),
     /** Default null: le lampadine salvate prima del compito 9.1a restano valide. */
     modulo: moduloUtenteSchema.nullable().default(null),
     /** Default null: le lampadine salvate prima del compito 14.4a restano valide. */

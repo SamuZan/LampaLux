@@ -1,0 +1,37 @@
+{
+  "descrizione": "Luci USB a 5 V Paulmann, da alimentare con un power bank. Valori dal foglio dati del produttore.",
+  "lampadine": [
+    {
+      "id": "paulmann-usb-strip-30cm-6000k",
+      "brand": "Paulmann",
+      "model": "Function USB-Strip 30 cm",
+      "code": "70455",
+      "base": "LED_STRIP",
+      "technology": "led",
+      "watt": 1.5,
+      "lumen": 60,
+      "control": "fixed",
+      "smart": false,
+      "cctK": 6000,
+      "cctRangeK": null,
+      "cri": null,
+      "beamAngleDeg": null,
+      "sizeMm": {
+        "d": 5,
+        "h": 2.5
+      },
+      "lengthM": 0.3,
+      "alimentazione": {
+        "tipo": "usb_5V",
+        "correnteMa": null,
+        "comando": null
+      },
+      "modulo": null,
+      "maxTempC": null,
+      "note": "EAN 4000870704554. Striscia corta in metallo e plastica, luce molto fredda, non dimmerabile. Corrente e CRI non dichiarati. Foglio dati del 2017: controlla che sia ancora in vendita.",
+      "sourceIds": ["paulmann-70455-foglio", "paulmann-70455-fiche"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    }
+  ]
+}

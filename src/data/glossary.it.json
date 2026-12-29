@@ -679,6 +679,14 @@
       "definizione": "Lampadina con l'attacco normale (E27 o E14) e una batteria dentro, che si accende anche se il portalampada non è collegato a niente. Quando è scarica si svita e si ricarica, con un cavo USB o in un portalampada alimentato; a batteria può fare meno luce che a rete. Non è una lampadina «di emergenza», che di solito si accende solo quando manca la corrente.",
       "esempio": "Con una lampadina ricaricabile una lampada da tavolo può stare su uno scaffale senza presa: niente cavo, e la base resta chiusa.",
       "correlati": ["lumen", "dimmerabile"]
+    },
+    {
+      "id": "usb-5v",
+      "termine": "USB a 5 V",
+      "categoria": "lampadine",
+      "definizione": "La corrente a bassa tensione delle prese USB: quella di un computer, di un caricatore o di un power bank. Una luce a 5 V si collega solo lì, mai alla rete a 230 V; al contrario, una lampadina normale non si accende con una presa USB. Conta anche la corrente, in ampere: la presa deve darne almeno quanta ne chiede la luce.",
+      "esempio": "Una striscia LED da 1,5 W a 5 V chiede 0,3 A: qualsiasi power bank la alimenta.",
+      "correlati": ["lampadina-ricaricabile", "driver-led"]
     }
   ]
 }

@@ -34,6 +34,7 @@ const databaseJson = import.meta.glob<unknown>(
     '../data/attacchi.json',
     '../data/stampante.json',
     '../data/multimateriale.json',
+    '../data/powerbank.json',
   ],
   { eager: true, import: 'default' },
 );

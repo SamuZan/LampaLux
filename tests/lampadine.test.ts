@@ -26,6 +26,7 @@ const valida: LampadinaDb = {
   beamAngleDeg: null,
   sizeMm: { d: 60, h: 110 },
   lengthM: null,
+  alimentazione: { tipo: 'rete_230V' },
   modulo: null,
   ricaricabile: null,
   maxTempC: null,
@@ -53,7 +54,12 @@ const modulo: NonNullable<LampadinaDb['modulo']> = {
 /** Primo campo degli errori: «modulo» per tutto quello che sta dentro il modulo. */
 const campiErrati = (voce: Partial<LampadinaDb>) => errori(voce).map((p) => p.split('.')[0]);
 
-const kit: Partial<LampadinaDb> = { base: 'MODULO_LED', modulo, sizeMm: { d: 125, h: 30 } };
+const kit: Partial<LampadinaDb> = {
+  base: 'MODULO_LED',
+  alimentazione: null,
+  modulo,
+  sizeMm: { d: 125, h: 30 },
+};
 
 const errori = (voce: Partial<LampadinaDb>) =>
   lampadinaDbSchema.safeParse({ ...valida, ...voce }).error?.issues.map((i) => i.path.join('.')) ??
@@ -85,6 +91,28 @@ describe('schema delle lampadine', () => {
       'ricaricabile',
     ]);
     expect(errori({ ...kit, ricaricabile: batteria })).toEqual(['ricaricabile']);
+  });
+
+  it('alimentazione: sempre scritta, una volta sola; la USB solo per le strisce (14.4b)', () => {
+    const usb = { tipo: 'usb_5V', correnteMa: null, comando: null } as const;
+    const aBatteria = {
+      autonomiaH: null,
+      lumenABatteria: null,
+      ricarica: 'usb',
+      telecomando: null,
+      massaG: null,
+      sourceIds: ['scheda-prova'],
+    } as const;
+    const soloBatteria = { ricaricabile: { ...aBatteria, sourceIds: ['scheda-prova'] } };
+    expect(errori({ base: 'LED_STRIP', lengthM: 1, alimentazione: usb })).toEqual([]);
+    expect(errori({ alimentazione: usb })).toEqual(['alimentazione']);
+    expect(errori({ alimentazione: null })).toEqual(['alimentazione']);
+    expect(errori({ ...kit, alimentazione: { tipo: 'rete_230V' } })).toEqual(['alimentazione']);
+    expect(errori(soloBatteria)).toEqual(['alimentazione']);
+    expect(errori({ ...soloBatteria, alimentazione: null })).toEqual([]);
+    expect(
+      errori({ base: 'LED_STRIP', lengthM: 1, alimentazione: { ...usb, correnteMa: 0 } }),
+    ).toEqual(['alimentazione.correnteMa']);
   });
 
   it('una striscia LED richiede la lunghezza, una lampadina no', () => {
@@ -223,6 +251,12 @@ describe('database delle lampadine', () => {
     expect(LAMPADINE.filter((l) => l.base !== 'MODULO_LED').every((l) => l.modulo === null)).toBe(
       true,
     );
+  });
+
+  it('le strisce LED non hanno un fascio: la simulazione lo leggerebbe come quello di un faretto', () => {
+    for (const l of LAMPADINE.filter((x) => x.base === 'LED_STRIP')) {
+      expect(l.beamAngleDeg, l.id).toBeNull();
+    }
   });
 
   it('gli id sono unici in tutto il database', () => {

@@ -82,6 +82,7 @@ for (const percorso of [
   join(radice, 'src/data/attacchi.json'),
   join(radice, 'src/data/stampante.json'),
   join(radice, 'src/data/multimateriale.json'),
+  join(radice, 'src/data/powerbank.json'),
 ]) {
   visita(
     JSON.parse(readFileSync(percorso, 'utf-8')),

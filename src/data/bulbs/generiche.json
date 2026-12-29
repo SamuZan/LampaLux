@@ -21,6 +21,9 @@
         "h": 112
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1227765"],
@@ -47,6 +50,9 @@
         "h": 55
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-1021250"],
@@ -73,6 +79,9 @@
         "h": 63
       },
       "lengthM": null,
+      "alimentazione": {
+        "tipo": "rete_230V"
+      },
       "modulo": null,
       "maxTempC": null,
       "sourceIds": ["eprel-942277"],

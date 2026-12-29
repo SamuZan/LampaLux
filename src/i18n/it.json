@@ -1338,7 +1338,8 @@
         "cambiaAlimentazione": {
           "filo": "Torna al filo",
           "lampadina_ricaricabile": "Passa alla batteria"
-        }
+        },
+        "luceUsb": "Questa luce va con la [[usb-5v|presa USB a 5 V]]: non si collega alla rete e non ha una batteria sua. La base con il power bank non è ancora disponibile: scegli un'altra luce."
       },
       "fianchi": {
         "dritto": "Dritto",
@@ -1981,7 +1982,8 @@
         "autonomia": "Autonomia al massimo della luce",
         "ricarica": "Come si ricarica",
         "telecomando": "Telecomando",
-        "massa": "Peso"
+        "massa": "Peso",
+        "comando": "Come si accende"
       },
       "kit": {
         "disco": "⌀ {d} mm, spessore {s} mm",
@@ -2031,7 +2033,9 @@
       "nonTrovata": {
         "titolo": "La lampadina di questo progetto non è più nel database",
         "testo": "Il resto del progetto è intatto, ma luce, temperatura e inserto del kit non si calcolano finché non scegli un’altra lampadina dall’elenco. I kit LED Kanlux MODv2 sono stati tolti perché le loro istruzioni vietano di coprirli."
-      }
+      },
+      "usb": "[[usb-5v|USB a 5 V]], {corrente}",
+      "usbSenzaCorrente": "corrente non dichiarata"
     },
     "form": {
       "titolo": "Aggiungi lampadina",
@@ -2258,6 +2262,22 @@
           "aiuto": "Il peso della lampadina in grammi: serve al controllo di stabilità.",
           "errore": "Peso: un numero maggiore di zero.",
           "unita": "g"
+        },
+        "usb": {
+          "etichetta": "Si alimenta dalla USB a 5 V",
+          "aiuto": "Accendi se la striscia ha la spina USB o se la scheda dichiara 5 V: è il tipo che va con un power bank. Lascia spento se ha il suo alimentatore da rete.",
+          "errore": ""
+        },
+        "corrente": {
+          "etichetta": "Corrente richiesta",
+          "aiuto": "La corrente a 5 V scritta sulla scheda, in milliampere (1 A = 1000 mA). Lascia vuoto se non c'è.",
+          "errore": "Corrente: un numero maggiore di zero.",
+          "unita": "mA"
+        },
+        "comando": {
+          "etichetta": "Come si accende",
+          "aiuto": "Con il telecomando compreso, con i tasti sul cavo, oppure senza alcun comando.",
+          "errore": ""
         }
       },
       "modulo": {
@@ -2295,7 +2315,8 @@
           "no": "No"
         },
         "ricarica": "Non lo so"
-      }
+      },
+      "comando": "Non lo so"
     },
     "fotometria": {
       "titolo": "Distribuzione della luce (file IES o EULUMDAT)",
@@ -2356,12 +2377,18 @@
       "mostraRicaricabili": "Mostra le ricaricabili",
       "mostraTutte": "Mostra tutte le lampadine",
       "lumenIgnoti": "La scheda non dice quanta luce fa a batteria: la simulazione usa i [[lumen|lumen]] dichiarati, ma a batteria molte di queste lampadine ne fanno meno.",
-      "lumenABatteria": "A batteria la simulazione usa {lumen} lm, il valore dichiarato per questo uso."
+      "lumenABatteria": "A batteria la simulazione usa {lumen} lm, il valore dichiarato per questo uso.",
+      "usb": "Questa luce va con la [[usb-5v|presa USB a 5 V]] e non ha una batteria sua: non collegarla mai alla rete a 230 V. La base con il power bank non è ancora disponibile: per ora scegli un'altra luce."
     },
     "ricariche": {
       "usb": "con un cavo USB",
       "nel_portalampada": "in un portalampada alimentato",
       "entrambe": "con un cavo USB o in un portalampada alimentato"
+    },
+    "comandi": {
+      "telecomando": "con il telecomando",
+      "cavo": "con i tasti sul cavo",
+      "nessuno": "si accende appena riceve corrente"
     }
   },
   "passoMateriale": {

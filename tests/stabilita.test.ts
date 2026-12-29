@@ -154,6 +154,7 @@ describe('lampada montata', () => {
       improntaMm: supporto.improntaMm,
       zavorra: supporto.zavorra,
       quotaParalumeMm: supporto.quotaParalumeMm,
+      diametroBaseMm: supporto.diametroBaseMm,
       texture: supporto.texture,
     };
     return { p, r: calcolaStabilita(p, datiParalume, datiSupporto), supporto };
@@ -174,6 +175,25 @@ describe('lampada montata', () => {
     expect(r.livello).not.toBe('stabile');
     expect(r.sabbia).toBeNull();
     expect(r.diametroMinimoMm).toBeGreaterThan(220);
+  });
+
+  it('base ovale disegnata: il diametro suggerito la rende davvero stabile', () => {
+    const ovale = (p: Progetto) => {
+      piantanaAlta(p);
+      p.lampada.piantana.altezzaSteloMm = 900;
+      p.lampada.base.modo = 'personalizzata';
+      p.lampada.base.personalizzata.pianta.proporzione = 0.7;
+    };
+    const { r } = prova(ovale);
+    if (r.stato !== 'calcolato') throw new Error('stabilità non calcolata');
+    expect(r.livello).not.toBe('stabile');
+    const suggerito = r.diametroMinimoMm ?? 0;
+    expect(suggerito).toBeGreaterThan(220);
+    const larga = prova((p) => {
+      ovale(p);
+      p.lampada.base.diametroMm = suggerito;
+    });
+    expect(larga.r.stato === 'calcolato' && larga.r.livello).toBe('stabile');
   });
 
   it('la zavorra di sabbia toglie l’avviso', () => {

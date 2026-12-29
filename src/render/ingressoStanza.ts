@@ -1,3 +1,4 @@
+import { baseConDiametro } from '../geometry/supporto/regoleBase.ts';
 import { ALTEZZE_OCCHI } from '../data/circadiano.ts';
 import { luminanzaZenitCdM2 } from '../physics/cielo.ts';
 import type { Vec3 } from '../physics/distribuzione.ts';
@@ -122,7 +123,8 @@ export function tipiAperture(aperture: Stanza['aperture']): Record<string, TipoA
  * Volumi occupati dalla lampada (cilindri verticali), per escludere dal calcolo dei lux i punti
  * del pavimento e del piano di lavoro che stanno sotto il suo corpo (src/physics/illuminamento.ts,
  * `ingombri`). `posizione` è quella di `posizioneLampada` (zM = quota d'appoggio, o del rosone per
- * le sospensioni), `misure` quelle di `misureLampada`. La base, se c'è, è un cilindro a sé; per le
+ * le sospensioni), `misure` quelle di `misureLampada`. La base, se c'è, è un cilindro a sé (tondo
+ * anche se la pianta è un'altra: prudente); per le
  * lampade da terra il paralume arriva fino al pavimento (zoccolo compreso); lo stelo, più sottile
  * del passo della griglia, non conta.
  */
@@ -135,7 +137,7 @@ export function ingombriLampada(
   const fondoParalume = zM + misure.quota;
   const cima = fondoParalume + misure.altezza;
   const ingombri: IngombroLampada[] = [];
-  if (lampada.tipo === 'piantana' || lampada.tipo === 'tavolo') {
+  if (baseConDiametro(lampada)) {
     const altezzaBase = lampada.base.altezzaMm / 1000;
     ingombri.push({
       xM,

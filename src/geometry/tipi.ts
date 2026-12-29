@@ -424,6 +424,11 @@ export interface RisultatoSupporto {
   parti: ParteSupporto[];
   /** Quota del fondo del paralume nella lampada montata (mm). */
   quotaParalumeMm: number;
+  /**
+   * Misura massima della base come è stata costruita, dopo le correzioni delle linee guida; null se
+   * non c'è una base o se segue il fondo del paralume.
+   */
+  diametroBaseMm: number | null;
   /** Con il tubo commerciale: quanto tagliarlo (mm). */
   lunghezzaTuboMm: number | null;
   /** Contorno convesso dei punti d'appoggio sul pavimento (mm); vuoto per la sospensione. */

@@ -103,6 +103,17 @@ const conSabbia = (l: ParametriLampada) =>
 export const conCavita = (l: ParametriLampada) =>
   conSabbia(l) || l.alimentazione.tipo === 'power_bank';
 
+/**
+ * Quota del soffitto dell'incasso del dado. Se la base si stampa diritta il soffitto è un cono a 45°
+ * che stringe fino al foro del tubetto; capovolta è piatto.
+ */
+export const cimaIncassoMm = (m: MisureSupporto, verso: VersoStampa) =>
+  m.incasso.profondita +
+  (verso === 'diritta' ? Math.max(0, m.incasso.diametro / 2 - m.raggioRaccordo) : 0);
+
+/** Pieno che resta sopra l'incasso del dado e il canale: lì si avvita il tubetto. */
+const PIENO_SOPRA_DADO_MM = 3;
+
 /** Altezza minima di base o zoccolo: innesto, canale del cavo, sabbia e power bank. */
 export function altezzaMinimaMm(
   lampada: ParametriLampada,
@@ -117,7 +128,7 @@ export function altezzaMinimaMm(
     if (innesto && 'giunto' in innesto)
       minima = 1.5 * m.passacavo + m.incastro + FONDO_MM + cono + PARETE_MINIMA_MM;
     else if (innesto) minima = 1.5 * m.passacavo + m.incastro + cono + PARETE_MINIMA_MM;
-    else minima = Math.max(m.incasso.profondita, 1.5 * m.passacavo) + 3;
+    else minima = altezzaConDado(m, 'capovolta');
     if (conSabbia(lampada)) minima = Math.max(minima, m.parete + 5);
   }
   const { alimentazione } = lampada;
@@ -126,8 +137,23 @@ export function altezzaMinimaMm(
     const vano = SPESSORE_COPERCHIO_MM + alimentazione.misureMm.h + m.gioco + m.parete;
     minima = Math.max(minima, vano);
   }
+  // Con il dado, una base che si può stampare solo diritta ha bisogno anche del soffitto a cono.
+  if (lampada.base.modo === 'personalizzata' && conDado(lampada, m)) {
+    const altezzaMm = Math.max(lampada.base.altezzaMm, Math.ceil(minima));
+    const { fianco } = lampada.base.personalizzata;
+    const raggioMm = lampada.base.diametroMm / 2;
+    if (versoDiStampa(fianco, altezzaMm, raggioMm, versiPossibili(lampada)) === 'diritta')
+      minima = Math.max(minima, altezzaConDado(m, 'diritta'));
+  }
   return minima;
 }
+
+const altezzaConDado = (m: MisureSupporto, verso: VersoStampa) =>
+  Math.max(cimaIncassoMm(m, verso), 1.5 * m.passacavo) + PIENO_SOPRA_DADO_MM;
+
+/** true se in cima ci sono tubetto e dado (tavolo, o piantana con lo stelo troppo sottile). */
+const conDado = (lampada: ParametriLampada, m: MisureSupporto) =>
+  lampada.tipo !== 'terra' && !innestoBase(lampada, m);
 
 /** Altezza usata dalla geometria: quella scelta, o la minima arrotondata per eccesso al mm. */
 export function altezzaEffettivaMm(lampada: ParametriLampada, m?: MisureSupporto): number {
@@ -171,6 +197,36 @@ export function raggioFianco(fianco: Fianco, quota: number): number {
   return a.r + ((b.r - a.r) * (h - a.h)) / (b.h - a.h);
 }
 
+/** Tratti di curva tra due punti del fianco, anche quando sono vicini. */
+const TRATTI_MINIMI_CURVA = 4;
+
+/**
+ * Quote relative (0–1) degli anelli: tutti i punti del fianco, perché gli spigoli restino vivi, e con
+ * la curva anche le quote in mezzo. Il passo conta lungo il fianco, non solo in altezza: dove la
+ * curva è quasi piatta gli anelli si infittiscono.
+ */
+export function quoteFianco(
+  fianco: Fianco,
+  altezzaMm: number,
+  raggioMm: number,
+  passoMm: number,
+): number[] {
+  const punti = puntiFianco(fianco.punti);
+  if (fianco.raccordo === 'spigolo') return punti.map((p) => p.h);
+  return [
+    0,
+    ...punti.slice(1).flatMap((b, k) => {
+      const a = punti[k] ?? b;
+      const lunghezza = Math.hypot((b.h - a.h) * altezzaMm, (b.r - a.r) * raggioMm);
+      const tratti =
+        a.r === b.r ? 1 : Math.max(TRATTI_MINIMI_CURVA, Math.ceil(lunghezza / passoMm));
+      return Array.from({ length: tratti }, (_, i) =>
+        i === tratti - 1 ? b.h : a.h + ((b.h - a.h) * (i + 1)) / tratti,
+      );
+    }),
+  ];
+}
+
 /** Per ogni tratto, quanto cresce al massimo il raggio (dr/dh) salendo nel verso di stampa. */
 function crescite(punti: PuntoControllo[], raccordo: Fianco['raccordo'], verso: VersoStampa) {
   const estremi =
@@ -199,23 +255,29 @@ export function sbalzoFiancoGradi(
   return (Math.atan((massima * raggioMm) / altezzaMm) * 180) / Math.PI;
 }
 
-const versiPossibili = (cavita: boolean): readonly VersoStampa[] =>
-  cavita ? ['capovolta'] : ['capovolta', 'diritta'];
+/**
+ * Versi in cui la base si può stampare per via di ciò che ha dentro, dal preferito. Con un vano largo
+ * solo capovolta: il suo soffitto sarebbe un ponte. La lampada da terra solo diritta: il gradino su
+ * cui poggia il paralume, capovolto, sarebbe uno sbalzo tutto intorno.
+ */
+export function versiPossibili(lampada: ParametriLampada): readonly VersoStampa[] {
+  if (lampada.tipo === 'terra') return ['diritta'];
+  return conCavita(lampada) ? ['capovolta'] : ['capovolta', 'diritta'];
+}
 
 /**
  * Verso in cui il fianco si stampa senza supporti; null se nessuno va bene. Diritta: il raggio non
- * cresce verso l'alto più di 45°; capovolta: verso il basso. Con una cavità larga vale solo
- * capovolta, perché il suo soffitto sarebbe un ponte. Se vanno bene tutti e due vince capovolta,
- * come la base standard. `raggioMm` è quello del punto più lontano dal centro: negli altri punti
+ * cresce verso l'alto più di 45°; capovolta: verso il basso. Vince il primo di `versi`
+ * (`versiPossibili`) che va bene. `raggioMm` è quello del punto più lontano dal centro: negli altri punti
  * lo sbalzo è uguale o minore.
  */
 export function versoDiStampa(
   fianco: Fianco,
   altezzaMm: number,
   raggioMm: number,
-  cavita: boolean,
+  versi: readonly VersoStampa[],
 ): VersoStampa | null {
-  const adatto = versiPossibili(cavita).find(
+  const adatto = versi.find(
     (v) => sbalzoFiancoGradi(fianco, altezzaMm, raggioMm, v) <= SBALZO_MASSIMO_GRADI + TOLLERANZA,
   );
   return adatto ?? null;
@@ -259,12 +321,12 @@ export function limitaFianco(
   fianco: Fianco,
   altezzaMm: number,
   raggioMm: number,
-  cavita: boolean,
+  versi: readonly VersoStampa[],
 ): Fianco {
-  if (versoDiStampa(fianco, altezzaMm, raggioMm, cavita)) return fianco;
+  if (versoDiStampa(fianco, altezzaMm, raggioMm, versi)) return fianco;
   const punti = puntiFianco(fianco.punti);
   const limite = crescitaMassima(altezzaMm, raggioMm);
-  const candidati = versiPossibili(cavita).map((verso) => {
+  const candidati = versi.map((verso) => {
     const nuovi = limitaVerso(punti, fianco.raccordo, limite, verso);
     const spostamento = Math.max(...nuovi.map((p, i) => p.r - (punti[i]?.r ?? 0)));
     return { nuovi, spostamento };
@@ -309,6 +371,39 @@ const disco = (raggioMm: number): Punto2[] =>
 const raggioMassimo = (punti: readonly Punto2[]) =>
   Math.max(0, ...punti.map((p) => Math.hypot(p[0], p[1])));
 
+/** Distanza dal centro al punto più vicino di un contorno. */
+function apotemaMm(contorno: readonly Punto2[]): number {
+  return contorno.reduce((minima, a, i) => {
+    const b = contorno[(i + 1) % contorno.length] ?? a;
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const l2 = dx * dx + dy * dy;
+    const t = l2 > 0 ? Math.min(1, Math.max(0, -(a[0] * dx + a[1] * dy) / l2)) : 0;
+    return Math.min(minima, Math.hypot(a[0] + t * dx, a[1] + t * dy));
+  }, Infinity);
+}
+
+/** Contorno di una pianta personalizzata con misura massima 1 (raggio), antiorario. */
+export function contornoPianta(
+  { tipo, parametri, proporzione, rotazioneDeg }: BasePersonalizzata['pianta'],
+  puntiMinimi: number,
+): { sezione: readonly Punto2[]; contorno: Punto2[] } {
+  const definizione = SEZIONI[tipo];
+  if (!definizione) throw new Error(`Sezione sconosciuta: ${tipo}`);
+  const valori = risolviParametri(definizione.parametri, parametri);
+  // Multiplo degli spigoli: ogni vertice cade su un punto.
+  const spigoli = definizione.spigoli?.(valori) ?? 1;
+  const sezione = definizione
+    .punti(Math.ceil(puntiMinimi / spigoli) * spigoli, valori)
+    .map((p): Punto2 => [p.x, p.y]);
+  const rotazione = (rotazioneDeg * Math.PI) / 180;
+  const [c, s] = [Math.cos(rotazione), Math.sin(rotazione)];
+  const contorno = sezione.map(([x, y]): Punto2 => {
+    const yp = y * proporzione;
+    return [x * c - yp * s, x * s + yp * c];
+  });
+  return { sezione, contorno };
+}
+
 /** Forma della base: `raggioMm` × fianco dà la grandezza della pianta a ogni quota. */
 interface Sagoma {
   raggioMm: number;
@@ -319,6 +414,8 @@ interface Sagoma {
   contorno: readonly Punto2[];
   /** Raggio che la pianta deve avere per racchiudere questi punti (mm). */
   perRacchiudere(punti: readonly Punto2[]): number;
+  /** Lo stesso per un disco al centro. */
+  perDisco(raggioMm: number): number;
 }
 
 const QUADRATO: readonly Punto2[] = [
@@ -338,6 +435,14 @@ export function piantaEffettiva(lampada: ParametriLampada): BasePersonalizzata['
     ? { ...pianta, tipo: 'cerchio', parametri: {} }
     : pianta;
 }
+
+/** true se la base si allarga con `diametroMm` (non lo zoccolo che segue il fondo del paralume). */
+export const baseConDiametro = (l: ParametriLampada): boolean =>
+  l.tipo === 'tavolo' ||
+  l.tipo === 'piantana' ||
+  (l.tipo === 'terra' &&
+    l.base.modo === 'personalizzata' &&
+    l.base.personalizzata.pianta.tipo !== 'segue_paralume');
 
 /** Raggio con cui moltiplicare la forma di lato unitario perché tocchi il punto più esigente. */
 function scalaPer(
@@ -373,11 +478,12 @@ function sagomaBase(
   const pianta = piantaEffettiva(lampada);
   const fianco = personalizzata ? base.personalizzata.fianco : FIANCO_DRITTO;
 
-  if (lampada.tipo === 'terra' && (!personalizzata || pianta.tipo === 'segue_paralume')) {
+  if (!baseConDiametro(lampada)) {
     if (!fondo) return null;
     // Lo zoccolo: fondo del paralume più gioco e parete.
     const margine = m.gioco + m.parete;
     const raggioMm = raggioMassimo(fondo) + margine;
+    const apotema = apotemaMm(fondo) + margine;
     return {
       raggioMm,
       daDiametro: false,
@@ -388,6 +494,7 @@ function sagomaBase(
       ]),
       // I punti sono sempre quelli del fondo con un margine: basta guardare il più lontano.
       perRacchiudere: raggioMassimo,
+      perDisco: (raggio) => (raggioMm * raggio) / apotema,
     };
   }
 
@@ -397,21 +504,9 @@ function sagomaBase(
   let rotazione = 0;
   let contorno: readonly Punto2[];
   if (personalizzata) {
-    const definizione = SEZIONI[pianta.tipo];
-    if (!definizione) throw new Error(`Sezione sconosciuta: ${pianta.tipo}`);
-    const valori = risolviParametri(definizione.parametri, pianta.parametri);
-    // Multiplo degli spigoli: ogni vertice cade su un punto.
-    const spigoli = definizione.spigoli?.(valori) ?? 1;
-    sezione = definizione
-      .punti(Math.ceil(PUNTI_PIANTA / spigoli) * spigoli, valori)
-      .map((p): Punto2 => [p.x, p.y]);
+    ({ sezione, contorno } = contornoPianta(pianta, PUNTI_PIANTA));
     proporzione = pianta.proporzione;
     rotazione = (pianta.rotazioneDeg * Math.PI) / 180;
-    const [c, s] = [Math.cos(rotazione), Math.sin(rotazione)];
-    contorno = sezione.map(([x, y]): Punto2 => {
-      const yp = y * proporzione;
-      return [x * c - yp * s, x * s + yp * c];
-    });
   } else if (base.forma === 'quadrata') {
     // Quattro vertici a 45°: il lato, non la diagonale, misura `diametroMm`.
     sezione = QUADRATO.map(([x, y]): Punto2 => [(x + y) / Math.SQRT2, (y - x) / Math.SQRT2]);
@@ -430,11 +525,12 @@ function sagomaBase(
     fianco,
     contorno,
     perRacchiudere: (punti) => scalaPer(sezione, proporzione, rotazione, punti),
+    perDisco: (raggio) => scalaPer(sezione, proporzione, rotazione, disco(raggio)),
   };
 }
 
 /** Raggio relativo più piccolo tra due quote relative (tra due punti il fianco è monotono). */
-function raggioMinimoTra(fianco: Fianco, da: number, a: number): number {
+export function raggioMinimoTra(fianco: Fianco, da: number, a: number): number {
   const interni = puntiFianco(fianco.punti).filter((p) => p.h > da && p.h < a);
   return Math.min(raggioFianco(fianco, da), raggioFianco(fianco, a), ...interni.map((p) => p.r));
 }
@@ -512,12 +608,20 @@ interface Vuoto {
   conParete: number;
 }
 
+/**
+ * Spazio sotto la crociera della lampada da terra, per il dado del tubetto e il cavo: largo quanto
+ * l'incasso della base da tavolo, ma non più del fondo del paralume.
+ */
+const raggioSottoCrociera = (fondo: readonly Punto2[], m: MisureSupporto) =>
+  Math.min(m.incasso.diametro / 2, apotemaMm(fondo));
+
 /** Vuoti al centro della base. La sabbia non c'è: la geometria la tiene a una parete dal fianco. */
 function vuoti({ lampada, contesto, m, altezzaMm, sagoma }: Caso): Vuoto[] {
   if (!sagoma) return [];
   if (lampada.tipo === 'terra') {
     const fondo = contesto.fondoParalume;
     if (!fondo) return [];
+    const sottoCrociera = raggioSottoCrociera(fondo, m);
     return [
       {
         daMm: altezzaMm - BORDO_ZOCCOLO_MM,
@@ -525,23 +629,35 @@ function vuoti({ lampada, contesto, m, altezzaMm, sagoma }: Caso): Vuoto[] {
         senzaParete: sagoma.perRacchiudere(allargaContorno(fondo, m.gioco)),
         conParete: sagoma.perRacchiudere(allargaContorno(fondo, m.gioco + PARETE_MINIMA_MM)),
       },
+      // Il vuoto sotto la crociera sta a `m.parete` dal fianco (interno.ts): con il fianco stretto si
+      // restringe, e qui si controlla che non scenda sotto lo spazio che serve.
+      {
+        daMm: 0,
+        aMm: altezzaMm,
+        senzaParete: sagoma.perDisco(sottoCrociera + m.parete - PARETE_MINIMA_MM),
+        conParete: sagoma.perDisco(sottoCrociera + m.parete),
+      },
     ];
   }
   const innesto = innestoBase(lampada, m);
   const centro = raggioCentro(innesto, m);
+  const verso =
+    versoDiStampa(sagoma.fianco, altezzaMm, sagoma.raggioMm, versiPossibili(lampada)) ??
+    'capovolta';
   const foro = innesto ? raggioForoCavo(m) : m.raggioRaccordo;
   const tondo = (raggio: number, daMm: number, aMm: number): Vuoto => ({
     daMm,
     aMm,
-    senzaParete: sagoma.perRacchiudere(disco(raggio)),
-    conParete: sagoma.perRacchiudere(disco(raggio + PARETE_MINIMA_MM)),
+    senzaParete: sagoma.perDisco(raggio),
+    conParete: sagoma.perDisco(raggio + PARETE_MINIMA_MM),
   });
   return [
     tondo(foro, 0, altezzaMm),
     innesto
       ? // Con il fondo a cono, contato largo quanto l'incastro: prudente.
         tondo(centro, altezzaMm - m.incastro - FONDO_MM - Math.max(centro - foro, 0), altezzaMm)
-      : tondo(centro, 0, m.incasso.profondita),
+      : // Con il soffitto a cono, contato largo quanto l'incasso: prudente.
+        tondo(centro, 0, cimaIncassoMm(m, verso)),
   ];
 }
 
@@ -579,9 +695,7 @@ const piano: Regola = ({ lampada, contesto, m, sagoma }) => {
     if (!contesto.fondoParalume) return null;
     serve = sagoma.perRacchiudere(allargaContorno(contesto.fondoParalume, m.gioco + m.parete));
   } else {
-    serve = sagoma.perRacchiudere(
-      disco(raggioCentro(innestoBase(lampada, m), m) + PARETE_MINIMA_MM),
-    );
+    serve = sagoma.perDisco(raggioCentro(innestoBase(lampada, m), m) + PARETE_MINIMA_MM);
   }
   const valore = 2 * sagoma.raggioMm * raggioFianco(sagoma.fianco, 1);
   const limite = 2 * serve;
@@ -597,11 +711,9 @@ const piano: Regola = ({ lampada, contesto, m, sagoma }) => {
 const sbalzi: Regola = ({ lampada, altezzaMm, sagoma }) => {
   if (!sagoma) return null;
   const { fianco, raggioMm } = sagoma;
-  const cavita = conCavita(lampada);
-  const valore = Math.min(
-    ...versiPossibili(cavita).map((v) => sbalzoFiancoGradi(fianco, altezzaMm, raggioMm, v)),
-  );
-  if (versoDiStampa(fianco, altezzaMm, raggioMm, cavita)) return ok(valore, SBALZO_MASSIMO_GRADI);
+  const versi = versiPossibili(lampada);
+  const valore = Math.min(...versi.map((v) => sbalzoFiancoGradi(fianco, altezzaMm, raggioMm, v)));
+  if (versoDiStampa(fianco, altezzaMm, raggioMm, versi)) return ok(valore, SBALZO_MASSIMO_GRADI);
   const { base } = lampada;
   return {
     esito: 'corretta',
@@ -612,7 +724,7 @@ const sbalzi: Regola = ({ lampada, altezzaMm, sagoma }) => {
         ...base,
         personalizzata: {
           ...base.personalizzata,
-          fianco: limitaFianco(fianco, altezzaMm, raggioMm, cavita),
+          fianco: limitaFianco(fianco, altezzaMm, raggioMm, versi),
         },
       },
     },

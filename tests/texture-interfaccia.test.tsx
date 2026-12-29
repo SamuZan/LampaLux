@@ -201,6 +201,7 @@ describe('controlli e aiuti', () => {
           improntaMm: [],
           zavorra: null,
           quotaParalumeMm: 20,
+          diametroBaseMm: 180,
           texture: { ripetizioni: 9, larghezzaMm: 62.83, altezzaMm: 62.83, passoMm: 1 },
         },
       }),

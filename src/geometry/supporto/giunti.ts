@@ -1,5 +1,6 @@
 import type { Manifold, ManifoldToplevel } from 'manifold-3d';
 import { PARETE_MINIMA_MM, type MisureSupporto } from './parametri.ts';
+import type { Tieni } from './tieni.ts';
 
 /**
  * Incastri tra i segmenti dello stelo e tra stelo e base.
@@ -76,8 +77,6 @@ export function misureBaionetta(raggioMaschio: number, gioco: number): MisureGiu
     raggioFemmina: raggioMaschio + DENTE.radiale + gioco,
   };
 }
-
-type Tieni = <T extends { delete(): void }>(oggetto: T) => T;
 
 /** Elica del filetto da z = 0 a `altezza`, con `extra` mm in più sul raggio (il gioco). */
 function elica(

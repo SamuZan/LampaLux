@@ -1,3 +1,4 @@
+import { raggioFianco } from '../geometry/supporto/regoleBase.ts';
 import type { Progetto } from '../store/schema.ts';
 import type { StatoSupporto } from './useSupportoLampada.ts';
 
@@ -19,6 +20,42 @@ export interface MisureLampada {
    * metà altezza del paralume, oppure la faccia che emette del kit LED piatto (compito 9.1c).
    */
   centroLuce: number;
+}
+
+/** Tronco di cono al posto della base finché il worker non risponde. */
+export interface BaseProvvisoria {
+  raggioBasso: number;
+  raggioAlto: number;
+  /** Lati della pianta: 4 per la base quadrata, tanti per le altre. */
+  lati: number;
+  /** Rotazione antioraria vista dall'alto (radianti). */
+  giro: number;
+  /** Larghezza nella direzione corta rispetto a quella lunga. */
+  proporzione: number;
+}
+
+export function baseProvvisoria(base: Progetto['lampada']['base']): BaseProvvisoria {
+  const raggio = (base.diametroMm / 2) * MM;
+  if (base.modo === 'personalizzata') {
+    const { fianco, pianta } = base.personalizzata;
+    return {
+      raggioBasso: raggio * raggioFianco(fianco, 0),
+      raggioAlto: raggio * raggioFianco(fianco, 1),
+      lati: 48,
+      giro: (pianta.rotazioneDeg * Math.PI) / 180,
+      proporzione: pianta.proporzione,
+    };
+  }
+  // Quadrata: `diametroMm` è il lato, il raggio di un prisma a 4 lati arriva allo spigolo.
+  return base.forma === 'quadrata'
+    ? {
+        raggioBasso: raggio * Math.SQRT2,
+        raggioAlto: raggio * Math.SQRT2,
+        lati: 4,
+        giro: Math.PI / 4,
+        proporzione: 1,
+      }
+    : { raggioBasso: raggio, raggioAlto: raggio, lati: 48, giro: 0, proporzione: 1 };
 }
 
 /** Misure della lampada per la scena, in metri. */

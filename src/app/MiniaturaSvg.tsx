@@ -35,6 +35,7 @@ export function MiniaturaSvg({ esempio, classe }: { esempio: Esempio; classe?: s
           className="galleria-supporto"
         />
       ))}
+      {m.base && <path d={m.base} className="galleria-supporto" />}
       <g clipPath={`url(#sagoma-${id})`}>
         {m.fasce.map((f, i) => (
           <rect key={i} x="-10000" width="20000" y={f.y} height={f.altezza} fill={f.hex} />

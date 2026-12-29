@@ -77,7 +77,7 @@ export function datiDaSupporto(r: RisultatoSupporto): {
   volumeSupportoMm3: number;
   datiSupporto: DatiSupporto;
 } {
-  const { parti, quotaParalumeMm, improntaMm, zavorra, texture } = r;
+  const { parti, quotaParalumeMm, diametroBaseMm, improntaMm, zavorra, texture } = r;
   return {
     volumeSupportoMm3: parti.reduce((s, p) => s + p.volumeMm3 * p.quoteMontaggioMm.length, 0),
     datiSupporto: {
@@ -90,6 +90,7 @@ export function datiDaSupporto(r: RisultatoSupporto): {
       improntaMm,
       zavorra,
       quotaParalumeMm,
+      diametroBaseMm,
       texture,
     },
   };

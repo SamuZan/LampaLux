@@ -55,6 +55,13 @@ const areaDoppia = (p: readonly Punto2[]) =>
     return somma + a.x * b.y - b.x * a.y;
   }, 0);
 
+const piuGrande = (poligoni: readonly Punto2[][]) =>
+  poligoni.reduce((a, b) => (areaDoppia(b) > areaDoppia(a) ? b : a));
+
+/** Il contorno che racchiude gli altri. */
+export const contornoEsterno = (contorno: CrossSection): Punto2[] =>
+  piuGrande(contorno.toPolygons().map((p) => p.map(([x, y]) => ({ x, y }))));
+
 const lunghezzaLato = (p: readonly Punto2[], i: number) => {
   const a = p[i];
   const b = p[(i + 1) % p.length];
@@ -243,6 +250,50 @@ export function passoMesh(
 // ── Solido ──────────────────────────────────────────────────────────────────
 
 /**
+ * Mesh chiusa da anelli sovrapposti: `contorni` sono i vertici di un anello (il primo è quello
+ * esterno, antiorario; gli altri interni, orari), `posizioni` gli stessi vertici a ogni anello, dal
+ * basso. I tappi seguono la forma di `contorni`: il primo e l'ultimo anello possono esserne copie
+ * più grandi o più piccole.
+ */
+export function meshAnelli(
+  wasm: ManifoldToplevel,
+  contorni: readonly (readonly Punto2[])[],
+  anelli: number,
+  posizioni: Float32Array,
+): MeshIndicizzata {
+  const n = contorni.reduce((somma, c) => somma + c.length, 0);
+  const tappo = wasm.triangulate(
+    contorni.map((c) => c.map(({ x, y }): [number, number] => [x, y])),
+  );
+  const indici = new Uint32Array((2 * n * (anelli - 1) + 2 * tappo.length) * 3);
+  let k = 0;
+  const triangolo = (a: number, b: number, c: number) => {
+    indici[k++] = a;
+    indici[k++] = b;
+    indici[k++] = c;
+  };
+  let inizio = 0;
+  for (const { length } of contorni) {
+    for (let i = 0; i < anelli - 1; i++) {
+      const sotto = i * n + inizio;
+      for (let j = 0; j < length; j++) {
+        const a = sotto + j;
+        const b = sotto + ((j + 1) % length);
+        triangolo(a, b, b + n);
+        triangolo(a, b + n, a + n);
+      }
+    }
+    inizio += length;
+  }
+  const alto = (anelli - 1) * n;
+  for (const [a, b, c] of tappo) {
+    triangolo(c, b, a);
+    triangolo(alto + a, alto + b, alto + c);
+  }
+  return { posizioni, indici };
+}
+
+/**
  * Mesh chiusa dal contorno esterno spostato e dagli eventuali contorni interni, lisci. Ogni
  * triangolo del fianco ha un lato lungo una colonna, dove vale il limite a 45°: così vale per
  * tutta la superficie. Non si usa `extrude` + `warpBatch` di manifold-3d: riordina i vertici e ne
@@ -270,36 +321,7 @@ function meshTubo(
       posizioni[k++] = quote[i] ?? 0;
     }
   }
-
-  const tappo = wasm.triangulate(
-    [esterno, ...interni].map((c) => c.map(({ x, y }): [number, number] => [x, y])),
-  );
-  const indici = new Uint32Array((2 * n * (anelli - 1) + 2 * tappo.length) * 3);
-  k = 0;
-  const triangolo = (a: number, b: number, c: number) => {
-    indici[k++] = a;
-    indici[k++] = b;
-    indici[k++] = c;
-  };
-  let inizio = 0;
-  for (const { length } of [esterno, ...interni]) {
-    for (let i = 0; i < anelli - 1; i++) {
-      const sotto = i * n + inizio;
-      for (let j = 0; j < length; j++) {
-        const a = sotto + j;
-        const b = sotto + ((j + 1) % length);
-        triangolo(a, b, b + n);
-        triangolo(a, b + n, a + n);
-      }
-    }
-    inizio += length;
-  }
-  const alto = (anelli - 1) * n;
-  for (const [a, b, c] of tappo) {
-    triangolo(c, b, a);
-    triangolo(alto + a, alto + b, alto + c);
-  }
-  return { posizioni, indici };
+  return meshAnelli(wasm, [esterno, ...interni], anelli, posizioni);
 }
 
 export interface RichiestaRilievo {
@@ -329,7 +351,7 @@ export function estrudiConTexture(
   { texture, impostazioni, capovolta, uscitaCavo, passo, passoStampa }: RichiestaRilievo,
 ): { solido: Manifold; applicata: TextureApplicata; pocoDefinita: boolean } {
   const poligoni = contorno.toPolygons().map((p) => p.map(([x, y]) => ({ x, y })));
-  const esterno = poligoni.reduce((a, b) => (areaDoppia(b) > areaDoppia(a) ? b : a));
+  const esterno = piuGrande(poligoni);
   const interni = poligoni.filter((p) => p !== esterno);
   const vertici = senzaDoppioni(esterno);
 

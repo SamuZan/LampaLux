@@ -22,6 +22,7 @@ import {
   type EsitoRegola,
   type Fianco,
   type IdRegolaBase,
+  type VersoStampa,
 } from '../src/geometry/supporto/regoleBase.ts';
 import type { ParametriLampada } from '../src/geometry/tipi.ts';
 import { calcolaStabilita } from '../src/steps/stabilitaProgetto.ts';
@@ -353,6 +354,9 @@ describe('controllaBase: ogni regola nei suoi esiti', () => {
   });
 });
 
+const ENTRAMBI: readonly VersoStampa[] = ['capovolta', 'diritta'];
+const SOLO_CAPOVOLTA: readonly VersoStampa[] = ['capovolta'];
+
 describe('fianco stampabile', () => {
   const f = (raccordo: Fianco['raccordo'], ...r: number[]): Fianco => ({
     punti: r.map((x, i) => ({ h: i / (r.length - 1), r: x })),
@@ -362,7 +366,7 @@ describe('fianco stampabile', () => {
   it('versoDiStampa: 45° esatti vanno bene, oltre no; con una cavità solo capovolta', () => {
     // Raggio 100, altezza 20: 0,2 di raggio relativo sono 20 mm, cioè 45°.
     const versi = (fianco: Fianco) =>
-      [false, true].map((cavita) => versoDiStampa(fianco, 20, 100, cavita));
+      [ENTRAMBI, SOLO_CAPOVOLTA].map((v) => versoDiStampa(fianco, 20, 100, v));
     expect(versi(f('spigolo', 1, 1))).toEqual(['capovolta', 'capovolta']);
     expect(versi(f('spigolo', 1, 0.8))).toEqual(['capovolta', 'capovolta']);
     expect(versi(f('spigolo', 1, 0.79))).toEqual(['diritta', null]);
@@ -375,7 +379,7 @@ describe('fianco stampabile', () => {
     const s = (raccordo: Fianco['raccordo']) => f(raccordo, 1, 1, 0.945, 0.945);
     expect(sbalzoFiancoGradi(s('spigolo'), 20, 100, 'capovolta')).toBeCloseTo(39.5, 1);
     expect(sbalzoFiancoGradi(s('curva'), 20, 100, 'capovolta')).toBeGreaterThan(45);
-    expect(versoDiStampa(s('curva'), 20, 100, true)).toBeNull();
+    expect(versoDiStampa(s('curva'), 20, 100, SOLO_CAPOVOLTA)).toBeNull();
   });
 
   it('limitaFianco: non tocca un fianco valido e rende valido uno qualsiasi, solo allargandolo', () => {
@@ -385,16 +389,16 @@ describe('fianco stampabile', () => {
       const fianco = fiancoCasuale(caso);
       const altezza = 15 + caso() * 65;
       const raggio = 40 + caso() * 140;
-      const cavita = caso() < 0.5;
-      const limitato = limitaFianco(fianco, altezza, raggio, cavita);
-      if (versoDiStampa(fianco, altezza, raggio, cavita)) {
+      const versi = caso() < 0.5 ? SOLO_CAPOVOLTA : ENTRAMBI;
+      const limitato = limitaFianco(fianco, altezza, raggio, versi);
+      if (versoDiStampa(fianco, altezza, raggio, versi)) {
         validi++;
         expect(limitato).toBe(fianco);
         continue;
       }
-      const verso = versoDiStampa(limitato, altezza, raggio, cavita);
+      const verso = versoDiStampa(limitato, altezza, raggio, versi);
       expect(verso, `caso ${i}`).not.toBeNull();
-      expect(limitaFianco(limitato, altezza, raggio, cavita)).toBe(limitato);
+      expect(limitaFianco(limitato, altezza, raggio, versi)).toBe(limitato);
       const prima = puntiFianco(fianco.punti);
       limitato.punti.forEach((p, k) => {
         expect(p.h).toBe(prima[k]?.h);

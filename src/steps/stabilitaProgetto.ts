@@ -44,8 +44,8 @@ export type RisultatoStabilita =
       /** Con la cavità della zavorra: quanta sabbia ci sta e quanta ne serve (null = non basta). */
       sabbia: { capacitaG: number; necessariaG: number | null } | null;
       /**
-       * Diametro (o lato) minimo della base, solo per tavolo e piantana quando la lampada non è
-       * stabile: null se nemmeno il massimo dello slider basta.
+       * Misura massima minima della base (diametro o lato), solo quando la lampada non è stabile e la
+       * base si allarga con `diametroMm` (non se segue il paralume): null se nemmeno il massimo dello slider basta.
        */
       diametroMinimoMm: number | null | undefined;
     };
@@ -53,7 +53,7 @@ export type RisultatoStabilita =
 /** Parti che si stampano con il riempimento scelto (le altre sono sottili e si contano piene). */
 const CON_RIEMPIMENTO: readonly TipoParte[] = ['base', 'zoccolo'];
 /** Parti che si allargano con il diametro della base. */
-const DELLA_BASE: readonly TipoParte[] = ['base', 'coperchio_zavorra'];
+const DELLA_BASE: readonly TipoParte[] = ['base', 'zoccolo', 'coperchio_zavorra'];
 
 /** Massa e baricentro del paralume dalla parete fisica, nella lampada montata. */
 function masseParalume(
@@ -170,7 +170,8 @@ export function calcolaStabilita(
 
   let sabbia: { capacitaG: number; necessariaG: number | null } | null = null;
   const masseSabbia: Massa[] = [];
-  const { zavorra, improntaMm } = datiSupporto;
+  // La misura costruita può essere più grande di quella scelta: la correggono le linee guida.
+  const { zavorra, improntaMm, diametroBaseMm } = datiSupporto;
   if (zavorra) {
     // g/cm³ → g/mm³: un centimetro cubo sono 1000 mm³.
     const capacitaG = (zavorra.volumeMm3 * voceMassa('sabbia').valore) / 1000;
@@ -189,14 +190,13 @@ export function calcolaStabilita(
   const tutte = sommaMasse([...fisse, ...base, ...masseSabbia]);
   const angoloGradi = angoloCriticoGradi(tutte.baricentroMm, improntaMm);
   const livello = livelloStabilita(angoloGradi);
-  const conBase = lampada.tipo === 'tavolo' || lampada.tipo === 'piantana';
   const diametroMinimoMm =
-    conBase && livello !== 'stabile'
+    diametroBaseMm !== null && livello !== 'stabile'
       ? diametroBaseMinimo(
           fisse,
           sommaMasse([...base, ...masseSabbia]),
           improntaMm,
-          lampada.base.diametroMm,
+          diametroBaseMm,
           MISURE_LAMPADA.diametroBase.max,
         )
       : undefined;

@@ -12,7 +12,7 @@ import { useApp } from '../store/progetto.ts';
 import { fasceParalume, hexDiffusore, pixelFasce } from './coloreParalume.ts';
 import { lampadinaScelta, luceScena } from './luceLampadina.ts';
 import { MaterialeGobo } from './MaterialeGobo.tsx';
-import type { MisureLampada } from './misureLampada.ts';
+import { baseProvvisoria, type MisureLampada } from './misureLampada.ts';
 import { ModelloLampadina } from './ModelloLampadina.tsx';
 import type { StatoSupporto } from './useSupportoLampada.ts';
 
@@ -100,6 +100,7 @@ export function ModelloLampada({
   const altezzaBase = conBase ? lampada.base.altezzaMm * MM : 0;
   const altezzaStelo = lampada.tipo === 'piantana' ? lampada.piantana.altezzaSteloMm * MM : 0;
   const supportoPronto = supporto.quotaParalumeMm !== null;
+  const provvisoria = baseProvvisoria(lampada.base);
   const cavo = cavoDisegnatoM ?? misure.cavo;
 
   return (
@@ -172,14 +173,13 @@ export function ModelloLampada({
         )),
       )}
       {!supportoPronto && conBase && (
-        <mesh position={[0, altezzaBase / 2, 0]}>
+        <mesh
+          position={[0, altezzaBase / 2, 0]}
+          rotation={[0, provvisoria.giro, 0]}
+          scale={[1, 1, provvisoria.proporzione]}
+        >
           <cylinderGeometry
-            args={[
-              (lampada.base.diametroMm / 2) * MM,
-              (lampada.base.diametroMm / 2) * MM,
-              altezzaBase,
-              48,
-            ]}
+            args={[provvisoria.raggioAlto, provvisoria.raggioBasso, altezzaBase, provvisoria.lati]}
           />
           <MaterialeGobo color="#9a9187" roughness={0.6} />
         </mesh>

@@ -1,3 +1,4 @@
+import { baseConDiametro } from '../geometry/supporto/regoleBase.ts';
 import { convertRgbToLrgb, parseHex } from 'culori/fn';
 import type { Progetto } from '../store/schema.ts';
 
@@ -579,13 +580,12 @@ export function limitaArredo(arredo: Arredo, stanza: MisureStanza): Arredo {
 
 // ── Lampada ─────────────────────────────────────────────────────────────────
 
-/** Raggio dell'ingombro della lampada sul pavimento (m): base per piantana e tavolo, altrimenti il paralume. */
+/** Raggio dell'ingombro della lampada sul pavimento (m): il più largo tra paralume e base. */
 export function raggioIngombroLampada(
   lampada: Progetto['lampada'],
   paralume: Pick<Progetto['paralume'], 'diametroMm'>,
 ): number {
-  const conBase = lampada.tipo === 'piantana' || lampada.tipo === 'tavolo';
-  const diametroMm = conBase
+  const diametroMm = baseConDiametro(lampada)
     ? Math.max(lampada.base.diametroMm, paralume.diametroMm)
     : paralume.diametroMm;
   return diametroMm / 2000;

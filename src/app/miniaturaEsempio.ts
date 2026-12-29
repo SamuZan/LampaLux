@@ -1,6 +1,13 @@
 import { FILAMENTI } from '../data/filamenti.ts';
 import { risolviParametri } from '../geometry/parametri.ts';
 import { PROFILI } from '../geometry/profili/index.ts';
+import {
+  baseConDiametro,
+  contornoPianta,
+  piantaEffettiva,
+  quoteFianco,
+  raggioFianco,
+} from '../geometry/supporto/regoleBase.ts';
 import type { Progetto } from '../store/schema.ts';
 
 /**
@@ -31,6 +38,8 @@ export interface Miniatura {
   /** Supporto: rettangoli (base, zoccolo, stelo) e linee (cavo). */
   rettangoli: { x: number; y: number; larghezza: number; altezza: number }[];
   linee: { x1: number; y1: number; x2: number; y2: number }[];
+  /** Sagoma della base personalizzata (path SVG); null con quella standard, che è un rettangolo. */
+  base: string | null;
 }
 
 const CAMPIONI = 48;
@@ -68,6 +77,20 @@ export function fasceColore(progetto: Progetto): Fascia[] {
   return zone.map((z) => ({ daMm: z.da * altezza, aMm: z.a * altezza, hex: colore(z.filamentId) }));
 }
 
+/** Metà della larghezza della base personalizzata vista di fronte, dove il fianco è più largo (mm). */
+function mezzaBase(lampada: Progetto['lampada'], paralume: Progetto['paralume']): number {
+  if (!baseConDiametro(lampada)) return raggioMiniatura(paralume, 0);
+  const { contorno } = contornoPianta(piantaEffettiva(lampada), CAMPIONI);
+  return (lampada.base.diametroMm / 2) * Math.max(...contorno.map(([x]) => Math.abs(x)));
+}
+
+/** Contorno chiuso, simmetrico, da coppie (raggio, y) dal basso. */
+function sagomaSimmetrica(lato: readonly (readonly [number, number])[]): string {
+  const destra = lato.map(([r, y]) => `${n(r)},${n(y)}`);
+  const sinistra = lato.map(([r, y]) => `${n(-r)},${n(y)}`).reverse();
+  return `M${destra.join(' L')} L${sinistra.join(' L')} Z`;
+}
+
 const n = (v: number) => Math.round(v * 10) / 10;
 
 export function miniaturaEsempio(progetto: Progetto): Miniatura {
@@ -75,6 +98,8 @@ export function miniaturaEsempio(progetto: Progetto): Miniatura {
   const altezza = paralume.altezzaMm;
   const rettangoli: Miniatura['rettangoli'] = [];
   const linee: Miniatura['linee'] = [];
+  let sagomaBase: string | null = null;
+  let larghezzaMassima = 0;
 
   // Quota (dal basso, mm) del fondo del paralume e ingombro verticale totale.
   let fondo = 0;
@@ -99,12 +124,25 @@ export function miniaturaEsempio(progetto: Progetto): Miniatura {
       });
     }
     totale = fondo + altezza;
-    rettangoli.push({
-      x: -larghezzaBase / 2,
-      y: -base.altezzaMm,
-      larghezza: larghezzaBase,
-      altezza: base.altezzaMm,
-    });
+    if (base.modo === 'personalizzata') {
+      const mezza = mezzaBase(lampada, paralume);
+      const { fianco } = base.personalizzata;
+      const passo = base.altezzaMm / 8;
+      sagomaBase = sagomaSimmetrica(
+        quoteFianco(fianco, base.altezzaMm, mezza, passo).map((h) => [
+          mezza * raggioFianco(fianco, h),
+          -h * base.altezzaMm,
+        ]),
+      );
+      larghezzaMassima = 2 * mezza;
+    } else {
+      rettangoli.push({
+        x: -larghezzaBase / 2,
+        y: -base.altezzaMm,
+        larghezza: larghezzaBase,
+        altezza: base.altezzaMm,
+      });
+    }
   }
 
   // y dell'SVG: verso il basso. Lampade appoggiate: 0 = pavimento, il paralume sta a y negative.
@@ -114,17 +152,14 @@ export function miniaturaEsempio(progetto: Progetto): Miniatura {
       ? (zMm: number) => totale - zMm
       : (zMm: number) => -(fondo + zMm);
 
-  const destra: string[] = [];
-  const sinistra: string[] = [];
-  let larghezzaMassima = 0;
+  const lato: [number, number][] = [];
   for (let i = 0; i <= CAMPIONI; i++) {
     const h = i / CAMPIONI;
     const r = raggioMiniatura(paralume, h);
     larghezzaMassima = Math.max(larghezzaMassima, 2 * r);
-    destra.push(`${n(r)},${n(yDi(h * altezza))}`);
-    sinistra.unshift(`${n(-r)},${n(yDi(h * altezza))}`);
+    lato.push([r, yDi(h * altezza)]);
   }
-  const sagoma = `M${destra.join(' L')} L${sinistra.join(' L')} Z`;
+  const sagoma = sagomaSimmetrica(lato);
 
   const fasce = fasceColore(progetto).map((f) => ({
     y: n(yDi(f.aMm)),
@@ -148,5 +183,6 @@ export function miniaturaEsempio(progetto: Progetto): Miniatura {
       altezza: n(r.altezza),
     })),
     linee,
+    base: sagomaBase,
   };
 }

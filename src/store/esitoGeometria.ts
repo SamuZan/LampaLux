@@ -39,6 +39,8 @@ export interface DatiSupporto {
   improntaMm: RisultatoSupporto['improntaMm'];
   zavorra: RisultatoSupporto['zavorra'];
   quotaParalumeMm: number;
+  /** Misura massima della base costruita; null se non si allarga con `base.diametroMm`. */
+  diametroBaseMm: RisultatoSupporto['diametroBaseMm'];
   /** Misure vere della texture del fianco; null se è liscio (src/steps/SezioneTexture.tsx). */
   texture: RisultatoSupporto['texture'];
 }

@@ -24,7 +24,9 @@ import {
 } from '../export/fotometria.ts';
 import { fileIes } from '../export/ies.ts';
 import { fileLdt } from '../export/ldt.ts';
-import { LAMPADINE } from '../data/lampadine.ts';
+import { lampadinaScelta } from '../render/luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
+import type { Progetto } from '../store/schema.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { formattaNumero } from '../ui/numeri.ts';
 import testi from '../i18n/testi.ts';
@@ -37,15 +39,19 @@ import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
 import { Warning } from '../ui/Warning.tsx';
 import { AvvisiGeometria } from './AvvisiGeometria.tsx';
+import { TestoRigaGuida } from './TestoRigaGuida.tsx';
 import { FinestraGuidaStampa } from '../app/FinestraGuidaStampa.tsx';
 
 const mm = (n: number) => formattaNumero(n, 0);
 
-/** Cerca la lampadina nel database per ID; ritorna campi nulli se non trovata. */
-function lampadinaDb(bulbId: string | null) {
-  if (!bulbId) return { model: '', code: '', lumen: null, watt: null };
-  return LAMPADINE.find((b) => b.id === bulbId) ?? { model: '', code: '', lumen: null, watt: null };
-}
+/** Lampadina scelta, anche dell'utente, con i lumen dell'alimentazione in uso; campi nulli se manca. */
+const lampadinaPerFile = ({ lampada, lampadina }: Progetto) =>
+  lampadinaInUso(lampadinaScelta(lampadina), lampada) ?? {
+    model: '',
+    code: '',
+    lumen: null,
+    watt: null,
+  };
 
 export function Step7Export() {
   const progetto = useApp((s) => s.progetto);
@@ -136,7 +142,7 @@ export function Step7Export() {
       if (!mappa.ok) return;
       const luce = intensitaLampada(mappa);
       const griglia = campionaGriglia(luce);
-      const db = lampadinaDb(progetto.lampadina.bulbId);
+      const db = lampadinaPerFile(progetto);
       const ingombro = {
         x: progetto.paralume.diametroMm,
         y: progetto.paralume.diametroMm,
@@ -167,7 +173,7 @@ export function Step7Export() {
       if (!mappa.ok) return;
       const luce = intensitaLampada(mappa);
       const griglia = campionaGriglia(luce);
-      const db = lampadinaDb(progetto.lampadina.bulbId);
+      const db = lampadinaPerFile(progetto);
       const ingombro = {
         x: progetto.paralume.diametroMm,
         y: progetto.paralume.diametroMm,
@@ -489,7 +495,7 @@ export function Step7Export() {
                 <Richiudibile key={i} livello={4} titolo={sez.titolo ?? undefined}>
                   {sez.righe.map((riga, j) => (
                     <p key={j} className="nota" style={{ marginLeft: riga.rientro ? '1.5rem' : 0 }}>
-                      <TestoConTermini testo={riga.testo} />
+                      <TestoRigaGuida riga={riga} />
                     </p>
                   ))}
                   {sez.precauzioni && (

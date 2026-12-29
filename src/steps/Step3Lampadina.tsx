@@ -3,13 +3,18 @@ import { LAMPADINE } from '../data/lampadine.ts';
 import type { Lampadina, LampadinaUtente } from '../data/schemaLampadina.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
+import { alimentazioneInUso, lampadinaInUso } from '../store/alimentazione.ts';
 import { statoIniziale } from '../store/luce.ts';
 import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
+import { Interruttore } from '../ui/Interruttore.tsx';
 import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { Slider } from '../ui/Slider.tsx';
+import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
+import { AvvisoAlimentazione } from './AvvisoAlimentazione.tsx';
 import { BadgeLampadina } from './BadgeLampadina.tsx';
+import { ComeSiAccende } from './ComeSiAccende.tsx';
 import { ControlliLuce } from './ControlliLuce.tsx';
 import {
   elencoVisibile,
@@ -20,6 +25,7 @@ import {
   lumenVisibili,
   opzioniFiltro,
   ORDINE_FILTRI,
+  QUALSIASI,
   scegliFiltro,
   type CampoFiltro,
   type FiltriLampadine,
@@ -53,22 +59,38 @@ function testoOpzione(campo: CampoFiltro, valore: string): string {
 export function Step3Lampadina() {
   const stato = useApp((s) => s.progetto.lampadina);
   const aggiorna = useApp((s) => s.aggiornaSezione);
+  const lampada = useApp((s) => s.progetto.lampada);
   const personalizzate = stato.personalizzate;
   const prefisso = useId();
 
+  // Una lampada a batteria parte dall'elenco delle ricaricabili; l'interruttore è sempre visibile.
+  const [soloRicaricabili, setSoloRicaricabili] = useState(
+    () => alimentazioneInUso(lampada) === 'lampadina_ricaricabile',
+  );
   const tutte = useMemo<Lampadina[]>(() => [...personalizzate, ...LAMPADINE], [personalizzate]);
+  const disponibili = useMemo(
+    () => (soloRicaricabili ? tutte.filter((l) => l.ricaricabile) : tutte),
+    [tutte, soloRicaricabili],
+  );
   const [filtri, setFiltri] = useState<FiltriLampadine>(filtriVuoti);
   const [menuAperto, setMenuAperto] = useState(true);
   const [schedaAperta, setSchedaAperta] = useState<string | null>(null);
   const cambiaLumen = (modifiche: Partial<FiltriLampadine>) =>
     setFiltri((f) => ({ ...f, ...modifiche }));
 
-  const elenco = useMemo(() => filtraLampadine(tutte, filtri), [tutte, filtri]);
+  const elenco = useMemo(() => filtraLampadine(disponibili, filtri), [disponibili, filtri]);
   // Limite dei cursori: la lampadina più potente fra quelle che passano le tendine.
   const massimo = lumenMassimi(
-    filtraLampadine(tutte, { ...filtri, lumenMin: 0, lumenMax: Number.POSITIVE_INFINITY }),
+    filtraLampadine(disponibili, { ...filtri, lumenMin: 0, lumenMax: Number.POSITIVE_INFINITY }),
   );
   const scelta = tutte.find((l) => l.id === stato.bulbId) ?? null;
+
+  /** Le tendine ripartono: le scelte di prima possono non esistere più nell'elenco. */
+  const mostra = (ricaricabili: boolean) => {
+    setSoloRicaricabili(ricaricabili);
+    setFiltri(ricaricabili ? filtriVuoti() : { ...filtriVuoti(), brand: QUALSIASI });
+    setMenuAperto(true);
+  };
 
   // Nuova lampadina: riparte solo lo stato della luce, la geometria della lampada non cambia.
   // Il menu dei filtri si chiude (si riapre dal suo titolo).
@@ -98,6 +120,8 @@ export function Step3Lampadina() {
         </Warning>
       )}
 
+      {scelta && <AvvisoAlimentazione lampadina={scelta} onMostra={mostra} />}
+
       <Richiudibile
         livello={3}
         className="gruppo-parametri"
@@ -105,13 +129,24 @@ export function Step3Lampadina() {
         apertoIniziale
       >
         <p className="nota">{t.elenco.introduzione}</p>
+        <Interruttore
+          etichetta={t.filtri.ricaricabili}
+          aiuto={<TestoConTermini testo={t.filtri.aiutoRicaricabili} />}
+          attivo={soloRicaricabili}
+          onCambia={(attivo) => {
+            setSoloRicaricabili(attivo);
+            setFiltri(filtriVuoti());
+          }}
+        />
 
         <MenuFiltri
           campi={ORDINE_FILTRI}
           scelte={filtri}
           etichette={ETICHETTE_FILTRI}
           opzioni={(campo) =>
-            opzioniFiltro(tutte, filtri, campo).map((v) => [v, testoOpzione(campo, v)] as const)
+            opzioniFiltro(disponibili, filtri, campo).map(
+              (v) => [v, testoOpzione(campo, v)] as const,
+            )
           }
           onScegli={(campo, valore) => setFiltri((f) => scegliFiltro(f, campo, valore))}
           onAzzera={() => setFiltri(filtriVuoti())}
@@ -148,7 +183,7 @@ export function Step3Lampadina() {
           )}
         </MenuFiltri>
 
-        {!elencoVisibile(filtri) ? (
+        {!soloRicaricabili && !elencoVisibile(filtri) ? (
           <p className="nota">{t.elenco.primaDeiFiltri}</p>
         ) : (
           <>
@@ -156,7 +191,9 @@ export function Step3Lampadina() {
             <p className="nota" aria-live="polite">
               {elenco.length === 0
                 ? t.elenco.nessuna
-                : formatta(t.elenco.conteggio, { n: elenco.length })}
+                : elenco.length === 1
+                  ? t.elenco.conteggioUna
+                  : formatta(t.elenco.conteggio, { n: elenco.length })}
             </p>
             <ul className="lista-lampadine">
               {elenco.map((l) => {
@@ -213,7 +250,8 @@ export function Step3Lampadina() {
             <p className="lampadina-scelta">
               {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
             </p>
-            <ControlliLuce lampadina={scelta} />
+            <ComeSiAccende lampadina={scelta} />
+            <ControlliLuce lampadina={lampadinaInUso(scelta, lampada)} />
           </>
         ) : (
           <p className="nota">{t.scheda.nessuna}</p>

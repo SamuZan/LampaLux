@@ -34,6 +34,7 @@ export const REGOLE_BASE = [
   'piano',
   'sbalzi',
   'cavo',
+  'sabbia',
   'piatto',
   'stabilita',
   'batteria',
@@ -104,6 +105,16 @@ export const conCavita = (l: ParametriLampada) =>
   conSabbia(l) || l.alimentazione.tipo === 'power_bank';
 
 /**
+ * false solo con la lampadina ricaricabile: niente canale né uscita nel fianco. Il power bank ha
+ * ancora un cavo, verso la luce.
+ */
+export const conCavo = (l: ParametriLampada) => l.alimentazione.tipo !== 'lampadina_ricaricabile';
+
+/** Altezza del canale del cavo, punta del cielo compresa (interno.ts); 0 senza cavo. */
+export const altezzaCanaleMm = (l: ParametriLampada, m: MisureSupporto) =>
+  conCavo(l) ? 1.5 * m.passacavo : 0;
+
+/**
  * Quota del soffitto dell'incasso del dado. Se la base si stampa diritta il soffitto è un cono a 45°
  * che stringe fino al foro del tubetto; capovolta è piatto.
  */
@@ -119,16 +130,19 @@ export function altezzaMinimaMm(
   lampada: ParametriLampada,
   m: MisureSupporto = misureSupporto(lampada),
 ): number {
+  const canale = altezzaCanaleMm(lampada, m);
   let minima: number;
   if (lampada.tipo === 'terra') {
-    minima = m.passacavo * 1.5 + BORDO_ZOCCOLO_MM + PARETE_MINIMA_MM;
+    // Senza cavo resta comunque lo spazio per il dado sotto la crociera.
+    const sotto = conCavo(lampada) ? canale : m.incasso.profondita;
+    minima = sotto + BORDO_ZOCCOLO_MM + PARETE_MINIMA_MM;
   } else {
     const innesto = innestoBase(lampada, m);
     const cono = raggioCentro(innesto, m) - raggioForoCavo(m);
     if (innesto && 'giunto' in innesto)
-      minima = 1.5 * m.passacavo + m.incastro + FONDO_MM + cono + PARETE_MINIMA_MM;
-    else if (innesto) minima = 1.5 * m.passacavo + m.incastro + cono + PARETE_MINIMA_MM;
-    else minima = altezzaConDado(m, 'capovolta');
+      minima = canale + m.incastro + FONDO_MM + cono + PARETE_MINIMA_MM;
+    else if (innesto) minima = canale + m.incastro + cono + PARETE_MINIMA_MM;
+    else minima = altezzaConDado(m, 'capovolta', canale);
     if (conSabbia(lampada)) minima = Math.max(minima, m.parete + 5);
   }
   const { alimentazione } = lampada;
@@ -143,13 +157,13 @@ export function altezzaMinimaMm(
     const { fianco } = lampada.base.personalizzata;
     const raggioMm = lampada.base.diametroMm / 2;
     if (versoDiStampa(fianco, altezzaMm, raggioMm, versiPossibili(lampada)) === 'diritta')
-      minima = Math.max(minima, altezzaConDado(m, 'diritta'));
+      minima = Math.max(minima, altezzaConDado(m, 'diritta', canale));
   }
   return minima;
 }
 
-const altezzaConDado = (m: MisureSupporto, verso: VersoStampa) =>
-  Math.max(cimaIncassoMm(m, verso), 1.5 * m.passacavo) + PIENO_SOPRA_DADO_MM;
+const altezzaConDado = (m: MisureSupporto, verso: VersoStampa, canaleMm: number) =>
+  Math.max(cimaIncassoMm(m, verso), canaleMm) + PIENO_SOPRA_DADO_MM;
 
 /** true se in cima ci sono tubetto e dado (tavolo, o piantana con lo stelo troppo sottile). */
 const conDado = (lampada: ParametriLampada, m: MisureSupporto) =>
@@ -736,12 +750,10 @@ const sbalzi: Regola = ({ lampada, altezzaMm, sagoma }) => {
 };
 
 /**
- * Il canale va sempre dal centro al bordo e la sabbia gli sta intorno. Se tra il centro e il fianco
- * più stretto non resta posto (`valore`, in mm) la cavità della sabbia non si fa.
+ * Se tra il centro e il fianco più stretto non resta posto (`valore`, in mm) la cavità della sabbia
+ * non si fa.
  */
-const cavo: Regola = ({ lampada, m, altezzaMm, sagoma }) => {
-  if (lampada.alimentazione.tipo !== 'filo' || !sagoma) return null;
-  if (!conSabbia(lampada)) return ok(null, null);
+const postoSabbia = ({ lampada, m, altezzaMm }: Caso, sagoma: Sagoma): Omit<EsitoRegola, 'id'> => {
   const stretto =
     raggioMinimoTra(sagoma.fianco, 0, Math.max(0, 1 - m.parete / altezzaMm)) * sagoma.raggioMm;
   const occupato = raggioCentro(innestoBase(lampada, m), m) + 2 * m.parete;
@@ -753,6 +765,20 @@ const cavo: Regola = ({ lampada, m, altezzaMm, sagoma }) => {
     limite: 0,
     correzione: { base: { ...lampada.base, zavorra: 'nessuna' } },
   };
+};
+
+/** Il canale va sempre dal centro al bordo e la sabbia gli sta intorno. */
+const cavo: Regola = (caso) => {
+  const { lampada, sagoma } = caso;
+  if (lampada.alimentazione.tipo !== 'filo' || !sagoma) return null;
+  return conSabbia(lampada) ? postoSabbia(caso, sagoma) : ok(null, null);
+};
+
+/** Lo stesso controllo della sabbia quando il cavo di rete, e quindi la regola `cavo`, non c'è. */
+const sabbia: Regola = (caso) => {
+  const { lampada, sagoma } = caso;
+  if (lampada.alimentazione.tipo === 'filo' || !sagoma || !conSabbia(lampada)) return null;
+  return postoSabbia(caso, sagoma);
 };
 
 /** Misura della base sul piatto (rilievo della texture compreso) nel lato che sta più stretto. */
@@ -858,6 +884,7 @@ const REGOLE: Readonly<Record<IdRegolaBase, Regola>> = {
   piano,
   sbalzi,
   cavo,
+  sabbia,
   piatto,
   stabilita,
   batteria,
@@ -955,7 +982,7 @@ export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): 
       aggiungi('sabbia', [0, soffitto], [centro + m.parete, dentro]);
     }
   }
-  const cielo = 1.5 * m.passacavo;
+  const cielo = altezzaCanaleMm(lampada, m);
   const bordo =
     raggioMm *
     Math.max(
@@ -976,7 +1003,9 @@ export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): 
     raggioMm,
     ingombri,
     minimi,
-    solcoMm: Math.max(0, bordo - raggioFianco(fianco, cielo / altezzaMm) * raggioMm),
+    solcoMm: conCavo(lampada)
+      ? Math.max(0, bordo - raggioFianco(fianco, cielo / altezzaMm) * raggioMm)
+      : 0,
   };
 }
 

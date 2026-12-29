@@ -424,10 +424,11 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 | `pareti` | parete più sottile attorno ai vuoti al centro, contando una parete anche sopra e sotto; `PARETE_MINIMA_MM` | corretta: allarga il fianco lì |
 | `piano` | larghezza massima in cima e quella che serve all'innesto o al paralume | corretta: allarga la cima, poi il diametro |
 | `sbalzi` | sbalzo del fianco nel verso migliore; `SBALZO_MASSIMO_GRADI` | corretta: `limitaFianco` |
-| `cavo` (solo a filo) | posto rimasto per la sabbia accanto a centro e canale; > 0 | corretta: senza sabbia |
+| `cavo` (se c'è un cavo) | posto rimasto per la sabbia accanto a centro e canale; > 0 | corretta: senza sabbia |
+| `sabbia` (senza cavo) | posto rimasto per la sabbia accanto al centro; > 0 | corretta: senza sabbia |
 | `piatto` | misura sul piatto, rilievo della texture compreso; volume della stampante | attenzione: diametro che entra, se regge ancora l'innesto |
 | `stabilita` | angolo di ribaltamento dal contesto; 15° | attenzione: diametro minimo, se c'è |
-| `batteria` (solo a batteria) | misure dal contesto | attenzione: diametro minimo, se c'è |
+| `batteria` (solo a batteria) | lampadina ricaricabile: apertura del paralume e quella che serve alla mano | attenzione, senza correzione: si cambia il paralume nello step 2 |
 | `luce` | alimentazione e quella che vuole la luce scelta | attenzione: un'alimentazione adatta, mai il power bank (servono le sue misure) |
 
 - **Verso di stampa**: `versoDiStampa(fianco, altezza, raggio, versi)`, con `versi` da `versiPossibili(lampada)`. Diritta: il raggio cresce verso l'alto al massimo di 45°; capovolta: verso il basso. Con sabbia o power bank solo capovolta. La lampada da terra solo diritta: capovolta, il gradino su cui poggia il paralume sarebbe uno sbalzo. Se vanno bene tutti e due vince capovolta. Con `raccordo: curva` conta la pendenza vera della curva (`pendenzeEstreme`), che tra due punti può essere più ripida della corda.
@@ -442,6 +443,14 @@ Step 1, `src/steps/base/` (compito 14.3).
 - **Calcoli senza React**: `baseProgetto.ts` (applicare un modello, cambiare tipo di lampada, minimi del fianco); `contestoBase.ts` prepara il contesto di `controllaBase`.
 - **`internoBase(lampada, contesto)`** in `regoleBase.ts`: ciò che sta dentro la base e i raggi minimi del fianco, con le stesse misure delle regole. Un punto non può scendere sotto il minimo alla sua quota; se la zona la taglia il tratto fra due punti, lo corregge la regola `pareti`.
 - **Controlli di progetto**: leggono `controllaBase` sulla lampada scelta. Per il piatto vince la mesh vera (`datiSupporto.parti[].entraNelPiatto`).
+
+### Alimentazione: a filo o con lampadina ricaricabile
+Compito 14.4a. Il campo è `lampada.alimentazione`; `src/store/alimentazione.ts` è l'unico posto che ne ricava le conseguenze.
+- **Base senza cavo**: `conCavo(lampada)` in `regoleBase.ts`. Con `lampadina_ricaricabile` spariscono canale e uscita, restano tubetto e dado; il fianco è chiuso, la texture copre tutto il giro e la sabbia ha più posto. L'uscita del cavo scelta resta salvata. Una sospensione conta sempre come a filo: pende dal cavo.
+- **Lumen**: `lampadinaInUso(lampadina, lampada)` dà la lampadina con `lumenABatteria` al posto di `lumen`, solo a batteria e solo se dichiarati. Si chiama prima di `src/physics/`, che non sa nulla di batterie: chi calcola o disegna la luce parte da lì.
+- **Lampadina adatta**: `alimentazioniLampadina`. Una ricaricabile con `ricarica: 'usb'` va solo a batteria, perché l'attacco non la alimenta; le altre ricaricabili vanno in tutti e due i modi. Se non vanno d'accordo gli step 1 e 3 offrono due uscite, senza cambiare niente da soli.
+- **Ricarica a mano** (`src/geometry/apertura.ts`, scelta di progetto): servono **100 mm** (`APERTURA_MANO_MM`), cioè una mano di taglio con il pollice raccolto, oppure il diametro della lampadina più 18 mm per lato per le dita, se è di più. Si misura dal lato opposto all'attacco; se il paralume si sfila conta il lato più largo. Non è una norma né una misura presa: è prudente e dà solo un'attenzione.
+- **Istruzioni**: `src/export/alimentazione.ts` scrive «Come si accende», montaggio e precauzioni per lo step 7, per la guida e per i file esportati.
 
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).
@@ -528,6 +537,7 @@ const stanza = useApp((s) => s.progetto.stanza); // leggere solo la stanza
 
 - **Soglie**: giallo sotto **15°**, rosso sotto **8°**. 8° è un margine minimo per gli urti leggeri e i pavimenti non piani (tappeto sotto un lato, soglie); 15° lascia margine per l'incertezza del calcolo: le masse sono stime (±20–30%, come le altre stime dell'app) e un errore del 30% sull'altezza del baricentro sposta l'angolo di qualche grado. Non sono valori di una norma (le norme sugli apparecchi d'illuminazione non sono state consultate): sono scelte prudenti dell'app, in `SOGLIA_ATTENZIONE_GRADI` e `SOGLIA_PROBLEMA_GRADI`.
 - **Riempimento della base predefinito 40%** (`RIEMPIMENTO_BASE_PREDEFINITO`): non è un dato di prodotto. Contare la base piena al 100% (come il peso massimo del 4.5) darebbe una lampada più stabile del vero; una base più leggera è il caso peggiore. Il valore giusto lo dà lo slicer (l'aiuto spiega il conto). Stelo e adattatore restano pieni: più peso in alto è anch'esso il caso prudente.
+- **Peso della lampadina**: quello scelto a mano; altrimenti `ricaricabile.massaG` con la sua fonte; altrimenti il predefinito, e per una ricaricabile l'app avverte che può pesare di più. Senza cavo il suo peso non si conta.
 - Il suggerimento di diametro e di sabbia punta alla soglia gialla (15°).
 
 ## Rendering realistico

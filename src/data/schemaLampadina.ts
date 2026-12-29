@@ -18,6 +18,9 @@ export const FISSAGGI_MODULO = ['viti', 'magneti', 'clip', 'adesivo'] as const;
 export const DRIVER_MODULO = ['integrato', 'esterno'] as const;
 export const ALIMENTAZIONI_MODULO = ['rete_230V', 'bassa_tensione'] as const;
 
+/** Come si ricarica una lampadina con la batteria dentro (compito 14.4a). */
+export const RICARICHE = ['usb', 'nel_portalampada', 'entrambe'] as const;
+
 export const TECNOLOGIE = ['led', 'led_filament', 'halogen', 'incandescent'] as const;
 
 export const CONTROLLI = [
@@ -184,7 +187,31 @@ export const moduloUtenteSchema = moduloSchema(
 );
 export type ModuloLed = z.infer<typeof moduloDbSchema> | z.infer<typeof moduloUtenteSchema>;
 
-type Campi = z.infer<z.ZodObject<typeof campi>> & { modulo: ModuloLed | null };
+/**
+ * Lampadina con la batteria dentro, che si accende anche in un portalampada senza corrente (compito
+ * 14.4a). Le lampadine «di emergenza», che si accendono solo se manca la rete, non sono ricaricabili
+ * in questo senso. null = la scheda non lo dichiara.
+ */
+function ricaricabileSchema<F extends z.ZodType>(sourceIds: F) {
+  return z.object({
+    /** Ore di autonomia al massimo della luce; se la scheda dà solo un'altra intensità, null e una nota. */
+    autonomiaH: z.number().positive().nullable(),
+    /** Flusso a batteria (lm): molte fanno meno luce che a rete. */
+    lumenABatteria: z.number().positive().nullable(),
+    ricarica: z.enum(RICARICHE).nullable(),
+    telecomando: z.boolean().nullable(),
+    massaG: z.number().positive().nullable(),
+    sourceIds,
+  });
+}
+const ricaricabileDbSchema = ricaricabileSchema(z.array(z.string().min(1)).min(1));
+const ricaricabileUtenteSchema = ricaricabileSchema(z.array(z.string().min(1)).max(0));
+export type Ricaricabile = z.infer<typeof ricaricabileDbSchema>;
+
+type Campi = z.infer<z.ZodObject<typeof campi>> & {
+  modulo: ModuloLed | null;
+  ricaricabile: Ricaricabile | null;
+};
 
 /** Regole di coerenza tra i campi, uguali per il database e per le lampadine dell'utente. */
 function regole(l: Campi, ctx: z.RefinementCtx) {
@@ -195,6 +222,9 @@ function regole(l: Campi, ctx: z.RefinementCtx) {
   }
   if ((l.base === 'MODULO_LED') !== (l.modulo !== null)) {
     errore('modulo', 'modulo è obbligatorio per i kit LED (MODULO_LED) e solo per quelli');
+  }
+  if (l.ricaricabile && (l.base === 'LED_STRIP' || l.base === 'MODULO_LED')) {
+    errore('ricaricabile', 'Solo una lampadina con attacco può avere la batteria dentro');
   }
   if (l.cctK !== null && l.cctRangeK !== null) {
     errore('cctK', 'Indica cctK oppure cctRangeK, non entrambi');
@@ -216,6 +246,8 @@ export const lampadinaDbSchema = z
     ...campi,
     /** Kit LED circolare: obbligatorio per MODULO_LED, null per le altre. */
     modulo: moduloDbSchema.nullable(),
+    /** Batteria interna: si scrive solo per le lampadine ricaricabili. */
+    ricaricabile: ricaricabileDbSchema.nullable().default(null),
     sourceIds: z.array(z.string().min(1)).min(1),
     /** true solo se ogni valore non nullo è letto da una fonte ufficiale. */
     verified: z.boolean(),
@@ -232,6 +264,8 @@ export const lampadinaUtenteSchema = z
     ...campi,
     /** Default null: le lampadine salvate prima del compito 9.1a restano valide. */
     modulo: moduloUtenteSchema.nullable().default(null),
+    /** Default null: le lampadine salvate prima del compito 14.4a restano valide. */
+    ricaricabile: ricaricabileUtenteSchema.nullable().default(null),
     origine: z.literal('misura_utente'),
     fotometria: z.object({ nomeFile: z.string().min(1), dati: fotometriaSchema }).nullable(),
   })

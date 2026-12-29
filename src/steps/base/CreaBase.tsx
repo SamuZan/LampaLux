@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { SEZIONI } from '../../geometry/sezioni/index.ts';
 import {
+  conCavo,
   internoBase,
   piantaEffettiva,
   puntiFianco,
@@ -32,6 +33,7 @@ import {
 } from './baseProgetto.ts';
 import { DisegnoInterno, MiniaturaFianco, MiniaturaPianta } from './DisegniBase.tsx';
 import { AltezzaBase, LarghezzaBase, ZavorraBase, type ControlloBaseProps } from './MisureBase.tsx';
+import { SceltaAlimentazione } from './SceltaAlimentazione.tsx';
 
 const t = testi.passoTipo.base;
 
@@ -75,6 +77,7 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
   const interno = useMemo(() => internoBase(lampada, contesto), [lampada, contesto]);
   const minimo = (h: number) => raggioMinimoA(interno?.minimi ?? [], h);
   const presenti = [...new Set(interno?.ingombri.map((o) => o.tipo)), 'vietata' as const];
+  const cavo = conCavo(lampada);
   const uscita = Math.round(giro(personalizzata.uscitaCavoDeg)) % 360;
   const rientranza = uscitaInRientranza(personalizzata);
 
@@ -168,7 +171,7 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
                 minimo,
               }}
             />
-            <p className="nota">{t.fianco.legenda}</p>
+            <p className="nota">{cavo ? t.fianco.legenda : t.fianco.legendaSenzaCavo}</p>
             <ul className="base-legenda">
               {presenti.map((tipo) => (
                 <li key={tipo}>
@@ -191,20 +194,24 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
       <Richiudibile livello={4} className="gruppo" titolo={t.interno.titolo} apertoIniziale>
         <AltezzaBase lampada={lampada} onCambia={onCambia} />
         <ZavorraBase lampada={lampada} onCambia={onCambia} />
-        <SelettoreAngolo
-          etichetta={t.interno.uscita}
-          istruzioni={formatta(t.interno.aiutoUscita, {
-            passo: PASSO_USCITA,
-            passoGrande: PASSO_GRANDE_USCITA,
-          })}
-          valore={uscita}
-          testoValore={formatta(t.interno.valoreUscita, { gradi: uscita })}
-          contorno={tracciatoPianta(pianta, RAGGIO_CONTORNO)}
-          passo={PASSO_USCITA}
-          passoGrande={PASSO_GRANDE_USCITA}
-          onCambia={(uscitaCavoDeg) => cambia({ uscitaCavoDeg })}
-        />
-        {rientranza !== null && (
+        <SceltaAlimentazione />
+        {/* Senza cavo l'uscita scelta resta salvata: tornando al filo si ritrova. */}
+        {cavo && (
+          <SelettoreAngolo
+            etichetta={t.interno.uscita}
+            istruzioni={formatta(t.interno.aiutoUscita, {
+              passo: PASSO_USCITA,
+              passoGrande: PASSO_GRANDE_USCITA,
+            })}
+            valore={uscita}
+            testoValore={formatta(t.interno.valoreUscita, { gradi: uscita })}
+            contorno={tracciatoPianta(pianta, RAGGIO_CONTORNO)}
+            passo={PASSO_USCITA}
+            passoGrande={PASSO_GRANDE_USCITA}
+            onCambia={(uscitaCavoDeg) => cambia({ uscitaCavoDeg })}
+          />
+        )}
+        {cavo && rientranza !== null && (
           <div className="base-consiglio">
             <p>{t.interno.punta}</p>
             <button type="button" onClick={() => cambia({ uscitaCavoDeg: rientranza })}>

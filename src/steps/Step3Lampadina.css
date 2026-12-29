@@ -292,3 +292,11 @@
 .scheda-kit-avviso li + li {
   margin-top: 0.25rem;
 }
+
+/* Due uscite quando lampadina e alimentazione non vanno d'accordo (compito 14.4a). */
+.lampadina-uscite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+}

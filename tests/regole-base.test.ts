@@ -171,7 +171,9 @@ describe('controllaBase: ogni regola nei suoi esiti', () => {
       const regole = controllaBase(lampada(tipo), contesto());
       expect(regole.map((r) => r.esito)).toEqual(regole.map(() => 'ok'));
       expect(regole.every((r) => r.correzione === null)).toBe(true);
-      expect(regole.map((r) => r.id)).toEqual(REGOLE_BASE.slice(0, 6));
+      expect(regole.map((r) => r.id)).toEqual(
+        REGOLE_BASE.filter((id) => !['sabbia', 'stabilita', 'batteria', 'luce'].includes(id)),
+      );
     }
     expect(controllaBase(lampada('sospensione'), contesto())).toEqual([]);
   });
@@ -262,9 +264,16 @@ describe('controllaBase: ogni regola nei suoi esiti', () => {
     const stretta = disegnata('tavolo', DRITTO, { ...sabbia, diametroMm: 32 });
     expect(regola(stretta, 'cavo').valore).toBeCloseTo(16 - 11 - 6);
     expect(siCorregge(stretta, 'cavo').base.zavorra).toBe('nessuna');
-    // A batteria il cavo di rete non c'è.
+    // A batteria il cavo di rete non c'è: il posto per la sabbia lo dice la regola `sabbia`.
     const aBatteria = { alimentazione: { tipo: 'lampadina_ricaricabile' } } as const;
     expect(assente(lampada('tavolo', {}, aBatteria), 'cavo')).toBe(true);
+    expect(assente(lampada('tavolo', {}, aBatteria), 'sabbia')).toBe(true);
+    expect(assente(stretta, 'sabbia')).toBe(true);
+    expect(regola({ ...stretta, ...aBatteria }, 'sabbia')).toMatchObject({
+      esito: 'corretta',
+      correzione: { base: { zavorra: 'nessuna' } },
+    });
+    expect(regola(lampada('tavolo', sabbia, aBatteria), 'sabbia').esito).toBe('ok');
   });
 
   it('piatto: attenzione con il diametro che entra, rilievo compreso', () => {

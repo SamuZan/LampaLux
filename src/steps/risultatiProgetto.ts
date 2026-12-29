@@ -7,6 +7,7 @@ import {
 import { LAMPADINE } from '../data/lampadine.ts';
 import type { Lampadina } from '../data/schemaLampadina.ts';
 import { lampadinaScelta } from '../render/luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import { LARGHEZZA_LINEA_MM } from '../geometry/pattern/comune.ts';
 import { sorgenteModulo, type SorgentePiatta } from '../geometry/attacco.ts';
 import type { VersoLuce } from '../geometry/attaccoModulo.ts';
@@ -545,17 +546,13 @@ function filamentoPerZona(
 
 /** Risultati senza la luce del paralume: calcoli veloci, fatti nel thread principale. */
 export function risultatiSenzaLuce(
-  p: Pick<Progetto, 'lampadina' | 'materiale' | 'paralume' | 'simulazione'>,
+  p: Pick<Progetto, 'lampada' | 'lampadina' | 'materiale' | 'paralume' | 'simulazione'>,
   dati: DatiParalume | null,
   volumeSupportoMm3: number | null,
   lampadine: readonly Lampadina[] = LAMPADINE,
   database: readonly Filamento[] = FILAMENTI,
 ): Omit<Risultati, 'luce'> {
-  const id = p.lampadina.bulbId;
-  const lampadina =
-    p.lampadina.personalizzate.find((l) => l.id === id) ??
-    lampadine.find((l) => l.id === id) ??
-    null;
+  const lampadina = lampadinaInUso(lampadinaScelta(p.lampadina, lampadine), p.lampada);
   const { oreUsoGiorno, prezzoEnergiaEuroKwh } = p.simulazione.costi;
   const kwhAnno = lampadina ? (lampadina.watt / 1000) * oreUsoGiorno * GIORNI_ANNO : 0;
   return {
@@ -574,7 +571,7 @@ export function risultatiSenzaLuce(
 
 /** Tutti i risultati del progetto. `dati` e `volumeSupportoMm3` vengono dal worker (anteprima). */
 export function calcolaRisultati(
-  p: Pick<Progetto, 'lampadina' | 'materiale' | 'paralume' | 'simulazione'>,
+  p: Pick<Progetto, 'lampada' | 'lampadina' | 'materiale' | 'paralume' | 'simulazione'>,
   dati: DatiParalume | null,
   volumeSupportoMm3: number | null,
   lampadine: readonly Lampadina[] = LAMPADINE,

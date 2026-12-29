@@ -451,9 +451,9 @@ export interface RichiestaRilievo {
   /**
    * Uscita del cavo, dal pavimento verso `gradi`: lì il fianco resta liscio. Il rilievo nato dentro
    * l'apertura, dove il fianco è di sbieco (punta di una stella), ne supererebbe il bordo e, tolto
-   * il materiale sotto, resterebbe una scheggia sospesa.
+   * il materiale sotto, resterebbe una scheggia sospesa. null = la parte non ha il cavo.
    */
-  uscitaCavo: { gradi: number; semilarghezzaMm: number; altezzaMm: number };
+  uscitaCavo: { gradi: number; semilarghezzaMm: number; altezzaMm: number } | null;
   /** Passo dell'export: l'avviso riguarda il pezzo stampato, anche mentre si guarda l'anteprima. */
   passoStampa: PassoTexture;
 }
@@ -514,7 +514,7 @@ export function estrudiConTexture(
   }, 1);
   const massime = sporgenzaMassima(punti, profonditaMm * fattore);
 
-  const uscita = (uscitaCavo.gradi * Math.PI) / 180;
+  const uscita = ((uscitaCavo?.gradi ?? 0) * Math.PI) / 180;
   const [cosUscita, senUscita] = [Math.cos(uscita), Math.sin(uscita)];
 
   // Rilievo lungo la normale, per colonna: rilievi[j * anelli + i] = punto j del giro, anello i.
@@ -539,6 +539,7 @@ export function estrudiConTexture(
       const scala = scale[i] ?? 0;
       const v = j * anelli + i;
       const suUscita =
+        uscitaCavo !== null &&
         avanti > 0 &&
         diLato * scala <= uscitaCavo.semilarghezzaMm &&
         (quote[i] ?? 0) <= uscitaCavo.altezzaMm;

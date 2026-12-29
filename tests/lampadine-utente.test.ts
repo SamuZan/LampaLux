@@ -44,6 +44,30 @@ const errori = (modifiche: Partial<Bozza>) => {
 };
 
 describe('form della lampadina personalizzata', () => {
+  it('ricaricabile: i campi vuoti restano non dichiarati, e solo se ha un attacco (14.4a)', () => {
+    const di = (modifiche: Partial<Bozza>) => {
+      const esito = crea(modifiche);
+      return esito.ok ? esito.lampadina.ricaricabile : esito.errori;
+    };
+    expect(di({})).toBeNull();
+    expect(di({ ricaricabile: true })).toEqual({
+      autonomiaH: null,
+      lumenABatteria: null,
+      ricarica: null,
+      telecomando: null,
+      massaG: null,
+      sourceIds: [],
+    });
+    expect(
+      di({ ricaricabile: true, autonomia: '4,5', lumenABatteria: '300', ricarica: 'usb' }),
+    ).toMatchObject({ autonomiaH: 4.5, lumenABatteria: 300, ricarica: 'usb' });
+    expect(di({ ricaricabile: true, massa: '-1', autonomia: 'boh' })).toEqual([
+      'autonomia',
+      'massa',
+    ]);
+    expect(di({ ricaricabile: true, base: 'LED_STRIP', lengthM: '2' })).toBeNull();
+  });
+
   it('crea una lampadina valida, con la virgola decimale e i facoltativi vuoti a null', () => {
     const esito = crea({ code: '  ', cri: '' });
     expect(esito.ok).toBe(true);

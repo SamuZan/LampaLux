@@ -8,7 +8,7 @@ Field names and enumerated values are in the code as written (partly English, pa
 
 ## Bulbs (`src/data/bulbs`)
 
-- One file per manufacturer or group: `philips.json` (Philips and Philips Hue), `ledvance.json` (LEDVANCE and OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `generiche.json` (generic).
+- One file per manufacturer or group: `philips.json` (Philips and Philips Hue), `ledvance.json` (LEDVANCE and OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `generiche.json` (generic).
 - Each file has the shape `{ "descrizione": "…", "lampadine": [ … ] }`.
 - Validation:
   - `src/data/schemaLampadina.ts`: `lampadinaDbSchema` validates a database entry, `lampadinaUtenteSchema` a bulb entered by the user. The consistency rules are the same. The module doesn't depend on the rest of the app, so the project schema uses it too.
@@ -38,6 +38,7 @@ Field names and enumerated values are in the code as written (partly English, pa
 | `sizeMm` | `{ d, h }` or null | Maximum diameter and height (including the base) in mm. For strips: `d` = width, `h` = thickness (null if not declared). |
 | `lengthM` | number or null | Strip length (m). Required for `LED_STRIP` and null for all other bulbs. |
 | `modulo` | object or null | Disc, fixing, driver, power supply and CE marking of the flat LED kit. Required for `MODULO_LED` and null for all other bulbs. |
+| `ricaricabile` | `{ autonomiaH, lumenABatteria, ricarica, telecomando, massaG, sourceIds }` or null | Bulb with the battery inside (task 14.4a). Also null if the field is missing. `ricarica` (charging): `usb` (the cap only holds it), `nel_portalampada` (in the lampholder) or `entrambe` (both). Inside the object, null = not declared by the data sheet. `lumenABatteria` is the flux on battery, often lower than `lumen`: only the battery lamp uses it. Never for LED strips and kits. "Emergency" lamps are accepted only if the data sheet says they also light up outside a powered lampholder. |
 | `maxTempC` | number or null | Maximum temperature declared by the manufacturer (°C). LEDVANCE data sheets give the temperature at the *tc* test point. Almost always null: the thermal estimate is done by the physics. |
 | `note` | string, optional | Clarifications: variant, conflicting values between sources, undeclared fields. |
 | `sourceIds` | strings (at least one) | Sources in `sources.json`. |
@@ -243,7 +244,7 @@ Format sources: `credits.manual.json`, entries `three-iesloader`, `dialux-eulumd
 
 ### Current content (2026-10-31)
 
-The database contains 41 bulbs, all with `verified: true` (updated on 2026-12-22: 6 LEDVANCE LED kit entries instead of the 4 Kanlux ones). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
+The database contains 42 bulbs, all with `verified: true` (updated on 2026-12-22: 6 LEDVANCE LED kit entries instead of the 4 Kanlux ones; on 2026-12-29: the first rechargeable one). 25 are smart. One doubt is noted: the Nanoleaf NL67E200 is a colour bulb, but EPREL declares it not connected; without a Nanoleaf page saying otherwise, the EPREL value applies.
 
 | Group | No. | Products |
 | --- | --- | --- |
@@ -256,6 +257,7 @@ The database contains 41 bulbs, all with `verified: true` (updated on 2026-12-22
 | Nanoleaf | 4 | 3 bulbs and the 2 m Essentials strip |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
+| New Garden | 1 | Lapera E27: USB rechargeable, 350 lm, remote control |
 | Generic (V-TAC) | 3 | E27, GU10 with CRI 95, G9 |
 
 LED strip data in EPREL records refers to a sample length (for example 0.5 m for Govee and 1 m for Tapo), not to the strip as sold. That is why the only strip in the database (Nanoleaf) comes from the manufacturer's data sheet.

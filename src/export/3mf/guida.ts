@@ -4,6 +4,7 @@ import testi from '../../i18n/testi.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
 import { analizzaTesto } from '../../ui/termini.ts';
+import { guidaAlimentazione } from '../alimentazione.ts';
 import { guidaDiffusore } from '../diffusore.ts';
 import { guidaKitLed } from '../kitLed.ts';
 import type { PiattoPronto } from './index.ts';
@@ -19,6 +20,8 @@ export interface RigaGuida {
   testo: string;
   /** 0 = riga della sezione, 1 = dettaglio della riga sopra. */
   rientro: 0 | 1;
+  /** Fonti del dato scritto nella riga, mostrate nell'app con `SourceLink`. */
+  sourceIds?: readonly string[] | undefined;
 }
 
 export interface SezioneGuida {
@@ -164,7 +167,11 @@ export function guidaStampa({
   // Diffusore: filamento, come si stampa e montaggio (compito 9.2c).
   sezioni.push(...guidaDiffusore(progetto, diffusoreStampato));
 
-  const precauzioni: RigaGuida[] = [...kit.precauzioni];
+  // Montaggio a filo o a batteria e come si accende (compito 14.4a).
+  const alimentazione = guidaAlimentazione(progetto);
+  sezioni.push(...alimentazione.sezioni);
+
+  const precauzioni: RigaGuida[] = [...kit.precauzioni, ...alimentazione.precauzioni];
   if (piatti.some((p) => p.piatto.impostazioni.vaseMode)) precauzioni.push(riga(tp.vaseMode));
   if (capovolta) precauzioni.push(riga(tp.capovolto));
   if (diviso) precauzioni.push(riga(tp.pezzi));

@@ -422,10 +422,11 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 | `pareti` (walls) | thinnest wall around the central voids, counting one wall above and below too; `PARETE_MINIMA_MM` | `corretta`: widens the side there |
 | `piano` (top) | largest top width and the one the joint or shade needs | `corretta`: widens the top, then the diameter |
 | `sbalzi` (overhangs) | overhang of the side in the best orientation; `SBALZO_MASSIMO_GRADI` | `corretta`: `limitaFianco` |
-| `cavo` (cable, wired only) | room left for the sand beside centre and channel; > 0 | `corretta`: no sand |
+| `cavo` (cable, if there is one) | room left for the sand beside centre and channel; > 0 | `corretta`: no sand |
+| `sabbia` (sand, without a cable) | room left for the sand beside the centre; > 0 | `corretta`: no sand |
 | `piatto` (plate) | size on the plate, texture relief included; printer volume | `attenzione`: a diameter that fits, if it still holds the joint |
 | `stabilita` | tipping angle from the context; 15° | `attenzione`: minimum diameter, if any |
-| `batteria` (battery only) | sizes from the context | `attenzione`: minimum diameter, if any |
+| `batteria` (battery only) | rechargeable bulb: opening of the shade and the one a hand needs | `attenzione`, no fix: the shade is changed in step 2 |
 | `luce` (light) | power supply and the one the chosen light needs | `attenzione`: a suitable supply, never the power bank (its sizes are needed) |
 
 - **Print orientation**: `versoDiStampa(fianco, altezza, raggio, versi)`, with `versi` from `versiPossibili(lampada)`. Upright (`diritta`): the radius grows upwards by 45° at most; upside down (`capovolta`): downwards. With sand or a power bank only upside down. The floor lamp only upright: upside down, the step the shade rests on would be an overhang. If both work, upside down wins. With `raccordo: curva` the true slope of the curve counts (`pendenzeEstreme`): between two points it can be steeper than the chord.
@@ -440,6 +441,14 @@ Step 1, `src/steps/base/` (task 14.3).
 - **Calculations without React**: `baseProgetto.ts` (applying a model, changing lamp type, side minimums); `contestoBase.ts` prepares the context for `controllaBase`.
 - **`internoBase(lampada, contesto)`** in `regoleBase.ts`: what sits inside the base and the minimum radii of the side, with the same measures as the rules. A point cannot go below the minimum at its height; if the segment between two points cuts the zone, the `pareti` rule fixes it.
 - **Design checks**: they read `controllaBase` on the chosen lamp. For the plate the real mesh wins (`datiSupporto.parti[].entraNelPiatto`).
+
+### Power supply: wired or with a rechargeable bulb
+Task 14.4a. The field is `lampada.alimentazione`; `src/store/alimentazione.ts` is the only place that derives its consequences.
+- **Base without a cable**: `conCavo(lampada)` in `regoleBase.ts`. With `lampadina_ricaricabile` the channel and the outlet disappear, the threaded tube and nut stay; the side is closed, the texture covers the whole turn and the sand has more room. The chosen cable outlet stays saved. A pendant always counts as wired: it hangs from its cable.
+- **Lumens**: `lampadinaInUso(lampadina, lampada)` returns the bulb with `lumenABatteria` in place of `lumen`, only on battery and only if declared. It is called before `src/physics/`, which knows nothing about batteries: whatever calculates or draws the light starts from it.
+- **Suitable bulb**: `alimentazioniLampadina`. A rechargeable bulb with `ricarica: 'usb'` only suits the battery supply, because the cap does not power it; the other rechargeable ones suit both. When they do not match, steps 1 and 3 offer two ways out and never change anything by themselves.
+- **Charging by hand** (`src/geometry/apertura.ts`, design choice): **100 mm** are needed (`APERTURA_MANO_MM`), that is a hand edge-on with the thumb tucked in, or the bulb diameter plus 18 mm per side for the fingers, if larger. It is measured from the end opposite the fitting; if the shade lifts off, the wider end counts. It is neither a standard nor a measurement: it is cautious and only gives a warning.
+- **Instructions**: `src/export/alimentazione.ts` writes "How it turns on", assembly and precautions for step 7, the guide and the exported files.
 
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).
@@ -526,6 +535,7 @@ const stanza = useApp((s) => s.progetto.stanza); // read only the room
 
 - **Thresholds**: yellow below **15°**, red below **8°**. 8° is a minimum margin for light bumps and uneven floors (a rug under one side, thresholds); 15° leaves margin for the uncertainty of the calculation: the masses are estimates (±20–30%, like the app's other estimates) and a 30% error on the height of the centre of gravity shifts the angle by a few degrees. They are not values from a standard (the standards on luminaires were not consulted): they are cautious choices of the app, in `SOGLIA_ATTENZIONE_GRADI` and `SOGLIA_PROBLEMA_GRADI`.
 - **Default base infill 40%** (`RIEMPIMENTO_BASE_PREDEFINITO`): not a product figure. Counting the base as 100% solid (like the maximum weight) would give a lamp more stable than it really is; a lighter base is the worst case. The right value comes from the slicer (the help explains the calculation). Stem and adapter stay solid: more weight at the top is also the cautious case.
+- **Bulb weight**: the one set by hand; otherwise `ricaricabile.massaG` with its source; otherwise the default, and for a rechargeable bulb the app warns that it may weigh more. Without a cable its weight is not counted.
 - The suggested diameter and sand aim at the yellow threshold (15°).
 
 ## Realistic rendering

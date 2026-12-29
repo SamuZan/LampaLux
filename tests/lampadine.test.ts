@@ -27,6 +27,7 @@ const valida: LampadinaDb = {
   sizeMm: { d: 60, h: 110 },
   lengthM: null,
   modulo: null,
+  ricaricabile: null,
   maxTempC: null,
   sourceIds: ['scheda-prova'],
   verified: true,
@@ -61,6 +62,29 @@ const errori = (voce: Partial<LampadinaDb>) =>
 describe('schema delle lampadine', () => {
   it('accetta una voce completa', () => {
     expect(errori({})).toEqual([]);
+  });
+
+  it('ricaricabile è facoltativo, con null per ciò che la scheda non dice (14.4a)', () => {
+    // `undefined` sparisce dal JSON, come il campo che manca nei file.
+    const senza = JSON.parse(JSON.stringify({ ...valida, ricaricabile: undefined })) as unknown;
+    expect(lampadinaDbSchema.parse(senza).ricaricabile).toBeNull();
+    const batteria = {
+      autonomiaH: null,
+      lumenABatteria: null,
+      ricarica: null,
+      telecomando: null,
+      massaG: null,
+      sourceIds: ['scheda-prova'],
+    };
+    expect(errori({ ricaricabile: batteria })).toEqual([]);
+    expect(errori({ ricaricabile: { ...batteria, sourceIds: [] } })).toEqual([
+      'ricaricabile.sourceIds',
+    ]);
+    expect(errori({ ricaricabile: { ...batteria, massaG: 0 } })).toEqual(['ricaricabile.massaG']);
+    expect(errori({ base: 'LED_STRIP', lengthM: 2, ricaricabile: batteria })).toEqual([
+      'ricaricabile',
+    ]);
+    expect(errori({ ...kit, ricaricabile: batteria })).toEqual(['ricaricabile']);
   });
 
   it('una striscia LED richiede la lunghezza, una lampadina no', () => {

@@ -47,8 +47,10 @@ import {
   type MisureSupporto,
 } from './parametri.ts';
 import {
+  altezzaCanaleMm,
   altezzaEffettivaMm,
   baseConDiametro,
+  conCavo,
   correggiBase,
   innestoBase,
   raggioCentro,
@@ -64,6 +66,8 @@ import type { Tieni } from './tieni.ts';
  *   l'uscita del cavo. Sotto la crociera resta lo spazio per il dado del tubetto e il cavo.
  * - **tavolo**: base con il foro per il tubetto M10×1, l'incasso per il dado e il canale del cavo
  *   sotto; il paralume appoggia sulla base.
+ * - con la lampadina ricaricabile (`conCavo` false) il canale e l'uscita del cavo non ci sono; foro,
+ *   tubetto e dado restano, perché reggono il portalampada.
  * - **piantana**: base con l'incastro, stelo a segmenti (filetto o baionetta) cavo per il cavo, con
  *   in cima il foro per il tubetto; oppure tubo commerciale con un adattatore in cima.
  * - **sospensione**: nessuna parte (il rosone non è previsto).
@@ -109,7 +113,7 @@ function base(
   const corpo = creaCorpo();
   const altezza = corpo.altezzaMm;
   const daTogliere = [
-    canaleCavo(wasm, m.passacavo, diametroMm, uscitaDeg, tieni),
+    ...(uscitaDeg === null ? [] : [canaleCavo(wasm, m.passacavo, diametroMm, uscitaDeg, tieni)]),
     ...vuotiInnesto(wasm, innesto, m, altezza, corpo.verso, segmenti, tieni),
   ];
   const pezzi: Pezzo[] = [];
@@ -133,9 +137,15 @@ function base(
   return { pezzi, altezza, sabbia };
 }
 
-/** Direzione da cui esce il cavo, in gradi antiorari visti dall'alto; nella base standard +x. */
-const uscitaCavo = ({ base: b }: ParametriLampada) =>
-  b.modo === 'personalizzata' ? b.personalizzata.uscitaCavoDeg : 0;
+/**
+ * Direzione da cui esce il cavo, in gradi antiorari visti dall'alto; nella base standard +x. null
+ * senza cavo.
+ */
+const uscitaCavo = (lampada: ParametriLampada): number | null => {
+  if (!conCavo(lampada)) return null;
+  const { base: b } = lampada;
+  return b.modo === 'personalizzata' ? b.personalizzata.uscitaCavoDeg : 0;
+};
 
 /** Segmenti dello stelo stampato, dal basso: tutti uguali tranne l'ultimo, con il tubetto in cima. */
 function stelo(
@@ -269,10 +279,11 @@ function zoccolo(
     sede = contornoPulito(wasm, sede, tieni);
   }
   const lunghezza = lampada.base.diametroMm + paralume.diametroMm;
+  const uscitaDeg = uscitaCavo(lampada);
   const daTogliere = [
     sedeParalume(wasm, sede, altezza, tieni),
     vuotoSottoParalume(wasm, vuoto, altezza, tieni),
-    canaleCavo(wasm, m.passacavo, lunghezza, uscitaCavo(lampada), tieni),
+    ...(uscitaDeg === null ? [] : [canaleCavo(wasm, m.passacavo, lunghezza, uscitaDeg, tieni)]),
   ];
   const solido = tieni(pieno.subtract(tieni(wasm.Manifold.union(daTogliere))));
   return {
@@ -410,6 +421,7 @@ export function generaSupporto(
     return o;
   };
   let applicata: TextureApplicata | null = null;
+  const uscitaDeg = uscitaCavo(lampada);
   /** Corpo con la texture sul fianco, prima di ogni sottrazione; null = nessuna texture. */
   const conTexture: SolidoConTexture = (contorno, fianco, verso) => {
     if (!texture) return null;
@@ -419,11 +431,14 @@ export function generaSupporto(
       fianco,
       capovolta: verso === 'capovolta',
       // Stesse misure di canaleCavo, punta del cielo compresa.
-      uscitaCavo: {
-        gradi: uscitaCavo(lampada),
-        semilarghezzaMm: m.passacavo / 2,
-        altezzaMm: 1.5 * m.passacavo,
-      },
+      uscitaCavo:
+        uscitaDeg === null
+          ? null
+          : {
+              gradi: uscitaDeg,
+              semilarghezzaMm: m.passacavo / 2,
+              altezzaMm: altezzaCanaleMm(lampada, m),
+            },
       passo: impostazioni.texture ?? PASSO_TEXTURE.anteprima,
       passoStampa: PASSO_TEXTURE.stampa,
     });

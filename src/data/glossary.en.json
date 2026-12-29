@@ -671,6 +671,14 @@
       "definizione": "Which side of a part rests on the printer's plate. A base can be printed upright, as it stands on the lamp, or upside down, with its top on the plate. The right orientation avoids overhangs and therefore supports.",
       "esempio": "A base that widens towards the floor can be printed upright: every layer rests fully on the one below.",
       "correlati": ["sbalzo", "fianco-della-base"]
+    },
+    {
+      "id": "lampadina-ricaricabile",
+      "termine": "Rechargeable bulb",
+      "categoria": "lampadine",
+      "definizione": "A bulb with a normal cap (E27 or E14) and a battery inside, which lights up even if the lampholder is not connected to anything. When it is flat you unscrew it and recharge it, with a USB cable or in a powered lampholder; on battery it may give less light than on mains power. It is not an “emergency” bulb, which usually only lights up in a power cut.",
+      "esempio": "With a rechargeable bulb a table lamp can stand on a shelf with no socket nearby: no cable, and the base stays closed.",
+      "correlati": ["lumen", "dimmerabile"]
     }
   ]
 }

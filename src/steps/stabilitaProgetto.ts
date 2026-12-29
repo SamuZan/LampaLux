@@ -10,7 +10,9 @@ import {
   type Massa,
   type Punto3,
 } from '../geometry/stabilita.ts';
+import { conCavo } from '../geometry/supporto/regoleBase.ts';
 import type { TipoParte } from '../geometry/tipi.ts';
+import { lampadinaScelta } from '../render/luceLampadina.ts';
 import type { DatiParalume, DatiSupporto } from '../store/esitoGeometria.ts';
 import type { Progetto } from '../store/schema.ts';
 import { quoteParete, trovaMateriale } from './risultatiProgetto.ts';
@@ -24,7 +26,7 @@ import { MISURE_LAMPADA } from './misure.ts';
  * Masse: paralume = area × spessore × densità della sua zona (fori esclusi), scalato sul volume
  * del solido; base e zoccolo = volume × densità × riempimento; stelo, adattatore e coperchio
  * pieni; lampadina a metà altezza del paralume (come nell'anteprima), portalampada sulla
- * crociera, cavo dal portalampada al pavimento lungo l'asse. La cavità della zavorra si considera
+ * crociera, cavo (se c'è) dal portalampada al pavimento lungo l'asse. La cavità della zavorra si considera
  * piena di sabbia.
  */
 
@@ -104,8 +106,32 @@ function masseParalume(
   return { grammi: totale.grammi * scala, baricentroMm: totale.baricentroMm };
 }
 
+/**
+ * Peso predefinito della lampadina: quello dichiarato nella sua scheda (`ricaricabile.massaG`) o, se
+ * manca, una lampadina comune. `massaLampadinaG` del progetto, pesata dall'utente, vince.
+ */
+export function massaLampadinaPredefinita(stato: Progetto['lampadina']): {
+  grammi: number;
+  sourceIds: readonly string[];
+  /** Dalla scheda della lampadina scelta. */
+  daScheda: boolean;
+  /** Ricaricabile senza peso dichiarato: può pesare più del predefinito. */
+  ignota: boolean;
+} {
+  const ricaricabile = lampadinaScelta(stato)?.ricaricabile;
+  if (ricaricabile?.massaG)
+    return {
+      grammi: ricaricabile.massaG,
+      sourceIds: ricaricabile.sourceIds,
+      daScheda: true,
+      ignota: false,
+    };
+  const { valore, sourceIds } = voceMassa('lampadina');
+  return { grammi: valore, sourceIds, daScheda: false, ignota: Boolean(ricaricabile) };
+}
+
 export function calcolaStabilita(
-  p: Pick<Progetto, 'lampada' | 'materiale' | 'paralume'>,
+  p: Pick<Progetto, 'lampada' | 'lampadina' | 'materiale' | 'paralume'>,
   datiParalume: DatiParalume | null,
   datiSupporto: DatiSupporto | null,
   database: readonly Filamento[] = FILAMENTI,
@@ -152,21 +178,22 @@ export function calcolaStabilita(
 
   const { zMin, zMax } = quoteParete(datiParalume.pareteFisica);
   const zPortalampada = quota + (p.paralume.attacco.posizione === 'alto' ? zMax : zMin);
-  const g = (v: number | null, id: 'lampadina' | 'portalampada') => v ?? voceMassa(id).valore;
   fisse.push(
     {
-      grammi: g(lampada.stabilita.massaLampadinaG, 'lampadina'),
+      grammi: lampada.stabilita.massaLampadinaG ?? massaLampadinaPredefinita(p.lampadina).grammi,
       baricentroMm: [0, 0, quota + (zMin + zMax) / 2],
     },
     {
-      grammi: g(lampada.stabilita.massaPortalampadaG, 'portalampada'),
+      grammi: lampada.stabilita.massaPortalampadaG ?? voceMassa('portalampada').valore,
       baricentroMm: [0, 0, zPortalampada],
     },
-    {
+  );
+  if (conCavo(lampada)) {
+    fisse.push({
       grammi: (zPortalampada / 1000) * voceMassa('cavo').valore,
       baricentroMm: [0, 0, zPortalampada / 2],
-    },
-  );
+    });
+  }
 
   let sabbia: { capacitaG: number; necessariaG: number | null } | null = null;
   const masseSabbia: Massa[] = [];

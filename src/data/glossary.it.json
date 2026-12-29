@@ -671,6 +671,14 @@
       "definizione": "Quale lato di un pezzo si appoggia sul piatto della stampante. Una base si può stampare diritta, come sta sulla lampada, oppure capovolta, con la cima sul piatto. Il verso giusto evita gli sbalzi e quindi i supporti.",
       "esempio": "Una base che si allarga verso terra si può stampare diritta: ogni strato poggia tutto su quello sotto.",
       "correlati": ["sbalzo", "fianco-della-base"]
+    },
+    {
+      "id": "lampadina-ricaricabile",
+      "termine": "Lampadina ricaricabile",
+      "categoria": "lampadine",
+      "definizione": "Lampadina con l'attacco normale (E27 o E14) e una batteria dentro, che si accende anche se il portalampada non è collegato a niente. Quando è scarica si svita e si ricarica, con un cavo USB o in un portalampada alimentato; a batteria può fare meno luce che a rete. Non è una lampadina «di emergenza», che di solito si accende solo quando manca la corrente.",
+      "esempio": "Con una lampadina ricaricabile una lampada da tavolo può stare su uno scaffale senza presa: niente cavo, e la base resta chiusa.",
+      "correlati": ["lumen", "dimmerabile"]
     }
   ]
 }

@@ -1,5 +1,10 @@
 import { useId, type ReactNode } from 'react';
-import { eDellUtente, type Lampadina, type ModuloLed } from '../data/schemaLampadina.ts';
+import {
+  eDellUtente,
+  type Lampadina,
+  type ModuloLed,
+  type Ricaricabile,
+} from '../data/schemaLampadina.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { formattaNumero } from '../ui/numeri.ts';
@@ -112,6 +117,27 @@ function righeKit(m: ModuloLed, utente: boolean): (readonly [ReactNode, ReactNod
   ];
 }
 
+/** Righe della batteria interna (compito 14.4a), con la fonte. */
+function righeRicaricabile(r: Ricaricabile): (readonly [ReactNode, ReactNode])[] {
+  const siNo = r.telecomando === null ? null : r.telecomando ? t.scheda.si : t.scheda.no;
+  return [
+    [
+      <TestoConTermini key="b" testo={c.ricaricabile} />,
+      <>
+        {t.scheda.si}{' '}
+        {r.sourceIds.map((id) => (
+          <SourceLink key={id} id={id} />
+        ))}
+      </>,
+    ],
+    [c.lumenABatteria, valore(r.lumenABatteria, 'lm')],
+    [c.autonomia, valore(r.autonomiaH, 'h', 1)],
+    [c.ricarica, r.ricarica ? t.ricariche[r.ricarica] : t.scheda.nonDichiarato],
+    [c.telecomando, siNo ?? t.scheda.nonDichiarato],
+    [c.massa, valore(r.massaG, 'g')],
+  ];
+}
+
 export interface SchedaLampadinaProps {
   lampadina: Lampadina;
   onElimina: () => void;
@@ -136,6 +162,7 @@ export function SchedaLampadina({ lampadina: l, onElimina }: SchedaLampadinaProp
     [<TestoConTermini key="r" testo={c.cri} />, valore(l.cri, '')],
     [<TestoConTermini key="a" testo={c.fascio} />, valore(l.beamAngleDeg, '°')],
     ...(l.modulo ? righeKit(l.modulo, utente) : ([[c.ingombro, ingombro(l)]] as const)),
+    ...(l.ricaricabile ? righeRicaricabile(l.ricaricabile) : []),
     ...(l.lengthM === null ? [] : ([[c.lunghezza, valore(l.lengthM, 'm', 1)]] as const)),
     ...(l.maxTempC === null ? [] : ([[c.temperatura, valore(l.maxTempC, '°C', 1)]] as const)),
     [

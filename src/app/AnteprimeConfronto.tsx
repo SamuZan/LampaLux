@@ -16,6 +16,7 @@ import { fasceParalume, pixelFasce } from '../render/coloreParalume.ts';
 import { creaGeometriaScena } from '../render/geometriaScena.ts';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
 import { lampadinaScelta, luceScena, moduloScelto } from '../render/luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import { misureLampada } from '../render/misureLampada.ts';
 import type { Progetto } from '../store/schema.ts';
 import type { Versione } from '../store/confronto.ts';
@@ -105,8 +106,12 @@ function ingombro(progetto: Progetto, quotaParalumeMm: number | null) {
 function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geometrie }) {
   const fasce = useTexturaFasce(progetto.materiale);
   const { colore, fattore } = useMemo(
-    () => luceScena(lampadinaScelta(progetto.lampadina), progetto.lampadina),
-    [progetto.lampadina],
+    () =>
+      luceScena(
+        lampadinaInUso(lampadinaScelta(progetto.lampadina), progetto.lampada),
+        progetto.lampadina,
+      ),
+    [progetto.lampadina, progetto.lampada],
   );
   const acceso = progetto.lampadina.acceso && fattore > 0;
   const { quota, altezza, raggio, cima, sospensione, centroLuce } = ingombro(

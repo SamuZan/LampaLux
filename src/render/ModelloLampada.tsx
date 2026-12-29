@@ -11,6 +11,7 @@ import { versoLuce } from '../geometry/attaccoModulo.ts';
 import { useApp } from '../store/progetto.ts';
 import { fasceParalume, hexDiffusore, pixelFasce } from './coloreParalume.ts';
 import { lampadinaScelta, luceScena } from './luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import { MaterialeGobo } from './MaterialeGobo.tsx';
 import { baseProvvisoria, type MisureLampada } from './misureLampada.ts';
 import { ModelloLampadina } from './ModelloLampadina.tsx';
@@ -83,7 +84,10 @@ export function ModelloLampada({
   const diffusore = useApp((s) => s.progetto.paralume.diffusore);
   const fasce = useTexturaFasce(materiale);
   const coloreDiffusore = hexDiffusore(materiale, diffusore);
-  const lampadina = useMemo(() => lampadinaScelta(statoLuce), [statoLuce]);
+  const lampadina = useMemo(
+    () => lampadinaInUso(lampadinaScelta(statoLuce), lampada),
+    [statoLuce, lampada],
+  );
   const { colore, fattore } = useMemo(
     () => luceScena(lampadina, statoLuce),
     [lampadina, statoLuce],

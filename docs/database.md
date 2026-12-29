@@ -6,7 +6,7 @@ I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le 
 
 ## Lampadine (`src/data/bulbs`)
 
-- Un file per produttore o gruppo: `philips.json` (Philips e Philips Hue), `ledvance.json` (LEDVANCE e OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `generiche.json`.
+- Un file per produttore o gruppo: `philips.json` (Philips e Philips Hue), `ledvance.json` (LEDVANCE e OSRAM), `ikea.json`, `tapo.json`, `shelly.json`, `nanoleaf.json`, `govee.json`, `xiaomi-yeelight.json`, `newgarden.json`, `generiche.json`.
 - Ogni file ha la forma `{ "descrizione": "…", "lampadine": [ … ] }`.
 - Validazione:
   - `src/data/schemaLampadina.ts`: `lampadinaDbSchema` valida una voce del database, `lampadinaUtenteSchema` una lampadina inserita dall'utente. Le regole di coerenza sono le stesse. Il modulo non dipende dal resto dell'app, così lo usa anche lo schema del progetto.
@@ -36,6 +36,7 @@ I dati tecnici di Lampalux stanno in file JSON in `src/data`. Ogni voce cita le 
 | `sizeMm` | `{ d, h }` o null | Diametro massimo e altezza (con l'attacco) in mm. Per le strisce: `d` = larghezza, `h` = spessore (null se non dichiarato). |
 | `lengthM` | numero o null | Lunghezza della striscia (m). È obbligatoria per `LED_STRIP` e null per tutte le altre lampadine. |
 | `modulo` | oggetto o null | Disco, fissaggio, driver, alimentazione e marcatura CE del kit LED piatto. È obbligatorio per `MODULO_LED` e null per tutte le altre lampadine. |
+| `ricaricabile` | `{ autonomiaH, lumenABatteria, ricarica, telecomando, massaG, sourceIds }` o null | Lampadina con la batteria dentro (compito 14.4a). Null anche se il campo manca. `ricarica`: `usb` (l'attacco la regge soltanto), `nel_portalampada` o `entrambe`. Dentro l'oggetto, null = la scheda non lo dichiara. `lumenABatteria` è il flusso alimentata dalla batteria, spesso più basso di `lumen`: lo usa solo la lampada a batteria. Mai per strisce e kit LED. Le lampade «di emergenza» entrano solo se la scheda dice che si accendono anche fuori da un portalampada alimentato. |
 | `maxTempC` | numero o null | Temperatura massima dichiarata dal produttore (°C). Le schede LEDVANCE danno la temperatura al punto di prova *tc*. Quasi sempre è null: la stima termica è compito della fase 4. |
 | `note` | stringa, facoltativa | Precisazioni: variante, valori in conflitto tra fonti, campi non dichiarati. |
 | `sourceIds` | stringhe (almeno una) | Fonti in `sources.json`. |
@@ -116,6 +117,7 @@ Le lampadine aggiunte con il form dello step 3 si salvano nel progetto, in `lamp
 - Hanno gli stessi campi e le stesse regole delle lampadine del database. Al posto di `sourceIds` e `verified` hanno `origine: "misura_utente"`, cioè non sono mai verificate, e `fotometria`: il file IES o EULUMDAT caricato, con il nome e la distribuzione letta, oppure null.
 - Il loro id inizia con `utente-`, quindi non coincide mai con quello di una lampadina del database.
 - Anche un kit LED piatto si può inserire a mano: il form chiede disco, fissaggio (con le misure del tipo scelto), driver, alimentazione e un interruttore «Marcatura CE sul kit». Per l'utente lo schema è `moduloUtenteSchema`: `ce` è `{ dichiarata: true | false, sourceIds: [] }`, cioè quello che dice lui, mai verificato; `limiti` ha il predefinito «non dichiarati» (`LIMITI_NON_DICHIARATI`: il form non li chiede, valgono le istruzioni del kit). Il campo `modulo` ha il predefinito null, così le lampadine salvate prima del compito 9.1a restano valide senza migrazione (`VERSIONE_SCHEMA` invariata).
+- `ricaricabile` ha gli stessi campi del database, con `sourceIds` vuoto; i campi lasciati vuoti restano null, cioè non dichiarati. Il predefinito è null: i progetti vecchi restano validi senza migrazione.
 - `checkedOn` è la data di inserimento.
 - Logica del form: `src/store/lampadineUtente.ts`, test in `tests/lampadine-utente.test.ts`.
   - `creaLampadina` valida la bozza con lo schema e restituisce i campi sbagliati.
@@ -241,7 +243,7 @@ Fonti del formato: `credits.manual.json`, voci `three-iesloader`, `dialux-eulumd
 
 ### Contenuto attuale (2026-10-31)
 
-Il database contiene 41 lampadine, tutte con `verified: true` (aggiornato il 2026-12-22: 6 voci di kit LED LEDVANCE al posto dei 4 Kanlux). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
+Il database contiene 42 lampadine, tutte con `verified: true` (aggiornato il 2026-12-22: 6 voci di kit LED LEDVANCE al posto dei 4 Kanlux; il 2026-12-29: la prima ricaricabile). 25 sono smart. Un dubbio è annotato: la Nanoleaf NL67E200 è a colori, ma EPREL la dichiara non connessa; senza una pagina Nanoleaf che lo smentisca, vale il valore EPREL.
 
 | Gruppo | N. | Prodotti |
 | --- | --- | --- |
@@ -254,6 +256,7 @@ Il database contiene 41 lampadine, tutte con `verified: true` (aggiornato il 202
 | Nanoleaf | 4 | 3 lampadine e la striscia Essentials da 2 m |
 | Govee | 2 | H6008, H6006 |
 | Xiaomi / Yeelight | 2 | Xiaomi MJDPL04YL, Yeelight YLQPD-0011 |
+| New Garden | 1 | Lapera E27: ricaricabile via USB, 350 lm, telecomando |
 | Generiche (V-TAC) | 3 | E27, GU10 con CRI 95, G9 |
 
 I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione (per esempio 0,5 m per Govee e 1 m per Tapo), non alla striscia venduta. Per questo l'unica striscia del database (Nanoleaf) viene dalla scheda del produttore.

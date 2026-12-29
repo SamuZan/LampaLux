@@ -5,6 +5,7 @@ import {
   CONTROLLI,
   DRIVER_MODULO,
   FISSAGGI_MODULO,
+  RICARICHE,
   TECNOLOGIE,
 } from '../data/schemaLampadina.ts';
 import { ESTENSIONI_FOTOMETRICHE, leggiFileFotometrico } from '../import/fileFotometrico.ts';
@@ -16,6 +17,7 @@ import {
   chiedeIntervalloCct,
   creaLampadina,
   nuovoIdLampadina,
+  puoEssereRicaricabile,
   type Bozza,
   type CampoBozza,
 } from '../store/lampadineUtente.ts';
@@ -29,6 +31,7 @@ import type { LampadinaUtente } from '../data/schemaLampadina.ts';
 const t = testi.passoLampadina;
 const CAMPI = t.form.campi;
 const M = t.form.modulo;
+const R = t.form.ricaricabile;
 const ERRORI_FILE = t.fotometria.errori as Record<string, string>;
 const AVVISI_FILE = t.fotometria.avvisi as Record<string, string>;
 
@@ -294,6 +297,34 @@ export function FormLampadina({ onAggiungi }: FormLampadinaProps) {
             attivo={bozza.ce}
             onCambia={(ce) => cambia('ce', ce)}
           />
+        </fieldset>
+      )}
+
+      {puoEssereRicaricabile(bozza.base) && (
+        <Interruttore
+          etichetta={CAMPI.ricaricabile.etichetta}
+          aiuto={<TestoConTermini testo={CAMPI.ricaricabile.aiuto} />}
+          attivo={bozza.ricaricabile}
+          onCambia={(attivo) => cambia('ricaricabile', attivo)}
+        />
+      )}
+      {bozza.ricaricabile && puoEssereRicaricabile(bozza.base) && (
+        <fieldset className="form-lampadina-modulo">
+          <legend>{R.titolo}</legend>
+          <div className="form-lampadina-campi">
+            {campo('lumenABatteria', { numerico: true })}
+            {campo('autonomia', { numerico: true })}
+            {campo('ricarica', {
+              opzioni: [
+                ['', R.ricarica] as const,
+                ...RICARICHE.map((v) => [v, t.ricariche[v]] as const),
+              ],
+            })}
+            {campo('telecomando', {
+              opzioni: (['', 'si', 'no'] as const).map((v) => [v, R.telecomando[v]] as const),
+            })}
+            {campo('massa', { numerico: true })}
+          </div>
         </fieldset>
       )}
 

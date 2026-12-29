@@ -15,6 +15,7 @@ import { LASTRE_VETRO, riflettanzaLastre } from '../physics/vetro.ts';
 import { useApp } from '../store/progetto.ts';
 import { coloreParalume } from './coloreParalume.ts';
 import { lampadinaScelta, luceScena } from './luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import type { MisureLampada } from './misureLampada.ts';
 import { matriceSpecchio, pianiRitaglio, vetriRiflettenti, type VetroScena } from './notte.ts';
 import { inScena, type Apertura, type MisureStanza, type Punto3 } from './stanza.ts';
@@ -129,14 +130,18 @@ export function RiflessiVetri({
   spostamento,
 }: RiflessiVetriProps) {
   const statoLuce = useApp((s) => s.progetto.lampadina);
+  const lampada = useApp((s) => s.progetto.lampada);
   const materialeParalume = useApp((s) => s.progetto.materiale);
   const colore = useMemo(() => {
-    const { colore: luce, fattore } = luceScena(lampadinaScelta(statoLuce), statoLuce);
+    const { colore: luce, fattore } = luceScena(
+      lampadinaInUso(lampadinaScelta(statoLuce), lampada),
+      statoLuce,
+    );
     // Come il bagliore del paralume in ModelloLampada: luce × tinta del filamento.
     return new Color(luce)
       .multiply(new Color(coloreParalume(materialeParalume)))
       .multiplyScalar(Math.min(1, fattore));
-  }, [statoLuce, materialeParalume]);
+  }, [statoLuce, lampada, materialeParalume]);
 
   const vetri = useMemo(() => vetriRiflettenti(aperture, misure), [aperture, misure]);
   const [x, y, z] = posizioneLampada;

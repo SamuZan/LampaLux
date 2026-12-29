@@ -10,6 +10,7 @@ import { useEsitoGeometria, type DatiParalume } from '../store/esitoGeometria.ts
 import { useApp } from '../store/progetto.ts';
 import { clienteMappaParalume, LATO_GOBO, type MappaParalume } from './clienteMappaParalume.ts';
 import { lampadinaScelta } from './luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 
 // Senza three.js: lo usa anche lo step 7, che sta nel chunk principale (compito 7.7).
 
@@ -58,7 +59,13 @@ export function useIngressoLuce(): IngressoLuceProgetto {
       filamentoDiffusore,
     ],
   );
-  const lampadina = useMemo(() => lampadinaScelta(statoLampadina), [statoLampadina]);
+  // Solo tipo e alimentazione della lampada: cambiare la base non ricalcola la luce.
+  const tipo = useApp((s) => s.progetto.lampada.tipo);
+  const alimentazione = useApp((s) => s.progetto.lampada.alimentazione);
+  const lampadina = useMemo(
+    () => lampadinaInUso(lampadinaScelta(statoLampadina), { tipo, alimentazione }),
+    [statoLampadina, tipo, alimentazione],
+  );
   const motivo = useMemo(
     () => motivoSenzaLuce(progetto, lampadina, dati),
     [progetto, lampadina, dati],

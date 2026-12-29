@@ -11,7 +11,7 @@ import {
 import { formatta } from '../../i18n/formatta.ts';
 import testi from '../../i18n/testi.ts';
 import { useEsitoGeometria } from '../../store/esitoGeometria.ts';
-import { useApp } from '../../store/progetto.ts';
+import { ID_STEP, useApp } from '../../store/progetto.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
 import { TestoConTermini } from '../../ui/TestoConTermini.tsx';
@@ -19,21 +19,27 @@ import { calcolaStabilita } from '../stabilitaProgetto.ts';
 import { ID_STABILITA, PARTI_BASE } from './contestoBase.ts';
 
 const t = testi.passoTipo.base.controlli;
-/** `batteria` e `luce` arrivano con le basi a batteria (14.4): qui non hanno ancora i dati. */
-type Spiegata = keyof typeof t.regole;
-const spiegata = (id: IdRegolaBase): id is Spiegata => id in t.regole;
-
 const ICONE: Record<EsitoRegola['esito'], string> = { ok: '✓', corretta: '✎', attenzione: '⚠' };
 
 /** Correzioni che la geometria fa anche sulla base classica; le altre lì sono solo consigli. */
-const CORRETTE_SEMPRE: readonly IdRegolaBase[] = ['altezza', 'cavo'];
+const CORRETTE_SEMPRE: readonly IdRegolaBase[] = ['altezza', 'cavo', 'sabbia'];
+
+/** Regole che, oltre a «Sistema», portano dove si può rimediare. */
+const CON_USCITA: readonly IdRegolaBase[] = ['stabilita', 'batteria', 'luce'];
+
+/** La regola `luce` ha due uscite: il pulsante dice quale alimentazione mette. */
+const etichettaAlimentazione = (c: EsitoRegola['correzione']) => {
+  const tipo = c?.alimentazione?.tipo;
+  return tipo && tipo !== 'power_bank' ? t.cambiaAlimentazione[tipo] : null;
+};
 
 const numero = (v: EsitoRegola['valore'], arrotonda: (n: number) => number) =>
   typeof v === 'number' ? formattaNumero(arrotonda(v), 0) : '';
 
 /** Misure e limiti arrotondati in modo che la differenza si legga sempre («meno di» resta meno). */
-function testoFuori({ id, valore, limite }: EsitoRegola & { id: Spiegata }): string {
+function testoFuori({ id, valore, limite }: EsitoRegola): string {
   const { fuori } = t.regole[id];
+  if (id === 'luce') return valore === 'filo' ? t.luceAFilo : fuori;
   if (id === 'pareti')
     return formatta(fuori, { limite: typeof limite === 'number' ? formattaNumero(limite, 1) : '' });
   const oltre = id === 'sbalzi' || id === 'piatto';
@@ -62,6 +68,8 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
   const attuale = useApp((s) => s.progetto.lampada);
   // Trascinando un punto prima si muove il disegno, poi si aggiorna l'elenco.
   const lampada = useDeferredValue(attuale);
+  const lampadina = useApp((s) => s.progetto.lampadina);
+  const vaiAStep = useApp((s) => s.vaiAStep);
   const materiale = useApp((s) => s.progetto.materiale);
   const paralume = useApp((s) => s.progetto.paralume);
   const datiParalume = useEsitoGeometria((s) => s.datiParalume);
@@ -70,9 +78,13 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
   const [fatto, setFatto] = useState('');
 
   const completo = useMemo((): ContestoBase => {
-    const s = calcolaStabilita({ lampada, materiale, paralume }, datiParalume, datiSupporto);
+    const s = calcolaStabilita(
+      { lampada, lampadina, materiale, paralume },
+      datiParalume,
+      datiSupporto,
+    );
     return { ...contesto, stabilita: s.stato === 'calcolato' ? s : null };
-  }, [contesto, lampada, materiale, paralume, datiParalume, datiSupporto]);
+  }, [contesto, lampada, lampadina, materiale, paralume, datiParalume, datiSupporto]);
 
   // La mesh vera ha l'ultima parola sul piatto: il rilievo su un fianco inclinato sporge un po' di più.
   const fuoriDalPiatto = datiSupporto?.parti.some(
@@ -80,9 +92,8 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
   );
   const righe = useMemo(
     () =>
-      controllaBase(lampada, completo).flatMap((r) => {
+      controllaBase(lampada, completo).map((r) => {
         const { id } = r;
-        if (!spiegata(id)) return [];
         const soloConsiglio =
           r.esito === 'corretta' &&
           lampada.base.modo === 'standard' &&
@@ -93,13 +104,13 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
           ? t.piattoDiPoco
           : esito === 'ok'
             ? formatta(t.regole[id].ok, { verso: versoScelto(lampada) })
-            : testoFuori({ ...r, id });
-        return [{ id, esito, testo, siSistema: r.correzione !== null }];
+            : testoFuori(r);
+        return { id, esito, testo, siSistema: r.correzione !== null, correzione: r.correzione };
       }),
     [lampada, completo, fuoriDalPiatto],
   );
 
-  const sistema = (id: Spiegata) => {
+  const sistema = (id: IdRegolaBase) => {
     // Sulla lampada del momento: l'elenco può essere un passo indietro.
     const { progetto, aggiornaSezione } = useApp.getState();
     const regola = controllaBase(progetto.lampada, completo).find((r) => r.id === id);
@@ -121,7 +132,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
       </h4>
       <p className="nota">{t.introduzione}</p>
       <ul>
-        {righe.map(({ id, esito, testo, siSistema }) => (
+        {righe.map(({ id, esito, testo, siSistema, correzione }) => (
           <li key={id} className={`base-controllo base-controllo--${esito}`} data-regola={id}>
             <span className="base-controllo-icona" aria-hidden="true">
               {ICONE[esito]}
@@ -134,15 +145,29 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
               <p>
                 <TestoConTermini testo={testo} />
               </p>
-              {esito !== 'ok' && (siSistema || id === 'stabilita') && (
+              {esito !== 'ok' && (siSistema || CON_USCITA.includes(id)) && (
                 <div className="base-azioni">
                   {siSistema && (
                     <button
                       type="button"
-                      aria-label={formatta(t.sistemaEtichetta, { regola: t.regole[id].nome })}
+                      aria-label={
+                        id === 'luce'
+                          ? undefined
+                          : formatta(t.sistemaEtichetta, { regola: t.regole[id].nome })
+                      }
                       onClick={() => sistema(id)}
                     >
-                      {t.sistema}
+                      {(id === 'luce' && etichettaAlimentazione(correzione)) || t.sistema}
+                    </button>
+                  )}
+                  {id === 'luce' && (
+                    <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('lampadina'))}>
+                      {t.cambiaLampadina}
+                    </button>
+                  )}
+                  {id === 'batteria' && (
+                    <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('forma'))}>
+                      {t.vaiForma}
                     </button>
                   )}
                   {id === 'stabilita' && (

@@ -40,6 +40,7 @@ import { useApp } from '../../store/progetto.ts';
 import { aggiornaRealistica, registraCattura, useRealistica } from '../../store/realistica.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { lampadinaScelta, luceScena } from '../luceLampadina.ts';
+import { lampadinaInUso } from '../../store/alimentazione.ts';
 import { daScena, inScena, type MisureStanza } from '../stanza.ts';
 import type { SoleStanza } from '../useSole.ts';
 import { rapportoPixel } from './capacita.ts';
@@ -77,6 +78,7 @@ type Etichetta = 'paralume' | 'lampadina' | 'centroLuce' | { vetro: TipoVetro };
 const etichetta = (o: Object3D) => o.userData.realistica as Etichetta | undefined;
 
 interface ProgettoScena {
+  lampada: Progetto['lampada'];
   lampadina: Progetto['lampadina'];
   materiale: Progetto['materiale'];
   paralume: Progetto['paralume'];
@@ -207,7 +209,7 @@ function costruisciScena(
   const materiali: Material[] = [];
   const texture: DataTexture[] = [];
 
-  const lampadina = lampadinaScelta(p.lampadina);
+  const lampadina = lampadinaInUso(lampadinaScelta(p.lampadina), p.lampada);
   const lumen = lampadina ? lumenStimati(lampadina, p.lampadina) : 0;
   const lTipica = luminanzaTipica(lumen + flussoGiornoLm, {
     ...misure,
@@ -396,6 +398,7 @@ export default function PathTracerStanza({ sole, misure }: PathTracerStanzaProps
     const costruita = costruisciScena(
       scena,
       {
+        lampada: p.lampada,
         lampadina: p.lampadina,
         materiale: p.materiale,
         paralume: p.paralume,

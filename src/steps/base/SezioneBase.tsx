@@ -10,6 +10,7 @@ import { useContestoBase } from './contestoBase.ts';
 import { ControlliProgetto } from './ControlliProgetto.tsx';
 import { CreaBase } from './CreaBase.tsx';
 import { AltezzaBase, LarghezzaBase, ZavorraBase } from './MisureBase.tsx';
+import { SceltaAlimentazione } from './SceltaAlimentazione.tsx';
 import { SceltaModello, type IdModello } from './SceltaModello.tsx';
 import './SezioneBase.css';
 
@@ -112,6 +113,7 @@ export function SezioneBase() {
           <LarghezzaBase lampada={lampada} onCambia={cambia} />
           <AltezzaBase lampada={lampada} onCambia={cambia} />
           <ZavorraBase lampada={lampada} onCambia={cambia} />
+          <SceltaAlimentazione />
         </>
       )}
       <p role="status" className="nota">

@@ -1041,6 +1041,52 @@
       "togliBaionetta": "Per toglierlo ruota di 30° nel verso opposto e tira."
     }
   },
+  "esportazioneAlimentazione": {
+    "sezioneAccensione": "Come si accende",
+    "accensione": {
+      "telecomando": "Con il telecomando della lampadina. Se è a infrarossi, puntalo verso un'apertura del paralume.",
+      "app": "Dall'app della lampadina, che deve restare alimentata.",
+      "pulsante": "La scheda non dichiara telecomando né app: cerca il pulsante sulla lampadina.",
+      "interruttore": "Dall'interruttore sul cavo o dalla presa: la base non ha pulsanti."
+    },
+    "autonomia": "Autonomia dichiarata: {ore} ore al massimo della luce.",
+    "sezioneMontaggio": {
+      "filo": "Montaggio della lampada a filo",
+      "lampadina_ricaricabile": "Montaggio della lampada a batteria"
+    },
+    "nonRicaricabile": "Attenzione: la lampadina scelta non ha la batteria. Serve una [[lampadina-ricaricabile|lampadina ricaricabile]], oppure torna «A filo» nello step 1.",
+    "soloBatteria": "Attenzione: la lampadina scelta va solo con la sua batteria e non usa il cavo.",
+    "passi": {
+      "stelo": "Unisci i pezzi dello stelo e infilalo nella base.",
+      "sabbia": "Riempi di sabbia asciutta la cavità sotto la base e chiudila con il coperchio.",
+      "cavo": {
+        "terra": "Con la spina scollegata, passa il cavo dall'uscita dello zoccolo fino al centro del paralume.",
+        "tavolo": "Con la spina scollegata, passa il cavo dall'uscita della base fino al centro e fallo salire nel foro.",
+        "piantana": "Con la spina scollegata, passa il cavo dall'uscita della base fino al centro e fallo salire nello stelo."
+      },
+      "tubetto": {
+        "terra": "Infila il tubetto M10×1 nel centro del paralume e fermalo da sotto con il dado.",
+        "tavolo": "Infila il tubetto M10×1 nel foro della base e fermalo da sotto con il dado.",
+        "piantana": "Infila il tubetto M10×1 nel foro in cima allo stelo."
+      },
+      "portalampadaFilo": "Metti il paralume al suo posto, passa il cavo nel tubetto, chiudi il serracavo e collega il portalampada come dicono le sue istruzioni. Se non lo hai mai fatto, fallo fare a una persona competente.",
+      "portalampadaBatteria": "Metti il paralume al suo posto e avvita il portalampada sul tubetto, vuoto: niente fili.",
+      "lampadinaFilo": "Avvita la lampadina e solo alla fine inserisci la spina.",
+      "ricarica": {
+        "usb": "Carica la lampadina con il suo cavo USB, fuori dalla lampada.",
+        "nel_portalampada": "Carica la lampadina in un altro portalampada, già alimentato: quello di questa lampada resta senza corrente.",
+        "entrambe": "Carica la lampadina con il suo cavo USB o in un altro portalampada, già alimentato: quello di questa lampada resta senza corrente.",
+        "ignota": "Carica la lampadina come dicono le sue istruzioni, fuori dalla lampada."
+      },
+      "lampadinaBatteria": "Avvita la lampadina a mano, senza forzare. Quando è scarica svitala e ricaricala."
+    },
+    "precauzioni": {
+      "maiRete": "Il portalampada della versione a batteria non si collega mai alla rete elettrica: serve solo a reggere la lampadina.",
+      "batteriaRovinata": "Non usare e non ricaricare una lampadina ammaccata, gonfia o che scotta.",
+      "ce": "Con il cavo di rete usa un portalampada con la [[marcatura-ce|marcatura CE]] e con il serracavo.",
+      "spina": "Scollega la spina prima di aprire la lampada o cambiare la lampadina."
+    }
+  },
   "esportazione3mf": {
     "nomeIstruzioni": "istruzioni.txt",
     "titolo": "Lampalux – file per lo slicer di «{nome}»",
@@ -1200,12 +1246,13 @@
         "ingombri": {
           "innesto": "Foro e incastro al centro",
           "sede": "Posto del paralume",
-          "vuoto": "Spazio per dado e cavo",
+          "vuoto": "Spazio sotto il paralume",
           "canale": "Canale del cavo",
           "sabbia": "Sabbia",
           "vietata": "Qui i punti non possono andare"
         },
-        "solco": "Vicino al bordo il fianco è più basso del canale: per circa {mm} mm il cavo corre in un solco aperto, che si vede da sopra. Se non ti piace, alza il fianco vicino a terra."
+        "solco": "Vicino al bordo il fianco è più basso del canale: per circa {mm} mm il cavo corre in un solco aperto, che si vede da sopra. Se non ti piace, alza il fianco vicino a terra.",
+        "legendaSenzaCavo": "Nel disegno: metà della base vista in sezione, dal centro (a sinistra) al bordo."
       },
       "interno": {
         "titolo": "Interno e cavo",
@@ -1235,7 +1282,7 @@
           "altezza": {
             "nome": "Altezza",
             "ok": "La base è alta abbastanza per ciò che contiene.",
-            "fuori": "{valore} mm sono pochi per incastro, dado e cavo: ne servono {limite}."
+            "fuori": "{valore} mm sono pochi per ciò che la base contiene: ne servono {limite}."
           },
           "pareti": {
             "nome": "Pareti",
@@ -1266,10 +1313,32 @@
             "nome": "Stabilità",
             "ok": "La lampada sta in piedi anche se la inclini un po'.",
             "fuori": "La lampada si ribalta già a {valore}°: meglio almeno {limite}°."
+          },
+          "batteria": {
+            "nome": "Ricarica",
+            "ok": "C'è posto per svitare la lampadina a mano quando va ricaricata.",
+            "fuori": "Per ricaricare la lampadina la devi svitare a mano, e nel punto più stretto il paralume lascia {valore} mm: ne servono circa {limite}. Allargalo nello step 2, dal lato aperto."
+          },
+          "luce": {
+            "nome": "Lampadina",
+            "ok": "La lampadina scelta va d'accordo con l'alimentazione.",
+            "fuori": "Hai scelto «A batteria», ma questa lampadina non ha la batteria: senza cavo non si accende."
+          },
+          "sabbia": {
+            "nome": "Sabbia",
+            "ok": "Attorno al centro c'è posto per la sabbia.",
+            "fuori": "Attorno al centro non resta posto per la sabbia: la cavità non viene fatta."
           }
         },
         "vaiStabilita": "Vedi «Stabilità»",
-        "piattoDiPoco": "La base, rilievo compreso, esce di poco dal piatto della tua stampante: riducila di qualche millimetro."
+        "piattoDiPoco": "La base, rilievo compreso, esce di poco dal piatto della tua stampante: riducila di qualche millimetro.",
+        "luceAFilo": "Questa lampadina va con la sua batteria: il cavo di rete non la alimenta e non la ricarica.",
+        "vaiForma": "Vai allo step 2",
+        "cambiaLampadina": "Scegli un'altra lampadina",
+        "cambiaAlimentazione": {
+          "filo": "Torna al filo",
+          "lampadina_ricaricabile": "Passa alla batteria"
+        }
       },
       "fianchi": {
         "dritto": "Dritto",
@@ -1277,6 +1346,16 @@
         "svasato": "Svasato",
         "gradini": "A gradini",
         "cupola": "Cupola"
+      },
+      "alimentazione": {
+        "legenda": "Alimentazione",
+        "filo": "A filo",
+        "batteria": "A batteria",
+        "note": {
+          "filo": "Il cavo di rete entra dal fianco della base e sale al portalampada.",
+          "lampadina_ricaricabile": "Nel portalampada va una [[lampadina-ricaricabile|lampadina ricaricabile]], che ha la batteria dentro: la base resta chiusa, senza cavo e senza parti elettriche. Per ricaricarla la sviti. Scegline una nello step 3.",
+          "power_bank": "Questo progetto usa un power bank: per ora si può solo tornare al filo o passare alla lampadina ricaricabile."
+        }
       }
     },
     "texture": {
@@ -1484,7 +1563,9 @@
       "riempimento": "[[riempimento|Riempimento]] della base",
       "riempimentoAiuto": "Quanta plastica c'è nella base (o nello zoccolo) rispetto a un pezzo pieno. Per un valore preciso: grammi della base stimati dallo slicer ÷ grammi della base piena ({pieni} g) × 100. Il predefinito è prudente: una base più leggera è meno stabile.",
       "fonteCavo": "Cavo H03VV-F 2 × 0,75 mm² dal portalampada al pavimento.",
-      "nota": "Stima: il peso vero dipende dalle impostazioni dello slicer. Pavimento piano, lampada ferma, nessuna spinta del cavo."
+      "nota": "Stima: il peso vero dipende dalle impostazioni dello slicer. Pavimento piano, lampada ferma, nessuna spinta del cavo.",
+      "massaLampadinaScheda": "Predefinito: il peso dichiarato nella scheda della lampadina scelta.",
+      "massaRicaricabile": "La scheda di questa lampadina ricaricabile non dice quanto pesa. Con la batteria dentro può pesare più di una normale, e il peso sta in alto: pesala con una bilancia da cucina e scrivilo qui sopra."
     },
     "costruzione": "Misure avanzate",
     "costruzioneIntro": "Misure di incastri e passaggi. Di solito vanno bene così; regolale dopo una stampa di prova.",
@@ -1826,6 +1907,7 @@
       "titolo": "Lampadine del database",
       "introduzione": "Lampadine vere, con i valori presi dalle schede tecniche ufficiali. Scegline una per vederne la scheda e regolarne la luce.",
       "conteggio": "{n} lampadine",
+      "conteggioUna": "1 lampadina",
       "nessuna": "Nessuna lampadina con questi filtri.",
       "scegli": "Scegli {nome}",
       "trovate": "Lampadine trovate",
@@ -1839,7 +1921,9 @@
       "si": "Sì",
       "no": "No",
       "lumenMin": "Flusso minimo",
-      "lumenMax": "Flusso massimo"
+      "lumenMax": "Flusso massimo",
+      "ricaricabili": "Solo ricaricabili",
+      "aiutoRicaricabili": "Mostra solo le [[lampadina-ricaricabile|lampadine ricaricabili]], con la batteria dentro."
     },
     "controlli": {
       "fixed": "Non dimmerabile",
@@ -1891,7 +1975,13 @@
         "driver": "[[driver-led|Driver]]",
         "alimentazione": "Alimentazione",
         "ce": "[[marcatura-ce|Marcatura CE]] dichiarata dal produttore",
-        "ceUtente": "[[marcatura-ce|Marcatura CE]] sul kit"
+        "ceUtente": "[[marcatura-ce|Marcatura CE]] sul kit",
+        "ricaricabile": "[[lampadina-ricaricabile|Batteria interna]]",
+        "lumenABatteria": "Flusso a batteria",
+        "autonomia": "Autonomia al massimo della luce",
+        "ricarica": "Come si ricarica",
+        "telecomando": "Telecomando",
+        "massa": "Peso"
       },
       "kit": {
         "disco": "⌀ {d} mm, spessore {s} mm",
@@ -2135,6 +2225,39 @@
           "etichetta": "Marcatura CE sul kit",
           "aiuto": "Accendi se il kit porta la [[marcatura-ce|marcatura CE]]. È quello che dici tu: Lampalux non lo può controllare.",
           "errore": ""
+        },
+        "ricaricabile": {
+          "etichetta": "Ricaricabile (batteria interna)",
+          "aiuto": "Accendi se la lampadina ha la batteria dentro e si accende anche fuori da un portalampada alimentato. Quelle «di emergenza», che si accendono solo quando manca la corrente, non vanno bene.",
+          "errore": ""
+        },
+        "autonomia": {
+          "etichetta": "Autonomia",
+          "aiuto": "Le ore di luce al massimo dell'intensità. Lascia vuoto se la scheda non lo dice.",
+          "errore": "Autonomia: un numero maggiore di zero.",
+          "unita": "h"
+        },
+        "lumenABatteria": {
+          "etichetta": "Flusso a batteria",
+          "aiuto": "I [[lumen|lumen]] quando va a batteria, se la scheda li dà a parte. Lascia vuoto se non lo sai.",
+          "errore": "Flusso a batteria: un numero maggiore di zero.",
+          "unita": "lm"
+        },
+        "ricarica": {
+          "etichetta": "Come si ricarica",
+          "aiuto": "Con un cavo USB, in un portalampada alimentato o in tutti e due i modi.",
+          "errore": ""
+        },
+        "telecomando": {
+          "etichetta": "Telecomando",
+          "aiuto": "Se nella confezione c'è il telecomando.",
+          "errore": ""
+        },
+        "massa": {
+          "etichetta": "Peso",
+          "aiuto": "Il peso della lampadina in grammi: serve al controllo di stabilità.",
+          "errore": "Peso: un numero maggiore di zero.",
+          "unita": "g"
         }
       },
       "modulo": {
@@ -2163,7 +2286,16 @@
       "salva": "Aggiungi e scegli",
       "svuota": "Svuota il form",
       "errori": "Controlla i campi segnalati.",
-      "aggiunta": "Lampadina «{nome}» aggiunta e scelta."
+      "aggiunta": "Lampadina «{nome}» aggiunta e scelta.",
+      "ricaricabile": {
+        "titolo": "Lampadina ricaricabile",
+        "telecomando": {
+          "": "Non lo so",
+          "si": "Sì",
+          "no": "No"
+        },
+        "ricarica": "Non lo so"
+      }
     },
     "fotometria": {
       "titolo": "Distribuzione della luce (file IES o EULUMDAT)",
@@ -2216,6 +2348,20 @@
         "testo": "Con questo colore la lampadina emette circa il {percento}% dei [[lumen|lumen]] dichiarati, che si riferiscono alla luce bianca: l'occhio è poco sensibile al blu e al rosso saturi. È una stima basata sulla luminanza dei colori sRGB."
       },
       "lampadinaScelta": "Lampadina scelta: {nome}"
+    },
+    "alimentazione": {
+      "titolo": "lampadina e alimentazione non vanno d'accordo",
+      "nonRicaricabile": "La lampada è «A batteria», ma questa lampadina non ha la batteria: senza cavo non si accende.",
+      "soloBatteria": "Questa lampadina va con la sua batteria: il cavo di rete della lampada non la alimenta e non la ricarica.",
+      "mostraRicaricabili": "Mostra le ricaricabili",
+      "mostraTutte": "Mostra tutte le lampadine",
+      "lumenIgnoti": "La scheda non dice quanta luce fa a batteria: la simulazione usa i [[lumen|lumen]] dichiarati, ma a batteria molte di queste lampadine ne fanno meno.",
+      "lumenABatteria": "A batteria la simulazione usa {lumen} lm, il valore dichiarato per questo uso."
+    },
+    "ricariche": {
+      "usb": "con un cavo USB",
+      "nel_portalampada": "in un portalampada alimentato",
+      "entrambe": "con un cavo USB o in un portalampada alimentato"
     }
   },
   "passoMateriale": {

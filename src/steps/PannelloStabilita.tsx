@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { voceMassa } from '../data/masseComponenti.ts';
 import { SOGLIA_ATTENZIONE_GRADI, SOGLIA_PROBLEMA_GRADI } from '../geometry/stabilita.ts';
-import { baseConDiametro } from '../geometry/supporto/regoleBase.ts';
+import { baseConDiametro, conCavo } from '../geometry/supporto/regoleBase.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
@@ -14,14 +14,14 @@ import { SourceLink } from '../ui/SourceLink.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
-import { calcolaStabilita } from './stabilitaProgetto.ts';
+import { calcolaStabilita, massaLampadinaPredefinita } from './stabilitaProgetto.ts';
 import './PannelloStabilita.css';
 
 const t = testi.passoTipo.stabilita;
 type Stabilita = Progetto['lampada']['stabilita'];
 
 const grammi = (v: number) => formatta(t.valoreG, { valore: formattaNumero(v, 0) });
-const fonte = (id: 'lampadina' | 'portalampada' | 'cavo' | 'sabbia') =>
+const fonte = (id: 'portalampada' | 'cavo' | 'sabbia') =>
   voceMassa(id).sourceIds.map((s) => <SourceLink key={s} id={s} />);
 
 function Riga({ etichetta, children }: { etichetta: string; children: ReactNode }) {
@@ -38,6 +38,7 @@ function Riga({ etichetta, children }: { etichetta: string; children: ReactNode 
 /** Controllo di stabilità dello step 1 (SPECIFICA, step 1; compito 7.0c). */
 export function PannelloStabilita() {
   const lampada = useApp((s) => s.progetto.lampada);
+  const lampadina = useApp((s) => s.progetto.lampadina);
   const materiale = useApp((s) => s.progetto.materiale);
   const paralume = useApp((s) => s.progetto.paralume);
   const aggiorna = useApp((s) => s.aggiornaSezione);
@@ -45,14 +46,15 @@ export function PannelloStabilita() {
   const datiSupporto = useEsitoGeometria((s) => s.datiSupporto);
 
   const r = useMemo(
-    () => calcolaStabilita({ lampada, materiale, paralume }, datiParalume, datiSupporto),
-    [lampada, materiale, paralume, datiParalume, datiSupporto],
+    () => calcolaStabilita({ lampada, lampadina, materiale, paralume }, datiParalume, datiSupporto),
+    [lampada, lampadina, materiale, paralume, datiParalume, datiSupporto],
   );
   if (r.stato === 'non_serve') return null;
 
   const cambia = (modifiche: Partial<Stabilita>) =>
     aggiorna('lampada', { stabilita: { ...lampada.stabilita, ...modifiche } });
-  const lampadinaG = voceMassa('lampadina').valore;
+  const massaLampadina = massaLampadinaPredefinita(lampadina);
+  const lampadinaG = massaLampadina.grammi;
   const portalampadaG = voceMassa('portalampada').valore;
   // Uguale al predefinito → null: il valore resta quello della fonte.
   const massa = (v: number, predefinito: number) => (v === predefinito ? null : v);
@@ -139,7 +141,10 @@ export function PannelloStabilita() {
         <Slider
           etichetta={
             <>
-              {t.massaLampadina} {fonte('lampadina')}
+              {t.massaLampadina}{' '}
+              {massaLampadina.sourceIds.map((s) => (
+                <SourceLink key={s} id={s} />
+              ))}
             </>
           }
           etichettaTesto={t.massaLampadina}
@@ -149,9 +154,12 @@ export function PannelloStabilita() {
           passo={1}
           unita="g"
           predefinito={lampadinaG}
-          aiuto={t.massaLampadinaAiuto}
+          aiuto={massaLampadina.daScheda ? t.massaLampadinaScheda : t.massaLampadinaAiuto}
           onCambia={(v) => cambia({ massaLampadinaG: massa(v, lampadinaG) })}
         />
+        {massaLampadina.ignota && lampada.stabilita.massaLampadinaG === null && (
+          <p className="nota">{t.massaRicaricabile}</p>
+        )}
         <Slider
           etichetta={
             <>
@@ -182,9 +190,11 @@ export function PannelloStabilita() {
           })}
           onCambia={(riempimentoBasePercento) => cambia({ riempimentoBasePercento })}
         />
-        <p className="nota">
-          {t.fonteCavo} {fonte('cavo')}
-        </p>
+        {conCavo(lampada) && (
+          <p className="nota">
+            {t.fonteCavo} {fonte('cavo')}
+          </p>
+        )}
       </Richiudibile>
       <p className="nota">{t.nota}</p>
     </Richiudibile>

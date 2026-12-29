@@ -12,6 +12,7 @@ import {
 import { salvaSubito } from './autosalvataggio.ts';
 import type { GuidaStampa } from '../export/3mf/guida.ts';
 import { crea3mf, confiniPerVolumi } from '../export/3mf/index.ts';
+import { guidaAlimentazione } from '../export/alimentazione.ts';
 import { guidaDiffusore } from '../export/diffusore.ts';
 import { guidaKitLed } from '../export/kitLed.ts';
 import { zipDaStampare } from '../export/pezzi.ts';
@@ -196,10 +197,13 @@ export async function esportaPezzi(): Promise<string> {
     progetto,
     generato.supporto.parti.some((p) => p.tipo === 'diffusore'),
   );
+  const alimentazione = guidaAlimentazione(progetto);
+  const precauzioni = [...kit.precauzioni, ...alimentazione.precauzioni];
   const { zip, voci } = zipDaStampare(progetto.meta.nome, generato.paralume, generato.supporto, [
     ...kit.sezioni,
     ...diffusore,
-    ...(kit.precauzioni.length > 0 ? [{ titolo: null, righe: kit.precauzioni }] : []),
+    ...alimentazione.sezioni,
+    ...(precauzioni.length > 0 ? [{ titolo: null, righe: precauzioni }] : []),
   ]);
   scaricaFile(new Blob([zip], { type: 'application/zip' }), file);
   return formatta(testi.progetto.stlPronto, {

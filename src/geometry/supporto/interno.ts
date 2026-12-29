@@ -46,29 +46,36 @@ export interface VanoSabbia {
   sabbia: Manifold;
 }
 
-/** Vano per la sabbia, lontano dal centro e dal canale; null se non resta posto. */
+/** Vano per la sabbia, lontano dal centro e dal canale (`uscitaDeg` null = senza cavo); null se non resta posto. */
 export function vanoSabbia(
   wasm: ManifoldToplevel,
   corpo: Corpo,
   m: MisureSupporto,
-  { centroMm, uscitaDeg, diametroMm }: { centroMm: number; uscitaDeg: number; diametroMm: number },
+  {
+    centroMm,
+    uscitaDeg,
+    diametroMm,
+  }: { centroMm: number; uscitaDeg: number | null; diametroMm: number },
   segmenti: number,
   tieni: Tieni,
 ): VanoSabbia | null {
   const altezzaCavita = corpo.altezzaMm - m.parete;
-  const larghezzaCanale = m.passacavo + 2 * m.parete;
-  let fascia = tieni(
-    tieni(wasm.CrossSection.square([diametroMm, larghezzaCanale])).translate([
-      0,
-      -larghezzaCanale / 2,
-    ]),
-  );
-  if (uscitaDeg !== 0) fascia = tieni(fascia.rotate(uscitaDeg));
   const centro = tieni(wasm.CrossSection.circle(centroMm + m.parete, segmenti));
   const interno = tieni(
     corpo.contornoTra(0, altezzaCavita).offset(-m.parete, 'Round', 2, segmenti),
   );
-  let pianta = tieni(tieni(interno.subtract(centro)).subtract(fascia));
+  let pianta = tieni(interno.subtract(centro));
+  if (uscitaDeg !== null) {
+    const larghezzaCanale = m.passacavo + 2 * m.parete;
+    let fascia = tieni(
+      tieni(wasm.CrossSection.square([diametroMm, larghezzaCanale])).translate([
+        0,
+        -larghezzaCanale / 2,
+      ]),
+    );
+    if (uscitaDeg !== 0) fascia = tieni(fascia.rotate(uscitaDeg));
+    pianta = tieni(pianta.subtract(fascia));
+  }
   const zone = pianta.decompose().map(tieni);
   const utili = zone.filter((z) => z.area() >= AREA_MINIMA_SABBIA_MM2);
   if (utili.length === 0) return null;

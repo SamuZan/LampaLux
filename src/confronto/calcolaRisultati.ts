@@ -33,6 +33,7 @@ import {
   tipiAperture,
 } from '../render/ingressoStanza.ts';
 import { lampadinaScelta, moduloScelto } from '../render/luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import { misureLampada } from '../render/misureLampada.ts';
 import { posizioneLampada, raggioIngombroLampada } from '../render/stanza.ts';
 import type { IngressoLuceParalume } from '../steps/clienteLuceParalume.ts';
@@ -287,7 +288,7 @@ export async function calcolaRisultatiProgetto(
 
   // 2. Luce del paralume e cubemap (src/steps/useLuceParalume.ts, src/render/useMappaParalume.ts).
   const progetto = progettoLuce(p);
-  const lampadina = lampadinaScelta(p.lampadina);
+  const lampadina = lampadinaInUso(lampadinaScelta(p.lampadina), p.lampada);
   const motivo = motivoSenzaLuce(progetto, lampadina, dati);
   let luce: RisultatoLuce;
   let mappa: MappaParalume;

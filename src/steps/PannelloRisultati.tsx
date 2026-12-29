@@ -81,6 +81,7 @@ export interface PannelloRisultatiProps {
 }
 
 export function PannelloRisultati({ luceParalume }: PannelloRisultatiProps) {
+  const lampada = useApp((s) => s.progetto.lampada);
   const lampadina = useApp((s) => s.progetto.lampadina);
   const materiale = useApp((s) => s.progetto.materiale);
   const sistema = sistemaPerId(useApp((s) => s.progetto.export.sistemaMultimateriale));
@@ -93,11 +94,11 @@ export function PannelloRisultati({ luceParalume }: PannelloRisultatiProps) {
   const r = useMemo(
     () =>
       risultatiSenzaLuce(
-        { lampadina, materiale, paralume, simulazione },
+        { lampada, lampadina, materiale, paralume, simulazione },
         datiParalume,
         volumeSupportoMm3,
       ),
-    [lampadina, materiale, paralume, simulazione, datiParalume, volumeSupportoMm3],
+    [lampada, lampadina, materiale, paralume, simulazione, datiParalume, volumeSupportoMm3],
   );
   const costi = simulazione.costi;
   const cambiaCosti = (modifiche: Partial<typeof costi>) =>

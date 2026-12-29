@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { GuidaStampa } from '../export/3mf/guida.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
-import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import { TestoRigaGuida } from '../steps/TestoRigaGuida.tsx';
 import { Warning } from '../ui/Warning.tsx';
 
 interface FinestraGuidaStampaProps {
@@ -65,7 +65,7 @@ export function FinestraGuidaStampa({ guida, avviso, onChiudi }: FinestraGuidaSt
               <ul className="guida-righe">
                 {sezione.righe.map((r, k) => (
                   <li key={k} className={r.rientro ? 'guida-dettaglio' : undefined}>
-                    <TestoConTermini testo={r.testo} />
+                    <TestoRigaGuida riga={r} />
                   </li>
                 ))}
               </ul>

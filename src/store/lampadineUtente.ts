@@ -7,6 +7,7 @@ import {
   DRIVER_MODULO,
   FISSAGGI_MODULO,
   lampadinaUtenteSchema,
+  RICARICHE,
   TECNOLOGIE,
   type LampadinaUtente,
 } from '../data/schemaLampadina.ts';
@@ -56,6 +57,13 @@ export interface Bozza {
   volt: string;
   /** Il kit porta la marcatura CE (lo dice l'utente: non è verificato). */
   ce: boolean;
+  /** Batteria interna (compito 14.4a): i campi vuoti restano «non dichiarato». */
+  ricaricabile: boolean;
+  autonomia: string;
+  lumenABatteria: string;
+  ricarica: '' | (typeof RICARICHE)[number];
+  telecomando: '' | 'si' | 'no';
+  massa: string;
   fotometria: LampadinaUtente['fotometria'];
 }
 
@@ -97,6 +105,12 @@ export function bozzaVuota(): Bozza {
     alimentazione: 'rete_230V',
     volt: '',
     ce: false,
+    ricaricabile: false,
+    autonomia: '',
+    lumenABatteria: '',
+    ricarica: '',
+    telecomando: '',
+    massa: '',
     fotometria: null,
   };
 }
@@ -104,6 +118,10 @@ export function bozzaVuota(): Bozza {
 /** La temperatura di colore si chiede come intervallo per questi controlli, altrimenti fissa. */
 export const chiedeIntervalloCct = (control: Bozza['control']) =>
   CONTROLLI_CON_INTERVALLO.includes(control);
+
+/** Solo una lampadina con l'attacco può avere la batteria dentro. */
+export const puoEssereRicaricabile = (base: Bozza['base']) =>
+  base !== 'LED_STRIP' && base !== 'MODULO_LED';
 
 /** Campo della bozza a cui va attribuito un errore dello schema. */
 const CAMPO_DA_PERCORSO: Record<string, CampoBozza> = {
@@ -123,6 +141,9 @@ const CAMPO_DA_PERCORSO: Record<string, CampoBozza> = {
   'modulo.driver.dimensioniMm.h': 'driverH',
   'modulo.driver.cavoMm': 'cavo',
   'modulo.alimentazione.volt': 'volt',
+  'ricaricabile.autonomiaH': 'autonomia',
+  'ricaricabile.lumenABatteria': 'lumenABatteria',
+  'ricaricabile.massaG': 'massa',
 };
 
 /** Campo della bozza a cui va un errore dello schema, anche dentro `modulo`. */
@@ -179,6 +200,8 @@ export function creaLampadina(b: Bozza, id: string, oggi: string): EsitoBozza {
     sizeMm: diametro === null ? null : { d: diametro, h: altezza },
     lengthM: striscia ? numero('lengthM', true) : null,
     modulo,
+    ricaricabile:
+      b.ricaricabile && puoEssereRicaricabile(b.base) ? ricaricabileDaBozza(b, numero) : null,
     maxTempC: null,
     checkedOn: oggi,
     origine: 'misura_utente' as const,
@@ -194,6 +217,16 @@ export function creaLampadina(b: Bozza, id: string, oggi: string): EsitoBozza {
 }
 
 type LeggiNumero = (campo: CampoBozza, obbligatorio: boolean) => number | null;
+
+/** Batteria interna: tutto facoltativo, vuoto = la scheda non lo dice. */
+const ricaricabileDaBozza = (b: Bozza, numero: LeggiNumero) => ({
+  autonomiaH: numero('autonomia', false),
+  lumenABatteria: numero('lumenABatteria', false),
+  ricarica: b.ricarica === '' ? null : b.ricarica,
+  telecomando: b.telecomando === '' ? null : b.telecomando === 'si',
+  massaG: numero('massa', false),
+  sourceIds: [],
+});
 
 /**
  * Campi del kit LED dalla bozza. Diametro e spessore del disco sono obbligatori (servono

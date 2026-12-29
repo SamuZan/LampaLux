@@ -1,0 +1,40 @@
+{
+  "descrizione": "Lampadine ricaricabili New Garden (E27 con la batteria dentro). Valori dalla scheda tecnica del produttore; il catalogo 2026 conferma che l'attacco serve solo a reggerla.",
+  "lampadine": [
+    {
+      "id": "newgarden-lapera-e27",
+      "brand": "New Garden",
+      "model": "Lapera E27 a batteria",
+      "code": "LUMLPR070BXWLNW",
+      "base": "E27",
+      "technology": "led",
+      "watt": 3.5,
+      "lumen": 350,
+      "control": "tunable_white",
+      "smart": false,
+      "cctK": null,
+      "cctRangeK": [3000, 6500],
+      "cri": 80,
+      "beamAngleDeg": 200,
+      "sizeMm": {
+        "d": 65,
+        "h": 140
+      },
+      "lengthM": null,
+      "modulo": null,
+      "ricaricabile": {
+        "autonomiaH": 6,
+        "lumenABatteria": 350,
+        "ricarica": "usb",
+        "telecomando": true,
+        "massaG": 120,
+        "sourceIds": ["newgarden-lapera-scheda"]
+      },
+      "maxTempC": null,
+      "note": "Tre bianchi (3000, 4000 e 6500 K), non un passaggio continuo. L'attacco E27 la regge soltanto: non la alimenta e non la ricarica. Autonomia dichiarata: 30 h al 10% della luce, 18 h al 30%, 12 h al 50%, 6 h al 100%; la batteria dichiarata (3,7 V, 2000 mAh, circa 7,4 Wh) non basta per 6 h a 3,5 W, quindi al massimo può durare meno. Temperatura d'uso dichiarata: da 0 a 40 °C.",
+      "sourceIds": ["newgarden-lapera-scheda", "newgarden-catalogo-2026"],
+      "verified": true,
+      "checkedOn": "2026-12-29"
+    }
+  ]
+}

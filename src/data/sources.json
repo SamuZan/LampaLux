@@ -2144,6 +2144,32 @@
       "datiUsati": "Conformità UE (2014/35/UE, 2014/30/UE, 2009/125/CE, 2011/65/UE) dei modelli AC89944 (12 W), AC89943 (16 W) e AC89942 (22 W)",
       "affidabilita": "alta",
       "note": "PDF letto il 2026-12-22, dichiarazione del 29 gennaio 2026. Il tipo di prodotto indicato è «LED emergency luminaire»."
+    },
+    {
+      "id": "newgarden-lapera-scheda",
+      "categoria": "lampadine",
+      "titolo": "Datasheet / Ficha técnica – Lapera Bulb Battery A60 E27 (LUMLPR070BXWLNW)",
+      "editore": "Newgarden",
+      "url": "https://www.kliklik.be/wp-content/uploads/2026/02/LAPERA-BULB-BATTERY-A60_LUMLPR070BXWLNW.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2026-12-29",
+      "licenzaOTermini": "Da verificare – singoli valori citati.",
+      "datiUsati": "Codice, attacco, misure, peso netto, potenza, flusso, temperature di colore, CRI, angolo del fascio, batteria, autonomia, ricarica USB-C, telecomando, temperatura d'uso",
+      "affidabilita": "alta",
+      "note": "Scheda del produttore, scaricata dal sito del rivenditore KliKliK. Autonomia e potenza dichiarate non tornano con la capacità della batteria (3,7 V × 2000 mAh ≈ 7,4 Wh contro 3,5 W × 6 h = 21 Wh): i valori sono riportati come dichiarati."
+    },
+    {
+      "id": "newgarden-catalogo-2026",
+      "categoria": "lampadine",
+      "titolo": "Catalogo New Garden 2026 – Lapera",
+      "editore": "Newgarden",
+      "url": "https://newgarden.es/catalogo/NEWGARDEN2026.pdf",
+      "tipo": "documentazione_produttore",
+      "consultatoIl": "2026-12-29",
+      "licenzaOTermini": "Da verificare – singoli valori citati.",
+      "datiUsati": "Conferma di codice, flusso, telecomando e uso in un portalampada senza corrente (l'attacco non alimenta e non ricarica la lampadina)",
+      "affidabilita": "alta",
+      "note": "Pagina della Lapera, intorno a pagina 167 del PDF."
     }
   ]
 }

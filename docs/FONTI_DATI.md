@@ -12,11 +12,41 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 165 (affidabilità alta 138, media 15, bassa 12)
+- Fonti registrate: 167 (affidabilità alta 140, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
 - Fonti non ancora usate da nessuna voce: 9
 
 ## Lampadine
+
+### <a id="fonte-newgarden-catalogo-2026"></a>Catalogo New Garden 2026 – Lapera
+
+| Campo | Valore |
+|---|---|
+| Id | `newgarden-catalogo-2026` |
+| Editore | Newgarden |
+| Link | <https://newgarden.es/catalogo/NEWGARDEN2026.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Conferma di codice, flusso, telecomando e uso in un portalampada senza corrente (l'attacco non alimenta e non ricarica la lampadina) |
+| Voci che la usano | 1 |
+| Note | Pagina della Lapera, intorno a pagina 167 del PDF. |
+
+### <a id="fonte-newgarden-lapera-scheda"></a>Datasheet / Ficha técnica – Lapera Bulb Battery A60 E27 (LUMLPR070BXWLNW)
+
+| Campo | Valore |
+|---|---|
+| Id | `newgarden-lapera-scheda` |
+| Editore | Newgarden |
+| Link | <https://www.kliklik.be/wp-content/uploads/2026/02/LAPERA-BULB-BATTERY-A60_LUMLPR070BXWLNW.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-29 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Codice, attacco, misure, peso netto, potenza, flusso, temperature di colore, CRI, angolo del fascio, batteria, autonomia, ricarica USB-C, telecomando, temperatura d'uso |
+| Voci che la usano | 2 |
+| Note | Scheda del produttore, scaricata dal sito del rivenditore KliKliK. Autonomia e potenza dichiarate non tornano con la capacità della batteria (3,7 V × 2000 mAh ≈ 7,4 Wh contro 3,5 W × 6 h = 21 Wh): i valori sono riportati come dichiarati. |
 
 ### <a id="fonte-ledvance-mag-led-ring-p-dichiarazione-ue"></a>EU Declaration of Conformity 2026 / 9C1-4417229-EN-00 – MAG LED RING P
 

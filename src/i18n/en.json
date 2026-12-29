@@ -1041,6 +1041,52 @@
       "togliBaionetta": "To remove it, turn 30° the other way and pull."
     }
   },
+  "esportazioneAlimentazione": {
+    "sezioneAccensione": "How to turn it on",
+    "accensione": {
+      "telecomando": "With the bulb's remote control. If it is infrared, point it at an opening in the shade.",
+      "app": "From the bulb's app; the bulb must stay powered.",
+      "pulsante": "The data sheet declares no remote control and no app: look for the button on the bulb.",
+      "interruttore": "From the switch on the cable or from the socket: the base has no buttons."
+    },
+    "autonomia": "Declared runtime: {ore} hours at full brightness.",
+    "sezioneMontaggio": {
+      "filo": "Assembling the wired lamp",
+      "lampadina_ricaricabile": "Assembling the battery lamp"
+    },
+    "nonRicaricabile": "Warning: the chosen bulb has no battery. You need a [[lampadina-ricaricabile|rechargeable bulb]], or go back to “Wired” in step 1.",
+    "soloBatteria": "Warning: the chosen bulb only runs on its own battery and does not use the cable.",
+    "passi": {
+      "stelo": "Join the pole pieces and insert the pole into the base.",
+      "sabbia": "Fill the cavity under the base with dry sand and close it with its cover.",
+      "cavo": {
+        "terra": "With the plug disconnected, run the cable from the exit in the base ring to the centre of the shade.",
+        "tavolo": "With the plug disconnected, run the cable from the exit in the base to the centre and up through the hole.",
+        "piantana": "With the plug disconnected, run the cable from the exit in the base to the centre and up through the pole."
+      },
+      "tubetto": {
+        "terra": "Insert the M10×1 threaded tube in the centre of the shade and secure it from below with the nut.",
+        "tavolo": "Insert the M10×1 threaded tube in the hole in the base and secure it from below with the nut.",
+        "piantana": "Insert the M10×1 threaded tube in the hole at the top of the pole."
+      },
+      "portalampadaFilo": "Put the shade in place, run the cable through the threaded tube, close the cord grip and connect the lampholder as its instructions say. If you have never done it, have a competent person do it.",
+      "portalampadaBatteria": "Put the shade in place and screw the lampholder onto the threaded tube, empty: no wires.",
+      "lampadinaFilo": "Screw in the bulb and only then plug the lamp in.",
+      "ricarica": {
+        "usb": "Charge the bulb with its USB cable, outside the lamp.",
+        "nel_portalampada": "Charge the bulb in another lampholder that is already powered: this lamp's one stays without power.",
+        "entrambe": "Charge the bulb with its USB cable or in another lampholder that is already powered: this lamp's one stays without power.",
+        "ignota": "Charge the bulb as its instructions say, outside the lamp."
+      },
+      "lampadinaBatteria": "Screw the bulb in by hand, without forcing it. When it is flat, unscrew it and recharge it."
+    },
+    "precauzioni": {
+      "maiRete": "The lampholder of the battery version must never be connected to the mains: it only holds the bulb.",
+      "batteriaRovinata": "Do not use or recharge a bulb that is dented, swollen or very hot.",
+      "ce": "With the mains cable use a lampholder with the [[marcatura-ce|CE marking]] and a cord grip.",
+      "spina": "Unplug the lamp before opening it or changing the bulb."
+    }
+  },
   "esportazione3mf": {
     "nomeIstruzioni": "instructions.txt",
     "titolo": "Lampalux – slicer files for “{nome}”",
@@ -1200,12 +1246,13 @@
         "ingombri": {
           "innesto": "Hole and joint in the centre",
           "sede": "Seat of the shade",
-          "vuoto": "Room for nut and cable",
+          "vuoto": "Room under the shade",
           "canale": "Cable channel",
           "sabbia": "Sand",
           "vietata": "Points cannot go here"
         },
-        "solco": "Near the edge the side is lower than the channel: for about {mm} mm the cable runs in an open groove, visible from above. If you don't like it, raise the side near the floor."
+        "solco": "Near the edge the side is lower than the channel: for about {mm} mm the cable runs in an open groove, visible from above. If you don't like it, raise the side near the floor.",
+        "legendaSenzaCavo": "In the drawing: half of the base in cross-section, from the centre (left) to the edge."
       },
       "interno": {
         "titolo": "Inside and cable",
@@ -1235,7 +1282,7 @@
           "altezza": {
             "nome": "Height",
             "ok": "The base is tall enough for what it contains.",
-            "fuori": "{valore} mm is too little for the joint, the nut and the cable: {limite} are needed."
+            "fuori": "{valore} mm is too little for what the base contains: {limite} are needed."
           },
           "pareti": {
             "nome": "Walls",
@@ -1266,10 +1313,32 @@
             "nome": "Stability",
             "ok": "The lamp stays up even if you tilt it a little.",
             "fuori": "The lamp tips over at just {valore}°: at least {limite}° is better."
+          },
+          "batteria": {
+            "nome": "Recharging",
+            "ok": "There is room to unscrew the bulb by hand when it needs recharging.",
+            "fuori": "To recharge the bulb you have to unscrew it by hand, and at its narrowest point the shade leaves {valore} mm: about {limite} are needed. Make it wider in step 2, on the open side."
+          },
+          "luce": {
+            "nome": "Bulb",
+            "ok": "The chosen bulb suits the power supply.",
+            "fuori": "You chose “Battery”, but this bulb has no battery: without a cable it does not light up."
+          },
+          "sabbia": {
+            "nome": "Sand",
+            "ok": "There is room for the sand around the centre.",
+            "fuori": "There is no room left for the sand around the centre: the cavity is not made."
           }
         },
         "vaiStabilita": "See “Stability”",
-        "piattoDiPoco": "The base, relief included, is slightly larger than your printer's plate: make it a few millimetres smaller."
+        "piattoDiPoco": "The base, relief included, is slightly larger than your printer's plate: make it a few millimetres smaller.",
+        "luceAFilo": "This bulb runs on its own battery: the mains cable neither powers nor recharges it.",
+        "vaiForma": "Go to step 2",
+        "cambiaLampadina": "Choose another bulb",
+        "cambiaAlimentazione": {
+          "filo": "Back to wired",
+          "lampadina_ricaricabile": "Switch to battery"
+        }
       },
       "fianchi": {
         "dritto": "Straight",
@@ -1277,6 +1346,16 @@
         "svasato": "Flared",
         "gradini": "Stepped",
         "cupola": "Dome"
+      },
+      "alimentazione": {
+        "legenda": "Power supply",
+        "filo": "Wired",
+        "batteria": "Battery",
+        "note": {
+          "filo": "The mains cable enters from the side of the base and runs up to the lampholder.",
+          "lampadina_ricaricabile": "The lampholder takes a [[lampadina-ricaricabile|rechargeable bulb]], which has the battery inside: the base stays closed, with no cable and no electrical parts. To recharge the bulb you unscrew it. Choose one in step 3.",
+          "power_bank": "This project uses a power bank: for now you can only go back to wired or switch to the rechargeable bulb."
+        }
       }
     },
     "texture": {
@@ -1484,7 +1563,9 @@
       "riempimento": "Base [[riempimento|infill]]",
       "riempimentoAiuto": "How much plastic there is in the base (or plinth) compared with a solid part. For a precise value: grams of the base estimated by the slicer ÷ grams of the solid base ({pieni} g) × 100. The default is cautious: a lighter base is less stable.",
       "fonteCavo": "H03VV-F 2 × 0.75 mm² cable from the lamp holder to the floor.",
-      "nota": "Estimate: the real weight depends on the slicer settings. Flat floor, lamp still, no pull from the cable."
+      "nota": "Estimate: the real weight depends on the slicer settings. Flat floor, lamp still, no pull from the cable.",
+      "massaLampadinaScheda": "Default: the weight declared in the chosen bulb's data sheet.",
+      "massaRicaricabile": "This rechargeable bulb's data sheet does not give its weight. With the battery inside it can weigh more than a normal one, and the weight is high up: weigh it on a kitchen scale and enter it above."
     },
     "costruzione": "Advanced dimensions",
     "costruzioneIntro": "Dimensions of joints and passages. They are usually fine as they are; adjust them after a test print.",
@@ -1826,6 +1907,7 @@
       "titolo": "Bulbs in the database",
       "introduzione": "Real bulbs, with values taken from the official datasheets. Choose one to see its datasheet and adjust its light.",
       "conteggio": "{n} bulbs",
+      "conteggioUna": "1 bulb",
       "nessuna": "No bulbs with these filters.",
       "scegli": "Choose {nome}",
       "trovate": "Bulbs found",
@@ -1839,7 +1921,9 @@
       "si": "Yes",
       "no": "No",
       "lumenMin": "Minimum flux",
-      "lumenMax": "Maximum flux"
+      "lumenMax": "Maximum flux",
+      "ricaricabili": "Rechargeable only",
+      "aiutoRicaricabili": "Shows only [[lampadina-ricaricabile|rechargeable bulbs]], with the battery inside."
     },
     "controlli": {
       "fixed": "Not dimmable",
@@ -1891,7 +1975,13 @@
         "driver": "[[driver-led|Driver]]",
         "alimentazione": "Power supply",
         "ce": "[[marcatura-ce|CE marking]] declared by the manufacturer",
-        "ceUtente": "[[marcatura-ce|CE marking]] on the kit"
+        "ceUtente": "[[marcatura-ce|CE marking]] on the kit",
+        "ricaricabile": "[[lampadina-ricaricabile|Built-in battery]]",
+        "lumenABatteria": "Luminous flux on battery",
+        "autonomia": "Runtime at full brightness",
+        "ricarica": "How it recharges",
+        "telecomando": "Remote control",
+        "massa": "Weight"
       },
       "kit": {
         "disco": "⌀ {d} mm, thickness {s} mm",
@@ -2135,6 +2225,39 @@
           "etichetta": "CE marking on the kit",
           "aiuto": "Turn on if the kit carries the [[marcatura-ce|CE marking]]. This is what you state: Lampalux cannot check it.",
           "errore": ""
+        },
+        "ricaricabile": {
+          "etichetta": "Rechargeable (built-in battery)",
+          "aiuto": "Turn on if the bulb has the battery inside and also lights up outside a powered lampholder. “Emergency” bulbs, which only light up in a power cut, are not suitable.",
+          "errore": ""
+        },
+        "autonomia": {
+          "etichetta": "Runtime",
+          "aiuto": "Hours of light at full brightness. Leave empty if the data sheet does not say.",
+          "errore": "Runtime: a number greater than zero.",
+          "unita": "h"
+        },
+        "lumenABatteria": {
+          "etichetta": "Luminous flux on battery",
+          "aiuto": "The [[lumen|lumens]] when running on battery, if the data sheet gives them separately. Leave empty if you don't know.",
+          "errore": "Flux on battery: a number greater than zero.",
+          "unita": "lm"
+        },
+        "ricarica": {
+          "etichetta": "How it recharges",
+          "aiuto": "With a USB cable, in a powered lampholder, or both.",
+          "errore": ""
+        },
+        "telecomando": {
+          "etichetta": "Remote control",
+          "aiuto": "Whether the remote control is in the box.",
+          "errore": ""
+        },
+        "massa": {
+          "etichetta": "Weight",
+          "aiuto": "The bulb's weight in grams: used by the stability check.",
+          "errore": "Weight: a number greater than zero.",
+          "unita": "g"
         }
       },
       "modulo": {
@@ -2163,7 +2286,16 @@
       "salva": "Add and choose",
       "svuota": "Clear the form",
       "errori": "Check the highlighted fields.",
-      "aggiunta": "Bulb “{nome}” added and chosen."
+      "aggiunta": "Bulb “{nome}” added and chosen.",
+      "ricaricabile": {
+        "titolo": "Rechargeable bulb",
+        "telecomando": {
+          "": "I don't know",
+          "si": "Yes",
+          "no": "No"
+        },
+        "ricarica": "I don't know"
+      }
     },
     "fotometria": {
       "titolo": "Light distribution (IES or EULUMDAT file)",
@@ -2216,6 +2348,20 @@
         "testo": "With this colour the bulb emits about {percento}% of the declared [[lumen|lumens]], which refer to white light: the eye is not very sensitive to saturated blue and red. It is an estimate based on the luminance of sRGB colours."
       },
       "lampadinaScelta": "Chosen bulb: {nome}"
+    },
+    "alimentazione": {
+      "titolo": "bulb and power supply do not match",
+      "nonRicaricabile": "The lamp is set to “Battery”, but this bulb has no battery: without a cable it does not light up.",
+      "soloBatteria": "This bulb runs on its own battery: the lamp's mains cable neither powers nor recharges it.",
+      "mostraRicaricabili": "Show rechargeable bulbs",
+      "mostraTutte": "Show all bulbs",
+      "lumenIgnoti": "The data sheet does not say how much light it gives on battery: the simulation uses the declared [[lumen|lumens]], but many of these bulbs give less on battery.",
+      "lumenABatteria": "On battery the simulation uses {lumen} lm, the value declared for this use."
+    },
+    "ricariche": {
+      "usb": "with a USB cable",
+      "nel_portalampada": "in a powered lampholder",
+      "entrambe": "with a USB cable or in a powered lampholder"
     }
   },
   "passoMateriale": {

@@ -20,6 +20,7 @@ import { livelloAccensione } from './accensione.ts';
 import { creaGeometriaScena } from './geometriaScena.ts';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
 import { lampadinaScelta, luceScena, moduloScelto } from './luceLampadina.ts';
+import { lampadinaInUso } from '../store/alimentazione.ts';
 import { misureLampada } from './misureLampada.ts';
 import type { ParteScena } from './useSupportoLampada.ts';
 
@@ -165,8 +166,8 @@ function Lampada({ id, progetto, geometrie, movimento }: LampadaProps) {
   const fasce = useTexturaFasce(materiale);
   const { colore, fattore } = useMemo(() => {
     const stato = { ...progetto.lampadina, acceso: true };
-    return luceScena(lampadinaScelta(stato), stato);
-  }, [progetto.lampadina]);
+    return luceScena(lampadinaInUso(lampadinaScelta(stato), lampada), stato);
+  }, [progetto.lampadina, lampada]);
   const misure = misureLampada(
     lampada,
     paralume,

@@ -55,7 +55,14 @@ export function vanoSabbia(
     centroMm,
     uscitaDeg,
     diametroMm,
-  }: { centroMm: number; uscitaDeg: number | null; diametroMm: number },
+    powerBank,
+  }: {
+    centroMm: number;
+    uscitaDeg: number | null;
+    diametroMm: number;
+    /** Zona del vano del power bank: tra lei e la sabbia resta una parete. */
+    powerBank: CrossSection | null;
+  },
   segmenti: number,
   tieni: Tieni,
 ): VanoSabbia | null {
@@ -75,6 +82,9 @@ export function vanoSabbia(
     );
     if (uscitaDeg !== 0) fascia = tieni(fascia.rotate(uscitaDeg));
     pianta = tieni(pianta.subtract(fascia));
+  }
+  if (powerBank) {
+    pianta = tieni(pianta.subtract(tieni(powerBank.offset(m.parete, 'Round', 2, segmenti))));
   }
   const zone = pianta.decompose().map(tieni);
   const utili = zone.filter((z) => z.area() >= AREA_MINIMA_SABBIA_MM2);
@@ -100,13 +110,15 @@ export function vanoSabbia(
 
 /**
  * Vuoto sotto il paralume della lampada da terra, per dado, cavo e luce: il bordo del paralume poggia
- * sull'anello rimasto attorno a `pianta`.
+ * sull'anello rimasto attorno a `pianta`. Con il power bank comincia sopra di lui (`daMm`): sotto c'è il
+ * pieno che regge il coperchio.
  */
 export function vuotoSottoParalume(
   wasm: ManifoldToplevel,
   pianta: CrossSection,
   altezza: number,
   tieni: Tieni,
+  daMm = -1,
 ): Manifold {
-  return tieni(tieni(wasm.Manifold.extrude(pianta, altezza + 2)).translate([0, 0, -1]));
+  return tieni(tieni(wasm.Manifold.extrude(pianta, altezza - (daMm - 1))).translate([0, 0, daMm]));
 }

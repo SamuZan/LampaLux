@@ -429,6 +429,7 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 | `piatto` | misura sul piatto, rilievo della texture compreso; volume della stampante | attenzione: diametro che entra, se regge ancora l'innesto |
 | `stabilita` | angolo di ribaltamento dal contesto; 15° | attenzione: diametro minimo, se c'è |
 | `batteria` (solo a batteria) | lampadina ricaricabile: apertura del paralume e quella che serve alla mano | attenzione, senza correzione: si cambia il paralume nello step 2 |
+| `batteria` (power bank) | larghezza della base e la minima per cui il vano entra; nella lampada da terra, se allargare la base non basta, quella del fondo del paralume | attenzione: diametro minimo; per il paralume nessuna correzione |
 | `luce` | alimentazione e quella che vuole la luce scelta | attenzione: un'alimentazione adatta, mai il power bank (servono le sue misure) |
 
 - **Verso di stampa**: `versoDiStampa(fianco, altezza, raggio, versi)`, con `versi` da `versiPossibili(lampada)`. Diritta: il raggio cresce verso l'alto al massimo di 45°; capovolta: verso il basso. Con sabbia o power bank solo capovolta. La lampada da terra solo diritta: capovolta, il gradino su cui poggia il paralume sarebbe uno sbalzo. Se vanno bene tutti e due vince capovolta. Con `raccordo: curva` conta la pendenza vera della curva (`pendenzeEstreme`), che tra due punti può essere più ripida della corda.
@@ -452,6 +453,17 @@ Compito 14.4a. Il campo è `lampada.alimentazione`; `src/store/alimentazione.ts`
 - **Lampadina adatta**: `alimentazioniLampadina`. Una ricaricabile con `ricarica: 'usb'` va solo a batteria, perché l'attacco non la alimenta; le altre ricaricabili vanno in tutti e due i modi. Se non vanno d'accordo gli step 1 e 3 offrono due uscite, senza cambiare niente da soli.
 - **Ricarica a mano** (`src/geometry/apertura.ts`, scelta di progetto): servono **100 mm** (`APERTURA_MANO_MM`), cioè una mano di taglio con il pollice raccolto, oppure il diametro della lampadina più 18 mm per lato per le dita, se è di più. Si misura dal lato opposto all'attacco; se il paralume si sfila conta il lato più largo. Non è una norma né una misura presa: è prudente e dà solo un'attenzione.
 - **Istruzioni**: `src/export/alimentazione.ts` scrive «Come si accende», montaggio e precauzioni per lo step 7, per la guida e per i file esportati.
+
+### Vano del power bank
+Compito 14.4c. `supporto/postoVano.ts` (misure e posizione, senza manifold), `postoVano` in `regoleBase.ts` (accanto o sotto), `supporto/vanoPowerBank.ts` (solidi). La finestra di ricarica guarda verso `uscitaCavoDeg`.
+- **Posizione**: prima **accanto** al centro, poi **sotto** l'innesto con la base più alta (`altezzaMinimaMm` ne tiene conto). Il vano va il più possibile verso il fianco, per arrivare alle prese. Vano, linguette e orecchio della vite stanno a `m.parete` dal contorno più stretto della fascia. Se non entra il vano non si fa: avviso `power_bank_non_entra` e regola `batteria`.
+- **Lampada da terra**: si stampa diritta, quindi un soffitto sarebbe un ponte. Il vano è aperto anche sopra e deve stare tutto sotto il paralume; attorno il fondo dello zoccolo è pieno fino alla cima del power bank.
+- **Finestra**: più stretta del power bank di 3 mm più il gioco per lato, così non può uscire. Capovolta arriva fino a terra; diritta ha una soglia in basso e il bordo alto a 45°, che se arriva in cima resta aperto sotto il paralume.
+- **Cavetto**: dalle prese torna indietro in un solco del soffitto. Con il vano accanto scende e passa sotto fino al centro, in un passaggio largo quanto la spina.
+- **Coperchio** (`coperchio_batteria`): rientra di 0,8 mm, due linguette a punta su un lato lungo, una vite svasata sull'altro, feritoie. Linguette, orecchio e sedi sono a 45° sopra e sotto: lo stesso pezzo va bene con la base stampata nei due versi.
+- **Parametri** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): gioco, larghezza e spessore della spina, diametro del cavetto, vite. Sono misure da prendere con il righello, non dati di prodotto.
+- **Regola `batteria`**: prova il vano sulla base già corretta da `correggiBase`, perché allargare il fianco sposta anche la curva. Costa circa 25 ms, fino a 250 quando il vano non entra.
+- **Stabilità**: `RisultatoSupporto.powerBank.baricentroMm`, con la massa scritta in `lampada.alimentazione`.
 
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).

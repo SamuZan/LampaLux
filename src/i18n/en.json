@@ -772,6 +772,26 @@
         "etichetta": "Nut recess depth",
         "aiuto": "How deep the nut recess under the table base is."
       },
+      "giocoPowerBankMm": {
+        "etichetta": "Clearance around the power bank",
+        "aiuto": "Space left around the power bank in its compartment: measure yours with a ruler and widen it if the fit is tight."
+      },
+      "larghezzaSpinaMm": {
+        "etichetta": "USB plug width",
+        "aiuto": "The widest point of the cable plug, plastic included: measure yours. It sets how wide the passage from the compartment to the centre is."
+      },
+      "spessoreSpinaMm": {
+        "etichetta": "USB plug thickness",
+        "aiuto": "The thickest point of the cable plug, plastic included: measure yours."
+      },
+      "diametroCavettoMm": {
+        "etichetta": "USB cable diameter",
+        "aiuto": "The groove above the power bank where the cable runs is this wide: measure yours and leave a little space."
+      },
+      "viteCoperchioMm": {
+        "etichetta": "Cover screw",
+        "aiuto": "Diameter of the countersunk screw for plastic that closes the power bank compartment. The hole in the base is narrower, so the screw bites into the plastic."
+      },
       "spessorePareteBaseMm": {
         "etichetta": "Ballast walls",
         "aiuto": "Thickness of the walls around the sand cavity, and of the plinth around the shade."
@@ -923,6 +943,7 @@
       "vano_driver_non_entra": "The driver compartment is wider than the disc pocket: it does not stay entirely behind the disc and, with the light facing inwards, it does not pass through the ring hole. Check the driver dimensions.",
       "coperchio_sporge": "With the light facing the inside of the shade, the back of the insert faces outwards: the driver cover passes through the ring hole and sticks out of the shade. On a table, on the floor or on a stand it may touch the base: make the light come out the other side (step 2, mount) or check there is room underneath.",
       "base_alzata": "The base was too low for the joint, the nut or the cable: it has been raised just enough.",
+      "power_bank_non_entra": "The power bank does not fit in the base: its compartment has not been made. Widen the base or, for the floor lamp, the bottom of the shade.",
       "stelo_troppo_sottile": "The stem is too thin for a joint with the cable passage: widen it, reduce the cable passage or use a commercial tube. The stem has not been generated.",
       "sbalzi": "Some surfaces slope down more than 45°: without supports they may come out badly. Enable supports in the slicer or change the shape.",
       "isole_sospese": "Printed layer by layer, {dove} the shade would start in mid-air ([[isola-sospesa|floating islands]]), the lowest about {quota} mm above the plate: the print would fail, so the STL file cannot be exported. It usually happens when the ribs between the holes are too thin, especially with a strong twist. Widen the rib between the holes, reduce the twist or use more cells.",
@@ -960,6 +981,7 @@
     },
     "parti": {
       "base": "Base",
+      "coperchio_batteria": "Power bank cover",
       "coperchio_zavorra": "Ballast cover",
       "zoccolo": "Plinth",
       "segmento_stelo": "Stem segment",
@@ -1338,6 +1360,12 @@
         "cambiaAlimentazione": {
           "filo": "Back to wired",
           "lampadina_ricaricabile": "Switch to battery"
+        },
+        "powerBank": {
+          "ok": "The power bank fits in its compartment and charges through the window in the side.",
+          "base": "The power bank does not fit in a base {valore} mm wide: at least {limite} are needed. Until it fits, the compartment is not made.",
+          "paralume": "In the floor lamp the power bank sits under the shade, which is {valore} mm wide at the bottom: about {limite} are needed. Widen it in step 2. Until it fits, the compartment is not made.",
+          "troppoGrande": "The power bank does not fit in any base that can be suggested: check its dimensions."
         },
         "luceUsb": "This light runs from a [[usb-5v|5 V USB socket]]: it does not connect to the mains and has no battery of its own. The base with a power bank is not available yet: choose another light."
       },

@@ -427,6 +427,7 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 | `piatto` (plate) | size on the plate, texture relief included; printer volume | `attenzione`: a diameter that fits, if it still holds the joint |
 | `stabilita` | tipping angle from the context; 15° | `attenzione`: minimum diameter, if any |
 | `batteria` (battery only) | rechargeable bulb: opening of the shade and the one a hand needs | `attenzione`, no fix: the shade is changed in step 2 |
+| `batteria` (power bank) | width of the base and the smallest one the compartment fits in; for the floor lamp, if a wider base is not enough, that of the shade bottom | `attenzione`: smallest diameter; no fix for the shade |
 | `luce` (light) | power supply and the one the chosen light needs | `attenzione`: a suitable supply, never the power bank (its sizes are needed) |
 
 - **Print orientation**: `versoDiStampa(fianco, altezza, raggio, versi)`, with `versi` from `versiPossibili(lampada)`. Upright (`diritta`): the radius grows upwards by 45° at most; upside down (`capovolta`): downwards. With sand or a power bank only upside down. The floor lamp only upright: upside down, the step the shade rests on would be an overhang. If both work, upside down wins. With `raccordo: curva` the true slope of the curve counts (`pendenzeEstreme`): between two points it can be steeper than the chord.
@@ -450,6 +451,17 @@ Task 14.4a. The field is `lampada.alimentazione`; `src/store/alimentazione.ts` i
 - **Suitable bulb**: `alimentazioniLampadina`. A rechargeable bulb with `ricarica: 'usb'` only suits the battery supply, because the cap does not power it; the other rechargeable ones suit both. When they do not match, steps 1 and 3 offer two ways out and never change anything by themselves.
 - **Charging by hand** (`src/geometry/apertura.ts`, design choice): **100 mm** are needed (`APERTURA_MANO_MM`), that is a hand edge-on with the thumb tucked in, or the bulb diameter plus 18 mm per side for the fingers, if larger. It is measured from the end opposite the fitting; if the shade lifts off, the wider end counts. It is neither a standard nor a measurement: it is cautious and only gives a warning.
 - **Instructions**: `src/export/alimentazione.ts` writes "How it turns on", assembly and precautions for step 7, the guide and the exported files.
+
+### Power bank compartment
+Task 14.4c. `supporto/postoVano.ts` (sizes and position, no manifold), `postoVano` in `regoleBase.ts` (beside or below), `supporto/vanoPowerBank.ts` (solids). The charging window faces `uscitaCavoDeg`.
+- **Position**: first **beside** the centre, then **below** the joint with a taller base (`altezzaMinimaMm` accounts for it). The compartment goes as far towards the side as it can, so the sockets are within reach. Compartment, tabs and screw lug stay `m.parete` away from the narrowest outline of their height band. If it does not fit it is not made: warning `power_bank_non_entra` and rule `batteria`.
+- **Floor lamp**: it prints upright, so a ceiling would be a bridge. The compartment is open at the top too and must lie entirely under the shade; around it the bottom of the plinth is solid up to the top of the power bank.
+- **Window**: narrower than the power bank by 3 mm plus the clearance on each side, so it cannot slide out. Upside down it reaches the floor; upright it has a sill and a 45° top edge, which stays open under the shade if it reaches the top.
+- **Cable**: from the sockets it runs back in a groove in the ceiling. With the compartment beside the centre it goes down and passes below to the centre, in a passage as wide as the plug.
+- **Cover** (`coperchio_batteria`): recessed by 0.8 mm, two pointed tabs on one long side, one countersunk screw on the other, vents. Tabs, lug and their seats are at 45° above and below: the same part suits a base printed either way up.
+- **Parameters** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): clearance, plug width and thickness, cable diameter, screw. They are to be measured with a ruler, not product data.
+- **Rule `batteria`**: it tries the compartment on the base already corrected by `correggiBase`, because widening the side also moves the curve. It takes about 25 ms, up to 250 when the compartment does not fit.
+- **Stability**: `RisultatoSupporto.powerBank.baricentroMm`, with the mass written in `lampada.alimentazione`.
 
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).

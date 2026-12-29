@@ -53,7 +53,11 @@ export function Step1Tipo() {
       <IntestazioneStep id="tipo" />
       <AvvisiGeometria
         parti={['supporto']}
-        nascondi={altreFuoriDalPiatto ? ['base_alzata'] : ['base_alzata', 'non_entra_nel_piatto']}
+        nascondi={[
+          'base_alzata',
+          'power_bank_non_entra',
+          ...(altreFuoriDalPiatto ? [] : (['non_entra_nel_piatto'] as const)),
+        ]}
       />
 
       <SceltaOpzioni

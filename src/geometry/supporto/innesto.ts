@@ -33,6 +33,8 @@ export function vuotiInnesto(
   verso: VersoStampa,
   segmenti: number,
   tieni: Tieni,
+  /** Quota da cui parte l'incasso del dado, se sotto c'è il vano del power bank. */
+  fondoIncassoMm = 0,
 ): Manifold[] {
   const raggioForo = m.passacavo / 2 + m.gioco / 2;
   const centroMm = raggioCentro(innesto, m);
@@ -73,7 +75,7 @@ export function vuotiInnesto(
     ];
   }
   const r = m.raggioRaccordo;
-  const { profondita } = m.incasso;
+  const profondita = fondoIncassoMm + m.incasso.profondita;
   const vuoti = [
     tieni(tieni(wasm.Manifold.cylinder(altezza + 2, r, r, segmenti)).translate([0, 0, -1])),
     tieni(
@@ -82,7 +84,7 @@ export function vuotiInnesto(
       ]),
     ),
   ];
-  const cono = cimaIncassoMm(m, verso) - profondita;
+  const cono = cimaIncassoMm(m, verso) - m.incasso.profondita;
   if (cono > 0) {
     // Base stampata diritta: il soffitto dell'incasso stringe a 45° fino al foro.
     vuoti.push(

@@ -40,6 +40,7 @@ export interface DatiSupporto {
   }[];
   improntaMm: RisultatoSupporto['improntaMm'];
   zavorra: RisultatoSupporto['zavorra'];
+  powerBank: RisultatoSupporto['powerBank'];
   quotaParalumeMm: number;
   /** Misura massima della base costruita; null se non si allarga con `base.diametroMm`. */
   diametroBaseMm: RisultatoSupporto['diametroBaseMm'];

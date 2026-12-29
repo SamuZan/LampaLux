@@ -242,6 +242,7 @@ export type CodiceAvviso =
   | 'diffusore_vicino_lampadina'
   | 'cupola_troppo_bassa'
   | 'base_alzata'
+  | 'power_bank_non_entra'
   | 'stelo_troppo_sottile'
   | 'sbalzi'
   | 'isole_sospese'
@@ -387,6 +388,7 @@ export interface PezzoParalume extends MeshIndicizzata {
 export type TipoParte =
   | 'base'
   | 'coperchio_zavorra'
+  | 'coperchio_batteria'
   | 'zoccolo'
   | 'segmento_stelo'
   | 'segmento_stelo_alto'
@@ -435,6 +437,8 @@ export interface RisultatoSupporto {
   improntaMm: (readonly [number, number])[];
   /** Spazio per la sabbia nella cavità della zavorra (sopra il coperchio), nella lampada montata. */
   zavorra: { volumeMm3: number; baricentroMm: readonly [number, number, number] } | null;
+  /** Baricentro del power bank nel suo vano, nella lampada montata; null senza vano. */
+  powerBank: { baricentroMm: readonly [number, number, number] } | null;
   /** null = fianco liscio (nessuna texture, texture non disponibile o nessuna base). */
   texture: TextureApplicata | null;
   avvisi: CodiceAvviso[];

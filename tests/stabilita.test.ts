@@ -153,6 +153,7 @@ describe('lampada montata', () => {
       parti: supporto.parti.map((x) => ({ ...x, entraNelPiatto: x.stampa.entraNelPiatto })),
       improntaMm: supporto.improntaMm,
       zavorra: supporto.zavorra,
+      powerBank: supporto.powerBank,
       quotaParalumeMm: supporto.quotaParalumeMm,
       diametroBaseMm: supporto.diametroBaseMm,
       texture: supporto.texture,

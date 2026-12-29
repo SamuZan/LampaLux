@@ -148,15 +148,25 @@ describe('altezza minima', () => {
     expect(alta(lampada('terra', { zavorra: 'cavita_sabbia' }))).toBeCloseTo(16.6);
   });
 
-  it('con il power bank conta coperchio, spessore, gioco e soffitto', () => {
+  it('con il power bank conta coperchio, spessore, gioco, solco del cavetto e innesto', () => {
     const alimentazione: Alimentazione = {
       tipo: 'power_bank',
       misureMm: { l: 140, w: 70, h: 16 },
       massaG: 220,
       energia: null,
     };
-    for (const tipo of ['terra', 'tavolo'] as const)
-      expect(altezzaMinimaMm(lampada(tipo, {}, { alimentazione }))).toBeCloseTo(2 + 16 + 0.3 + 3);
+    const alta = (tipo: ParametriLampada['tipo'], diametroMm: number) =>
+      altezzaMinimaMm(lampada(tipo, { diametroMm }, { alimentazione }));
+    // Rientro e spessore del coperchio, power bank, gioco.
+    const cima = 0.8 + 4 + 16 + 1;
+    // Accanto al centro: sopra resta il solco del cavetto con la sua parete.
+    expect(alta('tavolo', 400)).toBeCloseTo(cima + 5 + PARETE_MINIMA_MM);
+    // Sotto l'innesto: sopra ci stanno anche l'incasso del dado e il pieno.
+    expect(alta('tavolo', 180)).toBeCloseTo(cima + 8 + 3);
+    // Lampada da terra: dado sotto la crociera e sede del paralume.
+    expect(alta('terra', 180)).toBeCloseTo(cima + 8 + 3);
+    // Non entra: il vano non si fa e l'altezza torna quella di sempre.
+    expect(alta('tavolo', 100)).toBeCloseTo(8 + 3);
   });
 
   it('una base bassa sale al millimetro intero, una giusta non cambia', () => {

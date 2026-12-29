@@ -54,6 +54,7 @@ const dati = (parti: DatiSupporto['parti']): DatiSupporto => ({
   parti,
   improntaMm: [],
   zavorra: null,
+  powerBank: null,
   quotaParalumeMm: 20,
   diametroBaseMm: 180,
   texture: null,

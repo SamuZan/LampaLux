@@ -50,13 +50,17 @@ import {
   altezzaCanaleMm,
   altezzaEffettivaMm,
   baseConDiametro,
-  conCavo,
   correggiBase,
+  direzioneUscita,
   innestoBase,
+  postoVano,
   raggioCentro,
   type Innesto,
+  type PostoVano,
 } from './regoleBase.ts';
+import { RIENTRO_COPERCHIO_MM } from './postoVano.ts';
 import type { Tieni } from './tieni.ts';
+import { vanoPowerBank, type VanoPowerBank } from './vanoPowerBank.ts';
 
 /**
  * Parti della lampada oltre al paralume (compito 2.6b), in millimetri con z verso l'alto e
@@ -66,6 +70,8 @@ import type { Tieni } from './tieni.ts';
  *   l'uscita del cavo. Sotto la crociera resta lo spazio per il dado del tubetto e il cavo.
  * - **tavolo**: base con il foro per il tubetto M10×1, l'incasso per il dado e il canale del cavo
  *   sotto; il paralume appoggia sulla base.
+ * - con il power bank, al posto del canale c'è il suo vano con la finestra di ricarica, chiuso sotto da
+ *   `coperchio_batteria` (postoVano.ts, vanoPowerBank.ts).
  * - con la lampadina ricaricabile (`conCavo` false) il canale e l'uscita del cavo non ci sono; foro,
  *   tubetto e dado restano, perché reggono il portalampada.
  * - **piantana**: base con l'incastro, stelo a segmenti (filetto o baionetta) cavo per il cavo, con
@@ -106,20 +112,40 @@ function base(
   innesto: Innesto,
   segmenti: number,
   creaCorpo: CreaCorpo,
+  posto: PostoVano | null,
   tieni: Tieni,
-): { pezzi: Pezzo[]; altezza: number; sabbia: Manifold | null } {
+): { pezzi: Pezzo[]; altezza: number; sabbia: Manifold | null; powerBank: VanoPowerBank | null } {
   const { diametroMm, zavorra } = lampada.base;
   const uscitaDeg = uscitaCavo(lampada);
   const corpo = creaCorpo();
   const altezza = corpo.altezzaMm;
+  const powerBank = posto && creaVano(wasm, lampada, m, posto, corpo, segmenti, tieni);
   const daTogliere = [
     ...(uscitaDeg === null ? [] : [canaleCavo(wasm, m.passacavo, diametroMm, uscitaDeg, tieni)]),
-    ...vuotiInnesto(wasm, innesto, m, altezza, corpo.verso, segmenti, tieni),
+    ...vuotiInnesto(
+      wasm,
+      innesto,
+      m,
+      altezza,
+      corpo.verso,
+      segmenti,
+      tieni,
+      posto?.posizione === 'sotto' ? posto.misure.cima : 0,
+    ),
   ];
   const pezzi: Pezzo[] = [];
+  if (powerBank) {
+    daTogliere.push(powerBank.daTogliere);
+    pezzi.push(coperchioBatteria(powerBank));
+  }
   let sabbia: Manifold | null = null;
   if (zavorra === 'cavita_sabbia') {
-    const zone = { centroMm: raggioCentro(innesto, m), uscitaDeg, diametroMm };
+    const zone = {
+      centroMm: raggioCentro(innesto, m),
+      uscitaDeg,
+      diametroMm,
+      powerBank: powerBank?.impronta ?? null,
+    };
     const vano = vanoSabbia(wasm, corpo, m, zone, segmenti, tieni);
     if (vano) {
       daTogliere.push(vano.vuoto);
@@ -134,18 +160,59 @@ function base(
   }
   const solido = tieni(corpo.solido().subtract(tieni(wasm.Manifold.union(daTogliere))));
   pezzi.unshift({ tipo: 'base', solido, quote: [0], capovolta: corpo.verso === 'capovolta' });
-  return { pezzi, altezza, sabbia };
+  return { pezzi, altezza, sabbia, powerBank };
 }
 
+const creaVano = (
+  wasm: ManifoldToplevel,
+  lampada: ParametriLampada,
+  m: MisureSupporto,
+  posto: PostoVano,
+  { altezzaMm, verso }: Corpo,
+  segmenti: number,
+  tieni: Tieni,
+): VanoPowerBank =>
+  vanoPowerBank(
+    wasm,
+    posto,
+    m,
+    { altezzaMm, verso, uscitaDeg: direzioneUscita(lampada) },
+    segmenti,
+    tieni,
+  );
+
+const coperchioBatteria = ({ coperchio }: VanoPowerBank): Pezzo => ({
+  tipo: 'coperchio_batteria',
+  solido: coperchio,
+  quote: [RIENTRO_COPERCHIO_MM],
+  capovolta: false,
+});
+
 /**
- * Direzione da cui esce il cavo, in gradi antiorari visti dall'alto; nella base standard +x. null
- * senza cavo.
+ * Direzione da cui esce il cavo di rete, in gradi antiorari visti dall'alto; null se nella base il suo
+ * canale non c'è.
  */
-const uscitaCavo = (lampada: ParametriLampada): number | null => {
-  if (!conCavo(lampada)) return null;
-  const { base: b } = lampada;
-  return b.modo === 'personalizzata' ? b.personalizzata.uscitaCavoDeg : 0;
-};
+const uscitaCavo = (lampada: ParametriLampada): number | null =>
+  lampada.alimentazione.tipo === 'filo' ? direzioneUscita(lampada) : null;
+
+/** Margine liscio attorno alla finestra di ricarica. */
+const BORDO_FINESTRA_MM = 2;
+
+/** Tratto del fianco che la texture lascia liscio per la finestra di ricarica; null senza. */
+function zonaFinestra(
+  lampada: ParametriLampada,
+  posto: PostoVano | null,
+  verso: Corpo['verso'],
+): { gradi: number; semilarghezzaMm: number; altezzaMm: number } | null {
+  if (!posto) return null;
+  const { cima, finestra } = posto.misure;
+  return {
+    gradi: direzioneUscita(lampada),
+    semilarghezzaMm: finestra / 2 + BORDO_FINESTRA_MM,
+    // Stampata diritta, la finestra sale a punta.
+    altezzaMm: cima + BORDO_FINESTRA_MM + (verso === 'diritta' ? finestra / 2 : 0),
+  };
+}
 
 /** Segmenti dello stelo stampato, dal basso: tutti uguali tranne l'ultimo, con il tubetto in cima. */
 function stelo(
@@ -265,8 +332,9 @@ function zoccolo(
   m: MisureSupporto,
   segmenti: number,
   creaCorpo: CreaCorpo,
+  posto: PostoVano | null,
   tieni: Tieni,
-): { pezzo: Pezzo; quotaParalume: number } {
+): { pezzi: Pezzo[]; quotaParalume: number; powerBank: VanoPowerBank | null } {
   const corpo = creaCorpo();
   const pieno = corpo.solido();
   const altezza = corpo.altezzaMm;
@@ -280,15 +348,21 @@ function zoccolo(
   }
   const lunghezza = lampada.base.diametroMm + paralume.diametroMm;
   const uscitaDeg = uscitaCavo(lampada);
+  const powerBank = posto && creaVano(wasm, lampada, m, posto, corpo, segmenti, tieni);
   const daTogliere = [
     sedeParalume(wasm, sede, altezza, tieni),
-    vuotoSottoParalume(wasm, vuoto, altezza, tieni),
+    vuotoSottoParalume(wasm, vuoto, altezza, tieni, posto?.misure.cima),
     ...(uscitaDeg === null ? [] : [canaleCavo(wasm, m.passacavo, lunghezza, uscitaDeg, tieni)]),
+    ...(powerBank ? [powerBank.daTogliere] : []),
   ];
   const solido = tieni(pieno.subtract(tieni(wasm.Manifold.union(daTogliere))));
   return {
-    pezzo: { tipo: 'zoccolo', solido, quote: [0], capovolta: corpo.verso === 'capovolta' },
+    pezzi: [
+      { tipo: 'zoccolo', solido, quote: [0], capovolta: corpo.verso === 'capovolta' },
+      ...(powerBank ? [coperchioBatteria(powerBank)] : []),
+    ],
     quotaParalume: altezza - BORDO_ZOCCOLO_MM,
+    powerBank,
   };
 }
 
@@ -415,6 +489,9 @@ export function generaSupporto(
   const altezzaBase = altezzaEffettivaMm(lampada, m);
   if (lampada.tipo !== 'sospensione' && altezzaBase > scelta.base.altezzaMm)
     avvisi.add('base_alzata');
+  const posto = postoVano(lampada, fondo, m);
+  if (!posto && lampada.tipo !== 'sospensione' && lampada.alimentazione.tipo === 'power_bank')
+    avvisi.add('power_bank_non_entra');
   const oggetti: { delete(): void }[] = [];
   const tieni: Tieni = (o) => {
     oggetti.push(o);
@@ -433,7 +510,7 @@ export function generaSupporto(
       // Stesse misure di canaleCavo, punta del cielo compresa.
       uscitaCavo:
         uscitaDeg === null
-          ? null
+          ? zonaFinestra(lampada, posto, verso)
           : {
               gradi: uscitaDeg,
               semilarghezzaMm: m.passacavo / 2,
@@ -452,6 +529,7 @@ export function generaSupporto(
     let quotaParalume = 0;
     let lunghezzaTubo: number | null = null;
     let sabbia: Manifold | null = null;
+    let powerBank: VanoPowerBank | null = null;
     const contornoFondo = fondo && tieni(new wasm.CrossSection([fondo]));
     const creaCorpo: CreaCorpo = () => {
       if (personalizzata)
@@ -481,12 +559,24 @@ export function generaSupporto(
     };
 
     if (contornoFondo) {
-      const z = zoccolo(wasm, lampada, paralume, contornoFondo, m, segmenti, creaCorpo, tieni);
-      pezzi = [z.pezzo];
+      const z = zoccolo(
+        wasm,
+        lampada,
+        paralume,
+        contornoFondo,
+        m,
+        segmenti,
+        creaCorpo,
+        posto,
+        tieni,
+      );
+      pezzi = z.pezzi;
+      powerBank = z.powerBank;
       quotaParalume = z.quotaParalume;
     } else if (lampada.tipo === 'tavolo') {
-      const b = base(wasm, lampada, m, null, segmenti, creaCorpo, tieni);
+      const b = base(wasm, lampada, m, null, segmenti, creaCorpo, posto, tieni);
       pezzi = b.pezzi;
+      powerBank = b.powerBank;
       sabbia = b.sabbia;
       quotaParalume = b.altezza;
     } else if (lampada.tipo === 'piantana') {
@@ -494,8 +584,9 @@ export function generaSupporto(
       const innesto = innestoBase(lampada, m);
       if (innesto && 'raggioTubo' in innesto) {
         const { raggioTubo } = innesto;
-        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, tieni);
+        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni);
         sabbia = b.sabbia;
+        powerBank = b.powerBank;
         pezzi = [
           ...b.pezzi,
           {
@@ -509,8 +600,9 @@ export function generaSupporto(
         lunghezzaTubo = altezzaSteloMm - CAPPELLO_TUBO_MM + m.incastro;
       } else {
         if (!innesto) avvisi.add('stelo_troppo_sottile');
-        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, tieni);
+        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni);
         pezzi = b.pezzi;
+        powerBank = b.powerBank;
         sabbia = b.sabbia;
         if (innesto) {
           const { giunto } = innesto;
@@ -567,6 +659,7 @@ export function generaSupporto(
       lunghezzaTuboMm: lunghezzaTubo,
       improntaMm: improntaAppoggio(parti),
       zavorra,
+      powerBank: powerBank && { baricentroMm: powerBank.baricentroMm },
       texture: applicata,
       avvisi: [...avvisi],
       tempoMs: performance.now() - inizio,

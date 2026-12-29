@@ -772,6 +772,26 @@
         "etichetta": "Profondità dell'incasso del dado",
         "aiuto": "Quanto è profondo l'incasso per il dado sotto la base da tavolo."
       },
+      "giocoPowerBankMm": {
+        "etichetta": "Gioco attorno al power bank",
+        "aiuto": "Spazio lasciato attorno al power bank nel suo vano: misura il tuo con il righello e allargalo se entra a fatica."
+      },
+      "larghezzaSpinaMm": {
+        "etichetta": "Larghezza della spina USB",
+        "aiuto": "Il punto più largo della spina del cavetto, plastica compresa: misura la tua. Decide quanto è largo il passaggio dal vano al centro."
+      },
+      "spessoreSpinaMm": {
+        "etichetta": "Spessore della spina USB",
+        "aiuto": "Il punto più spesso della spina del cavetto, plastica compresa: misura la tua."
+      },
+      "diametroCavettoMm": {
+        "etichetta": "Diametro del cavetto USB",
+        "aiuto": "Il solco sopra il power bank in cui passa il cavetto è largo così: misura il tuo e lascia un po’ di spazio."
+      },
+      "viteCoperchioMm": {
+        "etichetta": "Vite del coperchio",
+        "aiuto": "Diametro della vite per plastica, a testa svasata, che chiude il vano del power bank. Il foro nella base è più stretto, così la vite morde nella plastica."
+      },
       "spessorePareteBaseMm": {
         "etichetta": "Pareti della zavorra",
         "aiuto": "Spessore delle pareti intorno alla cavità per la sabbia, e dello zoccolo intorno al paralume."
@@ -923,6 +943,7 @@
       "vano_driver_non_entra": "Il vano del driver è più largo della tasca del disco: non resta tutto dietro il disco e, con la luce verso l'interno, non passa dal foro dell'anello. Controlla le misure del driver.",
       "coperchio_sporge": "Con la luce verso l'interno del paralume il retro dell'inserto guarda fuori: il coperchio del driver passa dal foro dell'anello e sporge dal paralume. Su un tavolo, a terra o su una piantana può toccare la base: fai uscire la luce dall'altro lato (step 2, attacco) oppure controlla che sotto ci sia spazio.",
       "base_alzata": "La base era troppo bassa per l'incastro, il dado o il cavo: è stata alzata quanto basta.",
+      "power_bank_non_entra": "Il power bank non entra nella base: il suo vano non è stato fatto. Allarga la base o, nella lampada da terra, il fondo del paralume.",
       "stelo_troppo_sottile": "Lo stelo è troppo sottile per un incastro con il passacavo: allargalo, riduci il passacavo o usa un tubo commerciale. Lo stelo non è stato generato.",
       "sbalzi": "Alcune superfici pendono più di 45° verso il basso: senza supporti potrebbero venire male. Attiva i supporti nello slicer o cambia la forma.",
       "isole_sospese": "Stampandolo strato per strato, {dove} il paralume comincerebbe a mezz’aria ([[isola-sospesa|isole sospese]]), il più basso a circa {quota} mm dal piatto: la stampa fallirebbe, quindi il file STL non si può esportare. Di solito succede quando le costole tra i fori sono troppo sottili, soprattutto con una torsione forte. Allarga la costola tra i fori, riduci la torsione o usa più celle.",
@@ -960,6 +981,7 @@
     },
     "parti": {
       "base": "Base",
+      "coperchio_batteria": "Coperchio del power bank",
       "coperchio_zavorra": "Coperchio della zavorra",
       "zoccolo": "Zoccolo",
       "segmento_stelo": "Segmento dello stelo",
@@ -1338,6 +1360,12 @@
         "cambiaAlimentazione": {
           "filo": "Torna al filo",
           "lampadina_ricaricabile": "Passa alla batteria"
+        },
+        "powerBank": {
+          "ok": "Il power bank entra nel suo vano e si ricarica dalla finestra sul fianco.",
+          "base": "Il power bank non entra in una base larga {valore} mm: ne servono almeno {limite}. Finché non entra, il vano non viene fatto.",
+          "paralume": "Nella lampada da terra il power bank sta sotto il paralume, che in basso è largo {valore} mm: ne servono circa {limite}. Allargalo nello step 2. Finché non entra, il vano non viene fatto.",
+          "troppoGrande": "Il power bank non entra in nessuna base che si possa proporre: controlla le sue misure."
         },
         "luceUsb": "Questa luce va con la [[usb-5v|presa USB a 5 V]]: non si collega alla rete e non ha una batteria sua. La base con il power bank non è ancora disponibile: scegli un'altra luce."
       },

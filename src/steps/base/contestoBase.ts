@@ -11,7 +11,12 @@ import { useApp } from '../../store/progetto.ts';
 import type { Progetto } from '../../store/schema.ts';
 
 /** Parti di cui parlano i «Controlli di progetto» (ControlliProgetto.tsx). */
-export const PARTI_BASE: readonly TipoParte[] = ['base', 'zoccolo', 'coperchio_zavorra'];
+export const PARTI_BASE: readonly TipoParte[] = [
+  'base',
+  'zoccolo',
+  'coperchio_zavorra',
+  'coperchio_batteria',
+];
 
 /** Dove sta il pannello della stabilità nello step 1. */
 export const ID_STABILITA = 'pannello-stabilita';

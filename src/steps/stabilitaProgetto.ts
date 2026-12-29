@@ -26,7 +26,8 @@ import { MISURE_LAMPADA } from './misure.ts';
  * Masse: paralume = area × spessore × densità della sua zona (fori esclusi), scalato sul volume
  * del solido; base e zoccolo = volume × densità × riempimento; stelo, adattatore e coperchio
  * pieni; lampadina a metà altezza del paralume (come nell'anteprima), portalampada sulla
- * crociera, cavo (se c'è) dal portalampada al pavimento lungo l'asse. La cavità della zavorra si considera
+ * crociera, cavo (se c'è) dal portalampada al pavimento lungo l'asse; power bank nel suo vano, anche
+ * fuori centro. La cavità della zavorra si considera
  * piena di sabbia.
  */
 
@@ -192,6 +193,16 @@ export function calcolaStabilita(
     fisse.push({
       grammi: (zPortalampada / 1000) * voceMassa('cavo').valore,
       baricentroMm: [0, 0, zPortalampada / 2],
+    });
+  }
+
+  // Il vano segue il bordo se la base si allarga: qui resta fermo, quindi con un power bank molto fuori
+  // centro il diametro minimo proposto può essere un po' scarso.
+  const { alimentazione } = lampada;
+  if (alimentazione.tipo === 'power_bank' && datiSupporto.powerBank) {
+    fisse.push({
+      grammi: alimentazione.massaG,
+      baricentroMm: datiSupporto.powerBank.baricentroMm,
     });
   }
 

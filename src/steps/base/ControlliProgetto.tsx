@@ -37,8 +37,18 @@ const numero = (v: EsitoRegola['valore'], arrotonda: (n: number) => number) =>
   typeof v === 'number' ? formattaNumero(arrotonda(v), 0) : '';
 
 /** Misure e limiti arrotondati in modo che la differenza si legga sempre («meno di» resta meno). */
-function testoFuori({ id, valore, limite }: EsitoRegola): string {
+function testoFuori(
+  { id, valore, limite, correzione }: EsitoRegola,
+  { alimentazione }: Progetto['lampada'],
+): string {
   const { fuori } = t.regole[id];
+  if (id === 'batteria' && alimentazione.tipo === 'power_bank') {
+    if (limite === null) return t.powerBank.troppoGrande;
+    return formatta(correzione ? t.powerBank.base : t.powerBank.paralume, {
+      valore: numero(valore, Math.floor),
+      limite: numero(limite, Math.ceil),
+    });
+  }
   if (id === 'luce') {
     if (limite === 'power_bank') return t.luceUsb;
     return valore === 'filo' ? t.luceAFilo : fuori;
@@ -106,8 +116,10 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
         const testo = diPoco
           ? t.piattoDiPoco
           : esito === 'ok'
-            ? formatta(t.regole[id].ok, { verso: versoScelto(lampada) })
-            : testoFuori(r);
+            ? id === 'batteria' && lampada.alimentazione.tipo === 'power_bank'
+              ? t.powerBank.ok
+              : formatta(t.regole[id].ok, { verso: versoScelto(lampada) })
+            : testoFuori(r, lampada);
         return { id, esito, testo, siSistema: r.correzione !== null, correzione: r.correzione };
       }),
     [lampada, completo, fuoriDalPiatto],

@@ -12,9 +12,15 @@ import {
   BORDO_ZOCCOLO_MM,
   misureSupporto,
   PARETE_MINIMA_MM,
-  SPESSORE_COPERCHIO_MM,
   type MisureSupporto,
 } from './parametri.ts';
+import {
+  ingombroVano,
+  misureVano,
+  posizioneVano,
+  type MisureVano,
+  type Vincolo,
+} from './postoVano.ts';
 
 /**
  * Linee guida della base (compito 14.1): l'unico elenco, per geometria, interfaccia e test.
@@ -42,6 +48,16 @@ export const REGOLE_BASE = [
 ] as const;
 export type IdRegolaBase = (typeof REGOLE_BASE)[number];
 
+/** Le regole con esito `corretta`: le applica `correggiBase`. Le altre danno solo un'attenzione. */
+const REGOLE_AUTOMATICHE: readonly IdRegolaBase[] = [
+  'altezza',
+  'pareti',
+  'piano',
+  'sbalzi',
+  'cavo',
+  'sabbia',
+];
+
 /** Da passare a `aggiornaSezione('lampada', correzione)`: gli oggetti annidati sono interi. */
 export type CorrezioneBase = Partial<ParametriLampada>;
 
@@ -62,8 +78,8 @@ export interface ContestoBase {
   /** Da `calcolaStabilita` (src/steps/stabilitaProgetto.ts). */
   stabilita: { angoloGradi: number; diametroMinimoMm?: number | null | undefined } | null;
   /**
-   * Lampadina ricaricabile: apertura per la mano, misurata e necessaria. Power bank: posto per il
-   * vano, disponibile e necessario, con il diametro della base che basterebbe.
+   * Lampadina ricaricabile: apertura per la mano, misurata e necessaria. Con il power bank non
+   * serve: il posto per il vano lo calcola la regola (`postoVano`).
    */
   batteria: { valoreMm: number; limiteMm: number; diametroMinimoMm?: number | null } | null;
   /** Alimentazioni con cui la luce scelta funziona, dalla preferita. */
@@ -110,9 +126,12 @@ export const conCavita = (l: ParametriLampada) =>
  */
 export const conCavo = (l: ParametriLampada) => l.alimentazione.tipo !== 'lampadina_ricaricabile';
 
-/** Altezza del canale del cavo, punta del cielo compresa (interno.ts); 0 senza cavo. */
+/**
+ * Altezza del canale del cavo di rete, punta del cielo compresa (interno.ts); 0 se non c'è. Il
+ * cavetto del power bank ha il suo passaggio (vanoPowerBank.ts).
+ */
 export const altezzaCanaleMm = (l: ParametriLampada, m: MisureSupporto) =>
-  conCavo(l) ? 1.5 * m.passacavo : 0;
+  l.alimentazione.tipo === 'filo' ? 1.5 * m.passacavo : 0;
 
 /**
  * Quota del soffitto dell'incasso del dado. Se la base si stampa diritta il soffitto è un cono a 45°
@@ -125,32 +144,48 @@ export const cimaIncassoMm = (m: MisureSupporto, verso: VersoStampa) =>
 /** Pieno che resta sopra l'incasso del dado e il canale: lì si avvita il tubetto. */
 const PIENO_SOPRA_DADO_MM = 3;
 
-/** Altezza minima di base o zoccolo: innesto, canale del cavo, sabbia e power bank. */
+/**
+ * Altezza minima di base o zoccolo: innesto, canale del cavo, sabbia e power bank. Un power bank che non
+ * entra in pianta non conta: il vano non si fa.
+ */
 export function altezzaMinimaMm(
   lampada: ParametriLampada,
   m: MisureSupporto = misureSupporto(lampada),
 ): number {
-  const canale = altezzaCanaleMm(lampada, m);
+  const vano = misureVano(lampada, m.parete);
+  if (!vano) return minimaCon(lampada, m, null);
+  // Nella lampada da terra il vano sta sotto il paralume: l'altezza non dipende dalla pianta.
+  if (lampada.tipo === 'terra') return minimaCon(lampada, m, { posizione: 'sotto', vano });
+  const posto = postoVano(lampada, null, m);
+  return minimaCon(lampada, m, posto && { posizione: posto.posizione, vano });
+}
+
+function minimaCon(
+  lampada: ParametriLampada,
+  m: MisureSupporto,
+  conVano: { posizione: PosizioneVano; vano: MisureVano } | null,
+): number {
+  const sottoInnesto = conVano?.posizione === 'sotto' ? conVano.vano : null;
+  let canale = altezzaCanaleMm(lampada, m);
+  if (sottoInnesto) canale = sottoInnesto.cima + sottoInnesto.cavetto;
+  else if (conVano) canale = conVano.vano.spina.altezza;
   let minima: number;
   if (lampada.tipo === 'terra') {
-    // Senza cavo resta comunque lo spazio per il dado sotto la crociera.
-    const sotto = conCavo(lampada) ? canale : m.incasso.profondita;
-    minima = sotto + BORDO_ZOCCOLO_MM + PARETE_MINIMA_MM;
+    // Senza canale resta comunque lo spazio per il dado sotto la crociera.
+    minima = sottoInnesto
+      ? sottoInnesto.cima + m.incasso.profondita + BORDO_ZOCCOLO_MM
+      : (canale || m.incasso.profondita) + BORDO_ZOCCOLO_MM + PARETE_MINIMA_MM;
   } else {
     const innesto = innestoBase(lampada, m);
     const cono = raggioCentro(innesto, m) - raggioForoCavo(m);
     if (innesto && 'giunto' in innesto)
       minima = canale + m.incastro + FONDO_MM + cono + PARETE_MINIMA_MM;
     else if (innesto) minima = canale + m.incastro + cono + PARETE_MINIMA_MM;
-    else minima = altezzaConDado(m, 'capovolta', canale);
+    else minima = altezzaConDado(m, 'capovolta', canale, sottoInnesto?.cima);
     if (conSabbia(lampada)) minima = Math.max(minima, m.parete + 5);
   }
-  const { alimentazione } = lampada;
-  if (alimentazione.tipo === 'power_bank') {
-    // Il meno possibile, con il vano accanto al centro: coperchio sotto e soffitto sopra.
-    const vano = SPESSORE_COPERCHIO_MM + alimentazione.misureMm.h + m.gioco + m.parete;
-    minima = Math.max(minima, vano);
-  }
+  if (conVano?.posizione === 'accanto')
+    minima = Math.max(minima, conVano.vano.cima + conVano.vano.soffitto);
   // Con il dado, una base che si può stampare solo diritta ha bisogno anche del soffitto a cono.
   if (lampada.base.modo === 'personalizzata' && conDado(lampada, m)) {
     const altezzaMm = Math.max(lampada.base.altezzaMm, Math.ceil(minima));
@@ -162,8 +197,9 @@ export function altezzaMinimaMm(
   return minima;
 }
 
-const altezzaConDado = (m: MisureSupporto, verso: VersoStampa, canaleMm: number) =>
-  Math.max(cimaIncassoMm(m, verso), canaleMm) + PIENO_SOPRA_DADO_MM;
+/** `fondoMm` = quota da cui parte l'incasso: sopra il vano del power bank, se sta sotto. */
+const altezzaConDado = (m: MisureSupporto, verso: VersoStampa, canaleMm: number, fondoMm = 0) =>
+  Math.max(fondoMm + cimaIncassoMm(m, verso), canaleMm) + PIENO_SOPRA_DADO_MM;
 
 /** true se in cima ci sono tubetto e dado (tavolo, o piantana con lo stelo troppo sottile). */
 const conDado = (lampada: ParametriLampada, m: MisureSupporto) =>
@@ -543,6 +579,97 @@ function sagomaBase(
   };
 }
 
+// ── Posto del power bank (compito 14.4c) ────────────────────────────────────
+
+/** Accanto al centro, oppure sotto l'innesto (nella lampada da terra: sotto il paralume). */
+export type PosizioneVano = 'accanto' | 'sotto';
+
+export interface PostoVano {
+  posizione: PosizioneVano;
+  /** Distanza dal centro del lato verso la finestra, nella direzione `uscitaDeg`. */
+  finestraMm: number;
+  misure: MisureVano;
+}
+
+/** Direzione dell'uscita del cavo o della finestra di ricarica; nella base standard +x. */
+export const direzioneUscita = ({ base }: ParametriLampada): number =>
+  base.modo === 'personalizzata' ? base.personalizzata.uscitaCavoDeg : 0;
+
+/**
+ * Dove sta il vano del power bank: prima accanto al centro, poi sotto l'innesto con la base più alta;
+ * null se non entra (o se manca il fondo del paralume, per la lampada da terra). Tutto il coperchio sta
+ * a una parete dal contorno più stretto che il fianco ha a quell'altezza.
+ */
+export function postoVano(
+  lampada: ParametriLampada,
+  fondoParalume: readonly Punto2[] | null,
+  m: MisureSupporto = misureSupporto(lampada),
+): PostoVano | null {
+  const misure = misureVano(lampada, m.parete);
+  if (!misure || lampada.tipo === 'sospensione') return null;
+  const sagoma = sagomaBase(lampada, fondoParalume, m);
+  if (!sagoma) return null;
+  const terra = lampada.tipo === 'terra';
+  const direzione = direzioneUscita(lampada);
+  const riquadri = ingombroVano(misure, m.gioco);
+  const { lunghezza } = misure;
+  const centro = raggioCentro(innestoBase(lampada, m), m);
+  const limiti = {
+    // Tra centro e vano una parete e la discesa del cavetto.
+    accanto: [centro + m.parete + misure.cavetto + lunghezza, Infinity],
+    // Il vano copre tutto il centro, così al dado si arriva.
+    sotto: terra
+      ? [-Infinity, Infinity]
+      : [Math.min(centro, lunghezza / 2), Math.max(lunghezza - centro, lunghezza / 2)],
+  } as const;
+  for (const posizione of terra ? (['sotto'] as const) : (['accanto', 'sotto'] as const)) {
+    const minima = minimaCon(lampada, m, { posizione, vano: misure });
+    const altezzaMm = Math.max(lampada.base.altezzaMm, Math.ceil(minima));
+    // Nella lampada da terra sopra il vano non c'è soffitto.
+    const cima = misure.cima + (terra ? 0 : misure.soffitto);
+    const k = raggioMinimoTra(sagoma.fianco, 0, cima / altezzaMm);
+    const vincoli: Vincolo[] = [];
+    if (terra && fondoParalume)
+      // Il vano è aperto anche sopra: fuori dal paralume si vedrebbe.
+      vincoli.push({ contorno: fondoParalume, margine: 0, riquadri: riquadri.slice(0, 1) });
+    if (sagoma.daDiametro) {
+      const r = sagoma.raggioMm * k;
+      const contorno = sagoma.contorno.map(([x, y]): Punto2 => [x * r, y * r]);
+      vincoli.push({ contorno, margine: m.parete, riquadri });
+    } else if (fondoParalume) {
+      // Lo zoccolo è il fondo del paralume allargato: la parete è già compresa, se il fianco non stringe.
+      const contorno = fondoParalume.map(([x, y]): Punto2 => [x * k, y * k]);
+      const margine = Math.max(0, m.parete - k * (m.gioco + m.parete));
+      vincoli.push({ contorno, margine, riquadri });
+    }
+    const lontano = raggioMassimo(vincoli.flatMap((v) => v.contorno));
+    const [min, max] = limiti[posizione];
+    const finestraMm = posizioneVano(
+      vincoli,
+      direzione,
+      Math.max(min, -lontano),
+      Math.min(max, lontano),
+    );
+    if (finestraMm !== null) return { posizione, finestraMm, misure };
+  }
+  return null;
+}
+
+/** Più grande intero provato per far entrare il vano: oltre, la proposta non avrebbe senso. */
+const MASSIMO_PER_VANO_MM = 1000;
+
+/** Il più piccolo valore intero in (`da`, `MASSIMO_PER_VANO_MM`] per cui il vano entra, se c'è. */
+function minimoPerVano(da: number, entra: (valore: number) => boolean): number | null {
+  let [basso, alto] = [Math.floor(da), MASSIMO_PER_VANO_MM];
+  if (basso >= alto || !entra(alto)) return null;
+  while (alto - basso > 1) {
+    const medio = Math.floor((basso + alto) / 2);
+    if (entra(medio)) alto = medio;
+    else basso = medio;
+  }
+  return alto;
+}
+
 /** Raggio relativo più piccolo tra due quote relative (tra due punti il fianco è monotono). */
 export function raggioMinimoTra(fianco: Fianco, da: number, a: number): number {
   const interni = puntiFianco(fianco.punti).filter((p) => p.h > da && p.h < a);
@@ -629,6 +756,12 @@ interface Vuoto {
 const raggioSottoCrociera = (fondo: readonly Punto2[], m: MisureSupporto) =>
   Math.min(m.incasso.diametro / 2, apotemaMm(fondo));
 
+/** Quota da cui parte l'incasso del dado: il soffitto del vano del power bank, se gli sta sopra. */
+const fondoIncassoMm = (lampada: ParametriLampada, m: MisureSupporto): number => {
+  const posto = postoVano(lampada, null, m);
+  return posto?.posizione === 'sotto' ? posto.misure.cima : 0;
+};
+
 /** Vuoti al centro della base. La sabbia non c'è: la geometria la tiene a una parete dal fianco. */
 function vuoti({ lampada, contesto, m, altezzaMm, sagoma }: Caso): Vuoto[] {
   if (!sagoma) return [];
@@ -671,7 +804,7 @@ function vuoti({ lampada, contesto, m, altezzaMm, sagoma }: Caso): Vuoto[] {
       ? // Con il fondo a cono, contato largo quanto l'incastro: prudente.
         tondo(centro, altezzaMm - m.incastro - FONDO_MM - Math.max(centro - foro, 0), altezzaMm)
       : // Con il soffitto a cono, contato largo quanto l'incasso: prudente.
-        tondo(centro, 0, cimaIncassoMm(m, verso)),
+        tondo(centro, 0, fondoIncassoMm(lampada, m) + cimaIncassoMm(m, verso)),
   ];
 }
 
@@ -851,7 +984,48 @@ const stabilita: Regola = ({ lampada, contesto }) => {
   };
 };
 
-const batteria: Regola = ({ lampada, contesto }) => {
+/**
+ * Posto per il vano del power bank: misura attuale e misura che basterebbe, della base o, se la lampada
+ * da terra non si risolve allargandola, del fondo del paralume.
+ */
+const posto: Regola = ({ lampada, contesto, sagoma }) => {
+  const { fondoParalume: fondo } = contesto;
+  if (!sagoma) return null;
+  const { base } = lampada;
+  const entra = (diametroMm: number, fondoParalume = fondo) => {
+    const scelta = { ...lampada, base: { ...base, diametroMm } };
+    // Conta la base come verrà costruita: le correzioni del fianco spostano un po' anche la curva.
+    const costruita =
+      base.modo === 'personalizzata'
+        ? correggiBase(scelta, { ...contesto, fondoParalume })
+        : scelta;
+    return postoVano(costruita, fondoParalume) !== null;
+  };
+  if (entra(base.diametroMm)) return ok(null, null);
+  if (sagoma.daDiametro) {
+    const limite = minimoPerVano(base.diametroMm, (d) => entra(d));
+    if (limite !== null || !fondo)
+      return {
+        esito: 'attenzione',
+        valore: base.diametroMm,
+        limite,
+        correzione: conDiametro(lampada, limite),
+      };
+  }
+  if (!fondo) return null;
+  const valore = 2 * raggioMassimo(fondo);
+  const limite = minimoPerVano(valore, (d) =>
+    entra(
+      2 * MASSIMO_PER_VANO_MM,
+      fondo.map(([x, y]): Punto2 => [(x * d) / valore, (y * d) / valore]),
+    ),
+  );
+  return { esito: 'attenzione', valore, limite, correzione: null };
+};
+
+const batteria: Regola = (caso) => {
+  const { lampada, contesto } = caso;
+  if (lampada.alimentazione.tipo === 'power_bank') return posto(caso);
   if (lampada.alimentazione.tipo === 'filo' || !contesto.batteria) return null;
   const { valoreMm, limiteMm, diametroMinimoMm } = contesto.batteria;
   if (valoreMm >= limiteMm) return ok(valoreMm, limiteMm);
@@ -908,9 +1082,17 @@ function preparaCaso(lampada: ParametriLampada, contesto: ContestoBase): Caso {
  * cavo, tutte con la sospensione) e quelle per cui il contesto non ha ancora i dati.
  */
 export function controllaBase(lampada: ParametriLampada, contesto: ContestoBase): EsitoRegola[] {
+  return applicaRegole(REGOLE_BASE, lampada, contesto);
+}
+
+function applicaRegole(
+  regole: readonly IdRegolaBase[],
+  lampada: ParametriLampada,
+  contesto: ContestoBase,
+): EsitoRegola[] {
   if (lampada.tipo === 'sospensione') return [];
   const caso = preparaCaso(lampada, contesto);
-  return REGOLE_BASE.flatMap((id) => {
+  return regole.flatMap((id) => {
     const esito = REGOLE[id](caso);
     return esito ? [{ id, ...esito }] : [];
   });
@@ -1019,7 +1201,9 @@ const PASSI_MASSIMI = 100;
 export function correggiBase(lampada: ParametriLampada, contesto: ContestoBase): ParametriLampada {
   let attuale = lampada;
   for (let i = 0; i < PASSI_MASSIMI; i++) {
-    const fuori = controllaBase(attuale, contesto).find((r) => r.esito === 'corretta');
+    const fuori = applicaRegole(REGOLE_AUTOMATICHE, attuale, contesto).find(
+      (r) => r.esito === 'corretta',
+    );
     if (!fuori?.correzione) break;
     attuale = { ...attuale, ...fuori.correzione };
   }

@@ -6,6 +6,7 @@ import { verificaVarieta } from '../src/geometry/mesh.ts';
 import { PASSO_TEXTURE, QUALITA, REGISTRI } from '../src/geometry/pipeline.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import { punto, superficieEsterna } from '../src/geometry/superficie.ts';
+import { creaFianco } from '../src/geometry/texture/fianco.ts';
 import {
   LIMITI_TEXTURE,
   limitaSbalzi,
@@ -291,8 +292,12 @@ describe('sbalzi, ripetizioni e passo', () => {
   it('cresce al massimo di quanto si sale, nel verso di stampa; calare è libero', () => {
     const quote = [0, 1, 1.5, 2, 2.5, 3, 4];
     const gradino = () => Float64Array.from([0, 0, 2, 2, 2, 0, 0]);
-    expect([...limitaSbalzi(gradino(), quote, false)]).toEqual([0, 0, 0.5, 1, 1.5, 0, 0]);
-    expect([...limitaSbalzi(gradino(), quote, true)]).toEqual([0, 0, 1.5, 1, 0.5, 0, 0]);
+    const punto = [{ x: 90, y: 0, s: 0, nx: 1, ny: 0 }];
+    const verticale = { quote, scale: quote.map(() => 1) };
+    expect([...limitaSbalzi(gradino(), punto, verticale, false)]).toEqual([
+      0, 0, 0.5, 1, 1.5, 0, 0,
+    ]);
+    expect([...limitaSbalzi(gradino(), punto, verticale, true)]).toEqual([0, 0, 1.5, 1, 0.5, 0, 0]);
   });
 
   it('ripetizioni intere sul giro; ruotata scambia i lati', () => {
@@ -314,17 +319,25 @@ describe('sbalzi, ripetizioni e passo', () => {
       { x: lato, y: lato },
       { x: 0, y: lato },
     ];
+    const alto80 = creaFianco(
+      [
+        { z: 0, k: 1 },
+        { z: 80, k: 1 },
+      ],
+      200,
+      false,
+    );
     const rip = (mm: number) => ({ larghezzaMm: mm, altezzaMm: mm });
     const { stampa } = PASSO_TEXTURE;
     const largo = { ...stampa, triangoliMassimi: 1e9 };
-    expect(passoMesh(quadrato, 80, rip(20), 20, largo).passoMm).toBe(0.5);
-    expect(passoMesh(quadrato, 80, rip(20), 0.8, largo).passoMm).toBeCloseTo(0.4, 9);
-    expect(passoMesh(quadrato, 80, rip(20), 0.01, largo).passoMm).toBe(stampa.passoMinimoMm);
+    expect(passoMesh(quadrato, alto80, rip(20), 20, largo).passoMm).toBe(0.5);
+    expect(passoMesh(quadrato, alto80, rip(20), 0.8, largo).passoMm).toBeCloseTo(0.4, 9);
+    expect(passoMesh(quadrato, alto80, rip(20), 0.01, largo).passoMm).toBe(stampa.passoMinimoMm);
     const stretto = { ...stampa, triangoliMassimi: 20_000 };
-    const largaBene = passoMesh(quadrato, 80, rip(100), 100, stretto);
+    const largaBene = passoMesh(quadrato, alto80, rip(100), 100, stretto);
     expect(largaBene.passoMm).toBeGreaterThan(0.5);
     expect(largaBene.pocoDefinita).toBe(false);
-    expect(passoMesh(quadrato, 80, rip(5), 5, stretto).pocoDefinita).toBe(true);
+    expect(passoMesh(quadrato, alto80, rip(5), 5, stretto).pocoDefinita).toBe(true);
   });
 });
 

@@ -7,14 +7,27 @@ import type {
   Punto2,
   TextureApplicata,
 } from '../tipi.ts';
+import {
+  contaGiri,
+  creaFianco,
+  creaGiri,
+  MARGINE_LISCIO_MM,
+  type FiancoTexture,
+  type GiriFianco,
+  type NodoFianco,
+} from './fianco.ts';
 import type { TextureRisolta } from './sorgente.ts';
 
 /**
- * Rilievo della texture sul fianco di base e zoccolo (compito 13.2): il contorno si ricampiona,
- * si divide in altezza e si sposta verso l'esterno di `profondità × altezza della texture`.
+ * Rilievo della texture sul fianco di base e zoccolo (compiti 13.2 e 14.2b): il contorno si
+ * ricampiona, si divide lungo il fianco e si sposta verso l'esterno, lungo la normale della
+ * superficie, di `profondità × altezza della texture`. Il fianco può cambiare raggio (fianco.ts);
+ * quello verticale è il caso più semplice della stessa strada.
  * Il rilievo può solo sporgere: ciò che si sottrae dopo (cavità, canale, sedi) non cambia e le
  * pareti non si assottigliano.
  */
+
+export { MARGINE_LISCIO_MM };
 
 type ImpostazioniTexture = ParametriLampada['base']['texture'];
 
@@ -23,9 +36,6 @@ export const LIMITI_TEXTURE = {
   profonditaMm: { min: 0.2, max: 2 },
   ripetizioneMm: { min: 5, max: 100 },
 } as const;
-
-/** Fascia liscia in alto e in basso: il bordo sul piatto e l'appoggio a terra non cambiano. */
-export const MARGINE_LISCIO_MM = 1;
 
 /**
  * Quota dello spazio libero davanti a un punto che il rilievo può occupare: sotto 1, così due
@@ -173,21 +183,81 @@ export function sporgenzaMassima(punti: readonly PuntoContorno[], profonditaMm: 
 // ── Sbalzi ──────────────────────────────────────────────────────────────────
 
 /**
- * Limita la sporgenza lungo una colonna di punti a 45°: salendo nel verso di stampa può crescere
- * al massimo di quanto si sale. Calare può sempre. `quote` è crescente; con `capovolta` la
- * stampa parte dalla quota più alta. Non aumenta mai una sporgenza. Modifica `sporgenze`.
+ * Limita la sporgenza (in orizzontale) perché fianco e rilievo insieme non superino i 45°, salendo
+ * nel verso di stampa. Calare può sempre. Non aumenta mai una sporgenza. Modifica `sporgenze`,
+ * dove `sporgenze[j * giri + i]` è il punto j del contorno al giro i; `quote` è crescente.
+ *
+ * Con q = quanto il contorno si allarga per ogni mm di salita, P il punto e n la sua normale:
+ * - **in salita** il rilievo cresce al massimo di √(1 − (q P·t)²) − q P·n per mm. Vale 1 se il
+ *   fianco è verticale, 0 se si allarga già a 45°, più di 1 se si stringe;
+ * - **lungo il giro** conta solo dove il fianco si stringe molto e il punto scivola di lato
+ *   (|q P·t| > 1): lì una parete del disegno rivolta verso il centro resterebbe sospesa, quindi il
+ *   rilievo può crescere solo piano allontanandosi dal centro.
+ *
+ * Ogni giro dipende solo da quello sotto e da sé stesso: basta un passaggio.
  */
 export function limitaSbalzi(
   sporgenze: Float64Array,
-  quote: readonly number[],
+  punti: readonly PuntoContorno[],
+  { quote, scale }: Pick<GiriFianco, 'quote' | 'scale'>,
   capovolta: boolean,
 ): Float64Array {
-  const n = quote.length;
-  for (let k = 1; k < n; k++) {
-    const i = capovolta ? n - 1 - k : k;
-    const sotto = capovolta ? i + 1 : i - 1;
-    const salita = Math.abs((quote[i] ?? 0) - (quote[sotto] ?? 0));
-    sporgenze[i] = Math.min(sporgenze[i] ?? 0, (sporgenze[sotto] ?? 0) + salita);
+  const giri = quote.length;
+  const n = punti.length;
+  const distanze = punti.map((p) => p.x * p.nx + p.y * p.ny);
+  const laterali = punti.map((p) => p.y * p.nx - p.x * p.ny);
+  /** Lato dal punto j al successivo: lunghezza e posizione dei due capi lungo il lato. */
+  const lati = punti.map((p, j) => {
+    const b = punti[(j + 1) % n] ?? p;
+    const [dx, dy] = [b.x - p.x, b.y - p.y];
+    const l = Math.hypot(dx, dy) || 1;
+    return { l, da: (p.x * dx + p.y * dy) / l, a: (b.x * dx + b.y * dy) / l };
+  });
+  /** Allargamento del contorno per mm di salita, tra il giro `i` e quello `sotto`. */
+  const allargamento = (i: number, sotto: number) =>
+    ((scale[i] ?? 0) - (scale[sotto] ?? 0)) / Math.abs((quote[i] ?? 0) - (quote[sotto] ?? 0));
+
+  const limitaGiro = (i: number, q: number) => {
+    const k = scale[i] ?? 0;
+    const stringi = (da: number, a: number, salto: number) => {
+      const [u, v] = [da * giri + i, a * giri + i];
+      sporgenze[v] = Math.min(sporgenze[v] ?? 0, (sporgenze[u] ?? 0) + salto);
+    };
+    const salti = lati.map(({ l, da, a }) => {
+      const c = q * Math.max(Math.abs(da), Math.abs(a));
+      return c > 1 ? (k * l) / Math.sqrt(c * c - 1) : Infinity;
+    });
+    // Due giri per verso: il contorno è chiuso e il limite può passare dalla partenza.
+    for (let m = 0; m < 2 * n; m++) {
+      const j = m % n;
+      if ((lati[j]?.da ?? 0) + (lati[j]?.a ?? 0) > 0) stringi(j, (j + 1) % n, salti[j] ?? 0);
+    }
+    for (let m = 2 * n - 1; m >= 0; m--) {
+      const j = m % n;
+      if ((lati[j]?.da ?? 0) + (lati[j]?.a ?? 0) < 0) stringi((j + 1) % n, j, salti[j] ?? 0);
+    }
+  };
+  const lontano = lati.reduce((m, { da, a }) => Math.max(m, Math.abs(da), Math.abs(a)), 0);
+
+  for (let passo = 0; passo < giri; passo++) {
+    const i = capovolta ? giri - 1 - passo : passo;
+    const verso = capovolta ? -1 : 1;
+    const qSotto = passo > 0 ? allargamento(i, i - verso) : 0;
+    const qSopra = passo < giri - 1 ? allargamento(i + verso, i) : 0;
+    if (passo > 0) {
+      const salita = Math.abs((quote[i] ?? 0) - (quote[i - verso] ?? 0));
+      for (let j = 0; j < n; j++) {
+        const lato = qSotto * (laterali[j] ?? 0);
+        const crescita = Math.sqrt(Math.max(0, 1 - lato * lato)) - qSotto * (distanze[j] ?? 0);
+        const v = j * giri + i;
+        sporgenze[v] = Math.min(
+          sporgenze[v] ?? 0,
+          (sporgenze[v - verso] ?? 0) + Math.max(0, crescita) * salita,
+        );
+      }
+    }
+    const stretta = -Math.min(qSotto, qSopra);
+    if (stretta * lontano > 1) limitaGiro(i, stretta);
   }
   return sporgenze;
 }
@@ -210,17 +280,6 @@ export function ripetizioniSulGiro(
   };
 }
 
-/** Quote degli anelli: i due bordi, i due margini lisci e in mezzo un anello ogni `passoMm`. */
-function quoteAnelli(altezzaMm: number, passoMm: number): number[] {
-  const fascia = altezzaMm - 2 * MARGINE_LISCIO_MM;
-  const parti = Math.max(2, Math.ceil(fascia / passoMm));
-  return [
-    0,
-    ...Array.from({ length: parti + 1 }, (_, i) => MARGINE_LISCIO_MM + (fascia * i) / parti),
-    altezzaMm,
-  ];
-}
-
 interface Campionamento {
   passoMm: number;
   /** Il tetto ai triangoli ha allargato il passo oltre un quarto della ripetizione. */
@@ -233,7 +292,7 @@ interface Campionamento {
  */
 export function passoMesh(
   vertici: readonly Punto2[],
-  altezzaBaseMm: number,
+  fianco: FiancoTexture,
   ripetizione: Pick<TextureApplicata, 'larghezzaMm' | 'altezzaMm'>,
   dettaglioMm: number,
   { passoMm, passoMinimoMm, triangoliMassimi }: PassoTexture,
@@ -241,9 +300,9 @@ export function passoMesh(
   const quarto = Math.min(ripetizione.larghezzaMm, ripetizione.altezzaMm) / 4;
   const voluto = Math.max(passoMinimoMm, Math.min(passoMm, quarto, dettaglioMm / 2));
   const triangoli = (passo: number) =>
-    2 * contaPunti(vertici, passo) * (quoteAnelli(altezzaBaseMm, passo).length - 1);
+    2 * contaPunti(vertici, passo) * (contaGiri(fianco, passo) - 1);
   let passo = voluto;
-  while (triangoli(passo) > triangoliMassimi && passo < altezzaBaseMm) passo *= 1.03;
+  while (triangoli(passo) > triangoliMassimi && passo < fianco.lunghezzaMm) passo *= 1.03;
   return { passoMm: passo, pocoDefinita: passo > voluto && passo > quarto };
 }
 
@@ -294,16 +353,16 @@ export function meshAnelli(
 }
 
 /**
- * Mesh chiusa dal contorno esterno spostato e dagli eventuali contorni interni, lisci. Ogni
- * triangolo del fianco ha un lato lungo una colonna, dove vale il limite a 45°: così vale per
- * tutta la superficie. Non si usa `extrude` + `warpBatch` di manifold-3d: riordina i vertici e ne
+ * Mesh chiusa dal contorno esterno spostato e dagli eventuali contorni interni, lisci. I giri
+ * restano in piano: ogni triangolo del fianco ha un lato orizzontale e uno lungo una colonna, ed è
+ * su quei due che lavora `limitaSbalzi`. Non si usa `extrude` + `warpBatch` di manifold-3d: riordina i vertici e ne
  * arrotonda le coordinate, e ritrovare il punto del giro sarebbe fragile.
  */
 function meshTubo(
   wasm: ManifoldToplevel,
   esterno: readonly PuntoContorno[],
   interni: readonly (readonly Punto2[])[],
-  quote: readonly number[],
+  { quote, scale }: GiriFianco,
   sporgenze: Float64Array,
 ): MeshIndicizzata {
   const base: Punto2[] = [...esterno, ...interni.flat()];
@@ -312,82 +371,184 @@ function meshTubo(
   const posizioni = new Float32Array(n * anelli * 3);
   let k = 0;
   for (let i = 0; i < anelli; i++) {
+    const scala = scale[i] ?? 0;
     for (let j = 0; j < n; j++) {
       const p = base[j] as Punto2;
       const e = esterno[j];
       const d = e ? (sporgenze[j * anelli + i] ?? 0) : 0;
-      posizioni[k++] = p.x + (e ? e.nx * d : 0);
-      posizioni[k++] = p.y + (e ? e.ny * d : 0);
+      posizioni[k++] = p.x * scala + (e ? e.nx * d : 0);
+      posizioni[k++] = p.y * scala + (e ? e.ny * d : 0);
       posizioni[k++] = quote[i] ?? 0;
     }
   }
   return meshAnelli(wasm, [esterno, ...interni], anelli, posizioni);
 }
 
+/** Quanto si allarga il contorno (dk/dz) tra un giro e quello sopra. */
+const pendenzeGiri = (quote: readonly number[], scale: readonly number[]) =>
+  quote.slice(1).map((z, i) => ((scale[i + 1] ?? 0) - (scale[i] ?? 0)) / (z - (quote[i] ?? 0)));
+
+/**
+ * Sposta ogni punto lungo la normale della superficie e riporta il risultato sui giri della mesh.
+ * `rilievi` è lo spostamento lungo la normale (stessa disposizione di `limitaSbalzi`) e diventa la
+ * sporgenza orizzontale alla quota di ogni giro. Dove il fianco spostato si piega su sé stesso
+ * vale la parte più esterna. Con il fianco verticale non cambia niente.
+ */
+function sporgenzeInPiano(
+  rilievi: Float64Array,
+  punti: readonly PuntoContorno[],
+  { quote, scale }: GiriFianco,
+): Float64Array {
+  const giri = quote.length;
+  const pendenze = pendenzeGiri(quote, scale);
+  if (pendenze.every((d) => d === 0)) return rilievi;
+  const sporgenze = new Float64Array(rilievi.length);
+  const alte = new Float64Array(giri);
+  const fuori = new Float64Array(giri);
+  punti.forEach((p, j) => {
+    const distanza = p.x * p.nx + p.y * p.ny;
+    const colonna = rilievi.subarray(j * giri, (j + 1) * giri);
+    const esito = sporgenze.subarray(j * giri, (j + 1) * giri);
+    for (let i = 0; i < giri; i++) {
+      // Inclinazione al giro: media dei due tratti vicini.
+      const sotto = Math.atan(distanza * (pendenze[i - 1] ?? pendenze[i] ?? 0));
+      const sopra = Math.atan(distanza * (pendenze[i] ?? pendenze[i - 1] ?? 0));
+      const angolo = (sotto + sopra) / 2;
+      const d = colonna[i] ?? 0;
+      alte[i] = (quote[i] ?? 0) - d * Math.sin(angolo);
+      fuori[i] = d * Math.cos(angolo);
+    }
+    for (let i = 0; i < giri - 1; i++) {
+      if (!colonna[i] && !colonna[i + 1]) continue;
+      const [za, zb] = [alte[i] ?? 0, alte[i + 1] ?? 0];
+      const [basso, alto] = za < zb ? [za, zb] : [zb, za];
+      let r = i;
+      while (r > 0 && (quote[r - 1] ?? 0) >= basso) r--;
+      while (r < giri && (quote[r] ?? 0) < basso) r++;
+      for (; r < giri && (quote[r] ?? 0) <= alto; r++) {
+        const f = za === zb ? 0 : ((quote[r] ?? 0) - za) / (zb - za);
+        const liscio = distanza * (scale[r] ?? 0);
+        const a = (fuori[i] ?? 0) + distanza * (scale[i] ?? 0) - liscio;
+        const b = (fuori[i + 1] ?? 0) + distanza * (scale[i + 1] ?? 0) - liscio;
+        esito[r] = Math.max(esito[r] ?? 0, a * (1 - f) + b * f);
+      }
+    }
+  });
+  return sporgenze;
+}
+
 export interface RichiestaRilievo {
   texture: TextureRisolta;
   impostazioni: ImpostazioniTexture;
+  /**
+   * Il fianco dal basso alla cima: a ogni quota il contorno è quello dato, moltiplicato per `k`.
+   * `spigoli`: i punti sono spigoli vivi; altrimenti sono una curva già divisa in tratti corti.
+   */
+  fianco: { punti: readonly NodoFianco[]; spigoli: boolean };
   /** La parte si stampa con la faccia superiore sul piatto (la base). */
   capovolta: boolean;
   passo: PassoTexture;
   /**
-   * Uscita del cavo, dal pavimento sul lato +x: lì il fianco resta liscio. Il rilievo nato dentro
+   * Uscita del cavo, dal pavimento verso `gradi`: lì il fianco resta liscio. Il rilievo nato dentro
    * l'apertura, dove il fianco è di sbieco (punta di una stella), ne supererebbe il bordo e, tolto
    * il materiale sotto, resterebbe una scheggia sospesa.
    */
-  uscitaCavo: { semilarghezzaMm: number; altezzaMm: number };
+  uscitaCavo: { gradi: number; semilarghezzaMm: number; altezzaMm: number };
   /** Passo dell'export: l'avviso riguarda il pezzo stampato, anche mentre si guarda l'anteprima. */
   passoStampa: PassoTexture;
 }
 
 /**
- * `extrude(contorno, altezza)` con la texture sul fianco esterno. Eventuali contorni interni
- * restano lisci. Il chiamante libera il solido.
+ * Solido pieno di `contorno` lungo `fianco`, con la texture sul fianco esterno. Eventuali contorni
+ * interni restano lisci. Il chiamante libera il solido.
  */
 export function estrudiConTexture(
   wasm: ManifoldToplevel,
   contorno: CrossSection,
-  altezzaMm: number,
-  { texture, impostazioni, capovolta, uscitaCavo, passo, passoStampa }: RichiestaRilievo,
+  {
+    texture,
+    impostazioni,
+    fianco: scelto,
+    capovolta,
+    uscitaCavo,
+    passo,
+    passoStampa,
+  }: RichiestaRilievo,
 ): { solido: Manifold; applicata: TextureApplicata; pocoDefinita: boolean } {
   const poligoni = contorno.toPolygons().map((p) => p.map(([x, y]) => ({ x, y })));
   const esterno = piuGrande(poligoni);
   const interni = poligoni.filter((p) => p !== esterno);
   const vertici = senzaDoppioni(esterno);
 
-  const giro = perimetro(vertici);
+  const giroPieno = perimetro(vertici);
+  // Le ripetizioni si contano dove il fianco è più largo: lì la larghezza è quella dichiarata.
+  const scalaMassima = Math.max(...scelto.punti.map((p) => p.k));
+  // Area doppia / perimetro = distanza media dei lati dal centro.
+  const fianco = creaFianco(scelto.punti, areaDoppia(vertici) / giroPieno, scelto.spigoli);
   const { ruotata, invertita } = impostazioni;
   const profonditaMm = limita(impostazioni.profonditaMm, LIMITI_TEXTURE.profonditaMm);
-  const ripetizione = ripetizioniSulGiro(giro, impostazioni, texture.aspetto);
+  const ripetizione = ripetizioniSulGiro(giroPieno * scalaMassima, impostazioni, texture.aspetto);
   const { larghezzaMm, altezzaMm: altezzaRipetizione } = ripetizione;
   // Il dettaglio è in frazioni della larghezza del disegno, che ruotato sta in verticale.
   const dettaglioMm = texture.dettaglio * (ruotata ? altezzaRipetizione : larghezzaMm);
-  const passoCon = (p: PassoTexture) => passoMesh(vertici, altezzaMm, ripetizione, dettaglioMm, p);
+  const passoCon = (p: PassoTexture) => passoMesh(vertici, fianco, ripetizione, dettaglioMm, p);
   const { passoMm } = passoCon(passo);
 
   const punti = ricampiona(vertici, passoMm);
-  const massime = sporgenzaMassima(punti, profonditaMm);
-  const quote = quoteAnelli(altezzaMm, passoMm);
+  const giri = creaGiri(fianco, passoMm);
+  const { quote, scale, lungo, pesi } = giri;
   const anelli = quote.length;
+  const cima = (quote.at(-1) ?? 0) - MARGINE_LISCIO_MM - DISTANZA_DOPPIONI_MM;
+  /** Giri che possono avere rilievo: non i margini, né i ripiani. */
+  const lavorati = quote.map(
+    (z, i) => z > MARGINE_LISCIO_MM + DISTANZA_DOPPIONI_MM && z < cima && (pesi[i] ?? 0) > 0,
+  );
+  // Negli angoli rientranti lo spazio cala con il contorno, e su un fianco inclinato la sporgenza
+  // in piano è più della profondità: a grandezza piena si guarda lontano quanto serve al giro
+  // peggiore. Con il fianco verticale il fattore è 1.
+  const lontano = Math.max(...punti.map((p) => p.x * p.nx + p.y * p.ny));
+  const pendenze = pendenzeGiri(quote, scale);
+  const fattore = scale.reduce((m, k, i) => {
+    const pendenza = Math.max(Math.abs(pendenze[i - 1] ?? 0), Math.abs(pendenze[i] ?? 0));
+    return lavorati[i] ? Math.max(m, ((pesi[i] ?? 0) * Math.hypot(1, lontano * pendenza)) / k) : m;
+  }, 1);
+  const massime = sporgenzaMassima(punti, profonditaMm * fattore);
 
-  // Sporgenze per colonna: sporgenze[j * anelli + i] = punto j del giro, anello i.
-  const sporgenze = new Float64Array(punti.length * anelli);
+  const uscita = (uscitaCavo.gradi * Math.PI) / 180;
+  const [cosUscita, senUscita] = [Math.cos(uscita), Math.sin(uscita)];
+
+  // Rilievo lungo la normale, per colonna: rilievi[j * anelli + i] = punto j del giro, anello i.
+  const rilievi = new Float64Array(punti.length * anelli);
   punti.forEach((p, j) => {
-    const colonna = sporgenze.subarray(j * anelli, (j + 1) * anelli);
-    const giroU = p.s / larghezzaMm;
-    const suUscita = p.x > 0 && Math.abs(p.y) <= uscitaCavo.semilarghezzaMm;
-    // I due anelli in basso e i due in alto delimitano i margini lisci e restano a zero.
-    for (let i = 2; i < anelli - 2; i++) {
-      if (suUscita && (quote[i] ?? 0) <= uscitaCavo.altezzaMm) continue;
-      const giuV = (altezzaMm - (quote[i] ?? 0)) / altezzaRipetizione;
+    const giroU = (p.s * scalaMassima) / larghezzaMm;
+    for (let i = 0; i < anelli; i++) {
+      if (!lavorati[i]) continue;
+      const giuV = (fianco.lunghezzaMm - (lungo[i] ?? 0)) / altezzaRipetizione;
       // Ruotata: un quarto di giro in senso orario visto da fuori (il disegno non si specchia).
       const h = ruotata ? texture.campiona(giuV, -giroU) : texture.campiona(giroU, giuV);
-      colonna[i] = (massime[j] ?? 0) * limita(invertita ? 1 - h : h, { min: 0, max: 1 });
+      const massima = Math.min(profonditaMm, (massime[j] ?? 0) * (scale[i] ?? 0)) * (pesi[i] ?? 0);
+      rilievi[j * anelli + i] = massima * limita(invertita ? 1 - h : h, { min: 0, max: 1 });
     }
-    limitaSbalzi(colonna, quote, capovolta);
   });
 
-  const solido = manifoldDaMesh(wasm, meshTubo(wasm, punti, interni, quote, sporgenze));
+  const sporgenze = sporgenzeInPiano(rilievi, punti, giri);
+  punti.forEach((p, j) => {
+    const avanti = p.x * cosUscita + p.y * senUscita;
+    const diLato = Math.abs(p.y * cosUscita - p.x * senUscita);
+    for (let i = 0; i < anelli; i++) {
+      const scala = scale[i] ?? 0;
+      const v = j * anelli + i;
+      const suUscita =
+        avanti > 0 &&
+        diLato * scala <= uscitaCavo.semilarghezzaMm &&
+        (quote[i] ?? 0) <= uscitaCavo.altezzaMm;
+      if (!lavorati[i] || suUscita) sporgenze[v] = 0;
+      else sporgenze[v] = Math.min(sporgenze[v] ?? 0, (massime[j] ?? 0) * scala);
+    }
+  });
+  limitaSbalzi(sporgenze, punti, giri, capovolta);
+
+  const solido = manifoldDaMesh(wasm, meshTubo(wasm, punti, interni, giri, sporgenze));
   return {
     solido,
     applicata: { ...ripetizione, passoMm },

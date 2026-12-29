@@ -16,12 +16,18 @@ import {
 } from '../src/geometry/texture/sorgente.ts';
 import type { ParametriLampada, ParametriParalume, Qualita } from '../src/geometry/tipi.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
-import { TEXTURE_BASE_PREDEFINITA, type TextureBase } from '../src/store/schema.ts';
+import {
+  basePersonalizzataPredefinita,
+  TEXTURE_BASE_PREDEFINITA,
+  type BasePersonalizzata,
+  type TextureBase,
+} from '../src/store/schema.ts';
 
 /**
- * Revisione R13: ogni texture del catalogo e ogni motivo, alla profondità minima e massima, sulle
- * tre forme di fianco. La geometria in sé è provata in geometria-texture.test.ts; qui conta che
- * nessun disegno vero la metta in difficoltà.
+ * Revisione R13: ogni texture del catalogo e ogni motivo, alla profondità minima e massima, su
+ * tre forme di fianco verticale e su tre che cambiano raggio (compito 14.2b). La geometria in sé è
+ * provata in geometria-texture.test.ts e texture-fianco.test.ts; qui conta che nessun disegno vero
+ * la metta in difficoltà.
  */
 
 const CARTELLA = resolve(__dirname, '../src/data/texture');
@@ -71,10 +77,43 @@ interface Forma {
   base: Partial<ParametriLampada['base']>;
   sezione: ParametriParalume['sezione']['tipo'];
 }
+/** Base disegnata: pianta tonda e il cavo che esce di lato. */
+const conFianco = (
+  raccordo: BasePersonalizzata['fianco']['raccordo'],
+  ...punti: [number, number][]
+): Forma['base'] => {
+  const p = basePersonalizzataPredefinita();
+  return {
+    altezzaMm: 40,
+    modo: 'personalizzata',
+    personalizzata: {
+      pianta: { ...p.pianta, tipo: 'cerchio' },
+      fianco: { punti: punti.map(([h, r]) => ({ h, r })), raccordo },
+      uscitaCavoDeg: 200,
+    },
+  };
+};
+const SVASATO = conFianco('spigolo', [0, 0.8], [1, 1]);
+const GRADINI = conFianco(
+  'spigolo',
+  [0, 1],
+  [0.33, 1],
+  [0.34, 0.8],
+  [0.66, 0.8],
+  [0.67, 0.6],
+  [1, 0.6],
+);
+const CUPOLA = conFianco('curva', [0, 1], [0.5, 0.87], [0.8, 0.6], [1, 0.25]);
+
 const FORME: Forma[] = [
   { nome: 'base tonda', tipo: 'tavolo', base: { forma: 'rotonda' }, sezione: 'cerchio' },
   { nome: 'base quadrata', tipo: 'tavolo', base: { forma: 'quadrata' }, sezione: 'cerchio' },
   { nome: 'zoccolo a stella', tipo: 'terra', base: {}, sezione: 'stella' },
+  { nome: 'svasata', tipo: 'tavolo', base: SVASATO, sezione: 'cerchio' },
+  { nome: 'svasata da terra', tipo: 'terra', base: SVASATO, sezione: 'cerchio' },
+  { nome: 'a gradini', tipo: 'tavolo', base: GRADINI, sezione: 'cerchio' },
+  { nome: 'a cupola', tipo: 'tavolo', base: CUPOLA, sezione: 'cerchio' },
+  { nome: 'a cupola da terra', tipo: 'terra', base: CUPOLA, sezione: 'cerchio' },
 ];
 
 function fianco(

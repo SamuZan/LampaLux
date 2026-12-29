@@ -33,6 +33,7 @@ import {
   corpoDritto,
   corpoPersonalizzato,
   type Corpo,
+  type SolidoConTexture,
 } from './corpo.ts';
 import { femmina, maschio, type MisureGiunto } from './giunti.ts';
 import { sedeParalume, vuotiInnesto } from './innesto.ts';
@@ -88,7 +89,7 @@ interface Pezzo {
   capovolta: boolean;
 }
 
-/** Corpo della base: personalizzato, oppure contorno standard con la texture sul fianco. */
+/** Corpo della base, personalizzato o standard, con l’eventuale texture sul fianco. */
 type CreaCorpo = () => Corpo;
 
 /**
@@ -409,16 +410,20 @@ export function generaSupporto(
     return o;
   };
   let applicata: TextureApplicata | null = null;
-  /** Fianco verticale: è qui che riceve la texture, prima di ogni sottrazione. */
-  const estrudi = (contorno: CrossSection, capovolta: boolean): Manifold => {
-    const altezza = altezzaBase;
-    if (!texture) return tieni(wasm.Manifold.extrude(contorno, altezza));
-    const esito = estrudiConTexture(wasm, contorno, altezza, {
+  /** Corpo con la texture sul fianco, prima di ogni sottrazione; null = nessuna texture. */
+  const conTexture: SolidoConTexture = (contorno, fianco, verso) => {
+    if (!texture) return null;
+    const esito = estrudiConTexture(wasm, contorno, {
       texture,
       impostazioni: lampada.base.texture,
-      capovolta,
+      fianco,
+      capovolta: verso === 'capovolta',
       // Stesse misure di canaleCavo, punta del cielo compresa.
-      uscitaCavo: { semilarghezzaMm: m.passacavo / 2, altezzaMm: 1.5 * m.passacavo },
+      uscitaCavo: {
+        gradi: uscitaCavo(lampada),
+        semilarghezzaMm: m.passacavo / 2,
+        altezzaMm: 1.5 * m.passacavo,
+      },
       passo: impostazioni.texture ?? PASSO_TEXTURE.anteprima,
       passoStampa: PASSO_TEXTURE.stampa,
     });
@@ -434,14 +439,29 @@ export function generaSupporto(
     let sabbia: Manifold | null = null;
     const contornoFondo = fondo && tieni(new wasm.CrossSection([fondo]));
     const creaCorpo: CreaCorpo = () => {
-      // La texture sul fianco personalizzato arriva con il compito 14.2b: per ora è liscio.
       if (personalizzata)
-        return corpoPersonalizzato(wasm, lampada, contornoFondo, m, impostazioni, tieni);
+        return corpoPersonalizzato(
+          wasm,
+          lampada,
+          contornoFondo,
+          m,
+          impostazioni,
+          conTexture,
+          tieni,
+        );
       const contorno = contornoFondo
         ? tieni(contornoFondo.offset(m.gioco + m.parete, 'Round', 2, segmenti))
         : contornoStandard(wasm, lampada.base, segmenti, tieni);
       const verso = contornoFondo ? 'diritta' : 'capovolta';
-      const solido = () => estrudi(contorno, verso === 'capovolta');
+      const dritto = {
+        punti: [
+          { z: 0, k: 1 },
+          { z: altezzaBase, k: 1 },
+        ],
+        spigoli: false,
+      };
+      const solido = () =>
+        conTexture(contorno, dritto, verso) ?? tieni(wasm.Manifold.extrude(contorno, altezzaBase));
       return corpoDritto(contorno, solido, altezzaBase, verso);
     };
 

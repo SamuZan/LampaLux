@@ -1,6 +1,11 @@
 import type { CrossSection, Manifold, ManifoldToplevel } from 'manifold-3d';
 import { manifoldDaMesh } from '../solido.ts';
-import { contornoEsterno, meshAnelli, senzaDoppioni } from '../texture/rilievo.ts';
+import {
+  contornoEsterno,
+  meshAnelli,
+  senzaDoppioni,
+  type RichiestaRilievo,
+} from '../texture/rilievo.ts';
 import type { ImpostazioniQualita, ParametriLampada, Punto2 } from '../tipi.ts';
 import type { MisureSupporto } from './parametri.ts';
 import {
@@ -39,6 +44,19 @@ export interface Corpo {
   /** Contorno più stretto che il fianco ha tra due quote: le cavità di quella fascia stanno lì. */
   contornoTra(daMm: number, aMm: number): CrossSection;
 }
+
+/** Il solido pieno di un contorno lungo un fianco, con la texture; null se non c'è una texture. */
+export type SolidoConTexture = (
+  contorno: CrossSection,
+  fianco: RichiestaRilievo['fianco'],
+  verso: VersoStampa,
+) => Manifold | null;
+
+/**
+ * Passo con cui la curva del fianco si divide in tratti dritti per la texture (mm), più fine dei
+ * giri della mesh.
+ */
+const PASSO_CURVA_TEXTURE_MM = 0.5;
 
 /** Corpo dal fianco verticale: il contorno è lo stesso a ogni quota. */
 export const corpoDritto = (
@@ -92,6 +110,7 @@ export function corpoPersonalizzato(
   fondoParalume: CrossSection | null,
   m: MisureSupporto,
   { segmenti, passoVerticaleMm }: ImpostazioniQualita,
+  conTexture: SolidoConTexture,
   tieni: Tieni,
 ): Corpo {
   const { fianco } = lampada.base.personalizzata;
@@ -108,25 +127,35 @@ export function corpoPersonalizzato(
   }
   const raggioMm = Math.max(...contorno.map((p) => Math.hypot(p.x, p.y)));
 
-  const quote = quoteFianco(fianco, altezzaMm, raggioMm, passoVerticaleMm);
-  const posizioni = new Float32Array(contorno.length * quote.length * 3);
-  quote.forEach((h, i) => {
-    const k = raggioFianco(fianco, h);
-    contorno.forEach((p, j) =>
-      posizioni.set([p.x * k, p.y * k, h * altezzaMm], (i * contorno.length + j) * 3),
-    );
-  });
   const versi = versiPossibili(lampada);
+  const verso = versoDiStampa(fianco, altezzaMm, raggioMm, versi) ?? (versi[0] as VersoStampa);
+  const scalato = (k: number) =>
+    tieni(new wasm.CrossSection([contorno.map(({ x, y }): [number, number] => [x * k, y * k])]));
+  const liscio = () => {
+    const quote = quoteFianco(fianco, altezzaMm, raggioMm, passoVerticaleMm);
+    const posizioni = new Float32Array(contorno.length * quote.length * 3);
+    quote.forEach((h, i) => {
+      const k = raggioFianco(fianco, h);
+      contorno.forEach((p, j) =>
+        posizioni.set([p.x * k, p.y * k, h * altezzaMm], (i * contorno.length + j) * 3),
+      );
+    });
+    return tieni(manifoldDaMesh(wasm, meshAnelli(wasm, [contorno], quote.length, posizioni)));
+  };
+  const lavorato = () => {
+    const punti = quoteFianco(fianco, altezzaMm, raggioMm, PASSO_CURVA_TEXTURE_MM).map((h) => ({
+      z: h * altezzaMm,
+      k: raggioFianco(fianco, h),
+    }));
+    return conTexture(scalato(1), { punti, spigoli: fianco.raccordo === 'spigolo' }, verso);
+  };
   return {
-    solido: () =>
-      tieni(manifoldDaMesh(wasm, meshAnelli(wasm, [contorno], quote.length, posizioni))),
+    solido: () => lavorato() ?? liscio(),
     altezzaMm,
-    verso: versoDiStampa(fianco, altezzaMm, raggioMm, versi) ?? (versi[0] as VersoStampa),
+    verso,
     contornoTra: (daMm, aMm) => {
       const k = raggioMinimoTra(fianco, daMm / altezzaMm, aMm / altezzaMm);
-      return tieni(
-        new wasm.CrossSection([contorno.map(({ x, y }): [number, number] => [x * k, y * k])]),
-      );
+      return scalato(k);
     },
   };
 }

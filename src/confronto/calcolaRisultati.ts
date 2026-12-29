@@ -81,11 +81,12 @@ export function datiDaSupporto(r: RisultatoSupporto): {
   return {
     volumeSupportoMm3: parti.reduce((s, p) => s + p.volumeMm3 * p.quoteMontaggioMm.length, 0),
     datiSupporto: {
-      parti: parti.map(({ tipo, volumeMm3, baricentroMm, quoteMontaggioMm }) => ({
+      parti: parti.map(({ tipo, volumeMm3, baricentroMm, quoteMontaggioMm, stampa }) => ({
         tipo,
         volumeMm3,
         baricentroMm,
         quoteMontaggioMm,
+        entraNelPiatto: stampa.entraNelPiatto,
       })),
       improntaMm,
       zavorra,

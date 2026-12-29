@@ -647,6 +647,30 @@
       "definizione": "A black and white image in which brightness says how far a surface sticks out, not its colour. In base textures white sticks out the most, black stays smooth and greys are in between.",
       "esempio": "A white circle on a black background becomes a raised button on the side of the base; with soft edges it becomes a dome.",
       "correlati": ["texture-a-rilievo", "litofania"]
+    },
+    {
+      "id": "pianta-della-base",
+      "termine": "Base outline",
+      "categoria": "stampa",
+      "definizione": "The shape of the base seen from above: a circle, a polygon, a star and so on. It decides how much room it takes on the floor or on the furniture.",
+      "esempio": "An oval outline is handy on a narrow shelf: the base is wide but not very deep.",
+      "correlati": ["fianco-della-base"]
+    },
+    {
+      "id": "fianco-della-base",
+      "termine": "Side of the base",
+      "categoria": "stampa",
+      "definizione": "The profile of the base seen from the side, from where it touches the floor to the top. It can be straight, slanted, stepped or curved.",
+      "esempio": "With a dome-shaped side the base is wide at the bottom, where it helps against tipping over, and narrower under the shade.",
+      "correlati": ["pianta-della-base", "sbalzo"]
+    },
+    {
+      "id": "verso-di-stampa",
+      "termine": "Print orientation",
+      "categoria": "stampa",
+      "definizione": "Which side of a part rests on the printer's plate. A base can be printed upright, as it stands on the lamp, or upside down, with its top on the plate. The right orientation avoids overhangs and therefore supports.",
+      "esempio": "A base that widens towards the floor can be printed upright: every layer rests fully on the one below.",
+      "correlati": ["sbalzo", "fianco-della-base"]
     }
   ]
 }

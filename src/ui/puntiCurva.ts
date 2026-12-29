@@ -5,6 +5,7 @@ import {
   puntiOrdinati,
   raggioSpline,
 } from '../geometry/profili/spline.ts';
+import { raggioFianco } from '../geometry/supporto/regoleBase.ts';
 import type { PuntoControllo } from '../geometry/tipi.ts';
 
 /**
@@ -13,7 +14,8 @@ import type { PuntoControllo } from '../geometry/tipi.ts';
  *
  * - Il primo punto resta sempre alla base (h = 0) e l'ultimo sul bordo alto (h = 1).
  * - Un punto non può superare in altezza i suoi vicini: la curva resta una funzione dell'altezza.
- * - Il raggio resta tra RAGGIO_MINIMO e 1 (1 = metà del diametro del paralume).
+ * - Il raggio resta tra RAGGIO_MINIMO e 1 (1 = metà del diametro). Per la base il minimo dipende
+ *   dalla quota: il fianco non può entrare in ciò che sta dentro.
  */
 
 /** Distanza minima in altezza tra due punti vicini. */
@@ -31,10 +33,16 @@ export function puntiIniziali(punti: readonly PuntoControllo[]): PuntoControllo[
   );
 }
 
+/** Raggio tra i punti uniti con tratti dritti (fianco della base «a spigoli»). */
+export const raggioSpezzata = (h: number, punti: readonly PuntoControllo[]): number =>
+  raggioFianco({ punti: [...punti], raccordo: 'spigolo' }, h);
+
 export function spostaPunto(
   punti: readonly PuntoControllo[],
   indice: number,
   verso: PuntoControllo,
+  /** Raggio minimo a una quota: di solito quello della curva, più grande se dentro c'è qualcosa. */
+  minimo: (h: number) => number = () => RAGGIO_MINIMO,
 ): PuntoControllo[] {
   const ultimo = punti.length - 1;
   const sotto = punti[indice - 1];
@@ -47,7 +55,7 @@ export function spostaPunto(
       Math.max(verso.h, (sotto?.h ?? 0) + DISTANZA_MINIMA),
       (sopra?.h ?? 1) - DISTANZA_MINIMA,
     );
-  const r = Math.min(Math.max(verso.r, RAGGIO_MINIMO), 1);
+  const r = Math.min(Math.max(verso.r, minimo(h)), 1);
   return punti.map((p, k) => (k === indice ? { h, r } : p));
 }
 
@@ -59,6 +67,9 @@ export function spostaPunto(
 export function aggiungiPunto(
   punti: readonly PuntoControllo[],
   posizione?: PuntoControllo,
+  /** Forma attuale tra i punti: curva libera, se non è indicata. */
+  raggio: (h: number, punti: readonly PuntoControllo[]) => number = raggioSpline,
+  minimo: (h: number) => number = () => RAGGIO_MINIMO,
 ): { punti: PuntoControllo[]; indice: number } | null {
   if (punti.length >= MASSIMO_PUNTI) return null;
   let nuovo = posizione;
@@ -70,14 +81,14 @@ export function aggiungiPunto(
       if (a > b) migliore = k;
     }
     const h = ((punti[migliore]?.h ?? 0) + (punti[migliore + 1]?.h ?? 1)) / 2;
-    nuovo = { h, r: raggioSpline(h, punti) };
+    nuovo = { h, r: raggio(h, punti) };
   }
   const indice = punti.findIndex((p) => p.h > (nuovo?.h ?? 0));
   if (indice <= 0) return null;
   const sotto = punti[indice - 1] as PuntoControllo;
   const sopra = punti[indice] as PuntoControllo;
   if (nuovo.h - sotto.h < DISTANZA_MINIMA || sopra.h - nuovo.h < DISTANZA_MINIMA) return null;
-  const r = Math.min(Math.max(nuovo.r, RAGGIO_MINIMO), 1);
+  const r = Math.min(Math.max(nuovo.r, minimo(nuovo.h)), 1);
   return {
     punti: [...punti.slice(0, indice), { h: nuovo.h, r }, ...punti.slice(indice)],
     indice,

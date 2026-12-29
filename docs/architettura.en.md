@@ -434,6 +434,13 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 - **Floor lamp**: `pareti` also checks that the void under the crossbar stays as wide as the nut recess (or as the shade bottom, if smaller).
 - `correggiBase` applies the automatic fixes one at a time for as long as needed. The rules look at the base already raised to its minimum height.
 
+### Base editor
+Step 1, `src/steps/base/` (task 14.3).
+- **Ready-made models**: `src/data/presets/basi.json`, read and validated by `src/store/basiPronte.ts`. They are custom bases like any other: which one it is comes from the drawing (`modelloDi`, plan and side), it is not a saved field.
+- **Calculations without React**: `baseProgetto.ts` (applying a model, changing lamp type, side minimums); `contestoBase.ts` prepares the context for `controllaBase`.
+- **`internoBase(lampada, contesto)`** in `regoleBase.ts`: what sits inside the base and the minimum radii of the side, with the same measures as the rules. A point cannot go below the minimum at its height; if the segment between two points cuts the zone, the `pareti` rule fixes it.
+- **Design checks**: they read `controllaBase` on the chosen lamp. For the plate the real mesh wins (`datiSupporto.parti[].entraNelPiatto`).
+
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).
 - `stampabilita.ts` (pure functions): `analizzaStampa(mesh, capovolta)` → bounding box in the print orientation with the best rotation around z (every 5°: a long part fits diagonally), `entraNelPiatto`, area of overhangs beyond 45° (faces on the plate excluded; a chamfer at exactly 45° doesn't count). Design thresholds: overhangs tolerated up to 50 mm² (small bridges), minimum wall 2 lines (0.8 mm).

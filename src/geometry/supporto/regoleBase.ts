@@ -661,13 +661,17 @@ function vuoti({ lampada, contesto, m, altezzaMm, sagoma }: Caso): Vuoto[] {
   ];
 }
 
+/** Quote relative di un vuoto con una parete sopra e sotto, dove il fianco inclinato gli passa vicino. */
+const fasciaVuoto = ({ daMm, aMm }: Vuoto, altezzaMm: number) => ({
+  da: Math.max(0, (daMm - PARETE_MINIMA_MM) / altezzaMm),
+  a: Math.min(1, (aMm + PARETE_MINIMA_MM) / altezzaMm),
+});
+
 const pareti: Regola = (caso) => {
   const { lampada, altezzaMm, sagoma } = caso;
   if (!sagoma) return null;
   const misurati = vuoti(caso).map((v) => {
-    // Una parete anche sopra e sotto il vuoto, dove il fianco inclinato gli passa vicino.
-    const da = Math.max(0, (v.daMm - PARETE_MINIMA_MM) / altezzaMm);
-    const a = Math.min(1, (v.aMm + PARETE_MINIMA_MM) / altezzaMm);
+    const { da, a } = fasciaVuoto(v, altezzaMm);
     const raggio = raggioMinimoTra(sagoma.fianco, da, a) * sagoma.raggioMm;
     const parete = (PARETE_MINIMA_MM * (raggio - v.senzaParete)) / (v.conParete - v.senzaParete);
     return { da, a, parete, serve: v.conParete };
@@ -883,6 +887,97 @@ export function controllaBase(lampada: ParametriLampada, contesto: ContestoBase)
     const esito = REGOLE[id](caso);
     return esito ? [{ id, ...esito }] : [];
   });
+}
+
+// ── Ciò che sta dentro, per l'editor del fianco (compito 14.3) ──────────────
+
+export interface IngombroInterno {
+  tipo: 'innesto' | 'sede' | 'vuoto' | 'canale' | 'sabbia';
+  daMm: number;
+  aMm: number;
+  /** Distanze dall'asse. */
+  daRaggioMm: number;
+  aRaggioMm: number;
+}
+
+export interface InternoBase {
+  /** Altezza costruita (`altezzaEffettivaMm`). */
+  altezzaMm: number;
+  /** Distanza dall'asse che corrisponde a r = 1. */
+  raggioMm: number;
+  ingombri: IngombroInterno[];
+  /** Tra le quote relative `da` e `a` il fianco non può stare sotto `r`: regole `pareti` e `piano`. */
+  minimi: { da: number; a: number; r: number }[];
+  /** Tratto in cui il canale del cavo resta aperto sopra, perché il fianco è più basso; 0 = nessuno. */
+  solcoMm: number;
+}
+
+/**
+ * Sezione schematica della base lungo l'uscita del cavo, dalla lampada scelta. null senza base o se la
+ * pianta segue un paralume di cui non si conosce il fondo.
+ */
+export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): InternoBase | null {
+  if (lampada.tipo === 'sospensione') return null;
+  const caso = preparaCaso(lampada, contesto);
+  const { m, altezzaMm, sagoma } = caso;
+  if (!sagoma) return null;
+  const { raggioMm, fianco } = sagoma;
+  const raggioTra = (daMm: number, aMm: number) =>
+    raggioMinimoTra(fianco, daMm / altezzaMm, aMm / altezzaMm) * raggioMm;
+
+  const ingombri: IngombroInterno[] = [];
+  const aggiungi = (
+    tipo: IngombroInterno['tipo'],
+    [daMm, aMm]: [number, number],
+    [daRaggioMm, aRaggioMm]: [number, number],
+  ) => {
+    if (aMm > daMm && aRaggioMm > daRaggioMm)
+      ingombri.push({ tipo, daMm, aMm, daRaggioMm, aRaggioMm });
+  };
+  if (lampada.tipo === 'terra') {
+    const fondo = raggioMassimo(contesto.fondoParalume ?? []);
+    const sede = altezzaMm - BORDO_ZOCCOLO_MM;
+    const vuoto = Math.min(raggioTra(0, altezzaMm) - m.parete, fondo - PARETE_MINIMA_MM);
+    aggiungi('vuoto', [0, sede], [0, vuoto]);
+    aggiungi('sede', [sede, altezzaMm], [0, fondo && fondo + m.gioco]);
+  } else {
+    const innesto = innestoBase(lampada, m);
+    const centro = raggioCentro(innesto, m);
+    const foro = innesto ? raggioForoCavo(m) : m.raggioRaccordo;
+    const quote: [number, number] = innesto
+      ? [altezzaMm - m.incastro, altezzaMm]
+      : [0, m.incasso.profondita];
+    aggiungi('innesto', [0, altezzaMm], [0, foro]);
+    aggiungi('innesto', quote, [0, centro]);
+    if (conSabbia(lampada)) {
+      const soffitto = altezzaMm - m.parete;
+      const dentro = raggioTra(0, soffitto) - m.parete;
+      aggiungi('sabbia', [0, soffitto], [centro + m.parete, dentro]);
+    }
+  }
+  const cielo = 1.5 * m.passacavo;
+  const bordo =
+    raggioMm *
+    Math.max(
+      ...quoteFianco(fianco, altezzaMm, raggioMm, 1)
+        .filter((h) => h * altezzaMm <= cielo)
+        .map((h) => raggioFianco(fianco, h)),
+    );
+  aggiungi('canale', [0, cielo], [0, bordo]);
+
+  const minimi = vuoti(caso).map((v) => ({
+    ...fasciaVuoto(v, altezzaMm),
+    r: v.conParete / raggioMm,
+  }));
+  const cima = piano(caso)?.limite;
+  if (typeof cima === 'number') minimi.push({ da: 1, a: 1, r: cima / 2 / raggioMm });
+  return {
+    altezzaMm,
+    raggioMm,
+    ingombri,
+    minimi,
+    solcoMm: Math.max(0, bordo - raggioFianco(fianco, cielo / altezzaMm) * raggioMm),
+  };
 }
 
 /** Limite di sicurezza: ogni passo può solo allargare o alzare, quindi ne bastano pochi. */

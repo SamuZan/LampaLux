@@ -436,6 +436,13 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 - **Lampada da terra**: `pareti` controlla anche che sotto la crociera resti un vuoto largo quanto l'incasso del dado (o quanto il fondo del paralume, se è più piccolo).
 - `correggiBase` applica le correzioni automatiche una alla volta finché ce n'è bisogno. Le regole guardano la base già alzata all'altezza minima.
 
+### Editor della base
+Step 1, `src/steps/base/` (compito 14.3).
+- **Modelli pronti**: `src/data/presets/basi.json`, letti e validati da `src/store/basiPronte.ts`. Sono basi personalizzate come le altre: quale sia si ricava dal disegno (`modelloDi`, pianta e fianco), non è un campo salvato.
+- **Calcoli senza React**: `baseProgetto.ts` (applicare un modello, cambiare tipo di lampada, minimi del fianco); `contestoBase.ts` prepara il contesto di `controllaBase`.
+- **`internoBase(lampada, contesto)`** in `regoleBase.ts`: ciò che sta dentro la base e i raggi minimi del fianco, con le stesse misure delle regole. Un punto non può scendere sotto il minimo alla sua quota; se la zona la taglia il tratto fra due punti, lo corregge la regola `pareti`.
+- **Controlli di progetto**: leggono `controllaBase` sulla lampada scelta. Per il piatto vince la mesh vera (`datiSupporto.parti[].entraNelPiatto`).
+
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).
 - `stampabilita.ts` (funzioni pure): `analizzaStampa(mesh, capovolta)` → ingombro nell'orientamento di stampa con la rotazione migliore intorno a z (ogni 5°: una parte lunga entra in diagonale), `entraNelPiatto`, area degli sbalzi oltre 45° (escluse le facce sul piatto; uno smusso a 45° esatti non conta). Soglie di progetto: sbalzi tollerati fino a 50 mm² (piccoli ponti), parete minima 2 linee (0,8 mm).

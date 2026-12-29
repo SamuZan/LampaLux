@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { datiDaSupporto } from '../src/confronto/calcolaRisultati.ts';
 import { FILAMENTI } from '../src/data/filamenti.ts';
 import { PROFILO_PREDEFINITO, SBALZO_MASSIMO_GRADI } from '../src/data/stampante.ts';
 import { generaParalume } from '../src/geometry/pipeline.ts';
@@ -338,7 +339,7 @@ describe('controllaBase: ogni regola nei suoi esiti', () => {
       const s = calcolaStabilita(
         { ...p, lampada: l },
         esito,
-        generaSupporto(wasm, l, p.paralume, 'anteprima'),
+        datiDaSupporto(generaSupporto(wasm, l, p.paralume, 'anteprima')).datiSupporto,
       );
       if (s.stato !== 'calcolato') throw new Error(s.stato);
       return contesto({ stabilita: s });

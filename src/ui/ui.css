@@ -497,6 +497,13 @@
   user-select: none;
 }
 
+/* Fianco della base: largo quanto la colonna, l'altezza segue le proporzioni (EditorCurva.tsx). */
+.editor-curva-disegno--base {
+  width: 100%;
+  height: auto;
+  max-height: 20rem;
+}
+
 .editor-curva-sagoma {
   fill: var(--accento);
   fill-opacity: 0.12;
@@ -1241,4 +1248,67 @@
 .link-esterno-offline {
   font-size: var(--t-piccolo);
   color: var(--testo-tenue);
+}
+
+/* ── SelettoreAngolo ─────────────────────────────────────────────────── */
+
+.selettore-angolo {
+  margin: 1rem 0;
+}
+
+.selettore-angolo-etichetta {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.selettore-angolo-corpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.selettore-angolo-corpo > div {
+  flex: 1 1 12rem;
+}
+
+.selettore-angolo-disegno {
+  flex: none;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  cursor: grab;
+  /* Il trascinamento con il dito non deve far scorrere la pagina. */
+  touch-action: none;
+  user-select: none;
+}
+
+.selettore-angolo-disegno:focus-visible {
+  outline: 3px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.selettore-angolo-giro {
+  fill: var(--superficie);
+  stroke: var(--bordo-campo);
+}
+
+.selettore-angolo-contorno {
+  fill: var(--superficie-2);
+  stroke: var(--testo-tenue);
+}
+
+.selettore-angolo-linea {
+  stroke: var(--accento);
+  stroke-width: 3;
+}
+
+.selettore-angolo-pallino {
+  fill: var(--accento);
+}
+
+.selettore-angolo-valore {
+  margin: 0;
+  font-size: var(--t-medio);
+  font-weight: 700;
 }

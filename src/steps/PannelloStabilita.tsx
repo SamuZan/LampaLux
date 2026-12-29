@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { voceMassa } from '../data/masseComponenti.ts';
 import { SOGLIA_ATTENZIONE_GRADI, SOGLIA_PROBLEMA_GRADI } from '../geometry/stabilita.ts';
+import { baseConDiametro } from '../geometry/supporto/regoleBase.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
@@ -57,6 +58,7 @@ export function PannelloStabilita() {
   const massa = (v: number, predefinito: number) => (v === predefinito ? null : v);
 
   const conBase = lampada.tipo === 'tavolo' || lampada.tipo === 'piantana';
+  const conDiametro = baseConDiametro(lampada);
   const soglia = (livello: 'stabile' | 'attenzione' | 'problema') =>
     formatta(t.livelli[livello], {
       soglia: formattaNumero(
@@ -78,7 +80,7 @@ export function PannelloStabilita() {
             }),
       );
     }
-    if (conBase && r.diametroMinimoMm !== undefined) {
+    if (conDiametro && r.diametroMinimoMm !== undefined) {
       suggerimenti.push(
         r.diametroMinimoMm === null
           ? formatta(s.diametroNonBasta, {
@@ -88,7 +90,7 @@ export function PannelloStabilita() {
       );
     }
     if (conBase && lampada.base.zavorra === 'nessuna') suggerimenti.push(s.zavorra);
-    if (lampada.tipo === 'terra') suggerimenti.push(s.terra);
+    if (lampada.tipo === 'terra' && !conDiametro) suggerimenti.push(s.terra);
   }
 
   return (

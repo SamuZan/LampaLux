@@ -540,9 +540,23 @@
           "tipo": "tavolo",
           "base": {
             "forma": "rotonda",
-            "diametroMm": 180,
-            "altezzaMm": 20,
-            "zavorra": "nessuna"
+            "diametroMm": 220,
+            "altezzaMm": 36,
+            "zavorra": "nessuna",
+            "modo": "personalizzata",
+            "personalizzata": {
+              "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 1, "rotazioneDeg": 0 },
+              "fianco": {
+                "punti": [
+                  { "h": 0, "r": 1 },
+                  { "h": 0.4, "r": 0.97 },
+                  { "h": 0.75, "r": 0.88 },
+                  { "h": 1, "r": 0.72 }
+                ],
+                "raccordo": "curva"
+              },
+              "uscitaCavoDeg": 0
+            }
           },
           "piantana": {
             "altezzaSteloMm": 1200,

@@ -1,10 +1,14 @@
 import { PARAMETRI_SUPPORTO } from '../geometry/supporto/parametri.ts';
 import testi from '../i18n/testi.ts';
+import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useApp } from '../store/progetto.ts';
 import { TIPI_LAMPADA, type Progetto } from '../store/schema.ts';
 import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
 import { AvvisiGeometria } from './AvvisiGeometria.tsx';
+import { conTipo } from './base/baseProgetto.ts';
+import { contestoBase, ID_STABILITA, PARTI_BASE } from './base/contestoBase.ts';
+import { SezioneBase } from './base/SezioneBase.tsx';
 import { IllustrazioneTipo } from './IllustrazioneTipo.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { SceltaStampanteGruppo } from './SceltaStampante.tsx';
@@ -22,15 +26,15 @@ export function Step1Tipo() {
   const t = testi.passoTipo;
 
   const cambia = (modifiche: Partial<Lampada>) => aggiorna('lampada', modifiche);
-  const cambiaBase = (modifiche: Partial<Lampada['base']>) =>
-    cambia({ base: { ...lampada.base, ...modifiche } });
   const cambiaPiantana = (modifiche: Partial<Lampada['piantana']>) =>
     cambia({ piantana: { ...lampada.piantana, ...modifiche } });
 
   // Appeso al soffitto il paralume si regge dall'alto: l'attacco passa in cima (e viceversa).
   // Nello step 2 si può comunque cambiare.
   const cambiaTipo = (tipo: Lampada['tipo']) => {
-    cambia({ tipo });
+    cambia(
+      conTipo(lampada, tipo, (l) => contestoBase({ ...useApp.getState().progetto, lampada: l })),
+    );
     const { attacco } = useApp.getState().progetto.paralume;
     const posizione = tipo === 'sospensione' ? 'alto' : 'basso';
     if (attacco.posizione !== posizione) {
@@ -38,12 +42,19 @@ export function Step1Tipo() {
     }
   };
 
-  const conBase = lampada.tipo === 'piantana' || lampada.tipo === 'tavolo';
+  const conBase = lampada.tipo !== 'sospensione';
+  // Della base parlano i «Controlli di progetto»: qui restano gli avvisi delle altre parti.
+  const altreFuoriDalPiatto = useEsitoGeometria((s) =>
+    s.datiSupporto?.parti.some((p) => !p.entraNelPiatto && !PARTI_BASE.includes(p.tipo)),
+  );
 
   return (
     <section className="step" aria-labelledby="titolo-step-tipo">
       <IntestazioneStep id="tipo" />
-      <AvvisiGeometria parti={['supporto']} />
+      <AvvisiGeometria
+        parti={['supporto']}
+        nascondi={altreFuoriDalPiatto ? ['base_alzata'] : ['base_alzata', 'non_entra_nel_piatto']}
+      />
 
       <SceltaOpzioni
         legenda={t.tipi.legenda}
@@ -59,48 +70,9 @@ export function Step1Tipo() {
 
       <SceltaStampanteGruppo />
 
-      {conBase && (
-        <Richiudibile
-          livello={3}
-          className="gruppo-parametri"
-          titolo={t.base.titolo}
-          apertoIniziale
-        >
-          <SceltaOpzioni
-            aspetto="compatta"
-            legenda={t.base.forma}
-            valore={lampada.base.forma}
-            onCambia={(forma) => cambiaBase({ forma })}
-            opzioni={(['rotonda', 'quadrata'] as const).map((f) => ({
-              valore: f,
-              etichetta: t.base.forme[f],
-            }))}
-          />
-          <SliderParametro
-            definizione={MISURE_LAMPADA.diametroBase}
-            valori={{ diametroBaseMm: lampada.base.diametroMm }}
-            onCambia={(_, diametroMm) => cambiaBase({ diametroMm })}
-          />
-          <SliderParametro
-            definizione={MISURE_LAMPADA.altezzaBase}
-            valori={{ altezzaBaseMm: lampada.base.altezzaMm }}
-            onCambia={(_, altezzaMm) => cambiaBase({ altezzaMm })}
-          />
-          <SceltaOpzioni
-            aspetto="compatta"
-            legenda={t.base.zavorra}
-            valore={lampada.base.zavorra}
-            onCambia={(zavorra) => cambiaBase({ zavorra })}
-            opzioni={(['nessuna', 'cavita_sabbia'] as const).map((z) => ({
-              valore: z,
-              etichetta: t.base.zavorre[z],
-            }))}
-          />
-          <p className="nota">{t.base.aiutoZavorra}</p>
-        </Richiudibile>
-      )}
+      {conBase && <SezioneBase />}
 
-      {lampada.tipo !== 'sospensione' && <SezioneTexture />}
+      {conBase && <SezioneTexture />}
 
       {lampada.tipo === 'piantana' && (
         <Richiudibile
@@ -145,7 +117,7 @@ export function Step1Tipo() {
         </Richiudibile>
       )}
 
-      {lampada.tipo !== 'sospensione' && (
+      {conBase && (
         <Richiudibile className="gruppo" titolo={t.costruzione}>
           <p className="nota">{t.costruzioneIntro}</p>
           <SliderParametri
@@ -158,7 +130,9 @@ export function Step1Tipo() {
         </Richiudibile>
       )}
 
-      <PannelloStabilita />
+      <div id={ID_STABILITA}>
+        <PannelloStabilita />
+      </div>
     </section>
   );
 }

@@ -1,0 +1,171 @@
+{
+  "descrizione": "Basi pronte dello step 1 (compito 14.3): gli stessi dati della base personalizzata, più larghezza e altezza per ogni tipo di lampada. Disegni e misure sono scelte di progetto di Lampalux, non dati di prodotto. Nomi e descrizioni in src/i18n, passoTipo.base.modelli e passoTipo.base.fianchi.",
+  "modelli": [
+    {
+      "id": "disco",
+      "personalizzata": {
+        "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 1, "rotazioneDeg": 0 },
+        "fianco": {
+          "punti": [
+            { "h": 0, "r": 0.98 },
+            { "h": 0.15, "r": 1 },
+            { "h": 0.85, "r": 1 },
+            { "h": 1, "r": 0.98 }
+          ],
+          "raccordo": "spigolo"
+        },
+        "uscitaCavoDeg": 0
+      },
+      "misure": {
+        "terra": { "diametroMm": 185, "altezzaMm": 18 },
+        "tavolo": { "diametroMm": 190, "altezzaMm": 16 },
+        "piantana": { "diametroMm": 250, "altezzaMm": 36 }
+      }
+    },
+    {
+      "id": "cupola",
+      "personalizzata": {
+        "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 1, "rotazioneDeg": 0 },
+        "fianco": {
+          "punti": [
+            { "h": 0, "r": 1 },
+            { "h": 0.4, "r": 0.97 },
+            { "h": 0.75, "r": 0.88 },
+            { "h": 1, "r": 0.72 }
+          ],
+          "raccordo": "curva"
+        },
+        "uscitaCavoDeg": 0
+      },
+      "misure": {
+        "terra": { "diametroMm": 240, "altezzaMm": 36 },
+        "tavolo": { "diametroMm": 220, "altezzaMm": 36 },
+        "piantana": { "diametroMm": 250, "altezzaMm": 45 }
+      }
+    },
+    {
+      "id": "gradini",
+      "personalizzata": {
+        "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 1, "rotazioneDeg": 0 },
+        "fianco": {
+          "punti": [
+            { "h": 0, "r": 1 },
+            { "h": 0.38, "r": 1 },
+            { "h": 0.4, "r": 0.88 },
+            { "h": 0.68, "r": 0.88 },
+            { "h": 0.7, "r": 0.76 },
+            { "h": 1, "r": 0.76 }
+          ],
+          "raccordo": "spigolo"
+        },
+        "uscitaCavoDeg": 0
+      },
+      "misure": {
+        "terra": { "diametroMm": 230, "altezzaMm": 36 },
+        "tavolo": { "diametroMm": 210, "altezzaMm": 36 },
+        "piantana": { "diametroMm": 250, "altezzaMm": 42 }
+      }
+    },
+    {
+      "id": "prisma",
+      "personalizzata": {
+        "pianta": {
+          "tipo": "poligono",
+          "parametri": { "lati": 6 },
+          "proporzione": 1,
+          "rotazioneDeg": 30
+        },
+        "fianco": {
+          "punti": [
+            { "h": 0, "r": 1 },
+            { "h": 1, "r": 0.85 }
+          ],
+          "raccordo": "spigolo"
+        },
+        "uscitaCavoDeg": 0
+      },
+      "misure": {
+        "terra": { "diametroMm": 235, "altezzaMm": 28 },
+        "tavolo": { "diametroMm": 210, "altezzaMm": 28 },
+        "piantana": { "diametroMm": 260, "altezzaMm": 42 }
+      }
+    },
+    {
+      "id": "ovale",
+      "personalizzata": {
+        "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 0.72, "rotazioneDeg": 0 },
+        "fianco": {
+          "punti": [
+            { "h": 0, "r": 1 },
+            { "h": 0.6, "r": 0.99 },
+            { "h": 1, "r": 0.95 }
+          ],
+          "raccordo": "curva"
+        },
+        "uscitaCavoDeg": 0
+      },
+      "misure": {
+        "terra": { "diametroMm": 245, "altezzaMm": 24 },
+        "tavolo": { "diametroMm": 220, "altezzaMm": 24 },
+        "piantana": { "diametroMm": 255, "altezzaMm": 40 }
+      }
+    }
+  ],
+  "fianchi": [
+    {
+      "id": "dritto",
+      "fianco": {
+        "punti": [
+          { "h": 0, "r": 1 },
+          { "h": 1, "r": 1 }
+        ],
+        "raccordo": "spigolo"
+      }
+    },
+    {
+      "id": "smussato",
+      "fianco": {
+        "punti": [
+          { "h": 0, "r": 1 },
+          { "h": 0.75, "r": 1 },
+          { "h": 1, "r": 0.95 }
+        ],
+        "raccordo": "spigolo"
+      }
+    },
+    {
+      "id": "svasato",
+      "fianco": {
+        "punti": [
+          { "h": 0, "r": 1 },
+          { "h": 1, "r": 0.85 }
+        ],
+        "raccordo": "spigolo"
+      }
+    },
+    {
+      "id": "gradini",
+      "fianco": {
+        "punti": [
+          { "h": 0, "r": 1 },
+          { "h": 0.48, "r": 1 },
+          { "h": 0.5, "r": 0.85 },
+          { "h": 1, "r": 0.85 }
+        ],
+        "raccordo": "spigolo"
+      }
+    },
+    {
+      "id": "cupola",
+      "fianco": {
+        "punti": [
+          { "h": 0, "r": 1 },
+          { "h": 0.45, "r": 0.96 },
+          { "h": 0.8, "r": 0.87 },
+          { "h": 1, "r": 0.75 }
+        ],
+        "raccordo": "curva"
+      }
+    }
+  ]
+}

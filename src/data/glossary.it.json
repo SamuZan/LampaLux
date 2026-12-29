@@ -647,6 +647,30 @@
       "definizione": "Un'immagine in bianco e nero in cui la luminosità indica quanto una superficie sporge, non il suo colore. Nelle texture della base il bianco sporge di più, il nero resta liscio e i grigi stanno in mezzo.",
       "esempio": "Un cerchio bianco su fondo nero diventa un bottone in rilievo sul fianco della base; con i bordi sfumati diventa una cupola.",
       "correlati": ["texture-a-rilievo", "litofania"]
+    },
+    {
+      "id": "pianta-della-base",
+      "termine": "Pianta della base",
+      "categoria": "stampa",
+      "definizione": "La forma della base vista dall'alto: un cerchio, un poligono, una stella e così via. Decide quanto spazio occupa sul pavimento o sul mobile.",
+      "esempio": "Una pianta ovale è comoda su una mensola stretta: la base è larga ma poco profonda.",
+      "correlati": ["fianco-della-base"]
+    },
+    {
+      "id": "fianco-della-base",
+      "termine": "Fianco della base",
+      "categoria": "stampa",
+      "definizione": "Il profilo della base visto di lato, da dove tocca terra fino in cima. Può essere dritto, inclinato, a gradini o curvo.",
+      "esempio": "Con un fianco a cupola la base è larga in basso, dove serve per non ribaltarsi, e più stretta sotto il paralume.",
+      "correlati": ["pianta-della-base", "sbalzo"]
+    },
+    {
+      "id": "verso-di-stampa",
+      "termine": "Verso di stampa",
+      "categoria": "stampa",
+      "definizione": "Quale lato di un pezzo si appoggia sul piatto della stampante. Una base si può stampare diritta, come sta sulla lampada, oppure capovolta, con la cima sul piatto. Il verso giusto evita gli sbalzi e quindi i supporti.",
+      "esempio": "Una base che si allarga verso terra si può stampare diritta: ogni strato poggia tutto su quello sotto.",
+      "correlati": ["sbalzo", "fianco-della-base"]
     }
   ]
 }

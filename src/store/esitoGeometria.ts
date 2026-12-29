@@ -35,6 +35,8 @@ export interface DatiSupporto {
     volumeMm3: number;
     baricentroMm: readonly [number, number, number];
     quoteMontaggioMm: number[];
+    /** Entra nel volume della stampante scelta. */
+    entraNelPiatto: boolean;
   }[];
   improntaMm: RisultatoSupporto['improntaMm'];
   zavorra: RisultatoSupporto['zavorra'];

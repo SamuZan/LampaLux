@@ -887,6 +887,14 @@
       "giocoDiffusoreMm": {
         "etichetta": "Gioco del diffusore",
         "aiuto": "Spazio per lato tra il bordo del diffusore e la guida. Se il diffusore non entra aumentalo, se balla riducilo. Il dentino scatta sempre di 0,2 mm oltre il gioco."
+      },
+      "proporzioneBase": {
+        "etichetta": "Proporzione",
+        "aiuto": "Profondità della base rispetto alla larghezza. A 1 la forma è regolare; più in basso un cerchio diventa un ovale."
+      },
+      "rotazioneBaseDeg": {
+        "etichetta": "Rotazione",
+        "aiuto": "Gira la pianta attorno al centro, per esempio per mettere un lato o una punta davanti."
       }
     },
     "unita": {
@@ -1124,7 +1132,152 @@
         "nessuna": "Nessuna",
         "cavita_sabbia": "Cavità da riempire di sabbia"
       },
-      "aiutoZavorra": "Una cavità chiusa da un coperchio, da riempire di sabbia o pallini per rendere la lampada più stabile."
+      "aiutoZavorra": "Una cavità chiusa da un coperchio, da riempire di sabbia o pallini per rendere la lampada più stabile.",
+      "inizio": {
+        "legenda": "Da dove vuoi partire?",
+        "pronta": {
+          "nome": "Base pronta",
+          "descrizione": "Scegli una forma già fatta e regolane le misure."
+        },
+        "crea": {
+          "nome": "Crea la tua",
+          "descrizione": "Disegna tu la pianta, il fianco e l'uscita del cavo."
+        }
+      },
+      "legendaModelli": "Modello",
+      "modelli": {
+        "classica": {
+          "nome": "Classica",
+          "descrizione": "Tonda o quadrata, con il fianco dritto."
+        },
+        "classicaTerra": {
+          "nome": "Classica",
+          "descrizione": "Uno zoccolo basso che segue il paralume."
+        },
+        "disco": {
+          "nome": "Disco",
+          "descrizione": "Sottile, con i bordi appena smussati."
+        },
+        "cupola": {
+          "nome": "Cupola",
+          "descrizione": "Bassa e morbida, si stringe verso l'alto."
+        },
+        "gradini": {
+          "nome": "Gradini",
+          "descrizione": "Tre dischi uno sull'altro."
+        },
+        "prisma": {
+          "nome": "Prisma",
+          "descrizione": "Sei lati che si allargano verso terra."
+        },
+        "ovale": {
+          "nome": "Ovale",
+          "descrizione": "Allungata, con il fianco quasi dritto."
+        }
+      },
+      "personalizza": "Personalizza",
+      "aiutoPersonalizza": "Apre questa forma in «Crea la tua», per cambiarla come vuoi.",
+      "sabbiaTolta": "Con questa forma la cavità per la sabbia non ci sta: la zavorra è stata tolta.",
+      "confermaModello": "Il modello prende il posto della base che hai disegnato, che andrà persa. Continuare?",
+      "ricomincia": "Ricomincia da un modello",
+      "pianta": {
+        "titolo": "Pianta",
+        "introduzione": "La [[pianta-della-base|pianta]] è la forma della base vista dall'alto.",
+        "legenda": "Forma vista dall'alto",
+        "segueParalume": "La pianta è quella del fondo del paralume, un po' più larga: cambia insieme a lui."
+      },
+      "fianco": {
+        "titolo": "Fianco",
+        "introduzione": "Il [[fianco-della-base|fianco]] è il profilo della base visto di lato, da terra fino in cima. Parti da una forma pronta, poi sposta i punti.",
+        "partenze": "Forme di partenza",
+        "cimaPiena": "Con la pianta come il paralume la cima deve restare larga quanto lui: le forme che si stringono verso l'alto non si possono usare. Per averle scegli un'altra pianta.",
+        "raccordo": "Come si uniscono i punti",
+        "raccordi": {
+          "spigolo": "A spigoli",
+          "curva": "Morbida"
+        },
+        "legenda": "Nel disegno: metà della base vista in sezione, dal centro (a sinistra) al lato da cui esce il cavo.",
+        "ingombri": {
+          "innesto": "Foro e incastro al centro",
+          "sede": "Posto del paralume",
+          "vuoto": "Spazio per dado e cavo",
+          "canale": "Canale del cavo",
+          "sabbia": "Sabbia",
+          "vietata": "Qui i punti non possono andare"
+        },
+        "solco": "Vicino al bordo il fianco è più basso del canale: per circa {mm} mm il cavo corre in un solco aperto, che si vede da sopra. Se non ti piace, alza il fianco vicino a terra."
+      },
+      "interno": {
+        "titolo": "Interno e cavo",
+        "uscita": "Uscita del cavo",
+        "aiutoUscita": "Trascina il pallino sul lato da cui deve uscire il cavo. Con la tastiera: le frecce spostano di {passo}°, Pagina su e Pagina giù di {passoGrande}°.",
+        "valoreUscita": "{gradi}°",
+        "punta": "Il cavo esce da una punta della stella: il canale la taglierebbe.",
+        "spostaUscita": "Sposta in una rientranza"
+      },
+      "controlli": {
+        "titolo": "Controlli di progetto",
+        "introduzione": "Lampalux controlla la base mentre la disegni.",
+        "esiti": {
+          "ok": "A posto",
+          "corretta": "Corretto da Lampalux",
+          "attenzione": "Da controllare"
+        },
+        "sistema": "Sistema",
+        "sistemaEtichetta": "Sistema: {regola}",
+        "sistemato": "Sistemato: {regola}.",
+        "notaCorretta": "Anteprima e file da stampare usano già il valore corretto. «Sistema» lo scrive anche nel tuo disegno.",
+        "versi": {
+          "diritta": "diritta",
+          "capovolta": "capovolta"
+        },
+        "regole": {
+          "altezza": {
+            "nome": "Altezza",
+            "ok": "La base è alta abbastanza per ciò che contiene.",
+            "fuori": "{valore} mm sono pochi per incastro, dado e cavo: ne servono {limite}."
+          },
+          "pareti": {
+            "nome": "Pareti",
+            "ok": "Le pareti sono abbastanza spesse.",
+            "fuori": "In un punto il fianco passa troppo vicino a ciò che sta dentro, o ci entra: servono almeno {limite} mm di parete."
+          },
+          "piano": {
+            "nome": "Cima",
+            "ok": "In cima c'è posto per ciò che la base regge.",
+            "fuori": "In cima la base è larga {valore} mm: per ciò che regge ne servono {limite}."
+          },
+          "sbalzi": {
+            "nome": "Stampa senza supporti",
+            "ok": "Il fianco si stampa senza supporti ([[verso-di-stampa|verso di stampa]]: {verso}).",
+            "fuori": "Il fianco pende fino a {valore}° e senza supporti si arriva a {limite}°."
+          },
+          "cavo": {
+            "nome": "Cavo",
+            "ok": "Il canale del cavo va dal centro al bordo senza ostacoli.",
+            "fuori": "Accanto al canale del cavo non resta posto per la sabbia: la cavità non viene fatta."
+          },
+          "piatto": {
+            "nome": "Piatto di stampa",
+            "ok": "La base entra nel piatto della tua stampante.",
+            "fuori": "La base misura {valore} mm e il piatto della tua stampante {limite}: riducila o scegli un'altra stampante."
+          },
+          "stabilita": {
+            "nome": "Stabilità",
+            "ok": "La lampada sta in piedi anche se la inclini un po'.",
+            "fuori": "La lampada si ribalta già a {valore}°: meglio almeno {limite}°."
+          }
+        },
+        "vaiStabilita": "Vedi «Stabilità»",
+        "piattoDiPoco": "La base, rilievo compreso, esce di poco dal piatto della tua stampante: riducila di qualche millimetro."
+      },
+      "fianchi": {
+        "dritto": "Dritto",
+        "smussato": "Smussato",
+        "svasato": "Svasato",
+        "gradini": "A gradini",
+        "cupola": "Cupola"
+      }
     },
     "texture": {
       "titolo": "Texture della base",
@@ -1277,7 +1430,9 @@
         "annulla": "Annulla",
         "salva": "Salva e usa",
         "confermaChiudi": "Chiudere senza salvare? Le regolazioni fatte qui andranno perse."
-      }
+      },
+      "ripiani": "Il disegno resta sui tratti ripidi del fianco: sui ripiani e dove il fianco è quasi orizzontale la base è liscia.",
+      "sbalzi": "Dove il fianco si allarga già quanto la stampa senza supporti permette, non resta spazio per il rilievo: lì il disegno si attenua o sparisce."
     },
     "stelo": {
       "titolo": "Stelo",
@@ -2940,7 +3095,7 @@
       "cilindro-voronoi": "Lampada da tavolo cilindrica con fori a celle irregolari (Voronoi) che disegnano macchie di luce sulle pareti. Lampadina a luce calda, PLA bianco.",
       "cono-torsione": "Lampada da terra a cono con otto facce ruotate di 90° dalla base al bordo: gli spigoli girano come una spirale. Lampadina a bianco regolabile, PETG bianco.",
       "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta, con l’attacco in alto appoggiato sul piatto.",
-      "clessidra-onde": "Clessidra da tavolo con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
+      "clessidra-onde": "Clessidra da tavolo su una base a cupola, con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
       "litofania": "[[litofania|Litofania]] da tavolo: un paesaggio notturno con la luna e la scritta «Buonanotte» appaiono quando la lampada è accesa. Immagine disegnata da Lampalux, nessuna foto.",
       "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base, con coste tonde a rilievo e lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare."
     }

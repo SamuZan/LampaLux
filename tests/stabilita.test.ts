@@ -150,7 +150,7 @@ describe('lampada montata', () => {
       pareteFisica: paralume.pareteFisica,
     };
     const datiSupporto: DatiSupporto = {
-      parti: supporto.parti,
+      parti: supporto.parti.map((x) => ({ ...x, entraNelPiatto: x.stampa.entraNelPiatto })),
       improntaMm: supporto.improntaMm,
       zavorra: supporto.zavorra,
       quotaParalumeMm: supporto.quotaParalumeMm,

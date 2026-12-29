@@ -887,6 +887,14 @@
       "giocoDiffusoreMm": {
         "etichetta": "Diffuser clearance",
         "aiuto": "Space on each side between the diffuser rim and the guide. If the diffuser does not fit, increase it; if it wobbles, reduce it. The tab always snaps 0.2 mm beyond the clearance."
+      },
+      "proporzioneBase": {
+        "etichetta": "Proportion",
+        "aiuto": "Depth of the base compared with its width. At 1 the shape is regular; lower, a circle becomes an oval."
+      },
+      "rotazioneBaseDeg": {
+        "etichetta": "Rotation",
+        "aiuto": "Turns the outline around the centre, for example to bring a side or a point to the front."
       }
     },
     "unita": {
@@ -1124,7 +1132,152 @@
         "nessuna": "None",
         "cavita_sabbia": "Cavity to fill with sand"
       },
-      "aiutoZavorra": "A cavity closed by a cover, to fill with sand or pellets to make the lamp more stable."
+      "aiutoZavorra": "A cavity closed by a cover, to fill with sand or pellets to make the lamp more stable.",
+      "inizio": {
+        "legenda": "Where do you want to start?",
+        "pronta": {
+          "nome": "Ready-made base",
+          "descrizione": "Pick a finished shape and adjust its size."
+        },
+        "crea": {
+          "nome": "Create your own",
+          "descrizione": "Draw the outline, the side and the cable exit yourself."
+        }
+      },
+      "legendaModelli": "Model",
+      "modelli": {
+        "classica": {
+          "nome": "Classic",
+          "descrizione": "Round or square, with a straight side."
+        },
+        "classicaTerra": {
+          "nome": "Classic",
+          "descrizione": "A low plinth that follows the shade."
+        },
+        "disco": {
+          "nome": "Disc",
+          "descrizione": "Thin, with slightly bevelled edges."
+        },
+        "cupola": {
+          "nome": "Dome",
+          "descrizione": "Low and soft, narrowing towards the top."
+        },
+        "gradini": {
+          "nome": "Steps",
+          "descrizione": "Three discs on top of each other."
+        },
+        "prisma": {
+          "nome": "Prism",
+          "descrizione": "Six sides widening towards the floor."
+        },
+        "ovale": {
+          "nome": "Oval",
+          "descrizione": "Elongated, with an almost straight side."
+        }
+      },
+      "personalizza": "Customise",
+      "aiutoPersonalizza": "Opens this shape in “Create your own”, so you can change it as you like.",
+      "sabbiaTolta": "The sand cavity does not fit in this shape: the ballast has been removed.",
+      "confermaModello": "The model replaces the base you drew, which will be lost. Continue?",
+      "ricomincia": "Start again from a model",
+      "pianta": {
+        "titolo": "Outline",
+        "introduzione": "The [[pianta-della-base|outline]] is the shape of the base seen from above.",
+        "legenda": "Shape seen from above",
+        "segueParalume": "The outline is that of the bottom of the shade, slightly wider: it changes along with it."
+      },
+      "fianco": {
+        "titolo": "Side",
+        "introduzione": "The [[fianco-della-base|side]] is the profile of the base seen from the side, from the floor to the top. Start from a ready shape, then move the points.",
+        "partenze": "Starting shapes",
+        "cimaPiena": "With the same outline as the shade, the top must stay as wide as the shade: shapes that narrow towards the top cannot be used. To have them, choose another outline.",
+        "raccordo": "How the points are joined",
+        "raccordi": {
+          "spigolo": "Sharp edges",
+          "curva": "Soft"
+        },
+        "legenda": "In the drawing: half of the base in cross-section, from the centre (left) to the side where the cable comes out.",
+        "ingombri": {
+          "innesto": "Hole and joint in the centre",
+          "sede": "Seat of the shade",
+          "vuoto": "Room for nut and cable",
+          "canale": "Cable channel",
+          "sabbia": "Sand",
+          "vietata": "Points cannot go here"
+        },
+        "solco": "Near the edge the side is lower than the channel: for about {mm} mm the cable runs in an open groove, visible from above. If you don't like it, raise the side near the floor."
+      },
+      "interno": {
+        "titolo": "Inside and cable",
+        "uscita": "Cable exit",
+        "aiutoUscita": "Drag the dot to the side where the cable should come out. With the keyboard: the arrows move it by {passo}°, Page Up and Page Down by {passoGrande}°.",
+        "valoreUscita": "{gradi}°",
+        "punta": "The cable comes out of a point of the star: the channel would cut it.",
+        "spostaUscita": "Move to a notch"
+      },
+      "controlli": {
+        "titolo": "Design checks",
+        "introduzione": "Lampalux checks the base while you draw it.",
+        "esiti": {
+          "ok": "Fine",
+          "corretta": "Corrected by Lampalux",
+          "attenzione": "To check"
+        },
+        "sistema": "Fix",
+        "sistemaEtichetta": "Fix: {regola}",
+        "sistemato": "Fixed: {regola}.",
+        "notaCorretta": "The preview and the files to print already use the corrected value. “Fix” also writes it into your drawing.",
+        "versi": {
+          "diritta": "upright",
+          "capovolta": "upside down"
+        },
+        "regole": {
+          "altezza": {
+            "nome": "Height",
+            "ok": "The base is tall enough for what it contains.",
+            "fuori": "{valore} mm is too little for the joint, the nut and the cable: {limite} are needed."
+          },
+          "pareti": {
+            "nome": "Walls",
+            "ok": "The walls are thick enough.",
+            "fuori": "At one point the side passes too close to what is inside, or cuts into it: at least {limite} mm of wall are needed."
+          },
+          "piano": {
+            "nome": "Top",
+            "ok": "At the top there is room for what the base holds.",
+            "fuori": "At the top the base is {valore} mm wide: what it holds needs {limite}."
+          },
+          "sbalzi": {
+            "nome": "Printing without supports",
+            "ok": "The side prints without supports ([[verso-di-stampa|print orientation]]: {verso}).",
+            "fuori": "The side leans by up to {valore}° and without supports the limit is {limite}°."
+          },
+          "cavo": {
+            "nome": "Cable",
+            "ok": "The cable channel runs from the centre to the edge with nothing in the way.",
+            "fuori": "There is no room left for the sand next to the cable channel: the cavity is not made."
+          },
+          "piatto": {
+            "nome": "Print plate",
+            "ok": "The base fits on your printer's plate.",
+            "fuori": "The base measures {valore} mm and your printer's plate {limite}: make it smaller or choose another printer."
+          },
+          "stabilita": {
+            "nome": "Stability",
+            "ok": "The lamp stays up even if you tilt it a little.",
+            "fuori": "The lamp tips over at just {valore}°: at least {limite}° is better."
+          }
+        },
+        "vaiStabilita": "See “Stability”",
+        "piattoDiPoco": "The base, relief included, is slightly larger than your printer's plate: make it a few millimetres smaller."
+      },
+      "fianchi": {
+        "dritto": "Straight",
+        "smussato": "Bevelled",
+        "svasato": "Flared",
+        "gradini": "Stepped",
+        "cupola": "Dome"
+      }
     },
     "texture": {
       "titolo": "Base texture",
@@ -1277,7 +1430,9 @@
         "annulla": "Cancel",
         "salva": "Save and use",
         "confermaChiudi": "Close without saving? The settings made here will be lost."
-      }
+      },
+      "ripiani": "The pattern stays on the steep parts of the side: on ledges and where the side is almost horizontal the base is smooth.",
+      "sbalzi": "Where the side already widens as much as printing without supports allows, there is no room for the relief: there the pattern fades or disappears."
     },
     "stelo": {
       "titolo": "Stem",
@@ -2940,7 +3095,7 @@
       "cilindro-voronoi": "Cylindrical table lamp with irregular-cell holes (Voronoi) that draw patches of light on the walls. Warm light bulb, white PLA.",
       "cono-torsione": "Cone-shaped floor lamp with eight faces turned 90° from the base to the rim: the edges wind like a spiral. Tunable white bulb, white PETG.",
       "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down, with the mount at the top resting on the plate.",
-      "clessidra-onde": "Hourglass table lamp with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
+      "clessidra-onde": "Hourglass table lamp on a dome-shaped base, with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
       "litofania": "Table [[litofania|lithophane]]: a night landscape with the moon and the word “Buonanotte” (goodnight) appear when the lamp is on. Image drawn by Lampalux, no photos.",
       "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base, with raised round ribs and room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together."
     }

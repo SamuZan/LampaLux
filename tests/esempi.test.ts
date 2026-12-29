@@ -12,6 +12,7 @@ import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MappaGrigi } from '../src/geometry/tipi.ts';
 import testi from '../src/i18n/it.json';
+import { modelloDi } from '../src/store/basiPronte.ts';
 import { caricaEsempi, ESEMPI, progettoDaEsempio, type Esempio } from '../src/store/esempi.ts';
 import { leggiProgetto, migra } from '../src/store/fileProgetto.ts';
 import { VERSIONE_SCHEMA } from '../src/store/schema.ts';
@@ -101,6 +102,10 @@ describe('file degli esempi', () => {
     expect(rilievo.livelli.map((l) => l.tipo).sort()).toEqual(['immagine', 'testo']);
     expect(p('piantana-segmenti').lampada.tipo).toBe('piantana');
     expect(p('piantana-segmenti').lampada.piantana.stelo).toMatch(/^segmenti_/);
+    // Un solo esempio con una base pronta della fase 14 (14.3), mai cambiata dal modello.
+    const conBase = ESEMPI.filter((e) => e.progetto.lampada.base.modo === 'personalizzata');
+    expect(conBase.map((e) => e.id)).toEqual(['clessidra-onde']);
+    expect(modelloDi(p('clessidra-onde').lampada.base.personalizzata)?.id).toBe('cupola');
     // Un solo esempio con la texture a rilievo sulla base (13.3).
     const conTexture = ESEMPI.filter(
       (e) => e.progetto.lampada.base.texture.sorgente.tipo !== 'nessuna',

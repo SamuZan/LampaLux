@@ -1,6 +1,7 @@
 import { LIMITI_TEXTURE } from '../geometry/texture/rilievo.ts';
 import type { CodiceAvviso, DefinizioneParametro } from '../geometry/tipi.ts';
 import { creaProgettoPredefinito } from '../store/predefiniti.ts';
+import { PROPORZIONE_MINIMA_BASE } from '../store/schema.ts';
 import { arrotondaAlPasso } from '../ui/numeri.ts';
 
 /**
@@ -58,6 +59,22 @@ export const MISURE_LAMPADA = {
    */
   diametroBase: mm('diametroBaseMm', nuovo.lampada.base.diametroMm, 80, 360, 5),
   altezzaBase: mm('altezzaBaseMm', nuovo.lampada.base.altezzaMm, 10, 80, 1),
+  proporzioneBase: {
+    chiave: 'proporzioneBase',
+    predefinito: 1,
+    min: PROPORZIONE_MINIMA_BASE,
+    max: 1,
+    passo: 0.01,
+    unita: 'rapporto',
+  } satisfies DefinizioneParametro,
+  rotazioneBase: {
+    chiave: 'rotazioneBaseDeg',
+    predefinito: 0,
+    min: -180,
+    max: 180,
+    passo: 5,
+    unita: 'gradi',
+  } satisfies DefinizioneParametro,
   altezzaStelo: mm('altezzaSteloMm', nuovo.lampada.piantana.altezzaSteloMm, 200, 1800, 10),
   diametroStelo: mm('diametroSteloMm', nuovo.lampada.piantana.diametroSteloMm, 12, 40, 1),
   lunghezzaCavo: mm('lunghezzaCavoMm', nuovo.lampada.sospensione.lunghezzaCavoMm, 100, 3000, 50),

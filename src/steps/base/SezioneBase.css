@@ -1,0 +1,203 @@
+/* Sezione «Base» dello step 1 (compito 14.3) */
+
+/* Miniature: linee e fondi del tema, come le sagome dei tipi di lampada. */
+.base-miniatura path,
+.base-miniatura-pianta path,
+.base-miniatura-fianco path {
+  fill: var(--superficie-2);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.base-modelli .scelta-illustrazione {
+  order: 2;
+  align-self: center;
+}
+
+.base-modelli .scelta-illustrazione svg {
+  width: 7rem;
+  height: 2.25rem;
+}
+
+/* Il disegno sotto al testo: con la descrizione accanto le parole andrebbero a capo una a una. */
+.base-modelli .scelta-opzione {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+.base-modelli .scelta-illustrazione {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.base-modelli .scelta-opzioni {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.base-crea .scelta-illustrazione svg.base-miniatura-pianta {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.base-crea:focus {
+  outline: none;
+}
+
+.base-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.base-partenze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.base-partenze button {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.base-miniatura-fianco {
+  width: 5rem;
+  height: auto;
+}
+
+/* ── Interno della base nel disegno del fianco ──────────────────────── */
+
+.base-interno {
+  pointer-events: none;
+}
+
+[class^='base-ingombro--'] {
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  fill: var(--testo-tenue);
+  fill-opacity: 0.18;
+  stroke: var(--testo-tenue);
+}
+
+.base-ingombro--canale {
+  fill: var(--accento);
+  fill-opacity: 0.25;
+  stroke: var(--accento);
+}
+
+.base-ingombro--sabbia {
+  fill: var(--attenzione);
+  fill-opacity: 0.2;
+  stroke: var(--attenzione);
+  stroke-dasharray: 2 3;
+}
+
+.base-ingombro--vietata {
+  fill: var(--pericolo);
+  fill-opacity: 0.1;
+  stroke: var(--pericolo);
+  stroke-dasharray: 5 3;
+}
+
+.base-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-piccolo);
+}
+
+.base-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.base-legenda svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.base-consiglio {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--attenzione);
+  border-radius: var(--raggio);
+}
+
+.base-consiglio p {
+  margin: 0 0 0.5rem;
+}
+
+/* ── Controlli di progetto ──────────────────────────────────────────── */
+
+.base-controlli {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bordo);
+}
+
+.base-controlli h4 {
+  margin: 0;
+}
+
+.base-controlli h4:focus {
+  outline: none;
+}
+
+.base-controlli ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.base-controllo {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.base-controllo > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.base-controllo p {
+  margin: 0;
+}
+
+.base-controllo-icona {
+  flex: none;
+  width: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.base-controllo-esito {
+  margin-left: 0.5rem;
+  font-size: var(--t-piccolo);
+}
+
+.base-controllo--ok .base-controllo-icona,
+.base-controllo--ok .base-controllo-esito {
+  color: var(--successo);
+}
+
+.base-controllo--corretta .base-controllo-icona,
+.base-controllo--corretta .base-controllo-esito {
+  color: var(--accento);
+}
+
+.base-controllo--attenzione .base-controllo-icona,
+.base-controllo--attenzione .base-controllo-esito {
+  color: var(--attenzione);
+}

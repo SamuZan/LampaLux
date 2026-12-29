@@ -7,6 +7,7 @@ import {
   piantaEffettiva,
   quoteFianco,
   raggioFianco,
+  type Fianco,
 } from '../geometry/supporto/regoleBase.ts';
 import type { Progetto } from '../store/schema.ts';
 
@@ -91,6 +92,15 @@ function sagomaSimmetrica(lato: readonly (readonly [number, number])[]): string 
   return `M${destra.join(' L')} L${sinistra.join(' L')} Z`;
 }
 
+/** Sagoma del fianco vista di lato (path SVG, mm): y = 0 a terra e verso il basso. */
+export const sagomaFianco = (fianco: Fianco, mezzaMm: number, altezzaMm: number): string =>
+  sagomaSimmetrica(
+    quoteFianco(fianco, altezzaMm, mezzaMm, altezzaMm / 8).map((h) => [
+      mezzaMm * raggioFianco(fianco, h),
+      -h * altezzaMm,
+    ]),
+  );
+
 const n = (v: number) => Math.round(v * 10) / 10;
 
 export function miniaturaEsempio(progetto: Progetto): Miniatura {
@@ -126,14 +136,7 @@ export function miniaturaEsempio(progetto: Progetto): Miniatura {
     totale = fondo + altezza;
     if (base.modo === 'personalizzata') {
       const mezza = mezzaBase(lampada, paralume);
-      const { fianco } = base.personalizzata;
-      const passo = base.altezzaMm / 8;
-      sagomaBase = sagomaSimmetrica(
-        quoteFianco(fianco, base.altezzaMm, mezza, passo).map((h) => [
-          mezza * raggioFianco(fianco, h),
-          -h * base.altezzaMm,
-        ]),
-      );
+      sagomaBase = sagomaFianco(base.personalizzata.fianco, mezza, base.altezzaMm);
       larghezzaMassima = 2 * mezza;
     } else {
       rettangoli.push({

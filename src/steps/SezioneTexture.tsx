@@ -9,6 +9,7 @@ import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
 import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import { fiancoSenzaRilievo } from './base/baseProgetto.ts';
 import { MISURE_LAMPADA } from './misure.ts';
 import { NotaStampa } from './NotaStampa.tsx';
 import { SceltaTexture } from './SceltaTexture.tsx';
@@ -42,6 +43,8 @@ export function SezioneTexture() {
   // Lo zoccolo può essere più alto del valore scelto, se il cavo non ci passa: vale quello vero.
   const altezzaMm =
     zoccolo && dati ? dati.quotaParalumeMm + BORDO_ZOCCOLO_MM : lampada.base.altezzaMm;
+  const disegnata = lampada.base.modo === 'personalizzata';
+  const senzaRilievo = fiancoSenzaRilievo(lampada);
   const strato = consiglioStrato(texture.profonditaMm, altezzaStratoMm);
   const altezzaConsigliata = MISURE_LAMPADA.altezzaBase.predefinito;
 
@@ -66,9 +69,11 @@ export function SezioneTexture() {
                 altezza: formattaNumero(dati.texture.altezzaMm, 1),
                 n: dati.texture.ripetizioni,
               })}{' '}
-              {formatta(t.fascia, {
-                fascia: formattaNumero(Math.max(0, altezzaMm - 2 * MARGINE_LISCIO_MM), 0),
-              })}
+              {/* Con il fianco disegnato la fascia non è un numero solo: lo dicono le note qui sotto. */}
+              {!disegnata &&
+                formatta(t.fascia, {
+                  fascia: formattaNumero(Math.max(0, altezzaMm - 2 * MARGINE_LISCIO_MM), 0),
+                })}
             </p>
           )
         }
@@ -103,6 +108,8 @@ export function SezioneTexture() {
       </SceltaTexture>
       {texture.sorgente.tipo !== 'nessuna' && (
         <>
+          {senzaRilievo.ripiani && <p className="nota">{t.ripiani}</p>}
+          {senzaRilievo.sbalzi && <p className="nota">{t.sbalzi}</p>}
           <p className="nota">{t.strati}</p>
           {strato && <NotaStampa testo={strato} fonti={['prusa-help-altezza-strato']} />}
         </>

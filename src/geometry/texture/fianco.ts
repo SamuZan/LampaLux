@@ -11,7 +11,7 @@ export const MARGINE_LISCIO_MM = 1;
  * Inclinazione dalla verticale in cui il rilievo comincia a spegnersi e in cui è finito: oltre,
  * il fianco è faccia superiore, che resta liscia. Scelta di progetto.
  */
-const SPEGNIMENTO_GRADI = { da: 55, a: 75 } as const;
+export const SPEGNIMENTO_GRADI = { da: 55, a: 75 } as const;
 /** Accanto a un ripiano il rilievo torna pieno in questa distanza lungo il fianco. */
 const FASCIA_SPEGNIMENTO_MM = 2;
 /** Sotto questa distanza due quote sono la stessa: niente giri uno sull'altro. */

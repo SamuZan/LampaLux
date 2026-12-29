@@ -25,6 +25,7 @@ import {
 } from '../src/confronto/differenze.ts';
 import { FILAMENTI, tdPerCalcolo } from '../src/data/filamenti.ts';
 import { LAMPADINE } from '../src/data/lampadine.ts';
+import { testoCambiamento } from '../src/app/valoriConfronto.ts';
 import testi from '../src/i18n/it.json';
 import {
   caricaProgetto,
@@ -48,6 +49,7 @@ import { statoIniziale } from '../src/store/luce.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 import { useApp } from '../src/store/progetto.ts';
 import type { Progetto } from '../src/store/schema.ts';
+import { conBasePersonalizzata } from './aiuti/basePersonalizzata.ts';
 import { calcolatoriLocali, type CalcolatoriLocali } from './aiuti/calcolatoriLocali.ts';
 
 let locali: CalcolatoriLocali;
@@ -203,6 +205,30 @@ describe('differenzeParametri', () => {
     expect(
       differenzeParametri(con({ sorgente: immagine(1) }), con({ sorgente: immagine(1) })),
     ).toEqual([]);
+  });
+
+  it('base personalizzata e alimentazione: ogni riga ha etichetta e valori leggibili', () => {
+    const a = progettoA();
+    const b = { ...a, lampada: conBasePersonalizzata(a.lampada) };
+    const d = differenzeParametri(a, b);
+    const testo = (percorso: string) => {
+      const riga = d.find((x) => x.percorso === percorso);
+      if (!riga) throw new Error(`Riga assente: ${percorso}`);
+      return testoCambiamento(riga, a, b);
+    };
+    const { base, alimentazioni } = testi.passoTipo;
+    expect(testo('lampada.base.modo')).toBe(`${base.modi.standard} → ${base.modi.personalizzata}`);
+    expect(testo('lampada.base.personalizzata.pianta.tipo')).toBe(
+      `${testi.geometria.sezioni.cerchio} → ${testi.geometria.sezioni.poligono}`,
+    );
+    expect(testo('lampada.alimentazione.tipo')).toBe(
+      `${alimentazioni.filo} → ${alimentazioni.power_bank}`,
+    );
+    expect(testo('lampada.alimentazione.massaG')).toContain('220 g');
+    expect(d.filter((x) => x.percorso.includes('.fianco'))).toHaveLength(1);
+    const elencati = new Set<string>(CAMPI_PARAMETRI);
+    for (const percorso of percorsiParametri(b))
+      expect(elencati.has(percorso), percorso).toBe(true);
   });
 
   it('ogni campo di ogni progetto (predefinito ed esempi) ha un’etichetta in it.json', () => {

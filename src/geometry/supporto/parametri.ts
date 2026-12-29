@@ -36,6 +36,8 @@ export interface MisureSupporto {
 export const PARETE_MINIMA_MM = 4 * LARGHEZZA_LINEA_MM;
 /** Profondità del bordo dello zoccolo in cui si appoggia il paralume. */
 export const BORDO_ZOCCOLO_MM = 3;
+/** Coperchio che chiude da sotto un vano della base. */
+export const SPESSORE_COPERCHIO_MM = 2;
 /** Adattatore per il tubo commerciale: altezza dell'innesto e spessore del cappello. */
 export const INNESTO_TUBO_MM = 20;
 export const CAPPELLO_TUBO_MM = 4;

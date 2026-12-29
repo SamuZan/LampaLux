@@ -1,7 +1,12 @@
 import { multimaterialePredefinito } from '../data/multimateriale.ts';
 import { sceltaPredefinita } from '../data/stampante.ts';
 import { livelloImmagineIntero, nuovoId } from './predefiniti.ts';
-import { VERSIONE_SCHEMA, progettoSchema, type Progetto } from './schema.ts';
+import {
+  VERSIONE_SCHEMA,
+  basePersonalizzataPredefinita,
+  progettoSchema,
+  type Progetto,
+} from './schema.ts';
 
 /**
  * Lettura e scrittura dei progetti come JSON (file esportati e voci di IndexedDB).
@@ -115,6 +120,24 @@ export const MIGRAZIONI: Readonly<Record<number, Migrazione>> = {
   // restano uguali: la versione cambia perché un'app vecchia dica «versione più recente» invece di
   // «dati non validi».
   6: (dati) => dati,
+  // 7 → 8: base personalizzata e alimentazione (compito 14.1). I progetti esistenti hanno la base
+  // standard e il filo: la geometria resta la stessa.
+  7: (dati) => {
+    const lampada = dati['lampada'];
+    if (!eOggetto(lampada) || !eOggetto(lampada['base'])) return dati;
+    return {
+      ...dati,
+      lampada: {
+        alimentazione: { tipo: 'filo' },
+        ...lampada,
+        base: {
+          modo: 'standard',
+          personalizzata: basePersonalizzataPredefinita(),
+          ...lampada['base'],
+        },
+      },
+    };
+  },
 };
 
 /**

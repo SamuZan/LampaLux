@@ -26,9 +26,11 @@ import { sceltaStampanteSchema } from '../data/stampante.ts';
  * Versione 5: variante di un altro progetto (`meta.variante`, confronto A/B, compito 8.3a).
  * Versione 6: «ricrea l'ombra» (`paralume.pattern.ombra`, compito 8.5a).
  * Versione 7: livelli `texture` nel rilievo del paralume (compito 13.6).
+ * Versione 8: base personalizzata (`lampada.base.modo`, `lampada.base.personalizzata`) e
+ * alimentazione (`lampada.alimentazione`), compito 14.1.
  * Migrazioni in fileProgetto.ts.
  */
-export const VERSIONE_SCHEMA = 7;
+export const VERSIONE_SCHEMA = 8;
 
 const frazione = z.number().min(0).max(1);
 const positivo = z.number().positive();
@@ -78,6 +80,9 @@ export const metaSchema = z.object({
 
 export const TIPI_LAMPADA = ['terra', 'piantana', 'tavolo', 'sospensione'] as const;
 
+/** Forme orizzontali: sezione del paralume e pianta della base personalizzata. */
+export const SEZIONI = ['cerchio', 'poligono', 'stella', 'superellisse'] as const;
+
 /** Nome mostrato per una texture propria (di solito il nome del file). */
 export const LUNGHEZZA_MASSIMA_NOME_TEXTURE = 120;
 
@@ -122,9 +127,77 @@ export const TEXTURE_BASE_PREDEFINITA: TextureBase = {
   invertita: false,
 };
 
+/** `standard` = base classica (tonda, quadrata o zoccolo); `personalizzata` = disegnata dall'utente. */
+export const MODI_BASE = ['standard', 'personalizzata'] as const;
+/** `segue_paralume`: contorno del fondo del paralume, solo per la lampada da terra. */
+export const PIANTE_BASE = [...SEZIONI, 'segue_paralume'] as const;
+export const RACCORDI_FIANCO = ['curva', 'spigolo'] as const;
+/** Quanto si può schiacciare la pianta (scelta di progetto): 0,5 = larga il doppio che profonda. */
+export const PROPORZIONE_MINIMA_BASE = 0.5;
+
+/** Base disegnata dall'utente (compito 14.1): la misura massima resta `base.diametroMm`. */
+export const basePersonalizzataSchema = z.object({
+  pianta: z.object({
+    tipo: z.enum(PIANTE_BASE),
+    /** Parametri della sezione: nomi e limiti in src/geometry/sezioni. */
+    parametri,
+    /** Larghezza nella direzione corta rispetto a quella lunga. */
+    proporzione: z.number().min(PROPORZIONE_MINIMA_BASE).max(1),
+    rotazioneDeg: angoloDeg,
+  }),
+  fianco: z.object({
+    /**
+     * Altezza relativa ad altezzaMm (0 = a terra) e raggio relativo alla misura massima. Punti
+     * fuori ordine o mancanti si sistemano in `puntiFianco` (src/geometry/supporto/regoleBase.ts).
+     */
+    punti: z.array(z.object({ h: frazione, r: frazione })),
+    /** Come si uniscono i punti: curva morbida o tratti dritti. */
+    raccordo: z.enum(RACCORDI_FIANCO),
+  }),
+  /** Verso cui esce il cavo, in senso antiorario visto dall'alto; 0 = +x, come nella base standard. */
+  uscitaCavoDeg: angoloDeg,
+});
+
+export type BasePersonalizzata = z.infer<typeof basePersonalizzataSchema>;
+
+/** Punto di partenza: un disco con il fianco dritto. Oggetti nuovi a ogni chiamata. */
+export const basePersonalizzataPredefinita = (): BasePersonalizzata => ({
+  pianta: { tipo: 'cerchio', parametri: {}, proporzione: 1, rotazioneDeg: 0 },
+  fianco: {
+    punti: [
+      { h: 0, r: 1 },
+      { h: 1, r: 1 },
+    ],
+    raccordo: 'curva',
+  },
+  uscitaCavoDeg: 0,
+});
+
+/** Da dove arriva la corrente (compito 14.1). */
+export const alimentazioneSchema = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('filo') }),
+  z.object({ tipo: z.literal('lampadina_ricaricabile') }),
+  z.object({
+    tipo: z.literal('power_bank'),
+    /** Misure del power bank appoggiato di piatto: lunghezza, larghezza, spessore. */
+    misureMm: z.object({ l: positivo, w: positivo, h: positivo }),
+    massaG: positivo,
+    /**
+     * Capacità nominale in uscita scritta sul power bank, in mAh a 5 V; null = non dichiarata. Non
+     * è la capacità delle celle a 3,7 V, il numero più grande sulla scatola.
+     */
+    energia: positivo.nullable(),
+  }),
+]);
+
+export type Alimentazione = z.infer<typeof alimentazioneSchema>;
+
 export const lampadaSchema = z.object({
   tipo: z.enum(TIPI_LAMPADA),
   base: z.object({
+    /** Cambiare modo non cancella niente: i dati dell'altro modo restano salvati. */
+    modo: z.enum(MODI_BASE),
+    /** Solo per `standard`; le altre misure, la zavorra e la texture valgono per i due modi. */
     forma: z.enum(['rotonda', 'quadrata']),
     diametroMm: positivo,
     altezzaMm: positivo,
@@ -135,7 +208,9 @@ export const lampadaSchema = z.object({
      * src/geometry/texture/rilievo.ts.
      */
     texture: textureBaseSchema.default(() => ({ ...TEXTURE_BASE_PREDEFINITA })),
+    personalizzata: basePersonalizzataSchema,
   }),
+  alimentazione: alimentazioneSchema,
   piantana: z.object({
     altezzaSteloMm: positivo,
     diametroSteloMm: positivo,
@@ -167,7 +242,6 @@ export const lampadaSchema = z.object({
 // ── Step 2 – Forma del paralume ─────────────────────────────────────────────
 
 export const PROFILI = ['cilindro', 'cono', 'sfera', 'botte', 'clessidra', 'spline'] as const;
-export const SEZIONI = ['cerchio', 'poligono', 'stella', 'superellisse'] as const;
 export const MODIFICATORI = [
   'torsione',
   'onde_verticali',

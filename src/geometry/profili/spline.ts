@@ -98,6 +98,24 @@ export function raggioSpline(h: number, punti: readonly PuntoControllo[]): numbe
   return limitaRaggio(r);
 }
 
+/** Per ogni tratto tra due punti, la pendenza dr/dh minima e massima della curva (esatta). */
+export function pendenzeEstreme(punti: readonly PuntoControllo[]): { min: number; max: number }[] {
+  const p = puntiOrdinati(punti);
+  const m = pendenze(p);
+  return p.slice(1).map((b, k) => {
+    const a = p[k] as PuntoControllo;
+    const [m0, m1] = [m[k] ?? 0, m[k + 1] ?? 0];
+    const d = (b.r - a.r) / (b.h - a.h);
+    // Derivata della cubica di Hermite: A·t² + B·t + m0, con il vertice in −B / 2A.
+    const A = 3 * (m0 + m1 - 2 * d);
+    const B = 6 * d - 4 * m0 - 2 * m1;
+    const valori = [m0, m1];
+    const t = A === 0 ? -1 : -B / (2 * A);
+    if (t > 0 && t < 1) valori.push(A * t * t + B * t + m0);
+    return { min: Math.min(...valori), max: Math.max(...valori) };
+  });
+}
+
 export const spline: DefinizioneProfilo = {
   id: 'spline',
   parametri: [],

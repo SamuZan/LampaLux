@@ -81,7 +81,13 @@ export function etichettaRisultato(
 /** Etichette degli step per i parametri a scelta, dove esistono. */
 const ETICHETTE_SCELTE: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   'lampada.tipo': testi.anteprima.tipi,
+  'lampada.base.modo': testi.passoTipo.base.modi,
   'lampada.base.forma': testi.passoTipo.base.forme,
+  'lampada.base.personalizzata.pianta.tipo': {
+    ...testi.geometria.sezioni,
+    segue_paralume: testi.passoTipo.base.piantaSegueParalume,
+  },
+  'lampada.alimentazione.tipo': testi.passoTipo.alimentazioni,
   'paralume.profilo.tipo': testi.geometria.profili,
   'paralume.pattern.tipo': testi.geometria.pattern,
   'simulazione.cielo': testi.passoSimulazione.giorno.cielo,

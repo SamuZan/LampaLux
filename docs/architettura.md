@@ -48,7 +48,7 @@ Unità: suffisso `Mm` = millimetri (lampada), `M` = metri (stanza), `Deg` = grad
 
 | Percorso | Tipo | Predefinito | Note |
 |---|---|---|---|
-| `versioneSchema` | `7` | 7 | Vedi "Migrazioni" (4 → 5: `meta.variante: null`; 5 → 6: `paralume.pattern.ombra: null`; 6 → 7: nessun dato da cambiare, serve solo perché un'app vecchia rifiuti i livelli `texture`) |
+| `versioneSchema` | `8` | 8 | Vedi "Migrazioni" (7 → 8: `lampada.base.modo: standard`, base personalizzata predefinita, `lampada.alimentazione` a filo; 4 → 5: `meta.variante: null`; 5 → 6: `paralume.pattern.ombra: null`; 6 → 7: nessun dato da cambiare, serve solo perché un'app vecchia rifiuti i livelli `texture`) |
 | `meta.id` | stringa | UUID | Chiave in IndexedDB; nuovo a ogni importazione |
 | `meta.nome` | stringa 1–120 | "Nuovo progetto" | |
 | `meta.creatoIl`, `meta.modificatoIl` | ISO 8601 | adesso | |
@@ -56,6 +56,11 @@ Unità: suffisso `Mm` = millimetri (lampada), `M` = metri (stanza), `Deg` = grad
 | **Step 1** `lampada.tipo` | `terra \| piantana \| tavolo \| sospensione` | `terra` | |
 | `lampada.base` | `{ forma: rotonda\|quadrata, diametroMm, altezzaMm, zavorra: nessuna\|cavita_sabbia }` | rotonda, 180, 20, nessuna | Per piantana e tavolo |
 | `lampada.base.texture` | `{ sorgente, profonditaMm, ripetizioneMm, ruotata, invertita }`; `sorgente` = `nessuna` \| `motivo { id, parametri }` \| `catalogo { id }` \| `immagine { nome, immagineDataUrl }` | nessuna, 0,8, 20, no, no | Compito 13.2: rilievo sul fianco di base e zoccolo. `.default()` di zod (`TEXTURE_BASE_PREDEFINITA`), nessuna migrazione. Limiti in `LIMITI_TEXTURE` (src/geometry/texture/rilievo.ts); il link toglie solo l'immagine propria |
+| `lampada.base.modo` | `standard \| personalizzata` | `standard` | Versione 8 (compito 14.1). `forma` vale solo per `standard`; diametro, altezza, zavorra e texture per i due modi. Cambiare modo non cancella i dati dell'altro |
+| `lampada.base.personalizzata.pianta` | `{ tipo, parametri, proporzione, rotazioneDeg }`; `tipo` = una delle `SEZIONI` o `segue_paralume` | cerchio, –, 1, 0 | `diametroMm` è la misura massima; `proporzione` 0,5–1 schiaccia la pianta. `segue_paralume` vale solo per la lampada da terra: altrove diventa un cerchio (`piantaEffettiva`), senza cambiare la scelta salvata |
+| `lampada.base.personalizzata.fianco` | `{ punti: { h, r }[], raccordo: curva \| spigolo }` | dritto, curva | `h` 0 = a terra, 1 = in cima; `r` relativo alla misura massima. Punti fuori ordine o mancanti: `puntiFianco` |
+| `lampada.base.personalizzata.uscitaCavoDeg` | gradi | 0 | Antiorario visto dall'alto; 0 = +x, come nella base standard |
+| `lampada.alimentazione` | `{ tipo: filo }` \| `{ tipo: lampadina_ricaricabile }` \| `{ tipo: power_bank, misureMm: { l, w, h }, massaG, energia }` | filo | Versione 8. `energia` = capacità nominale in uscita scritta sul power bank, in **mAh a 5 V** (non quella delle celle a 3,7 V); null = non dichiarata |
 | `lampada.piantana` | `{ altezzaSteloMm, diametroSteloMm, stelo: segmenti_filetto\|segmenti_baionetta\|tubo_commerciale }` | 1200, 20, segmenti_filetto | |
 | `lampada.sospensione.lunghezzaCavoMm` | numero > 0 | 800 | |
 | **Step 2** `paralume.altezzaMm`, `paralume.diametroMm` | numeri > 0 | 220, 160 | Diametro massimo esterno |
@@ -399,11 +404,30 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 
 - **Incastri** (`giunti.ts`): filetto = sezione con un dente estrusa con una torsione di 360° per passo (elica a un principio, profondità 0,4 · passo, fianchi a circa 50° dall'orizzontale); baionetta = perno con due denti smussati sotto a 45°, scanalature verticali e giro di 30°. I test montano due segmenti: il filetto ha un angolo senza interferenze, la baionetta entra dritta e si blocca a +30°, di traverso no.
 - **Base**: si stampa capovolta, così canale del cavo, incasso e cavità della zavorra sono aperti verso l'alto; i fori ciechi hanno il fondo a cono (45°). Con la zavorra: cavità per la sabbia aperta sotto, lontana dal centro e dal canale, più la parte `coperchio_zavorra` (2 mm, più piccolo del gioco) da incollare.
-- **Altezze minime**: se base o zoccolo sono troppo bassi per incastro, dado o cavo vengono alzati quanto basta, con l'avviso `base_alzata`. La base predefinita (20 mm) va bene per terra e tavolo, ma per la piantana con incastro serve circa 35 mm. Se lo stelo è troppo sottile per incastro e passacavo (pareti sotto 4 linee): avviso `stelo_troppo_sottile`, niente stelo.
+- **Altezze minime** (`altezzaMinimaMm` in `regoleBase.ts`): se base o zoccolo sono troppo bassi per incastro, dado o cavo vengono alzati quanto basta, con l'avviso `base_alzata`. La base predefinita (20 mm) va bene per terra e tavolo, ma per la piantana con incastro serve circa 35 mm. Se lo stelo è troppo sottile per incastro e passacavo (pareti sotto 4 linee): avviso `stelo_troppo_sottile`, niente stelo.
 - **Parametri** in `lampada.parametri` (nuovo campo con `.default({})`, compatibile con i progetti salvati): `PARAMETRI_SUPPORTO` in `supporto/parametri.ts` (passacavo, gioco, lunghezza degli incastri, passo del filetto, incasso del dado, pareti della zavorra). Il diametro del tubetto viene da `attacchi.json`.
 - **Worker**: la richiesta ha `lavoro: { tipo: 'paralume' } | { tipo: 'supporto' }`; c'è un terzo worker, `supporto`, così cambiare lo stelo non annulla il paralume in calcolo. `ClienteGeometria.generaSupporto`.
 - **Anteprima**: `useSupportoLampada` + `Anteprima3D` disegnano le parti vere (prima erano cilindri provvisori, che restano finché il worker non risponde) e mettono il paralume a `quotaParalumeMm`.
 - **Fonte nuova**: `bambu-a1-specifiche` (volume 256×256×256 mm, ugello 0,4 mm) in `src/data/stampante.json`.
+
+### Regole della base
+`src/geometry/supporto/regoleBase.ts` è l'unico elenco delle linee guida della base (compito 14.1): funzioni pure, per geometria, interfaccia e test. `controllaBase(lampada, contesto)` dà per ogni regola `{ id, esito, valore, limite, correzione }`; mancano le regole che non si applicano o senza dati nel contesto. `correzione` si passa così com'è ad `aggiornaSezione('lampada', …)`.
+
+| Regola | Valore e limite | Correzione |
+|---|---|---|
+| `altezza` | altezza scelta e minima (innesto, canale, sabbia, power bank) | corretta: minima, arrotondata al mm |
+| `pareti` | parete più sottile attorno ai vuoti al centro, contando una parete anche sopra e sotto; `PARETE_MINIMA_MM` | corretta: allarga il fianco lì |
+| `piano` | larghezza massima in cima e quella che serve all'innesto o al paralume | corretta: allarga la cima, poi il diametro |
+| `sbalzi` | sbalzo del fianco nel verso migliore; `SBALZO_MASSIMO_GRADI` | corretta: `limitaFianco` |
+| `cavo` (solo a filo) | posto rimasto per la sabbia accanto a centro e canale; > 0 | corretta: senza sabbia |
+| `piatto` | misura sul piatto, rilievo della texture compreso; volume della stampante | attenzione: diametro che entra, se regge ancora l'innesto |
+| `stabilita` | angolo di ribaltamento dal contesto; 15° | attenzione: diametro minimo, se c'è |
+| `batteria` (solo a batteria) | misure dal contesto | attenzione: diametro minimo, se c'è |
+| `luce` | alimentazione e quella che vuole la luce scelta | attenzione: un'alimentazione adatta, mai il power bank (servono le sue misure) |
+
+- **Verso di stampa**: `versoDiStampa(fianco, altezza, raggio, cavita)`. Diritta: il raggio cresce verso l'alto al massimo di 45°; capovolta: verso il basso. Con sabbia o power bank solo capovolta. Se vanno bene tutti e due vince capovolta. Con `raccordo: curva` conta la pendenza vera della curva (`pendenzeEstreme`), che tra due punti può essere più ripida della corda.
+- **Le correzioni del fianco lo allargano soltanto** (scelta di progetto): così le pareti non si assottigliano, l'appoggio a terra non si riduce e una regola non disfa l'altra. `limitaFianco` sceglie il verso che sposta meno il punto più spostato e non tocca un fianco già valido.
+- `correggiBase` applica le correzioni automatiche una alla volta finché ce n'è bisogno. Le regole guardano la base già alzata all'altezza minima.
 
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).

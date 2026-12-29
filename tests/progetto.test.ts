@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { conBasePersonalizzata } from './aiuti/basePersonalizzata.ts';
 import {
   FORMATO_FILE,
   DIMENSIONE_MASSIMA_PROGETTO,
@@ -51,6 +52,16 @@ describe('file .json del progetto', () => {
     expect(esito.progetto.paralume).toEqual(originale.paralume);
     expect(esito.progetto.stanza).toEqual(originale.stanza);
     expect(esito.progetto.meta.nome).toBe('Lampada salotto');
+  });
+
+  it('base personalizzata e power bank tornano uguali, anche nel modo non attivo', () => {
+    const originale = creaProgettoPredefinito('Base mia', adesso);
+    originale.lampada = conBasePersonalizzata(originale.lampada);
+    for (const modo of ['personalizzata', 'standard'] as const) {
+      originale.lampada.base.modo = modo;
+      const esito = progettoDaJson(progettoInJson(originale, adesso));
+      expect(esito.ok && esito.progetto.lampada).toEqual(originale.lampada);
+    }
   });
 
   it('rifiuta testo non JSON', () => {
@@ -212,6 +223,19 @@ describe('migrazioni dello schema', () => {
     expect(migra({}, passi, 3)).toMatchObject({ versioneSchema: 3, nuovo: 'ab' });
     // Già aggiornato: nessun passo.
     expect(migra({ versioneSchema: 3 }, passi, 3)).toEqual({ versioneSchema: 3 });
+  });
+
+  it('7 → 8: base standard e a filo, il resto del progetto non cambia', () => {
+    const nuovo = creaProgettoPredefinito('Vecchio', adesso);
+    nuovo.lampada.base = { ...nuovo.lampada.base, forma: 'quadrata', diametroMm: 210 };
+    const { modo, personalizzata, ...base } = nuovo.lampada.base;
+    const { alimentazione, ...lampada } = nuovo.lampada;
+    expect([modo, alimentazione]).toEqual(['standard', { tipo: 'filo' }]);
+    expect(personalizzata.pianta.tipo).toBe('cerchio');
+    const vecchio = { ...nuovo, versioneSchema: 7, lampada: { ...lampada, base } };
+    expect(leggiProgetto(vecchio)).toEqual({ ok: true, progetto: nuovo });
+    // Senza la migrazione i campi mancano: un progetto della versione 8 deve averli.
+    expect(leggiProgetto({ ...vecchio, versioneSchema: 8 }).ok).toBe(false);
   });
 
   it('se manca un passo lo dice, invece di aprire dati sbagliati', () => {

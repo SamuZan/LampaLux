@@ -27,15 +27,17 @@ import type {
   TextureApplicata,
   TipoParte,
 } from '../tipi.ts';
-import { femmina, maschio, misureGiunto, type MisureGiunto } from './giunti.ts';
+import { femmina, maschio, type MisureGiunto } from './giunti.ts';
 import {
   BORDO_ZOCCOLO_MM,
   CAPPELLO_TUBO_MM,
   INNESTO_TUBO_MM,
   misureSupporto,
   PARETE_MINIMA_MM,
+  SPESSORE_COPERCHIO_MM,
   type MisureSupporto,
 } from './parametri.ts';
+import { altezzaEffettivaMm, innestoBase, raggioCentro, type Innesto } from './regoleBase.ts';
 
 /**
  * Parti della lampada oltre al paralume (compito 2.6b), in millimetri con z verso l'alto e
@@ -124,14 +126,13 @@ function contornoBase(
 }
 
 /**
- * Base da tavolo o da piantana. `giunto` = incastro dello stelo stampato; `raggioTubo` = foro per
- * il tubo commerciale; nessuno dei due = base da tavolo con il tubetto M10×1.
+ * Base da tavolo o da piantana, con in cima l'innesto (null = tubetto M10×1 e dado).
  */
 function base(
   wasm: ManifoldToplevel,
   lampada: ParametriLampada,
   m: MisureSupporto,
-  innesto: { giunto: MisureGiunto } | { raggioTubo: number } | null,
+  innesto: Innesto,
   segmenti: number,
   estrudi: Estrudi,
   tieni: Tieni,
@@ -140,27 +141,9 @@ function base(
   const raggioCavo = m.passacavo / 2;
   const raggioForo = raggioCavo + m.gioco / 2;
   // Cosa occupa il centro, dall'alto: incastro dello stelo, tubo, oppure tubetto e dado.
-  let raggioCentro: number;
-  let altezzaMinima: number;
-  if (innesto && 'giunto' in innesto) {
-    raggioCentro = innesto.giunto.raggioFemmina;
-    altezzaMinima =
-      1.5 * m.passacavo + m.incastro + 0.5 + (raggioCentro - raggioForo) + PARETE_MINIMA_MM;
-  } else if (innesto) {
-    raggioCentro = innesto.raggioTubo;
-    altezzaMinima = 1.5 * m.passacavo + m.incastro + (raggioCentro - raggioForo) + PARETE_MINIMA_MM;
-  } else {
-    raggioCentro = m.incasso.diametro / 2;
-    altezzaMinima = Math.max(m.incasso.profondita, 1.5 * m.passacavo) + 3;
-  }
-  if (lampada.base.zavorra === 'cavita_sabbia') {
-    altezzaMinima = Math.max(altezzaMinima, m.parete + 5);
-  }
-  let altezza = lampada.base.altezzaMm;
-  if (altezza < altezzaMinima) {
-    altezza = Math.ceil(altezzaMinima);
-    avvisi.add('base_alzata');
-  }
+  const centroMm = raggioCentro(innesto, m);
+  const altezza = altezzaEffettivaMm(lampada, m);
+  if (altezza > lampada.base.altezzaMm) avvisi.add('base_alzata');
 
   const contorno = contornoBase(wasm, lampada, segmenti, tieni);
   const daTogliere: Manifold[] = [];
@@ -171,7 +154,7 @@ function base(
       femmina(wasm, innesto.giunto, m, segmenti, tieni).translate([0, 0, altezza]),
     );
     const fondo = altezza - m.incastro - 0.5;
-    daTogliere.push(cima, fondoACono(wasm, raggioCentro, raggioForo, fondo, segmenti, tieni));
+    daTogliere.push(cima, fondoACono(wasm, centroMm, raggioForo, fondo, segmenti, tieni));
     daTogliere.push(
       tieni(
         tieni(wasm.Manifold.cylinder(fondo + 1, raggioForo, raggioForo, segmenti)).translate([
@@ -183,11 +166,13 @@ function base(
     const fondo = altezza - m.incastro;
     daTogliere.push(
       tieni(
-        tieni(
-          wasm.Manifold.cylinder(m.incastro + 1, raggioCentro, raggioCentro, segmenti),
-        ).translate([0, 0, fondo]),
+        tieni(wasm.Manifold.cylinder(m.incastro + 1, centroMm, centroMm, segmenti)).translate([
+          0,
+          0,
+          fondo,
+        ]),
       ),
-      fondoACono(wasm, raggioCentro, raggioForo, fondo, segmenti, tieni),
+      fondoACono(wasm, centroMm, raggioForo, fondo, segmenti, tieni),
       tieni(
         tieni(wasm.Manifold.cylinder(fondo + 1, raggioForo, raggioForo, segmenti)).translate([
           0, 0, -1,
@@ -200,7 +185,7 @@ function base(
       tieni(tieni(wasm.Manifold.cylinder(altezza + 2, r, r, segmenti)).translate([0, 0, -1])),
       tieni(
         tieni(
-          wasm.Manifold.cylinder(m.incasso.profondita + 1, raggioCentro, raggioCentro, segmenti),
+          wasm.Manifold.cylinder(m.incasso.profondita + 1, centroMm, centroMm, segmenti),
         ).translate([0, 0, -1]),
       ),
     );
@@ -217,7 +202,7 @@ function base(
         -larghezzaCanale / 2,
       ]),
     );
-    const centro = tieni(wasm.CrossSection.circle(raggioCentro + m.parete, segmenti));
+    const centro = tieni(wasm.CrossSection.circle(centroMm + m.parete, segmenti));
     const interno = tieni(contorno.offset(-m.parete, 'Round', 2, segmenti));
     const pianta = tieni(tieni(interno.subtract(centro)).subtract(fascia));
     if (pianta.area() > 0) {
@@ -226,11 +211,20 @@ function base(
         tieni(tieni(wasm.Manifold.extrude(pianta, altezzaCavita + 1)).translate([0, 0, -1])),
       );
       const coperchio = tieni(
-        wasm.Manifold.extrude(tieni(pianta.offset(-m.gioco, 'Round', 2, segmenti)), 2),
+        wasm.Manifold.extrude(
+          tieni(pianta.offset(-m.gioco, 'Round', 2, segmenti)),
+          SPESSORE_COPERCHIO_MM,
+        ),
       );
       pezzi.push({ tipo: 'coperchio_zavorra', solido: coperchio, quote: [0], capovolta: false });
       // La sabbia riempie la cavità sopra il coperchio, fino al cielo della cavità.
-      sabbia = tieni(tieni(wasm.Manifold.extrude(pianta, altezzaCavita - 2)).translate([0, 0, 2]));
+      sabbia = tieni(
+        tieni(wasm.Manifold.extrude(pianta, altezzaCavita - SPESSORE_COPERCHIO_MM)).translate([
+          0,
+          0,
+          SPESSORE_COPERCHIO_MM,
+        ]),
+      );
     }
   }
 
@@ -337,6 +331,18 @@ function adattatoreTubo(
   return tieni(pieno.subtract(tieni(innesto.add(foro))));
 }
 
+/** Contorno del fondo del paralume, in mm: lo segue lo zoccolo e lo usano le regole della base. */
+export function fondoParalume(
+  paralume: ParametriParalume,
+  impostazioni: ImpostazioniQualita = QUALITA.anteprima,
+): [number, number][] {
+  const esterna = superficieEsterna(paralume, REGISTRI, impostazioni, new Set());
+  return Array.from({ length: esterna.segmenti }, (_, j) => {
+    const p = punto(esterna, 0, j);
+    return [p.x, p.y];
+  });
+}
+
 /** Zoccolo per la lampada da terra: segue il contorno del fondo del paralume. */
 function zoccolo(
   wasm: ManifoldToplevel,
@@ -348,20 +354,10 @@ function zoccolo(
   tieni: Tieni,
   avvisi: Set<CodiceAvviso>,
 ): { pezzo: Pezzo; quotaParalume: number } {
-  const esterna = superficieEsterna(paralume, REGISTRI, impostazioni, new Set());
-  const fondo: [number, number][] = [];
-  for (let j = 0; j < esterna.segmenti; j++) {
-    const p = punto(esterna, 0, j);
-    fondo.push([p.x, p.y]);
-  }
-  const contorno = tieni(new wasm.CrossSection([fondo]));
+  const contorno = tieni(new wasm.CrossSection([fondoParalume(paralume, impostazioni)]));
   const segmenti = impostazioni.segmenti;
-  const altezzaMinima = m.passacavo * 1.5 + BORDO_ZOCCOLO_MM + PARETE_MINIMA_MM;
-  let altezza = lampada.base.altezzaMm;
-  if (altezza < altezzaMinima) {
-    altezza = Math.ceil(altezzaMinima);
-    avvisi.add('base_alzata');
-  }
+  const altezza = altezzaEffettivaMm(lampada, m);
+  if (altezza > lampada.base.altezzaMm) avvisi.add('base_alzata');
   const bordo = altezza - BORDO_ZOCCOLO_MM;
   const esterno = estrudi(
     tieni(contorno.offset(m.gioco + m.parete, 'Round', 2, segmenti)),
@@ -541,11 +537,11 @@ export function generaSupporto(
       sabbia = b.sabbia;
       quotaParalume = b.altezza;
     } else if (lampada.tipo === 'piantana') {
-      const { stelo: tipoStelo, diametroSteloMm, altezzaSteloMm } = lampada.piantana;
-      const raggioStelo = diametroSteloMm / 2;
-      if (tipoStelo === 'tubo_commerciale') {
-        const raggioTubo = raggioStelo + m.gioco;
-        const b = base(wasm, lampada, m, { raggioTubo }, segmenti, estrudi, tieni, avvisi);
+      const { altezzaSteloMm } = lampada.piantana;
+      const innesto = innestoBase(lampada, m);
+      if (innesto && 'raggioTubo' in innesto) {
+        const { raggioTubo } = innesto;
+        const b = base(wasm, lampada, m, innesto, segmenti, estrudi, tieni, avvisi);
         sabbia = b.sabbia;
         pezzi = [
           ...b.pezzi,
@@ -559,23 +555,16 @@ export function generaSupporto(
         quotaParalume = b.altezza + altezzaSteloMm;
         lunghezzaTubo = altezzaSteloMm - CAPPELLO_TUBO_MM + m.incastro;
       } else {
-        const tipoGiunto = tipoStelo === 'segmenti_filetto' ? 'filetto' : 'baionetta';
-        const g = misureGiunto(tipoGiunto, raggioStelo, m.passacavo / 2 + m.gioco / 2, m);
-        if (!g) avvisi.add('stelo_troppo_sottile');
-        const b = base(
-          wasm,
-          lampada,
-          m,
-          g ? { giunto: g } : null,
-          segmenti,
-          estrudi,
-          tieni,
-          avvisi,
-        );
+        if (!innesto) avvisi.add('stelo_troppo_sottile');
+        const b = base(wasm, lampada, m, innesto, segmenti, estrudi, tieni, avvisi);
         pezzi = b.pezzi;
         sabbia = b.sabbia;
-        if (g)
-          pezzi.push(...stelo(wasm, lampada, m, g, b.altezza, segmenti, tieni, stampa.volumeMm.z));
+        if (innesto) {
+          const { giunto } = innesto;
+          pezzi.push(
+            ...stelo(wasm, lampada, m, giunto, b.altezza, segmenti, tieni, stampa.volumeMm.z),
+          );
+        }
         quotaParalume = b.altezza + altezzaSteloMm;
       }
     } else {

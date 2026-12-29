@@ -1102,8 +1102,18 @@
         "descrizione": "Il paralume pende dal soffitto, appeso al cavo."
       }
     },
+    "alimentazioni": {
+      "filo": "A filo",
+      "lampadina_ricaricabile": "Lampadina ricaricabile",
+      "power_bank": "Power bank"
+    },
     "base": {
       "titolo": "Base",
+      "modi": {
+        "standard": "Base pronta",
+        "personalizzata": "Base disegnata da te"
+      },
+      "piantaSegueParalume": "Come il paralume",
       "forma": "Forma della base",
       "forme": {
         "rotonda": "Rotonda",
@@ -3170,6 +3180,17 @@
       "lampada.base.texture.ripetizioneMm": "Larghezza della ripetizione della texture",
       "lampada.base.texture.ruotata": "Texture ruotata di 90°",
       "lampada.base.texture.invertita": "Rilievo della texture invertito",
+      "lampada.base.modo": "Tipo di base",
+      "lampada.base.personalizzata.pianta.tipo": "Pianta della base",
+      "lampada.base.personalizzata.pianta.parametri": "Misure della pianta della base",
+      "lampada.base.personalizzata.pianta.proporzione": "Proporzione della pianta della base",
+      "lampada.base.personalizzata.pianta.rotazioneDeg": "Rotazione della pianta della base",
+      "lampada.base.personalizzata.fianco": "Fianco della base",
+      "lampada.base.personalizzata.uscitaCavoDeg": "Direzione dell'uscita del cavo",
+      "lampada.alimentazione.tipo": "Alimentazione",
+      "lampada.alimentazione.misureMm": "Misure del power bank",
+      "lampada.alimentazione.massaG": "Peso del power bank",
+      "lampada.alimentazione.energia": "Capacità in uscita del power bank (mAh a 5 V)",
       "lampada.piantana.altezzaSteloMm": "Altezza dello stelo",
       "lampada.piantana.diametroSteloMm": "Diametro dello stelo",
       "lampada.piantana.stelo": "Tipo di stelo",

@@ -9,6 +9,7 @@ import {
   eLinkProgetto,
   leggiLink,
 } from '../src/app/linkProgetto.ts';
+import { conBasePersonalizzata } from './aiuti/basePersonalizzata.ts';
 import { leggiRotta } from '../src/app/rotte.ts';
 import type { MaterialePersonale } from '../src/data/materialePersonale.ts';
 import { leggiIes } from '../src/import/ies.ts';
@@ -99,6 +100,17 @@ describe('link del progetto: andata e ritorno', () => {
     expect(senzaIdentita(letto.progetto)).toEqual(senzaIdentita(progetto));
     expect(letto.progetto.meta.id).not.toBe(progetto.meta.id);
     expect(letto.tolti).toEqual([]);
+  });
+
+  it('la base personalizzata e il power bank restano nel link', async () => {
+    const progetto = creaProgettoPredefinito('Base mia');
+    progetto.lampada = conBasePersonalizzata(progetto.lampada);
+    const creato = await creaLink(progetto, APP);
+    if (!creato.ok) throw new Error('link non creato');
+    expect(creato.tolti).toEqual([]);
+    const letto = await leggiLink(hashDi(creato.link));
+    if (!letto.ok) throw new Error(letto.errore);
+    expect(senzaIdentita(letto.progetto)).toEqual(senzaIdentita(progetto));
   });
 
   it('un hash già presente nell’indirizzo dell’app viene sostituito', async () => {

@@ -50,7 +50,7 @@ Units: suffix `Mm` = millimetres (lamp), `M` = metres (room), `Deg` = degrees, `
 
 | Path | Type | Default | Notes |
 |---|---|---|---|
-| `versioneSchema` | `7` | 7 | See "Migrations" (4 → 5: `meta.variante: null`; 5 → 6: `paralume.pattern.ombra: null`; 6 → 7: no data to change, it only makes older apps refuse `texture` layers) |
+| `versioneSchema` | `8` | 8 | See "Migrations" (7 → 8: `lampada.base.modo: standard`, default custom base, wired `lampada.alimentazione`; 4 → 5: `meta.variante: null`; 5 → 6: `paralume.pattern.ombra: null`; 6 → 7: no data to change, it only makes older apps refuse `texture` layers) |
 | `meta.id` | string | UUID | Key in IndexedDB; new at every import |
 | `meta.nome` | string 1–120 | "Nuovo progetto" | |
 | `meta.creatoIl`, `meta.modificatoIl` | ISO 8601 | now | |
@@ -58,6 +58,11 @@ Units: suffix `Mm` = millimetres (lamp), `M` = metres (room), `Deg` = degrees, `
 | **Step 1** `lampada.tipo` | `terra \| piantana \| tavolo \| sospensione` | `terra` | Floor, floor lamp on a stand, table, pendant |
 | `lampada.base` | `{ forma: rotonda\|quadrata, diametroMm, altezzaMm, zavorra: nessuna\|cavita_sabbia }` | round, 180, 20, none | For floor lamps on a stand and table lamps; ballast: none or sand cavity |
 | `lampada.base.texture` | `{ sorgente, profonditaMm, ripetizioneMm, ruotata, invertita }`; `sorgente` = `nessuna` \| `motivo { id, parametri }` \| `catalogo { id }` \| `immagine { nome, immagineDataUrl }` | none, 0.8, 20, no, no | Task 13.2: relief on the side of base and plinth. Zod `.default()` (`TEXTURE_BASE_PREDEFINITA`), no migration. Limits in `LIMITI_TEXTURE` (src/geometry/texture/rilievo.ts); the link only drops the user's own image |
+| `lampada.base.modo` | `standard \| personalizzata` | `standard` | Version 8 (task 14.1): ready-made or custom base. `forma` only applies to `standard`; diameter, height, ballast and texture to both. Switching mode doesn't delete the other mode's data |
+| `lampada.base.personalizzata.pianta` | `{ tipo, parametri, proporzione, rotazioneDeg }`; `tipo` = one of `SEZIONI` or `segue_paralume` | circle, –, 1, 0 | Plan. `diametroMm` is the largest dimension; `proporzione` 0.5–1 squashes the plan. `segue_paralume` (follows the shade) only applies to the floor lamp: elsewhere it becomes a circle (`piantaEffettiva`) without changing the saved choice |
+| `lampada.base.personalizzata.fianco` | `{ punti: { h, r }[], raccordo: curva \| spigolo }` | straight, curve | Side profile, smooth or with edges. `h` 0 = on the floor, 1 = top; `r` relative to the largest dimension. Unordered or missing points: `puntiFianco` |
+| `lampada.base.personalizzata.uscitaCavoDeg` | degrees | 0 | Cable exit, counter-clockwise from above; 0 = +x, as in the standard base |
+| `lampada.alimentazione` | `{ tipo: filo }` \| `{ tipo: lampadina_ricaricabile }` \| `{ tipo: power_bank, misureMm: { l, w, h }, massaG, energia }` | wired | Version 8: wired, rechargeable bulb or power bank. `energia` = rated output capacity printed on the power bank, in **mAh at 5 V** (not that of the 3.7 V cells); null = not declared |
 | `lampada.piantana` | `{ altezzaSteloMm, diametroSteloMm, stelo: segmenti_filetto\|segmenti_baionetta\|tubo_commerciale }` | 1200, 20, segmenti_filetto | Stem: threaded segments, bayonet segments, commercial tube |
 | `lampada.sospensione.lunghezzaCavoMm` | number > 0 | 800 | Cable length |
 | **Step 2** `paralume.altezzaMm`, `paralume.diametroMm` | numbers > 0 | 220, 160 | Maximum outer diameter of the shade |
@@ -399,11 +404,30 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 
 - **Joints** (`giunti.ts`): thread = a single-tooth section extruded with a 360° twist per pitch (single-start helix, depth 0.4 · pitch, flanks at about 50° from horizontal); bayonet = pin with two teeth chamfered underneath at 45°, vertical grooves and a 30° turn. The tests assemble two segments: the thread has an angle without interference, the bayonet goes in straight and locks at +30°, not sideways.
 - **Base**: printed upside down, so cable channel, recess and ballast cavity open upwards; blind holes have a cone-shaped bottom (45°). With ballast: sand cavity open underneath, away from the centre and the channel, plus the `coperchio_zavorra` part (2 mm, smaller by the clearance) to glue on.
-- **Minimum heights**: if base or plinth are too low for joint, nut or cable they are raised as much as needed, with the warning `base_alzata`. The default base (20 mm) works for floor and table, but the floor lamp on a stand with a joint needs about 35 mm. If the stem is too thin for joint and cable passage (walls under 4 lines): warning `stelo_troppo_sottile`, no stem.
+- **Minimum heights** (`altezzaMinimaMm` in `regoleBase.ts`): if base or plinth are too low for joint, nut or cable they are raised as much as needed, with the warning `base_alzata`. The default base (20 mm) works for floor and table, but the floor lamp on a stand with a joint needs about 35 mm. If the stem is too thin for joint and cable passage (walls under 4 lines): warning `stelo_troppo_sottile`, no stem.
 - **Parameters** in `lampada.parametri` (field with `.default({})`, compatible with saved projects): `PARAMETRI_SUPPORTO` in `supporto/parametri.ts` (cable passage, clearance, joint length, thread pitch, nut recess, ballast walls). The nipple diameter comes from `attacchi.json`.
 - **Worker**: the request has `lavoro: { tipo: 'paralume' } | { tipo: 'supporto' }`; there is a third worker, `supporto`, so changing the stem doesn't cancel the shade being calculated. `ClienteGeometria.generaSupporto`.
 - **Preview**: `useSupportoLampada` + `Anteprima3D` draw the real parts (temporary cylinders until the worker answers) and put the shade at `quotaParalumeMm`.
 - **Source**: `bambu-a1-specifiche` (volume 256×256×256 mm, nozzle 0.4 mm) in `src/data/stampante.json`.
+
+### Base rules
+`src/geometry/supporto/regoleBase.ts` is the only list of base design guidelines (task 14.1): pure functions for geometry, interface and tests. `controllaBase(lampada, contesto)` returns `{ id, esito, valore, limite, correzione }` for each rule; rules that don't apply, or lack data in the context, are left out. `correzione` goes as is to `aggiornaSezione('lampada', …)`.
+
+| Rule | Value and limit | Fix |
+|---|---|---|
+| `altezza` (height) | chosen and minimum height (joint, channel, sand, power bank) | `corretta`: minimum, rounded up to the mm |
+| `pareti` (walls) | thinnest wall around the central voids, counting one wall above and below too; `PARETE_MINIMA_MM` | `corretta`: widens the side there |
+| `piano` (top) | largest top width and the one the joint or shade needs | `corretta`: widens the top, then the diameter |
+| `sbalzi` (overhangs) | overhang of the side in the best orientation; `SBALZO_MASSIMO_GRADI` | `corretta`: `limitaFianco` |
+| `cavo` (cable, wired only) | room left for the sand beside centre and channel; > 0 | `corretta`: no sand |
+| `piatto` (plate) | size on the plate, texture relief included; printer volume | `attenzione`: a diameter that fits, if it still holds the joint |
+| `stabilita` | tipping angle from the context; 15° | `attenzione`: minimum diameter, if any |
+| `batteria` (battery only) | sizes from the context | `attenzione`: minimum diameter, if any |
+| `luce` (light) | power supply and the one the chosen light needs | `attenzione`: a suitable supply, never the power bank (its sizes are needed) |
+
+- **Print orientation**: `versoDiStampa(fianco, altezza, raggio, cavita)`. Upright (`diritta`): the radius grows upwards by 45° at most; upside down (`capovolta`): downwards. With sand or a power bank only upside down. If both work, upside down wins. With `raccordo: curva` the true slope of the curve counts (`pendenzeEstreme`): between two points it can be steeper than the chord.
+- **Fixes to the side only widen it** (design choice): walls don't get thinner, the footprint doesn't shrink and one rule doesn't undo another. `limitaFianco` picks the orientation that moves the most-moved point least, and leaves an already valid side alone.
+- `correggiBase` applies the automatic fixes one at a time for as long as needed. The rules look at the base already raised to its minimum height.
 
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).

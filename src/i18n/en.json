@@ -1102,8 +1102,18 @@
         "descrizione": "The shade hangs from the ceiling by its cable."
       }
     },
+    "alimentazioni": {
+      "filo": "Wired",
+      "lampadina_ricaricabile": "Rechargeable bulb",
+      "power_bank": "Power bank"
+    },
     "base": {
       "titolo": "Base",
+      "modi": {
+        "standard": "Ready-made base",
+        "personalizzata": "Base designed by you"
+      },
+      "piantaSegueParalume": "Same as the shade",
       "forma": "Base shape",
       "forme": {
         "rotonda": "Round",
@@ -3170,6 +3180,17 @@
       "lampada.base.texture.ripetizioneMm": "Texture repeat width",
       "lampada.base.texture.ruotata": "Texture rotated by 90°",
       "lampada.base.texture.invertita": "Texture relief inverted",
+      "lampada.base.modo": "Base type",
+      "lampada.base.personalizzata.pianta.tipo": "Base plan shape",
+      "lampada.base.personalizzata.pianta.parametri": "Base plan dimensions",
+      "lampada.base.personalizzata.pianta.proporzione": "Base plan proportion",
+      "lampada.base.personalizzata.pianta.rotazioneDeg": "Base plan rotation",
+      "lampada.base.personalizzata.fianco": "Base side profile",
+      "lampada.base.personalizzata.uscitaCavoDeg": "Cable exit direction",
+      "lampada.alimentazione.tipo": "Power supply",
+      "lampada.alimentazione.misureMm": "Power bank dimensions",
+      "lampada.alimentazione.massaG": "Power bank weight",
+      "lampada.alimentazione.energia": "Power bank output capacity (mAh at 5 V)",
       "lampada.piantana.altezzaSteloMm": "Stem height",
       "lampada.piantana.diametroSteloMm": "Stem diameter",
       "lampada.piantana.stelo": "Stem type",

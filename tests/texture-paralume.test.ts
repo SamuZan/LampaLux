@@ -262,12 +262,11 @@ describe('forma e luce', () => {
 });
 
 describe('progetto', () => {
-  it('migrazione 6 → 7: il progetto vecchio resta uguale', () => {
+  it('un progetto della versione 6 resta uguale', () => {
     const p = creaProgettoPredefinito('Vecchio');
     p.paralume.parete.rilievo.livelli = [livelloImmagineIntero(PNG)];
     const esito = leggiProgetto({ ...p, versioneSchema: 6 });
     expect(esito).toEqual({ ok: true, progetto: p });
-    expect(p.versioneSchema).toBe(7);
   });
 
   it('un livello texture si salva e si riapre; il confronto A/B lo vede', () => {

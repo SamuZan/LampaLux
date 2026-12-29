@@ -6,6 +6,7 @@ import {
   RIEMPIMENTO_BASE_PREDEFINITO,
   TEXTURE_BASE_PREDEFINITA,
   VERSIONE_SCHEMA,
+  basePersonalizzataPredefinita,
   type LivelloImmagine,
   type LivelloTesto,
   type LivelloTexture,
@@ -103,12 +104,15 @@ export function creaProgettoPredefinito(nome: string, adesso: Date = new Date())
     lampada: {
       tipo: 'terra',
       base: {
+        modo: 'standard',
         forma: 'rotonda',
         diametroMm: 180,
         altezzaMm: 20,
         zavorra: 'nessuna',
         texture: { ...TEXTURE_BASE_PREDEFINITA },
+        personalizzata: basePersonalizzataPredefinita(),
       },
+      alimentazione: { tipo: 'filo' },
       piantana: { altezzaSteloMm: 1200, diametroSteloMm: 20, stelo: 'segmenti_filetto' },
       sospensione: { lunghezzaCavoMm: 800 },
       parametri: {},

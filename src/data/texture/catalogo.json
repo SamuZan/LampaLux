@@ -99,6 +99,20 @@
       }
     },
     {
+      "id": "blocchi-di-cemento",
+      "categoria": "pietra",
+      "file": "blocchi-di-cemento.webp",
+      "ripetizioneMm": 90,
+      "profonditaMm": 1.5,
+      "origine": {
+        "nome": "Patterned Concrete Wall",
+        "autore": "Dimitrios Savva",
+        "url": "https://polyhaven.com/a/patterned_concrete_wall",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-23"
+      }
+    },
+    {
       "id": "mattoni",
       "categoria": "muratura",
       "file": "mattoni.webp",
@@ -222,6 +236,20 @@
         "url": "https://ambientcg.com/a/Fabric085",
         "licenza": "CC0-1.0",
         "consultatoIl": "2026-12-22"
+      }
+    },
+    {
+      "id": "pelle-imbottita",
+      "categoria": "intreccio",
+      "file": "pelle-imbottita.webp",
+      "ripetizioneMm": 60,
+      "profonditaMm": 1,
+      "origine": {
+        "nome": "Leather 011",
+        "autore": "ambientCG",
+        "url": "https://ambientcg.com/a/Leather011",
+        "licenza": "CC0-1.0",
+        "consultatoIl": "2026-12-23"
       }
     }
   ]

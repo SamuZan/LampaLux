@@ -27,18 +27,18 @@ export interface VoceCatalogo {
   url: string | null;
 }
 
-/** I motivi non hanno misure proprie: valgono quelle predefinite della texture. */
+/** Misure dei motivi, salvo la ripetizione di quelli che ne dichiarano una. */
 const PREDEFINITI: Consigliati = {
   profonditaMm: TEXTURE_BASE_PREDEFINITA.profonditaMm,
   ripetizioneMm: TEXTURE_BASE_PREDEFINITA.ripetizioneMm,
 };
 
 export const VOCI: readonly VoceCatalogo[] = [
-  ...Object.keys(MOTIVI).map((id): VoceCatalogo => {
+  ...Object.values(MOTIVI).map(({ id, ripetizioneMm }): VoceCatalogo => {
     const sorgente: SorgenteTexture = { tipo: 'motivo', id, parametri: {} };
     return {
       chiave: `motivo:${id}`,
-      consigliati: PREDEFINITI,
+      consigliati: ripetizioneMm ? { ...PREDEFINITI, ripetizioneMm } : PREDEFINITI,
       sorgente,
       nome: nomeTexture(sorgente),
       filtro: 'geometriche',

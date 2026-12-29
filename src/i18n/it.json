@@ -439,10 +439,10 @@
   "texture": {
     "categorie": {
       "legno": "Legno",
-      "pietra": "Pietra",
+      "pietra": "Pietra e cemento",
       "muratura": "Mattoni, tegole e piastrelle",
       "metallo": "Metallo",
-      "intreccio": "Tessuti e intrecci"
+      "intreccio": "Tessuti, pelle e intrecci"
     },
     "motivi": {
       "godronatura": "Zigrinatura",
@@ -455,7 +455,9 @@
       "mattoni": "Mattoncini",
       "intreccio": "Intreccio di fili",
       "squame": "Squame",
-      "onde": "Onde"
+      "onde": "Onde",
+      "foglie": "Foglie",
+      "carbonio": "Fibra di carbonio"
     },
     "nomi": {
       "corteccia": "Corteccia",
@@ -465,6 +467,7 @@
       "roccia-costiera": "Roccia costiera",
       "roccia-stratificata": "Roccia a strati",
       "pietre-irregolari": "Pietre irregolari",
+      "blocchi-di-cemento": "Blocchi di cemento",
       "mattoni": "Mattoni",
       "tegole": "Tegole piatte",
       "spina-di-pesce": "Piastrelle a spina di pesce",
@@ -473,7 +476,8 @@
       "cotta-di-maglia": "Cotta di maglia",
       "intreccio-largo": "Intreccio largo",
       "vimini": "Vimini",
-      "tessuto-di-lana": "Tessuto di lana"
+      "tessuto-di-lana": "Tessuto di lana",
+      "pelle-imbottita": "Pelle imbottita"
     }
   },
   "fonti": {

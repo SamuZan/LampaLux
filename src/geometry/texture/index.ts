@@ -10,7 +10,7 @@ import {
   righe,
   strisce,
 } from './motivi.ts';
-import { onde, squame } from './motiviPropri.ts';
+import { carbonio, foglie, onde, squame } from './motiviPropri.ts';
 
 /**
  * Motivi geometrici disponibili, per id. Gli id si salvano nei progetti: non vanno cambiati.
@@ -28,4 +28,6 @@ export const MOTIVI: Readonly<Record<string, DefinizioneMotivo>> = {
   intreccio,
   squame,
   onde,
+  foglie,
+  carbonio,
 };

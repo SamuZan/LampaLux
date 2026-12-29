@@ -311,26 +311,25 @@ describe('rendi ripetibile', () => {
 });
 
 describe('punteggio della giunta', () => {
-  it('distingue le immagini del catalogo dai loro ritagli', async () => {
-    for (const t of TEXTURE) {
-      const { data, info } = await sharp(join(RADICE, 'src/data/texture', t.file))
-        .extractChannel(0)
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const m = crea(info.width, info.height, (x, y) => (data[y * info.width + x] ?? 0) / 255);
-      expect(punteggioGiunta(m).siRipeteBene, t.id).toBe(true);
-      const r = { x: 0.1, y: 0.13, larghezza: 0.63, altezza: 0.71, quadrato: false };
-      const pezzo = ritaglia(m, r);
-      expect(punteggioGiunta(pezzo).siRipeteBene, `${t.id} ritagliata`).toBe(false);
-      const sfumata = sfumaBordi(pezzo, STRISCIA_PREDEFINITA);
-      expect(punteggioGiunta(sfumata).siRipeteBene, `${t.id} sfumata`).toBe(true);
-      // Alla ripetizione consigliata i dettagli si stampano, a 5 mm quasi mai. Solo «venature» è
-      // fine anche così (nota in 13.3); «assi» ha poche fughe sottili a ogni misura.
-      const fini = (mm: number) =>
-        quotaDettagliFini(m, (0.4 / mm) * m.larghezza) > QUOTA_DETTAGLI_FINI;
-      expect(fini(t.ripetizioneMm), `${t.id} alla sua misura`).toBe(t.id === 'venature');
-      expect(fini(5), `${t.id} a 5 mm`).toBe(t.id !== 'assi');
-    }
+  // Un test per immagine: tutte insieme supererebbero il tempo massimo quando il computer è carico.
+  it.each(TEXTURE)('distingue «$id» dal suo ritaglio', async (t) => {
+    const { data, info } = await sharp(join(RADICE, 'src/data/texture', t.file))
+      .extractChannel(0)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const m = crea(info.width, info.height, (x, y) => (data[y * info.width + x] ?? 0) / 255);
+    expect(punteggioGiunta(m).siRipeteBene, t.id).toBe(true);
+    const r = { x: 0.1, y: 0.13, larghezza: 0.63, altezza: 0.71, quadrato: false };
+    const pezzo = ritaglia(m, r);
+    expect(punteggioGiunta(pezzo).siRipeteBene, `${t.id} ritagliata`).toBe(false);
+    const sfumata = sfumaBordi(pezzo, STRISCIA_PREDEFINITA);
+    expect(punteggioGiunta(sfumata).siRipeteBene, `${t.id} sfumata`).toBe(true);
+    // Alla ripetizione consigliata i dettagli si stampano, a 5 mm quasi mai. Solo «venature» è
+    // fine anche così (nota in 13.3); «assi» ha poche fughe sottili a ogni misura.
+    const fini = (mm: number) =>
+      quotaDettagliFini(m, (0.4 / mm) * m.larghezza) > QUOTA_DETTAGLI_FINI;
+    expect(fini(t.ripetizioneMm), `${t.id} alla sua misura`).toBe(t.id === 'venature');
+    expect(fini(5), `${t.id} a 5 mm`).toBe(t.id !== 'assi');
   });
 
   it('i motivi geometrici si ripetono bene', () => {

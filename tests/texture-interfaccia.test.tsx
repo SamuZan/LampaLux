@@ -241,6 +241,15 @@ describe('controlli e aiuti', () => {
     expect(pagina()).toContain(t.propria);
   });
 
+  it('foglie: motivo di Lampalux con la sua ripetizione, gli altri tornano a quella solita', () => {
+    apri();
+    fireEvent.click(radio(testi.texture.motivi.foglie));
+    expect(base().texture.ripetizioneMm).toBe(40);
+    expect(pagina()).toContain(t.propria);
+    fireEvent.click(radio(testi.texture.motivi.carbonio));
+    expect(base().texture.ripetizioneMm).toBe(20);
+  });
+
   it('immagine propria: nome tagliato a 120 caratteri; toglierla torna liscio', async () => {
     const png = 'data:image/png;base64,iVBORw0KGgo=';
     const chiudi = vi.fn();

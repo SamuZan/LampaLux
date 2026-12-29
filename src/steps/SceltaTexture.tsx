@@ -15,7 +15,7 @@ import creditiManuali from '../data/credits.manual.json';
 import { TEXTURE } from '../data/texture.ts';
 import { mappaMotivo } from '../geometry/texture/campiona.ts';
 import { MOTIVI } from '../geometry/texture/index.ts';
-import { onde, squame } from '../geometry/texture/motiviPropri.ts';
+import { carbonio, foglie, onde, squame } from '../geometry/texture/motiviPropri.ts';
 import type { DefinizioneMotivo } from '../geometry/tipi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
@@ -61,7 +61,7 @@ const t = testi.passoTipo.texture;
 const LATO_MINIATURA_PX = 96;
 const URL_CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
 const TEXGROVE = creditiManuali.riferimenti.find((r) => r.id === 'texgrove');
-const MOTIVI_PROPRI: readonly string[] = [squame.id, onde.id];
+const MOTIVI_PROPRI: readonly string[] = [squame, onde, foglie, carbonio].map((m) => m.id);
 
 const FORMATI_PROPRI = ['image/png', 'image/jpeg', 'image/webp'];
 /** Le foto dei telefoni passano spesso i 4 MB; l'immagine si riduce comunque subito. */

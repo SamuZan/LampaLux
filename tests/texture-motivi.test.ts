@@ -41,8 +41,8 @@ const CASI = Object.values(MOTIVI).flatMap((m) =>
 );
 
 describe('motivi geometrici', () => {
-  it('sono 11, con l’id uguale alla chiave', () => {
-    expect(Object.keys(MOTIVI)).toHaveLength(11);
+  it('sono 13, con l’id uguale alla chiave', () => {
+    expect(Object.keys(MOTIVI)).toHaveLength(13);
     for (const [id, m] of Object.entries(MOTIVI)) expect(m.id).toBe(id);
   });
 
@@ -148,6 +148,33 @@ describe('motivi geometrici', () => {
     expect(squame(0.5, 0.2)).toBeLessThan(squame(0.5, 0.35));
     expect(squame(0.5, 0.35)).toBeGreaterThan(0.85);
     expect(squame(0.5, 0.401)).toBeLessThan(0.05);
+  });
+
+  it('foglie: nervatura incisa al centro, sfondo liscio, colonne con la punta opposta', () => {
+    const foglie = campionaMotivo(motivo('foglie'));
+    expect(foglie(0.25, 0.5)).toBeLessThan(foglie(0.3, 0.55));
+    // Vicino alla punta (in alto) la foglia è più stretta che vicino al gambo.
+    expect(foglie(0.4, 0.2)).toBe(0);
+    expect(foglie(0.4, 0.8)).toBeGreaterThan(0.3);
+    for (const [u, v] of [
+      [0.3, 0.55],
+      [0.4, 0.8],
+      [0.12, 0.31],
+    ] as const)
+      expect(foglie(u + 0.5, 0.5 - v)).toBeCloseTo(foglie(u, v), 9);
+  });
+
+  it('fibra di carbonio: ogni nastro passa sopra due, un posto più in là a ogni fila', () => {
+    const carbonio = campionaMotivo(motivo('carbonio'));
+    // Centro del tratto verticale del primo nastro: lungo due file, poi passa sotto.
+    expect(carbonio(0.125, 0.25)).toBe(1);
+    expect(carbonio(0.125, 0)).toBe(0);
+    for (const [u, v] of [
+      [0.11, 0.07],
+      [0.42, 0.63],
+      [0.8, 0.33],
+    ] as const)
+      expect(carbonio(u + 0.25, v - 0.25)).toBeCloseTo(carbonio(u, v), 9);
   });
 
   it('ogni parametro ha limiti sensati e i testi in ogni lingua', () => {

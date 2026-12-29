@@ -439,10 +439,10 @@
   "texture": {
     "categorie": {
       "legno": "Wood",
-      "pietra": "Stone",
+      "pietra": "Stone and concrete",
       "muratura": "Bricks and tiles",
       "metallo": "Metal",
-      "intreccio": "Fabrics and weaves"
+      "intreccio": "Fabrics, leather and weaves"
     },
     "motivi": {
       "godronatura": "Knurling",
@@ -455,7 +455,9 @@
       "mattoni": "Small bricks",
       "intreccio": "Woven threads",
       "squame": "Scales",
-      "onde": "Waves"
+      "onde": "Waves",
+      "foglie": "Leaves",
+      "carbonio": "Carbon fibre"
     },
     "nomi": {
       "corteccia": "Bark",
@@ -465,6 +467,7 @@
       "roccia-costiera": "Coastal rock",
       "roccia-stratificata": "Layered rock",
       "pietre-irregolari": "Irregular stones",
+      "blocchi-di-cemento": "Concrete blocks",
       "mattoni": "Bricks",
       "tegole": "Flat roof tiles",
       "spina-di-pesce": "Herringbone tiles",
@@ -473,7 +476,8 @@
       "cotta-di-maglia": "Chainmail",
       "intreccio-largo": "Wide weave",
       "vimini": "Wicker",
-      "tessuto-di-lana": "Wool fabric"
+      "tessuto-di-lana": "Wool fabric",
+      "pelle-imbottita": "Padded leather"
     }
   },
   "fonti": {

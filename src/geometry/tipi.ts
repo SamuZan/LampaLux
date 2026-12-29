@@ -170,6 +170,8 @@ export interface DefinizioneMotivo {
    * ripetizione: per vederlo bene la mesh deve avere un passo di circa la metà.
    */
   dettaglio(valori: ValoriParametri): number;
+  /** Larghezza consigliata, se il disegno chiede più spazio di quella predefinita. Scelta di progetto. */
+  ripetizioneMm?: number;
   /** `u` da sinistra a destra, `v` dall'alto in basso. I `valori` sono già risolti. */
   altezza(u: number, v: number, valori: ValoriParametri): number;
 }

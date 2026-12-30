@@ -113,6 +113,7 @@ export function creaProgettoPredefinito(nome: string, adesso: Date = new Date())
         personalizzata: basePersonalizzataPredefinita(),
       },
       alimentazione: { tipo: 'filo' },
+      powerBank: null,
       piantana: { altezzaSteloMm: 1200, diametroSteloMm: 20, stelo: 'segmenti_filetto' },
       sospensione: { lunghezzaCavoMm: 800 },
       parametri: {},

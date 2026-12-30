@@ -49,6 +49,8 @@ export interface IngressoGuida {
   diviso: boolean;
   /** C'è la parte `diffusore` tra i pezzi (compito 9.2c). */
   diffusoreStampato: boolean;
+  /** La geometria ha fatto il vano del power bank (parte `coperchio_batteria`, compito 14.4d). */
+  vanoFatto: boolean;
 }
 
 /** Sotto questa profondità un rilievo è «sottile» e si consigliano strati più bassi: scelta di progetto. */
@@ -70,6 +72,7 @@ export function guidaStampa({
   capovolta,
   diviso,
   diffusoreStampato,
+  vanoFatto,
 }: IngressoGuida): GuidaStampa {
   const famiglia = FAMIGLIE_SLICER.find((f) => f.id === progetto.export.slicer);
   const sistema = sistemaPerId(progetto.export.sistemaMultimateriale);
@@ -167,8 +170,8 @@ export function guidaStampa({
   // Diffusore: filamento, come si stampa e montaggio (compito 9.2c).
   sezioni.push(...guidaDiffusore(progetto, diffusoreStampato));
 
-  // Montaggio a filo o a batteria e come si accende (compito 14.4a).
-  const alimentazione = guidaAlimentazione(progetto);
+  // Montaggio a filo o a batteria e come si accende (compiti 14.4a e 14.4d).
+  const alimentazione = guidaAlimentazione(progetto, vanoFatto);
   sezioni.push(...alimentazione.sezioni);
 
   const precauzioni: RigaGuida[] = [...kit.precauzioni, ...alimentazione.precauzioni];

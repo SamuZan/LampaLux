@@ -686,7 +686,23 @@
       "categoria": "lampadine",
       "definizione": "The low-voltage power of USB sockets: those of a computer, a charger or a power bank. A 5 V light connects only there, never to the 230 V mains; conversely, a normal bulb does not light up from a USB socket. The current, in amps, matters too: the socket must supply at least as much as the light needs.",
       "esempio": "A 1.5 W LED strip at 5 V needs 0.3 A: any power bank can run it.",
-      "correlati": ["lampadina-ricaricabile", "driver-led"]
+      "correlati": ["power-bank", "lampadina-ricaricabile", "driver-led"]
+    },
+    {
+      "id": "power-bank",
+      "termine": "Power bank",
+      "categoria": "lampadine",
+      "definizione": "A finished rechargeable battery, closed in its own shell, with USB sockets to power other devices. In Lampalux it can sit in a compartment under the base and power a 5 V USB light. Use it as it is: it is never opened or soldered.",
+      "esempio": "If it wears out, take off the cover and fit another one with the same dimensions.",
+      "correlati": ["usb-5v", "capacita-nominale", "lampadina-ricaricabile"]
+    },
+    {
+      "id": "capacita-nominale",
+      "termine": "Rated capacity",
+      "categoria": "lampadine",
+      "definizione": "The charge a power bank really delivers from its USB socket, in milliamp-hours (mAh) at 5 V. It is smaller than the large number on the box, which is the charge of the internal cells at about 3.7 V. This is the one used to estimate how long the light lasts.",
+      "esempio": "A “10000 mAh” power bank may have a rated capacity of 5500 mAh: at 5 V that is 27.5 Wh, about 18 hours with a 1.5 W light.",
+      "correlati": ["power-bank", "usb-5v"]
     }
   ]
 }

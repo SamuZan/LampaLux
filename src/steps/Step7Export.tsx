@@ -237,6 +237,7 @@ export function Step7Export() {
       diffusoreStampato:
         progetto.paralume.diffusore.attivo &&
         !esiti.paralume.avvisi.includes('diffusore_senza_guida'),
+      vanoFatto: !esiti.supporto.avvisi.includes('power_bank_non_entra'),
     });
   };
 

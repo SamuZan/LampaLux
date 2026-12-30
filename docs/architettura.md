@@ -61,6 +61,7 @@ Unità: suffisso `Mm` = millimetri (lampada), `M` = metri (stanza), `Deg` = grad
 | `lampada.base.personalizzata.fianco` | `{ punti: { h, r }[], raccordo: curva \| spigolo }` | dritto, curva | `h` 0 = a terra, 1 = in cima; `r` relativo alla misura massima. Punti fuori ordine o mancanti: `puntiFianco` |
 | `lampada.base.personalizzata.uscitaCavoDeg` | gradi | 0 | Antiorario visto dall'alto; 0 = +x, come nella base standard |
 | `lampada.alimentazione` | `{ tipo: filo }` \| `{ tipo: lampadina_ricaricabile }` \| `{ tipo: power_bank, misureMm: { l, w, h }, massaG, energia }` | filo | Versione 8. `energia` = capacità nominale in uscita scritta sul power bank, in **mAh a 5 V** (non quella delle celle a 3,7 V); null = non dichiarata |
+| `lampada.powerBank` | `{ misureMm, massaG, energia }` \| null | null | Ultimo power bank usato (14.4d), da ritrovare tornando a quella alimentazione. `.default(null)`, nessuna migrazione |
 | `lampada.piantana` | `{ altezzaSteloMm, diametroSteloMm, stelo: segmenti_filetto\|segmenti_baionetta\|tubo_commerciale }` | 1200, 20, segmenti_filetto | |
 | `lampada.sospensione.lunghezzaCavoMm` | numero > 0 | 800 | |
 | **Step 2** `paralume.altezzaMm`, `paralume.diametroMm` | numeri > 0 | 220, 160 | Diametro massimo esterno |
@@ -430,7 +431,7 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 | `stabilita` | angolo di ribaltamento dal contesto; 15° | attenzione: diametro minimo, se c'è |
 | `batteria` (solo a batteria) | lampadina ricaricabile: apertura del paralume e quella che serve alla mano | attenzione, senza correzione: si cambia il paralume nello step 2 |
 | `batteria` (power bank) | larghezza della base e la minima per cui il vano entra; nella lampada da terra, se allargare la base non basta, quella del fondo del paralume | attenzione: diametro minimo; per il paralume nessuna correzione |
-| `luce` | alimentazione e quella che vuole la luce scelta | attenzione: un'alimentazione adatta, mai il power bank (servono le sue misure) |
+| `luce` | alimentazione e quella che vuole la luce scelta | attenzione: un'alimentazione adatta; il power bank solo come `limite`, perché le sue misure le mette `passaA` |
 
 - **Verso di stampa**: `versoDiStampa(fianco, altezza, raggio, versi)`, con `versi` da `versiPossibili(lampada)`. Diritta: il raggio cresce verso l'alto al massimo di 45°; capovolta: verso il basso. Con sabbia o power bank solo capovolta. La lampada da terra solo diritta: capovolta, il gradino su cui poggia il paralume sarebbe uno sbalzo. Se vanno bene tutti e due vince capovolta. Con `raccordo: curva` conta la pendenza vera della curva (`pendenzeEstreme`), che tra due punti può essere più ripida della corda.
 - **Le correzioni del fianco lo allargano soltanto** (scelta di progetto): così le pareti non si assottigliano, l'appoggio a terra non si riduce e una regola non disfa l'altra. `limitaFianco` sceglie il verso che sposta meno il punto più spostato e non tocca un fianco già valido.
@@ -449,7 +450,7 @@ Step 1, `src/steps/base/` (compito 14.3).
 Compito 14.4a. Il campo è `lampada.alimentazione`; `src/store/alimentazione.ts` è l'unico posto che ne ricava le conseguenze.
 - **Base senza cavo**: `conCavo(lampada)` in `regoleBase.ts`. Con `lampadina_ricaricabile` spariscono canale e uscita, restano tubetto e dado; il fianco è chiuso, la texture copre tutto il giro e la sabbia ha più posto. L'uscita del cavo scelta resta salvata. Una sospensione conta sempre come a filo: pende dal cavo.
 - **Lumen**: `lampadinaInUso(lampadina, lampada)` dà la lampadina con `lumenABatteria` al posto di `lumen`, solo a batteria e solo se dichiarati. Si chiama prima di `src/physics/`, che non sa nulla di batterie: chi calcola o disegna la luce parte da lì.
-- **Cosa alimenta la luce** (14.4b): `alimentazioneLuce(lampadina)` risponde `rete_230V`, `usb_5V` o `batteria` per tutte, kit LED compresi. Un kit a 5 V conta come USB solo senza driver esterno: con il driver, com'è venduto, va alla rete. Una luce USB va solo con `power_bank`; finché quella base non c'è (14.4d) gli step 1 e 3 lo dicono e propongono solo di cambiare luce.
+- **Cosa alimenta la luce** (14.4b): `alimentazioneLuce(lampadina)` risponde `rete_230V`, `usb_5V` o `batteria` per tutte, kit LED compresi. Un kit a 5 V conta come USB solo senza driver esterno: con il driver, com'è venduto, va alla rete. Una luce USB va solo con `power_bank`.
 - **Lampadina adatta**: `alimentazioniLampadina`. Una ricaricabile con `ricarica: 'usb'` va solo a batteria, perché l'attacco non la alimenta; le altre ricaricabili vanno in tutti e due i modi. Se non vanno d'accordo gli step 1 e 3 offrono due uscite, senza cambiare niente da soli.
 - **Ricarica a mano** (`src/geometry/apertura.ts`, scelta di progetto): servono **100 mm** (`APERTURA_MANO_MM`), cioè una mano di taglio con il pollice raccolto, oppure il diametro della lampadina più 18 mm per lato per le dita, se è di più. Si misura dal lato opposto all'attacco; se il paralume si sfila conta il lato più largo. Non è una norma né una misura presa: è prudente e dà solo un'attenzione.
 - **Istruzioni**: `src/export/alimentazione.ts` scrive «Come si accende», montaggio e precauzioni per lo step 7, per la guida e per i file esportati.
@@ -464,6 +465,14 @@ Compito 14.4c. `supporto/postoVano.ts` (misure e posizione, senza manifold), `po
 - **Parametri** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): gioco, larghezza e spessore della spina, diametro del cavetto, vite. Sono misure da prendere con il righello, non dati di prodotto.
 - **Regola `batteria`**: prova il vano sulla base già corretta da `correggiBase`, perché allargare il fianco sposta anche la curva. Costa circa 25 ms, fino a 250 quando il vano non entra.
 - **Stabilità**: `RisultatoSupporto.powerBank.baricentroMm`, con la massa scritta in `lampada.alimentazione`.
+
+### Power bank: scelta, passaggio della luce e istruzioni
+Compito 14.4d.
+- **Cambiare alimentazione** passa sempre da `passaA` (`store/alimentazione.ts`): il power bank scelto resta in `lampada.powerBank` e si ritrova tornando indietro. Quel campo non entra nel confronto A/B, perché la lampada non lo usa. La prima volta si parte dal modello più corto dell'elenco.
+- **Modello**: nel progetto ci sono solo misure, massa e capacità; `modelloPowerBank` riconosce il modello dell'elenco da questi dati. Corrente massima e spegnimento automatico si dicono solo se il modello è riconosciuto.
+- **La spina non passa dal centro della lampada**: è la striscia a salire dal vano, dal capo senza cavo, e la spina resta nel vano. `geometry/passaggioStriscia.ts` controlla i fori (diagonale della sezione più 0,3 mm, scelta di progetto) e propone il passacavo giusto. Il tubetto M10×1 non si usa: il paralume si incolla. Con il power bank il foro della base da tavolo segue il passacavo, se è più largo del tubetto.
+- **Regola `luce`**: `limite` è l'alimentazione preferita della luce; il pulsante degli step 1 e 3 la mette con `passaA`, power bank compreso.
+- **Istruzioni**: `guidaAlimentazione(progetto, vanoFatto)`. Se il vano non è stato fatto lo dice e toglie vite e coperchio.
 
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).

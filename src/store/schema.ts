@@ -173,21 +173,24 @@ export const basePersonalizzataPredefinita = (): BasePersonalizzata => ({
   uscitaCavoDeg: 0,
 });
 
+const datiPowerBankSchema = z.object({
+  /** Misure del power bank appoggiato di piatto: lunghezza, larghezza, spessore. */
+  misureMm: z.object({ l: positivo, w: positivo, h: positivo }),
+  massaG: positivo,
+  /**
+   * Capacità nominale in uscita scritta sul power bank, in mAh a 5 V; null = non dichiarata. Non
+   * è la capacità delle celle a 3,7 V, il numero più grande sulla scatola.
+   */
+  energia: positivo.nullable(),
+});
+
+export type DatiPowerBank = z.infer<typeof datiPowerBankSchema>;
+
 /** Da dove arriva la corrente (compito 14.1). */
 export const alimentazioneSchema = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('filo') }),
   z.object({ tipo: z.literal('lampadina_ricaricabile') }),
-  z.object({
-    tipo: z.literal('power_bank'),
-    /** Misure del power bank appoggiato di piatto: lunghezza, larghezza, spessore. */
-    misureMm: z.object({ l: positivo, w: positivo, h: positivo }),
-    massaG: positivo,
-    /**
-     * Capacità nominale in uscita scritta sul power bank, in mAh a 5 V; null = non dichiarata. Non
-     * è la capacità delle celle a 3,7 V, il numero più grande sulla scatola.
-     */
-    energia: positivo.nullable(),
-  }),
+  datiPowerBankSchema.extend({ tipo: z.literal('power_bank') }),
 ]);
 
 export type Alimentazione = z.infer<typeof alimentazioneSchema>;
@@ -211,6 +214,12 @@ export const lampadaSchema = z.object({
     personalizzata: basePersonalizzataSchema,
   }),
   alimentazione: alimentazioneSchema,
+  /**
+   * Ultimo power bank usato, da ritrovare tornando a quella alimentazione (compito 14.4d): lo scrive
+   * `passaA` (store/alimentazione.ts). Quello in uso sta in `alimentazione`. Assente nei progetti
+   * salvati prima: null, senza migrazione.
+   */
+  powerBank: datiPowerBankSchema.nullable().default(null),
   piantana: z.object({
     altezzaSteloMm: positivo,
     diametroSteloMm: positivo,

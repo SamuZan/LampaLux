@@ -63,6 +63,7 @@ Units: suffix `Mm` = millimetres (lamp), `M` = metres (room), `Deg` = degrees, `
 | `lampada.base.personalizzata.fianco` | `{ punti: { h, r }[], raccordo: curva \| spigolo }` | straight, curve | Side profile, smooth or with edges. `h` 0 = on the floor, 1 = top; `r` relative to the largest dimension. Unordered or missing points: `puntiFianco` |
 | `lampada.base.personalizzata.uscitaCavoDeg` | degrees | 0 | Cable exit, counter-clockwise from above; 0 = +x, as in the standard base |
 | `lampada.alimentazione` | `{ tipo: filo }` \| `{ tipo: lampadina_ricaricabile }` \| `{ tipo: power_bank, misureMm: { l, w, h }, massaG, energia }` | wired | Version 8: wired, rechargeable bulb or power bank. `energia` = rated output capacity printed on the power bank, in **mAh at 5 V** (not that of the 3.7 V cells); null = not declared |
+| `lampada.powerBank` | `{ misureMm, massaG, energia }` \| null | null | Last power bank used (14.4d), restored when going back to that supply. `.default(null)`, no migration |
 | `lampada.piantana` | `{ altezzaSteloMm, diametroSteloMm, stelo: segmenti_filetto\|segmenti_baionetta\|tubo_commerciale }` | 1200, 20, segmenti_filetto | Stem: threaded segments, bayonet segments, commercial tube |
 | `lampada.sospensione.lunghezzaCavoMm` | number > 0 | 800 | Cable length |
 | **Step 2** `paralume.altezzaMm`, `paralume.diametroMm` | numbers > 0 | 220, 160 | Maximum outer diameter of the shade |
@@ -428,7 +429,7 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 | `stabilita` | tipping angle from the context; 15° | `attenzione`: minimum diameter, if any |
 | `batteria` (battery only) | rechargeable bulb: opening of the shade and the one a hand needs | `attenzione`, no fix: the shade is changed in step 2 |
 | `batteria` (power bank) | width of the base and the smallest one the compartment fits in; for the floor lamp, if a wider base is not enough, that of the shade bottom | `attenzione`: smallest diameter; no fix for the shade |
-| `luce` (light) | power supply and the one the chosen light needs | `attenzione`: a suitable supply, never the power bank (its sizes are needed) |
+| `luce` (light) | power supply and the one the chosen light needs | `attenzione`: a suitable supply; the power bank only as `limite`, because `passaA` supplies its sizes |
 
 - **Print orientation**: `versoDiStampa(fianco, altezza, raggio, versi)`, with `versi` from `versiPossibili(lampada)`. Upright (`diritta`): the radius grows upwards by 45° at most; upside down (`capovolta`): downwards. With sand or a power bank only upside down. The floor lamp only upright: upside down, the step the shade rests on would be an overhang. If both work, upside down wins. With `raccordo: curva` the true slope of the curve counts (`pendenzeEstreme`): between two points it can be steeper than the chord.
 - **Fixes to the side only widen it** (design choice): walls don't get thinner, the footprint doesn't shrink and one rule doesn't undo another. `limitaFianco` picks the orientation that moves the most-moved point least, and leaves an already valid side alone.
@@ -447,7 +448,7 @@ Step 1, `src/steps/base/` (task 14.3).
 Task 14.4a. The field is `lampada.alimentazione`; `src/store/alimentazione.ts` is the only place that derives its consequences.
 - **Base without a cable**: `conCavo(lampada)` in `regoleBase.ts`. With `lampadina_ricaricabile` the channel and the outlet disappear, the threaded tube and nut stay; the side is closed, the texture covers the whole turn and the sand has more room. The chosen cable outlet stays saved. A pendant always counts as wired: it hangs from its cable.
 - **Lumens**: `lampadinaInUso(lampadina, lampada)` returns the bulb with `lumenABatteria` in place of `lumen`, only on battery and only if declared. It is called before `src/physics/`, which knows nothing about batteries: whatever calculates or draws the light starts from it.
-- **What powers the light** (14.4b): `alimentazioneLuce(lampadina)` answers `rete_230V`, `usb_5V` or `batteria` for every light, LED kits included. A 5 V kit counts as USB only without an external driver: with the driver, as sold, it runs from the mains. A USB light only suits `power_bank`; until that base exists (14.4d) steps 1 and 3 say so and only offer to change the light.
+- **What powers the light** (14.4b): `alimentazioneLuce(lampadina)` answers `rete_230V`, `usb_5V` or `batteria` for every light, LED kits included. A 5 V kit counts as USB only without an external driver: with the driver, as sold, it runs from the mains. A USB light only suits `power_bank`.
 - **Suitable bulb**: `alimentazioniLampadina`. A rechargeable bulb with `ricarica: 'usb'` only suits the battery supply, because the cap does not power it; the other rechargeable ones suit both. When they do not match, steps 1 and 3 offer two ways out and never change anything by themselves.
 - **Charging by hand** (`src/geometry/apertura.ts`, design choice): **100 mm** are needed (`APERTURA_MANO_MM`), that is a hand edge-on with the thumb tucked in, or the bulb diameter plus 18 mm per side for the fingers, if larger. It is measured from the end opposite the fitting; if the shade lifts off, the wider end counts. It is neither a standard nor a measurement: it is cautious and only gives a warning.
 - **Instructions**: `src/export/alimentazione.ts` writes "How it turns on", assembly and precautions for step 7, the guide and the exported files.
@@ -462,6 +463,14 @@ Task 14.4c. `supporto/postoVano.ts` (sizes and position, no manifold), `postoVan
 - **Parameters** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): clearance, plug width and thickness, cable diameter, screw. They are to be measured with a ruler, not product data.
 - **Rule `batteria`**: it tries the compartment on the base already corrected by `correggiBase`, because widening the side also moves the curve. It takes about 25 ms, up to 250 when the compartment does not fit.
 - **Stability**: `RisultatoSupporto.powerBank.baricentroMm`, with the mass written in `lampada.alimentazione`.
+
+### Power bank: choice, path of the light and instructions
+Task 14.4d.
+- **Changing the power supply** always goes through `passaA` (`store/alimentazione.ts`): the chosen power bank stays in `lampada.powerBank` and is restored when going back. That field is left out of the A/B comparison, because the lamp does not use it. The first time it starts from the shortest model in the list.
+- **Model**: the project only holds sizes, mass and capacity; `modelloPowerBank` recognises the model from them. Maximum current and automatic switch-off are only stated for a recognised model.
+- **The plug does not pass through the centre of the lamp**: the strip goes up from the compartment, starting with the end that has no cable, and the plug stays below. `geometry/passaggioStriscia.ts` checks the holes (diagonal of the cross-section plus 0.3 mm, a design choice) and suggests the right cable passage. The M10×1 tube is not used: the shade is glued. With a power bank the hole in the table base follows the cable passage when that is wider than the tube.
+- **`luce` rule**: `limite` is the light's preferred supply; the button in steps 1 and 3 applies it with `passaA`, power bank included.
+- **Instructions**: `guidaAlimentazione(progetto, vanoFatto)`. If the compartment was not made it says so and leaves out the screw and the cover.
 
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).

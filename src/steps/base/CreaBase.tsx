@@ -78,6 +78,9 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
   const minimo = (h: number) => raggioMinimoA(interno?.minimi ?? [], h);
   const presenti = [...new Set(interno?.ingombri.map((o) => o.tipo)), 'vietata' as const];
   const cavo = conCavo(lampada);
+  const conPowerBank = lampada.alimentazione.tipo === 'power_bank';
+  // Con il power bank la stessa direzione sceglie il lato della finestra di ricarica.
+  const testiUscita = conPowerBank ? t.interno.powerBank : t.interno;
   const uscita = Math.round(giro(personalizzata.uscitaCavoDeg)) % 360;
   const rientranza = uscitaInRientranza(personalizzata);
 
@@ -171,7 +174,13 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
                 minimo,
               }}
             />
-            <p className="nota">{cavo ? t.fianco.legenda : t.fianco.legendaSenzaCavo}</p>
+            <p className="nota">
+              {conPowerBank
+                ? t.fianco.legendaPowerBank
+                : cavo
+                  ? t.fianco.legenda
+                  : t.fianco.legendaSenzaCavo}
+            </p>
             <ul className="base-legenda">
               {presenti.map((tipo) => (
                 <li key={tipo}>
@@ -198,8 +207,8 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
         {/* Senza cavo l'uscita scelta resta salvata: tornando al filo si ritrova. */}
         {cavo && (
           <SelettoreAngolo
-            etichetta={t.interno.uscita}
-            istruzioni={formatta(t.interno.aiutoUscita, {
+            etichetta={testiUscita.uscita}
+            istruzioni={formatta(testiUscita.aiutoUscita, {
               passo: PASSO_USCITA,
               passoGrande: PASSO_GRANDE_USCITA,
             })}
@@ -213,7 +222,7 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
         )}
         {cavo && rientranza !== null && (
           <div className="base-consiglio">
-            <p>{t.interno.punta}</p>
+            <p>{testiUscita.punta}</p>
             <button type="button" onClick={() => cambia({ uscitaCavoDeg: rientranza })}>
               {t.interno.spostaUscita}
             </button>

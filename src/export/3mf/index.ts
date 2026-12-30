@@ -318,6 +318,7 @@ export function contenuto3mf({
     capovolta: paralume.capovolta,
     diviso: paralume.pezzi.length > 0,
     diffusoreStampato: conDiffusore,
+    vanoFatto: supporto?.parti.some((p) => p.tipo === 'coperchio_batteria') ?? false,
   });
   return { modo, filamenti, piatti, guida, istruzioni: guidaInTesto(guida) };
 }

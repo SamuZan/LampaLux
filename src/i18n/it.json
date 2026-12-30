@@ -1069,12 +1069,17 @@
       "telecomando": "Con il telecomando della lampadina. Se è a infrarossi, puntalo verso un'apertura del paralume.",
       "app": "Dall'app della lampadina, che deve restare alimentata.",
       "pulsante": "La scheda non dichiara telecomando né app: cerca il pulsante sulla lampadina.",
-      "interruttore": "Dall'interruttore sul cavo o dalla presa: la base non ha pulsanti."
+      "interruttore": "Dall'interruttore sul cavo o dalla presa: la base non ha pulsanti.",
+      "telecomando_usb": "Con il telecomando della luce. Se è a infrarossi, puntalo verso un'apertura del paralume.",
+      "tasti_cavo": "Con i tasti sul cavo della luce: lasciali fuori dalla finestra di ricarica, così ci arrivi.",
+      "power_bank": "La luce non ha un comando suo. Si accende e si spegne dal power bank: con il suo pulsante, se funziona così, o staccando la spina dalla finestra.",
+      "usb_ignoto": "La scheda della luce non dice come si accende: guarda se c'è un tasto sul cavo. Se non c'è, usa il power bank: il suo pulsante, se funziona così, o la spina."
     },
     "autonomia": "Autonomia dichiarata: {ore} ore al massimo della luce.",
     "sezioneMontaggio": {
       "filo": "Montaggio della lampada a filo",
-      "lampadina_ricaricabile": "Montaggio della lampada a batteria"
+      "lampadina_ricaricabile": "Montaggio della lampada a batteria",
+      "power_bank": "Montaggio della lampada con il power bank"
     },
     "nonRicaricabile": "Attenzione: la lampadina scelta non ha la batteria. Serve una [[lampadina-ricaricabile|lampadina ricaricabile]], oppure torna «A filo» nello step 1.",
     "soloBatteria": "Attenzione: la lampadina scelta va solo con la sua batteria e non usa il cavo.",
@@ -1106,7 +1111,49 @@
       "maiRete": "Il portalampada della versione a batteria non si collega mai alla rete elettrica: serve solo a reggere la lampadina.",
       "batteriaRovinata": "Non usare e non ricaricare una lampadina ammaccata, gonfia o che scotta.",
       "ce": "Con il cavo di rete usa un portalampada con la [[marcatura-ce|marcatura CE]] e con il serracavo.",
-      "spina": "Scollega la spina prima di aprire la lampada o cambiare la lampadina."
+      "spina": "Scollega la spina prima di aprire la lampada o cambiare la lampadina.",
+      "integro": "Usa solo un power bank finito e integro, mai celle sciolte o batterie smontate.",
+      "gonfio": "Se il power bank si gonfia, scotta o ha un odore strano, staccalo, toglilo dalla lampada e non usarlo più.",
+      "primaProva": "La prima volta resta vicino alla lampada accesa per un paio d'ore e controlla che il power bank non scotti. Non coprire la finestra."
+    },
+    "powerBank": {
+      "autonomia": "Autonomia stimata: circa {ore} ore al massimo della luce. È la [[capacita-nominale|capacità nominale]] divisa per i watt: quella vera può essere più corta.",
+      "autonomiaIgnota": "Autonomia non stimabile: manca la [[capacita-nominale|capacità nominale]] del power bank.",
+      "corrente": "La luce chiede {chiesta} A e il power bank ne dà fino a {massima}: basta.",
+      "correnteIgnota": "La luce chiede {chiesta} A: controlla che la presa del tuo power bank ne dia almeno altrettanti.",
+      "correnteScarsa": "Attenzione: la luce chiede {chiesta} A e questo power bank ne dà al massimo {massima}. Scegli un power bank più potente o una luce che chiede meno.",
+      "spegnimento": {
+        "si_spegne": "Questo power bank si spegne da solo quando la luce consuma poco: provalo con la tua luce prima di stampare.",
+        "modalita_dedicata": "Con una luce che consuma poco questo power bank può spegnersi: ha una modalità per i piccoli consumi, da attivare con il suo pulsante. Quanto dura non è dichiarato: provalo con la tua luce prima di stampare.",
+        "ignoto": "Un power bank può spegnersi da solo quando la luce consuma poco. Di questo non lo sappiamo: provalo con la tua luce prima di stampare."
+      }
+    },
+    "sezioneComprare": "Da comprare per la base con il power bank",
+    "comprare": {
+      "luce": "Luce USB a 5 V: {nome}, codice {codice}.",
+      "luceSenzaCodice": "Luce USB a 5 V: {nome}.",
+      "luceDaScegliere": "Una luce USB a 5 V: sceglila nello step 3.",
+      "powerBank": "Power bank: {nome}, {l} × {w} × {h} mm.",
+      "powerBankProprio": "Power bank: quello che hai misurato, {l} × {w} × {h} mm. Con misure diverse il vano non va bene.",
+      "vite": "1 vite per plastica a testa svasata, {d} mm di diametro, lunga 10-12 mm.",
+      "colla": "Colla adatta al tuo filamento, per fissare il paralume."
+    },
+    "vanoAssente": "Attenzione: il power bank non entra nella base e il suo vano non è stato fatto. Torna allo step 1, «Controlli di progetto», prima di stampare.",
+    "passiPowerBank": {
+      "prova": "Prima di montare, collega la luce al power bank e guarda che resti accesa.",
+      "cavo": "Misura il cavo della luce, dalla spina al primo LED: deve essere lungo almeno {cm} cm circa.",
+      "fissa": {
+        "terra": "Incolla il paralume nella sua sede sullo zoccolo e aspetta che la colla sia asciutta.",
+        "tavolo": "Incolla il paralume al centro della base, con i due fori allineati, e aspetta che la colla sia asciutta. Poi solleva la lampada sempre dalla base.",
+        "piantana": "Incolla il paralume in cima allo stelo, con i due fori allineati, e aspetta che la colla sia asciutta. Poi solleva la lampada sempre dalla base."
+      },
+      "sali": "Appoggia la lampada su un fianco. Dal vano, infila la striscia nel foro al centro partendo dal capo senza cavo e falla salire fino al paralume. La spina resta nel vano: non tagliare e non saldare niente.",
+      "incolla": "Incolla la striscia sulla colonna, come dicono le sue istruzioni.",
+      "kit": "Monta la luce nel paralume come dicono le sue istruzioni e porta la spina nel vano.",
+      "powerBank": "Collega la spina al power bank e fai passare il cavo nel solco. Metti il power bank nel vano, con le prese e il pulsante verso la finestra.",
+      "avanzo": "Il cavo che avanza e gli eventuali tasti restano fuori dalla finestra: raccoglili con una fascetta.",
+      "coperchio": "Chiudi il coperchio: prima le due linguette, poi la vite, senza stringere troppo.",
+      "ricarica": "Per ricaricare usa la finestra sul fianco: il coperchio resta chiuso."
     }
   },
   "esportazione3mf": {
@@ -1271,10 +1318,12 @@
           "vuoto": "Spazio sotto il paralume",
           "canale": "Canale del cavo",
           "sabbia": "Sabbia",
-          "vietata": "Qui i punti non possono andare"
+          "vietata": "Qui i punti non possono andare",
+          "vano": "Power bank"
         },
         "solco": "Vicino al bordo il fianco è più basso del canale: per circa {mm} mm il cavo corre in un solco aperto, che si vede da sopra. Se non ti piace, alza il fianco vicino a terra.",
-        "legendaSenzaCavo": "Nel disegno: metà della base vista in sezione, dal centro (a sinistra) al bordo."
+        "legendaSenzaCavo": "Nel disegno: metà della base vista in sezione, dal centro (a sinistra) al bordo.",
+        "legendaPowerBank": "Nel disegno: metà della base vista in sezione, dal centro (a sinistra) al lato della finestra di ricarica."
       },
       "interno": {
         "titolo": "Interno e cavo",
@@ -1282,7 +1331,12 @@
         "aiutoUscita": "Trascina il pallino sul lato da cui deve uscire il cavo. Con la tastiera: le frecce spostano di {passo}°, Pagina su e Pagina giù di {passoGrande}°.",
         "valoreUscita": "{gradi}°",
         "punta": "Il cavo esce da una punta della stella: il canale la taglierebbe.",
-        "spostaUscita": "Sposta in una rientranza"
+        "spostaUscita": "Sposta in una rientranza",
+        "powerBank": {
+          "uscita": "Finestra di ricarica",
+          "aiutoUscita": "Trascina il pallino sul lato in cui vuoi la finestra per arrivare alle prese del power bank. Con la tastiera: le frecce spostano di {passo}°, Pagina su e Pagina giù di {passoGrande}°.",
+          "punta": "La finestra di ricarica è su una punta della stella: la taglierebbe."
+        }
       },
       "controlli": {
         "titolo": "Controlli di progetto",
@@ -1359,15 +1413,15 @@
         "cambiaLampadina": "Scegli un'altra lampadina",
         "cambiaAlimentazione": {
           "filo": "Torna al filo",
-          "lampadina_ricaricabile": "Passa alla batteria"
+          "lampadina_ricaricabile": "Passa alla batteria",
+          "power_bank": "Passa al power bank"
         },
         "powerBank": {
           "ok": "Il power bank entra nel suo vano e si ricarica dalla finestra sul fianco.",
           "base": "Il power bank non entra in una base larga {valore} mm: ne servono almeno {limite}. Finché non entra, il vano non viene fatto.",
           "paralume": "Nella lampada da terra il power bank sta sotto il paralume, che in basso è largo {valore} mm: ne servono circa {limite}. Allargalo nello step 2. Finché non entra, il vano non viene fatto.",
           "troppoGrande": "Il power bank non entra in nessuna base che si possa proporre: controlla le sue misure."
-        },
-        "luceUsb": "Questa luce va con la [[usb-5v|presa USB a 5 V]]: non si collega alla rete e non ha una batteria sua. La base con il power bank non è ancora disponibile: scegli un'altra luce."
+        }
       },
       "fianchi": {
         "dritto": "Dritto",
@@ -1383,7 +1437,34 @@
         "note": {
           "filo": "Il cavo di rete entra dal fianco della base e sale al portalampada.",
           "lampadina_ricaricabile": "Nel portalampada va una [[lampadina-ricaricabile|lampadina ricaricabile]], che ha la batteria dentro: la base resta chiusa, senza cavo e senza parti elettriche. Per ricaricarla la sviti. Scegline una nello step 3.",
-          "power_bank": "Questo progetto usa un power bank: per ora si può solo tornare al filo o passare alla lampadina ricaricabile."
+          "power_bank": "Il [[power-bank|power bank]] sta sotto la base, chiuso da un coperchio, e si ricarica da una finestra sul fianco. Va con una luce [[usb-5v|USB a 5 V]]: una lampadina normale, a 230 V, con un power bank non si accende."
+        },
+        "tipoBatteria": "Quale batteria",
+        "opzioni": {
+          "lampadina_ricaricabile": {
+            "nome": "Lampadina ricaricabile (consigliata)",
+            "descrizione": "La più semplice da costruire: la batteria è già dentro la lampadina."
+          },
+          "power_bank": {
+            "nome": "Power bank",
+            "descrizione": "Una batteria che si può sostituire, in un vano sotto la base. Alimenta solo luci USB."
+          }
+        },
+        "powerBank": {
+          "modello": "Il tuo power bank",
+          "proprio": "Un altro: scrivo le misure",
+          "misure": "{l} × {w} × {h} mm, {massa} g.",
+          "aiutoProprio": "Misura il power bank appoggiato di piatto e pesalo con una bilancia da cucina.",
+          "lunghezza": "Lunghezza",
+          "larghezza": "Larghezza",
+          "spessore": "Spessore",
+          "peso": "Peso",
+          "conCapacita": "Conosco la capacità in uscita",
+          "aiutoCapacita": "È la [[capacita-nominale|capacità nominale]] a 5 V, scritta in piccolo sul power bank. Non è il numero grande sulla scatola. Serve solo a stimare l'autonomia.",
+          "capacita": "Capacità nominale a 5 V",
+          "senzaLuce": "Scegli una luce USB a 5 V nello step 3: qui vedrai quanto dura una carica.",
+          "daMisurare": "Spina, cavetto e vite",
+          "introMisurare": "Prima di stampare controlla queste misure con il righello, sul tuo power bank e sul cavo della luce."
         }
       }
     },
@@ -1952,7 +2033,9 @@
       "lumenMin": "Flusso minimo",
       "lumenMax": "Flusso massimo",
       "ricaricabili": "Solo ricaricabili",
-      "aiutoRicaricabili": "Mostra solo le [[lampadina-ricaricabile|lampadine ricaricabili]], con la batteria dentro."
+      "aiutoRicaricabili": "Mostra solo le [[lampadina-ricaricabile|lampadine ricaricabili]], con la batteria dentro.",
+      "usb": "Solo luci USB a 5 V",
+      "aiutoUsb": "Mostra solo le luci che vanno con un [[power-bank|power bank]]."
     },
     "controlli": {
       "fixed": "Non dimmerabile",
@@ -2406,7 +2489,19 @@
       "mostraTutte": "Mostra tutte le lampadine",
       "lumenIgnoti": "La scheda non dice quanta luce fa a batteria: la simulazione usa i [[lumen|lumen]] dichiarati, ma a batteria molte di queste lampadine ne fanno meno.",
       "lumenABatteria": "A batteria la simulazione usa {lumen} lm, il valore dichiarato per questo uso.",
-      "usb": "Questa luce va con la [[usb-5v|presa USB a 5 V]] e non ha una batteria sua: non collegarla mai alla rete a 230 V. La base con il power bank non è ancora disponibile: per ora scegli un'altra luce."
+      "usb": "Questa luce va con la [[usb-5v|presa USB a 5 V]] e non ha una batteria sua: non collegarla mai alla rete a 230 V. Serve la base con il [[power-bank|power bank]].",
+      "rete": "Hai scelto il power bank, ma questa lampadina vuole la corrente di rete a 230 V: con un power bank non si accende. Serve una luce [[usb-5v|USB a 5 V]].",
+      "haBatteria": "Questa lampadina ha già la batteria dentro: il power bank non le serve e non la alimenta.",
+      "mostraUsb": "Mostra le luci USB",
+      "passaggio": {
+        "titolo": "la luce deve salire dal vano",
+        "attacco": "La striscia si incolla su una colonna dentro il paralume: nello step 2 scegli l'attacco «Striscia LED» integrato.",
+        "stretto": "La striscia sale dal vano del power bank fino al paralume, attraverso il centro della base. Il foro più stretto è di {foro} mm e ne servono circa {servono}.",
+        "chiuso": "La striscia sale dal vano del power bank fino al paralume, ma il foro al centro del paralume è chiuso. Ne serve uno di circa {servono} mm.",
+        "nonPassa": "Nemmeno con il foro più largo ci passa: scegli una striscia più stretta.",
+        "allarga": "Allarga il foro",
+        "vaiForma": "Vai allo step 2"
+      }
     },
     "ricariche": {
       "usb": "con un cavo USB",

@@ -10,9 +10,10 @@ import {
 } from '../../geometry/supporto/regoleBase.ts';
 import { formatta } from '../../i18n/formatta.ts';
 import testi from '../../i18n/testi.ts';
+import { passaA } from '../../store/alimentazione.ts';
 import { useEsitoGeometria } from '../../store/esitoGeometria.ts';
 import { ID_STEP, useApp } from '../../store/progetto.ts';
-import type { Progetto } from '../../store/schema.ts';
+import type { Alimentazione, Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
 import { TestoConTermini } from '../../ui/TestoConTermini.tsx';
 import { calcolaStabilita } from '../stabilitaProgetto.ts';
@@ -27,11 +28,14 @@ const CORRETTE_SEMPRE: readonly IdRegolaBase[] = ['altezza', 'cavo', 'sabbia'];
 /** Regole che, oltre a «Sistema», portano dove si può rimediare. */
 const CON_USCITA: readonly IdRegolaBase[] = ['stabilita', 'batteria', 'luce'];
 
-/** La regola `luce` ha due uscite: il pulsante dice quale alimentazione mette. */
-const etichettaAlimentazione = (c: EsitoRegola['correzione']) => {
-  const tipo = c?.alimentazione?.tipo;
-  return tipo && tipo !== 'power_bank' ? t.cambiaAlimentazione[tipo] : null;
-};
+const luci = testi.passoLampadina.alimentazione;
+
+/**
+ * Alimentazione da proporre se la luce non va con quella scelta (regola `luce`): la preferita della
+ * luce, power bank compreso. Le misure le mette `passaA`.
+ */
+const alimentazioneAdatta = ({ id, limite }: EsitoRegola): Alimentazione['tipo'] | null =>
+  id === 'luce' && typeof limite === 'string' ? limite : null;
 
 const numero = (v: EsitoRegola['valore'], arrotonda: (n: number) => number) =>
   typeof v === 'number' ? formattaNumero(arrotonda(v), 0) : '';
@@ -50,7 +54,8 @@ function testoFuori(
     });
   }
   if (id === 'luce') {
-    if (limite === 'power_bank') return t.luceUsb;
+    if (limite === 'power_bank') return luci.usb;
+    if (valore === 'power_bank') return limite === 'filo' ? luci.rete : luci.haBatteria;
     return valore === 'filo' ? t.luceAFilo : fuori;
   }
   if (id === 'pareti')
@@ -120,7 +125,13 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
               ? t.powerBank.ok
               : formatta(t.regole[id].ok, { verso: versoScelto(lampada) })
             : testoFuori(r, lampada);
-        return { id, esito, testo, siSistema: r.correzione !== null, correzione: r.correzione };
+        return {
+          id,
+          esito,
+          testo,
+          siSistema: r.correzione !== null,
+          adatta: alimentazioneAdatta(r),
+        };
       }),
     [lampada, completo, fuoriDalPiatto],
   );
@@ -129,7 +140,9 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
     // Sulla lampada del momento: l'elenco può essere un passo indietro.
     const { progetto, aggiornaSezione } = useApp.getState();
     const regola = controllaBase(progetto.lampada, completo).find((r) => r.id === id);
-    if (regola?.correzione) aggiornaSezione('lampada', regola.correzione);
+    const adatta = regola && alimentazioneAdatta(regola);
+    if (adatta) aggiornaSezione('lampada', passaA(progetto.lampada, adatta));
+    else if (regola?.correzione) aggiornaSezione('lampada', regola.correzione);
     setFatto(formatta(t.sistemato, { regola: t.regole[id].nome }));
     // Il pulsante sparisce: il focus non deve perdersi.
     titolo.current?.focus();
@@ -147,7 +160,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
       </h4>
       <p className="nota">{t.introduzione}</p>
       <ul>
-        {righe.map(({ id, esito, testo, siSistema, correzione }) => (
+        {righe.map(({ id, esito, testo, siSistema, adatta }) => (
           <li key={id} className={`base-controllo base-controllo--${esito}`} data-regola={id}>
             <span className="base-controllo-icona" aria-hidden="true">
               {ICONE[esito]}
@@ -162,17 +175,17 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
               </p>
               {esito !== 'ok' && (siSistema || CON_USCITA.includes(id)) && (
                 <div className="base-azioni">
-                  {siSistema && (
+                  {(siSistema || adatta) && (
                     <button
                       type="button"
                       aria-label={
-                        id === 'luce'
+                        adatta
                           ? undefined
                           : formatta(t.sistemaEtichetta, { regola: t.regole[id].nome })
                       }
                       onClick={() => sistema(id)}
                     >
-                      {(id === 'luce' && etichettaAlimentazione(correzione)) || t.sistema}
+                      {adatta ? t.cambiaAlimentazione[adatta] : t.sistema}
                     </button>
                   )}
                   {id === 'luce' && (
@@ -180,7 +193,8 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
                       {t.cambiaLampadina}
                     </button>
                   )}
-                  {id === 'batteria' && (
+                  {/* Se basta allargare la base c'è già «Sistema»: il paralume non c'entra. */}
+                  {id === 'batteria' && !siSistema && (
                     <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('forma'))}>
                       {t.vaiForma}
                     </button>

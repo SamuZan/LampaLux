@@ -1101,7 +1101,7 @@ function applicaRegole(
 // ── Ciò che sta dentro, per l'editor del fianco (compito 14.3) ──────────────
 
 export interface IngombroInterno {
-  tipo: 'innesto' | 'sede' | 'vuoto' | 'canale' | 'sabbia';
+  tipo: 'innesto' | 'sede' | 'vuoto' | 'canale' | 'sabbia' | 'vano';
   daMm: number;
   aMm: number;
   /** Distanze dall'asse. */
@@ -1134,6 +1134,7 @@ export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): 
   const raggioTra = (daMm: number, aMm: number) =>
     raggioMinimoTra(fianco, daMm / altezzaMm, aMm / altezzaMm) * raggioMm;
 
+  const vano = postoVano(lampada, contesto.fondoParalume, m);
   const ingombri: IngombroInterno[] = [];
   const aggiungi = (
     tipo: IngombroInterno['tipo'],
@@ -1153,9 +1154,8 @@ export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): 
     const innesto = innestoBase(lampada, m);
     const centro = raggioCentro(innesto, m);
     const foro = innesto ? raggioForoCavo(m) : m.raggioRaccordo;
-    const quote: [number, number] = innesto
-      ? [altezzaMm - m.incastro, altezzaMm]
-      : [0, m.incasso.profondita];
+    const incasso = (vano?.posizione === 'sotto' ? vano.misure.cima : 0) + m.incasso.profondita;
+    const quote: [number, number] = innesto ? [altezzaMm - m.incastro, altezzaMm] : [0, incasso];
     aggiungi('innesto', [0, altezzaMm], [0, foro]);
     aggiungi('innesto', quote, [0, centro]);
     if (conSabbia(lampada)) {
@@ -1163,6 +1163,14 @@ export function internoBase(lampada: ParametriLampada, contesto: ContestoBase): 
       const dentro = raggioTra(0, soffitto) - m.parete;
       aggiungi('sabbia', [0, soffitto], [centro + m.parete, dentro]);
     }
+  }
+  if (vano) {
+    const { finestraMm, misure } = vano;
+    aggiungi(
+      'vano',
+      [misure.fondo, misure.cima],
+      [Math.max(0, finestraMm - misure.lunghezza), finestraMm],
+    );
   }
   const cielo = altezzaCanaleMm(lampada, m);
   const bordo =

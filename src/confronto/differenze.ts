@@ -23,11 +23,13 @@ export const CAMPI_PARAMETRI = Object.keys(t.campi) as (keyof typeof t.campi)[];
 /**
  * Non entrano nel confronto: `meta` (id, nome, date, variante: diversi per forza) e le scelte di
  * visualizzazione dello step 6, che non cambiano i risultati (il confronto calcola sia la notte sia
- * il giorno, e la heatmap o il rendering sono solo modi di guardare la scena).
+ * il giorno, e la heatmap o il rendering sono solo modi di guardare la scena). `lampada.powerBank`
+ * ricorda un power bank che la lampada non usa.
  */
 const IGNORATI: ReadonlySet<string> = new Set([
   'versioneSchema',
   'meta',
+  'lampada.powerBank',
   'simulazione.modalita',
   'simulazione.rendering',
   'simulazione.heatmap',

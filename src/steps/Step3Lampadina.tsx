@@ -3,7 +3,12 @@ import { LAMPADINE } from '../data/lampadine.ts';
 import type { Lampadina, LampadinaUtente } from '../data/schemaLampadina.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
-import { alimentazioneInUso, lampadinaInUso } from '../store/alimentazione.ts';
+import {
+  alimentazioneInUso,
+  alimentazioniLampadina,
+  lampadinaInUso,
+  type FiltroAlimentazione,
+} from '../store/alimentazione.ts';
 import { statoIniziale } from '../store/luce.ts';
 import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
@@ -13,6 +18,7 @@ import { Slider } from '../ui/Slider.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 import { AvvisoAlimentazione } from './AvvisoAlimentazione.tsx';
+import { AvvisoPassaggio } from './AvvisoPassaggio.tsx';
 import { BadgeLampadina } from './BadgeLampadina.tsx';
 import { ComeSiAccende } from './ComeSiAccende.tsx';
 import { ControlliLuce } from './ControlliLuce.tsx';
@@ -56,6 +62,15 @@ function testoOpzione(campo: CampoFiltro, valore: string): string {
  * Step 3: filtri progressivi in un menu richiudibile, elenco delle lampadine trovate con la scheda
  * apribile sotto ogni voce, regolazioni della luce della lampadina scelta, form.
  */
+const FILTRI_ALIMENTAZIONE = [
+  {
+    tipo: 'lampadina_ricaricabile',
+    etichetta: t.filtri.ricaricabili,
+    aiuto: t.filtri.aiutoRicaricabili,
+  },
+  { tipo: 'power_bank', etichetta: t.filtri.usb, aiuto: t.filtri.aiutoUsb },
+] as const;
+
 export function Step3Lampadina() {
   const stato = useApp((s) => s.progetto.lampadina);
   const aggiorna = useApp((s) => s.aggiornaSezione);
@@ -63,14 +78,15 @@ export function Step3Lampadina() {
   const personalizzate = stato.personalizzate;
   const prefisso = useId();
 
-  // Una lampada a batteria parte dall'elenco delle ricaricabili; l'interruttore è sempre visibile.
-  const [soloRicaricabili, setSoloRicaricabili] = useState(
-    () => alimentazioneInUso(lampada) === 'lampadina_ricaricabile',
-  );
+  // Una lampada a batteria parte dalle luci che le vanno bene; gli interruttori sono sempre visibili.
+  const [solo, setSolo] = useState<FiltroAlimentazione | null>(() => {
+    const inUso = alimentazioneInUso(lampada);
+    return inUso === 'filo' ? null : inUso;
+  });
   const tutte = useMemo<Lampadina[]>(() => [...personalizzate, ...LAMPADINE], [personalizzate]);
   const disponibili = useMemo(
-    () => (soloRicaricabili ? tutte.filter((l) => l.ricaricabile) : tutte),
-    [tutte, soloRicaricabili],
+    () => (solo ? tutte.filter((l) => alimentazioniLampadina(l).includes(solo)) : tutte),
+    [tutte, solo],
   );
   const [filtri, setFiltri] = useState<FiltriLampadine>(filtriVuoti);
   const [menuAperto, setMenuAperto] = useState(true);
@@ -86,9 +102,9 @@ export function Step3Lampadina() {
   const scelta = tutte.find((l) => l.id === stato.bulbId) ?? null;
 
   /** Le tendine ripartono: le scelte di prima possono non esistere più nell'elenco. */
-  const mostra = (ricaricabili: boolean) => {
-    setSoloRicaricabili(ricaricabili);
-    setFiltri(ricaricabili ? filtriVuoti() : { ...filtriVuoti(), brand: QUALSIASI });
+  const mostra = (nuovo: FiltroAlimentazione | null) => {
+    setSolo(nuovo);
+    setFiltri(nuovo ? filtriVuoti() : { ...filtriVuoti(), brand: QUALSIASI });
     setMenuAperto(true);
   };
 
@@ -121,6 +137,7 @@ export function Step3Lampadina() {
       )}
 
       {scelta && <AvvisoAlimentazione lampadina={scelta} onMostra={mostra} />}
+      {scelta && <AvvisoPassaggio lampadina={scelta} />}
 
       <Richiudibile
         livello={3}
@@ -129,15 +146,18 @@ export function Step3Lampadina() {
         apertoIniziale
       >
         <p className="nota">{t.elenco.introduzione}</p>
-        <Interruttore
-          etichetta={t.filtri.ricaricabili}
-          aiuto={<TestoConTermini testo={t.filtri.aiutoRicaricabili} />}
-          attivo={soloRicaricabili}
-          onCambia={(attivo) => {
-            setSoloRicaricabili(attivo);
-            setFiltri(filtriVuoti());
-          }}
-        />
+        {FILTRI_ALIMENTAZIONE.map(({ tipo, etichetta, aiuto }) => (
+          <Interruttore
+            key={tipo}
+            etichetta={etichetta}
+            aiuto={<TestoConTermini testo={aiuto} />}
+            attivo={solo === tipo}
+            onCambia={(attivo) => {
+              setSolo(attivo ? tipo : null);
+              setFiltri(filtriVuoti());
+            }}
+          />
+        ))}
 
         <MenuFiltri
           campi={ORDINE_FILTRI}
@@ -183,7 +203,7 @@ export function Step3Lampadina() {
           )}
         </MenuFiltri>
 
-        {!soloRicaricabili && !elencoVisibile(filtri) ? (
+        {!solo && !elencoVisibile(filtri) ? (
           <p className="nota">{t.elenco.primaDeiFiltri}</p>
         ) : (
           <>

@@ -1,24 +1,80 @@
+import { autonomiaPowerBankH, type PowerBank } from '../data/powerbank.ts';
 import type { Lampadina } from '../data/schemaLampadina.ts';
+import { passaggioStriscia } from '../geometry/passaggioStriscia.ts';
+import { misureVano } from '../geometry/supporto/postoVano.ts';
+import { misureSupporto } from '../geometry/supporto/parametri.ts';
+import { altezzaEffettivaMm } from '../geometry/supporto/regoleBase.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
 import { lampadinaScelta } from '../render/luceLampadina.ts';
 import {
   alimentazioneInUso,
   alimentazioniLampadina,
+  correnteUsbMa,
+  modelloPowerBank,
   modiAccensione,
 } from '../store/alimentazione.ts';
-import type { Progetto } from '../store/schema.ts';
+import type { DatiPowerBank, Progetto } from '../store/schema.ts';
 import { formattaNumero } from '../ui/numeri.ts';
 import type { RigaGuida, SezioneGuida } from './3mf/guida.ts';
 
 /**
- * Montaggio della lampada a filo o con la lampadina ricaricabile, «Come si accende» e avvertenze
- * (compito 14.4a). Va in `istruzioni.txt` (3MF), in `pezzi.txt` (STL) e nella guida dello step 7;
+ * Montaggio della lampada a filo, con la lampadina ricaricabile o con il power bank, «Come si
+ * accende» e avvertenze (compiti 14.4a e 14.4d). Va in `istruzioni.txt` (3MF), in `pezzi.txt` (STL) e nella guida dello step 7;
  * «Come si accende» anche nello step 3.
  */
 
 const t = testi.esportazioneAlimentazione;
 const riga = (testo: string): RigaGuida => ({ testo, rientro: 0 });
+const numerate = (passi: readonly string[]) => passi.map((p, i) => riga(`${i + 1}. ${p}`));
+const mm = (v: number) => formattaNumero(v, v % 1 ? 1 : 0);
+
+/**
+ * Autonomia stimata, corrente e spegnimento automatico di un power bank con una luce USB (null =
+ * non ancora scelta). `modello` null = power bank dell'utente: di lui si sa solo ciò che ha scritto.
+ */
+export function righePowerBank(
+  luce: Lampadina | null,
+  { energia, modello }: Pick<DatiPowerBank, 'energia'> & { modello: PowerBank | null },
+): RigaGuida[] {
+  const p = t.powerBank;
+  const sourceIds = modello?.sourceIds;
+  const righe: RigaGuida[] = [];
+  if (luce) {
+    const ore = autonomiaPowerBankH(energia, luce.watt);
+    righe.push(
+      ore === null
+        ? riga(p.autonomiaIgnota)
+        : {
+            ...riga(formatta(p.autonomia, { ore: formattaNumero(ore, ore < 10 ? 1 : 0) })),
+            sourceIds,
+          },
+    );
+    const chiestaMa = correnteUsbMa(luce);
+    const massimaMa = modello?.correnteMaxMa ?? null;
+    const ampere = (mA: number) => formattaNumero(mA / 1000, mA % 1000 ? 2 : 0);
+    const chiesta = ampere(chiestaMa);
+    righe.push(
+      massimaMa === null
+        ? riga(formatta(p.correnteIgnota, { chiesta }))
+        : {
+            ...riga(
+              formatta(chiestaMa <= massimaMa ? p.corrente : p.correnteScarsa, {
+                chiesta,
+                massima: ampere(massimaMa),
+              }),
+            ),
+            sourceIds,
+          },
+    );
+  }
+  const basso = modello?.bassoConsumo;
+  righe.push({
+    ...riga(p.spegnimento[basso?.modo ?? 'ignoto']),
+    sourceIds: basso?.sourceIds,
+  });
+  return righe;
+}
 
 /**
  * «Come si accende», dai dati della lampadina; l'autonomia solo a batteria e se è dichiarata. Vuoto se
@@ -40,6 +96,14 @@ export function righeAccensione(l: Lampadina, lampada: Progetto['lampada']): Rig
       sourceIds: r.sourceIds,
     });
   }
+  const { alimentazione } = lampada;
+  if (alimentazione.tipo === 'power_bank')
+    righe.push(
+      ...righePowerBank(l, {
+        energia: alimentazione.energia,
+        modello: modelloPowerBank(alimentazione),
+      }),
+    );
   return righe;
 }
 
@@ -48,22 +112,114 @@ export interface GuidaAlimentazione {
   precauzioni: RigaGuida[];
 }
 
+type ProgettoGuida = Pick<Progetto, 'lampada' | 'lampadina' | 'paralume'>;
+
 /**
- * Vuota per la sospensione, le strisce e i kit LED (che hanno le loro istruzioni) e per il power bank
- * (compito 14.4d).
+ * Lampada con il power bank. La spina non passa dal centro della lampada: è la striscia a salire dal
+ * vano, un capo alla volta (geometry/passaggioStriscia.ts).
+ */
+function guidaPowerBank(
+  { lampada, paralume }: ProgettoGuida,
+  luce: Lampadina | null,
+  vanoFatto: boolean,
+): GuidaAlimentazione {
+  const { alimentazione, tipo } = lampada;
+  if (alimentazione.tipo !== 'power_bank' || tipo === 'sospensione')
+    return { sezioni: [], precauzioni: [] };
+  const c = t.comprare;
+  const p = t.passiPowerBank;
+  const l = testi.passoLampadina.alimentazione;
+  const adatte = luce && alimentazioniLampadina(luce);
+  const adatta = adatte?.includes('power_bank') ? luce : null;
+  const kit = adatta?.base === 'MODULO_LED';
+
+  const nomeLuce = adatta && `${adatta.brand} ${adatta.model}`;
+  const modello = modelloPowerBank(alimentazione);
+  const { l: lungo, w, h } = alimentazione.misureMm;
+  const misure = { l: mm(lungo), w: mm(w), h: mm(h) };
+  const vite = misureVano(lampada, misureSupporto(lampada).parete)?.vite ?? 0;
+  const comprare: RigaGuida[] = [
+    riga(
+      !nomeLuce
+        ? c.luceDaScegliere
+        : adatta.code
+          ? formatta(c.luce, { nome: nomeLuce, codice: adatta.code })
+          : formatta(c.luceSenzaCodice, { nome: nomeLuce }),
+    ),
+    modello
+      ? {
+          ...riga(formatta(c.powerBank, { nome: `${modello.brand} ${modello.model}`, ...misure })),
+          sourceIds: modello.sourceIds,
+        }
+      : riga(formatta(c.powerBankProprio, misure)),
+    ...(vanoFatto ? [riga(formatta(c.vite, { d: mm(vite) }))] : []),
+    riga(c.colla),
+  ];
+
+  // Dal fianco al centro, poi su: base ed eventuale stelo. Arrotondato ai 5 cm sopra.
+  const larghezzaMm = tipo === 'terra' ? paralume.diametroMm : lampada.base.diametroMm;
+  const cavoMm =
+    larghezzaMm / 2 +
+    altezzaEffettivaMm(lampada) +
+    (tipo === 'piantana' ? lampada.piantana.altezzaSteloMm : 0);
+  const montaggio = numerate([
+    p.prova,
+    ...(kit ? [] : [formatta(p.cavo, { cm: Math.ceil(cavoMm / 50) * 5 })]),
+    ...(tipo === 'piantana' ? [t.passi.stelo] : []),
+    ...(tipo !== 'terra' && lampada.base.zavorra === 'cavita_sabbia' ? [t.passi.sabbia] : []),
+    p.fissa[tipo],
+    ...(kit ? [p.kit] : [p.sali, p.incolla]),
+    ...(vanoFatto ? [p.powerBank, p.avanzo, p.coperchio, p.ricarica] : []),
+  ]);
+
+  const attenzioni: string[] = [];
+  if (!vanoFatto) attenzioni.push(t.vanoAssente);
+  if (luce && !adatta) attenzioni.push(adatte?.includes('filo') ? l.rete : l.haBatteria);
+  if (adatta?.base === 'LED_STRIP' && adatta.sizeMm) {
+    const { colonna, passa, foroMm, servonoMm } = passaggioStriscia(
+      lampada,
+      paralume,
+      adatta.sizeMm,
+    );
+    const servono = formattaNumero(servonoMm, 1);
+    if (!colonna) attenzioni.push(l.passaggio.attacco);
+    else if (!passa)
+      attenzioni.push(
+        foroMm > 0
+          ? formatta(l.passaggio.stretto, { foro: formattaNumero(foroMm, 1), servono })
+          : formatta(l.passaggio.chiuso, { servono }),
+      );
+  }
+
+  const accensione = adatta ? righeAccensione(adatta, lampada) : [];
+  const { integro, gonfio, primaProva } = t.precauzioni;
+  return {
+    sezioni: [
+      { titolo: t.sezioneComprare, righe: comprare },
+      { titolo: t.sezioneMontaggio.power_bank, righe: [...attenzioni.map(riga), ...montaggio] },
+      ...(accensione.length > 0 ? [{ titolo: t.sezioneAccensione, righe: accensione }] : []),
+    ],
+    precauzioni: [integro, gonfio, primaProva].map(riga),
+  };
+}
+
+/**
+ * Vuota per la sospensione e, senza power bank, per le strisce e i kit LED, che hanno le loro
+ * istruzioni. `vanoFatto`: la geometria ha trovato posto per il power bank.
  */
 export function guidaAlimentazione(
-  progetto: Pick<Progetto, 'lampada' | 'lampadina' | 'paralume'>,
+  progetto: ProgettoGuida,
+  vanoFatto: boolean,
   lampadina: Lampadina | null = lampadinaScelta(progetto.lampadina),
 ): GuidaAlimentazione {
   const { lampada, paralume } = progetto;
   const { tipo } = lampada;
   const alimentazione = alimentazioneInUso(lampada);
+  if (alimentazione === 'power_bank') return guidaPowerBank(progetto, lampadina, vanoFatto);
   const senzaPortalampada = [lampadina?.base, paralume.attacco.tipo].some(
     (a) => a === 'LED_STRIP' || a === 'MODULO_LED',
   );
-  if (tipo === 'sospensione' || alimentazione === 'power_bank' || senzaPortalampada)
-    return { sezioni: [], precauzioni: [] };
+  if (tipo === 'sospensione' || senzaPortalampada) return { sezioni: [], precauzioni: [] };
 
   const aBatteria = alimentazione === 'lampadina_ricaricabile';
   const p = t.passi;
@@ -80,7 +236,7 @@ export function guidaAlimentazione(
         ]
       : [p.portalampadaFilo, p.lampadinaFilo]),
   ];
-  const montaggio = passi.map((passo, i) => riga(`${i + 1}. ${passo}`));
+  const montaggio = numerate(passi);
   if (lampadina && !alimentazioniLampadina(lampadina).includes(alimentazione))
     montaggio.unshift(riga(aBatteria ? t.nonRicaricabile : t.soloBatteria));
 

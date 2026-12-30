@@ -197,7 +197,10 @@ export async function esportaPezzi(): Promise<string> {
     progetto,
     generato.supporto.parti.some((p) => p.tipo === 'diffusore'),
   );
-  const alimentazione = guidaAlimentazione(progetto);
+  const alimentazione = guidaAlimentazione(
+    progetto,
+    generato.supporto.parti.some((p) => p.tipo === 'coperchio_batteria'),
+  );
   const precauzioni = [...kit.precauzioni, ...alimentazione.precauzioni];
   const { zip, voci } = zipDaStampare(progetto.meta.nome, generato.paralume, generato.supporto, [
     ...kit.sezioni,

@@ -265,8 +265,8 @@ describe('peso, accensione e istruzioni', () => {
   it('istruzioni: passi numerati e avvertenze giuste per ogni alimentazione', () => {
     const t = testi.esportazioneAlimentazione;
     for (const tipo of TIPI) {
-      const batteria = guidaAlimentazione(progetto(tipo, true, LAPERA));
-      const filo = guidaAlimentazione(progetto(tipo, false, NORMALE));
+      const batteria = guidaAlimentazione(progetto(tipo, true, LAPERA), false);
+      const filo = guidaAlimentazione(progetto(tipo, false, NORMALE), false);
       const testo = (g: typeof filo) => g.sezioni[0]?.righe.map((r) => r.testo).join('\n') ?? '';
       expect(testo(batteria)).toMatch(/^1\. /);
       expect(testo(batteria)).toContain(t.passi.ricarica.usb);
@@ -276,8 +276,8 @@ describe('peso, accensione e istruzioni', () => {
       expect(avvertenze(batteria)).toEqual([t.precauzioni.maiRete, t.precauzioni.batteriaRovinata]);
       expect(avvertenze(filo)).toEqual([t.precauzioni.ce, t.precauzioni.spina]);
     }
-    expect(guidaAlimentazione(progetto('sospensione', true, LAPERA)).sezioni).toEqual([]);
-    const sbagliata = guidaAlimentazione(progetto('tavolo', true, NORMALE));
+    expect(guidaAlimentazione(progetto('sospensione', true, LAPERA), false).sezioni).toEqual([]);
+    const sbagliata = guidaAlimentazione(progetto('tavolo', true, NORMALE), false);
     expect(sbagliata.sezioni[0]?.righe[0]?.testo).toBe(t.nonRicaricabile);
     // Con quell'alimentazione non si accende: niente «Come si accende».
     expect(sbagliata.sezioni).toHaveLength(1);

@@ -686,7 +686,23 @@
       "categoria": "lampadine",
       "definizione": "La corrente a bassa tensione delle prese USB: quella di un computer, di un caricatore o di un power bank. Una luce a 5 V si collega solo lì, mai alla rete a 230 V; al contrario, una lampadina normale non si accende con una presa USB. Conta anche la corrente, in ampere: la presa deve darne almeno quanta ne chiede la luce.",
       "esempio": "Una striscia LED da 1,5 W a 5 V chiede 0,3 A: qualsiasi power bank la alimenta.",
-      "correlati": ["lampadina-ricaricabile", "driver-led"]
+      "correlati": ["power-bank", "lampadina-ricaricabile", "driver-led"]
+    },
+    {
+      "id": "power-bank",
+      "termine": "Power bank",
+      "categoria": "lampadine",
+      "definizione": "Una batteria ricaricabile già finita, chiusa nel suo guscio, con prese USB per alimentare altri apparecchi. In Lampalux può stare in un vano sotto la base e alimentare una luce USB a 5 V. Si usa così com'è: non si apre e non si salda.",
+      "esempio": "Se si rovina, togli il coperchio e ne metti un altro delle stesse misure.",
+      "correlati": ["usb-5v", "capacita-nominale", "lampadina-ricaricabile"]
+    },
+    {
+      "id": "capacita-nominale",
+      "termine": "Capacità nominale",
+      "categoria": "lampadine",
+      "definizione": "La carica che un power bank dà davvero dalla presa USB, in milliampere-ora (mAh) a 5 V. È più piccola del numero scritto in grande sulla scatola, che è la carica delle celle interne a circa 3,7 V. Si usa questa per stimare quanto dura la luce.",
+      "esempio": "Un power bank «10000 mAh» può avere una capacità nominale di 5500 mAh: a 5 V sono 27,5 Wh, cioè circa 18 ore con una luce da 1,5 W.",
+      "correlati": ["power-bank", "usb-5v"]
     }
   ]
 }

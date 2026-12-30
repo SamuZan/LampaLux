@@ -28,7 +28,10 @@ export interface MisureSupporto {
   parete: number;
   /** Profondità del filetto: metà passo con fianchi a circa 50° dall'orizzontale, senza sbalzi. */
   profonditaFiletto: number;
-  /** Raggio del foro per il tubetto M10×1 sopra lo stelo e nella base da tavolo. */
+  /**
+   * Raggio del foro per il tubetto M10×1 sopra lo stelo e nella base da tavolo. Con il power bank ci
+   * passa la striscia LED (passaggioStriscia.ts): un passacavo più largo del tubetto allarga anche lui.
+   */
   raggioRaccordo: number;
 }
 
@@ -46,14 +49,16 @@ export function misureSupporto(lampada: ParametriLampada): MisureSupporto {
   const v = risolviParametri(PARAMETRI_SUPPORTO, lampada.parametri);
   const passo = v['passoFilettoMm'] ?? 3;
   const gioco = v['giocoMm'] ?? 0.3;
+  const passacavo = v['diametroPassacavoMm'] ?? 8;
+  const powerBank = lampada.alimentazione.tipo === 'power_bank';
   return {
-    passacavo: v['diametroPassacavoMm'] ?? 8,
+    passacavo,
     gioco,
     incastro: v['lunghezzaIncastroMm'] ?? 15,
     passo,
     incasso: { diametro: v['diametroIncassoMm'] ?? 22, profondita: v['profonditaIncassoMm'] ?? 8 },
     parete: v['spessorePareteBaseMm'] ?? 3,
     profonditaFiletto: passo * 0.4,
-    raggioRaccordo: (DIAMETRO_TUBETTO_MM + gioco) / 2,
+    raggioRaccordo: (Math.max(DIAMETRO_TUBETTO_MM, powerBank ? passacavo : 0) + gioco) / 2,
   };
 }

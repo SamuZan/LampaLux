@@ -1069,12 +1069,17 @@
       "telecomando": "With the bulb's remote control. If it is infrared, point it at an opening in the shade.",
       "app": "From the bulb's app; the bulb must stay powered.",
       "pulsante": "The data sheet declares no remote control and no app: look for the button on the bulb.",
-      "interruttore": "From the switch on the cable or from the socket: the base has no buttons."
+      "interruttore": "From the switch on the cable or from the socket: the base has no buttons.",
+      "telecomando_usb": "With the light's remote control. If it is infrared, point it at an opening in the shade.",
+      "tasti_cavo": "With the buttons on the light's cable: leave them outside the charging window so you can reach them.",
+      "power_bank": "The light has no control of its own. Turn it on and off from the power bank: with its button, if it works that way, or by pulling out the plug through the window.",
+      "usb_ignoto": "The light's data sheet does not say how it turns on: check for a button on the cable. If there is none, use the power bank: its button, if it works that way, or the plug."
     },
     "autonomia": "Declared runtime: {ore} hours at full brightness.",
     "sezioneMontaggio": {
       "filo": "Assembling the wired lamp",
-      "lampadina_ricaricabile": "Assembling the battery lamp"
+      "lampadina_ricaricabile": "Assembling the battery lamp",
+      "power_bank": "Assembling the lamp with the power bank"
     },
     "nonRicaricabile": "Warning: the chosen bulb has no battery. You need a [[lampadina-ricaricabile|rechargeable bulb]], or go back to “Wired” in step 1.",
     "soloBatteria": "Warning: the chosen bulb only runs on its own battery and does not use the cable.",
@@ -1106,7 +1111,49 @@
       "maiRete": "The lampholder of the battery version must never be connected to the mains: it only holds the bulb.",
       "batteriaRovinata": "Do not use or recharge a bulb that is dented, swollen or very hot.",
       "ce": "With the mains cable use a lampholder with the [[marcatura-ce|CE marking]] and a cord grip.",
-      "spina": "Unplug the lamp before opening it or changing the bulb."
+      "spina": "Unplug the lamp before opening it or changing the bulb.",
+      "integro": "Use only a finished, undamaged power bank, never loose cells or dismantled batteries.",
+      "gonfio": "If the power bank swells, gets very hot or smells odd, unplug it, take it out of the lamp and stop using it.",
+      "primaProva": "The first time, stay near the lit lamp for a couple of hours and check that the power bank does not get very hot. Do not cover the window."
+    },
+    "powerBank": {
+      "autonomia": "Estimated runtime: about {ore} hours at full brightness. It is the [[capacita-nominale|rated capacity]] divided by the watts: the real one may be shorter.",
+      "autonomiaIgnota": "The runtime cannot be estimated: the [[capacita-nominale|rated capacity]] of the power bank is missing.",
+      "corrente": "The light needs {chiesta} A and the power bank supplies up to {massima}: that is enough.",
+      "correnteIgnota": "The light needs {chiesta} A: check that the socket of your power bank supplies at least that much.",
+      "correnteScarsa": "Warning: the light needs {chiesta} A and this power bank supplies at most {massima}. Choose a more powerful power bank or a light that needs less.",
+      "spegnimento": {
+        "si_spegne": "This power bank turns itself off when the light uses little power: try it with your light before printing.",
+        "modalita_dedicata": "With a light that uses little power this power bank may turn itself off: it has a low-power mode, turned on with its button. How long it lasts is not declared: try it with your light before printing.",
+        "ignoto": "A power bank may turn itself off when the light uses little power. We do not know whether this one does: try it with your light before printing."
+      }
+    },
+    "sezioneComprare": "To buy for the base with the power bank",
+    "comprare": {
+      "luce": "5 V USB light: {nome}, code {codice}.",
+      "luceSenzaCodice": "5 V USB light: {nome}.",
+      "luceDaScegliere": "A 5 V USB light: choose it in step 3.",
+      "powerBank": "Power bank: {nome}, {l} × {w} × {h} mm.",
+      "powerBankProprio": "Power bank: the one you measured, {l} × {w} × {h} mm. With different dimensions the compartment does not fit.",
+      "vite": "1 countersunk screw for plastic, {d} mm in diameter, 10-12 mm long.",
+      "colla": "Glue suitable for your filament, to fix the shade."
+    },
+    "vanoAssente": "Warning: the power bank does not fit in the base and its compartment has not been made. Go back to step 1, “Design checks”, before printing.",
+    "passiPowerBank": {
+      "prova": "Before assembling, connect the light to the power bank and check that it stays on.",
+      "cavo": "Measure the light's cable, from the plug to the first LED: it must be at least about {cm} cm long.",
+      "fissa": {
+        "terra": "Glue the shade into its seat on the base ring and wait for the glue to dry.",
+        "tavolo": "Glue the shade to the centre of the base, with the two holes aligned, and wait for the glue to dry. From then on, always lift the lamp by its base.",
+        "piantana": "Glue the shade to the top of the pole, with the two holes aligned, and wait for the glue to dry. From then on, always lift the lamp by its base."
+      },
+      "sali": "Lay the lamp on its side. From the compartment, feed the strip into the centre hole starting with the end that has no cable, and push it up to the shade. The plug stays in the compartment: do not cut or solder anything.",
+      "incolla": "Stick the strip to the column, as its instructions say.",
+      "kit": "Fit the light in the shade as its instructions say and bring the plug to the compartment.",
+      "powerBank": "Connect the plug to the power bank and run the cable in the groove. Put the power bank in the compartment, with the sockets and the button towards the window.",
+      "avanzo": "Any excess cable, and any buttons on it, stay outside the window: gather them with a cable tie.",
+      "coperchio": "Close the cover: first the two tabs, then the screw, without overtightening.",
+      "ricarica": "To recharge, use the window in the side: the cover stays closed."
     }
   },
   "esportazione3mf": {
@@ -1271,10 +1318,12 @@
           "vuoto": "Room under the shade",
           "canale": "Cable channel",
           "sabbia": "Sand",
-          "vietata": "Points cannot go here"
+          "vietata": "Points cannot go here",
+          "vano": "Power bank"
         },
         "solco": "Near the edge the side is lower than the channel: for about {mm} mm the cable runs in an open groove, visible from above. If you don't like it, raise the side near the floor.",
-        "legendaSenzaCavo": "In the drawing: half of the base in cross-section, from the centre (left) to the edge."
+        "legendaSenzaCavo": "In the drawing: half of the base in cross-section, from the centre (left) to the edge.",
+        "legendaPowerBank": "In the drawing: half of the base in cross-section, from the centre (left) to the side with the charging window."
       },
       "interno": {
         "titolo": "Inside and cable",
@@ -1282,7 +1331,12 @@
         "aiutoUscita": "Drag the dot to the side where the cable should come out. With the keyboard: the arrows move it by {passo}°, Page Up and Page Down by {passoGrande}°.",
         "valoreUscita": "{gradi}°",
         "punta": "The cable comes out of a point of the star: the channel would cut it.",
-        "spostaUscita": "Move to a notch"
+        "spostaUscita": "Move to a notch",
+        "powerBank": {
+          "uscita": "Charging window",
+          "aiutoUscita": "Drag the dot to the side where you want the window that gives access to the power bank sockets. With the keyboard: the arrows move it by {passo}°, Page Up and Page Down by {passoGrande}°.",
+          "punta": "The charging window is on a point of the star: it would cut it."
+        }
       },
       "controlli": {
         "titolo": "Design checks",
@@ -1359,15 +1413,15 @@
         "cambiaLampadina": "Choose another bulb",
         "cambiaAlimentazione": {
           "filo": "Back to wired",
-          "lampadina_ricaricabile": "Switch to battery"
+          "lampadina_ricaricabile": "Switch to battery",
+          "power_bank": "Switch to power bank"
         },
         "powerBank": {
           "ok": "The power bank fits in its compartment and charges through the window in the side.",
           "base": "The power bank does not fit in a base {valore} mm wide: at least {limite} are needed. Until it fits, the compartment is not made.",
           "paralume": "In the floor lamp the power bank sits under the shade, which is {valore} mm wide at the bottom: about {limite} are needed. Widen it in step 2. Until it fits, the compartment is not made.",
           "troppoGrande": "The power bank does not fit in any base that can be suggested: check its dimensions."
-        },
-        "luceUsb": "This light runs from a [[usb-5v|5 V USB socket]]: it does not connect to the mains and has no battery of its own. The base with a power bank is not available yet: choose another light."
+        }
       },
       "fianchi": {
         "dritto": "Straight",
@@ -1383,7 +1437,34 @@
         "note": {
           "filo": "The mains cable enters from the side of the base and runs up to the lampholder.",
           "lampadina_ricaricabile": "The lampholder takes a [[lampadina-ricaricabile|rechargeable bulb]], which has the battery inside: the base stays closed, with no cable and no electrical parts. To recharge the bulb you unscrew it. Choose one in step 3.",
-          "power_bank": "This project uses a power bank: for now you can only go back to wired or switch to the rechargeable bulb."
+          "power_bank": "The [[power-bank|power bank]] sits under the base, closed by a cover, and is recharged through a window in the side. It works with a [[usb-5v|5 V USB]] light: a normal 230 V bulb does not light up from a power bank."
+        },
+        "tipoBatteria": "Which battery",
+        "opzioni": {
+          "lampadina_ricaricabile": {
+            "nome": "Rechargeable bulb (recommended)",
+            "descrizione": "The simplest to build: the battery is already inside the bulb."
+          },
+          "power_bank": {
+            "nome": "Power bank",
+            "descrizione": "A battery you can replace, in a compartment under the base. It only powers USB lights."
+          }
+        },
+        "powerBank": {
+          "modello": "Your power bank",
+          "proprio": "Another one: I will enter its dimensions",
+          "misure": "{l} × {w} × {h} mm, {massa} g.",
+          "aiutoProprio": "Measure the power bank lying flat and weigh it on a kitchen scale.",
+          "lunghezza": "Length",
+          "larghezza": "Width",
+          "spessore": "Thickness",
+          "peso": "Weight",
+          "conCapacita": "I know the output capacity",
+          "aiutoCapacita": "It is the [[capacita-nominale|rated capacity]] at 5 V, printed small on the power bank. It is not the large number on the box. It is only used to estimate the runtime.",
+          "capacita": "Rated capacity at 5 V",
+          "senzaLuce": "Choose a 5 V USB light in step 3: here you will see how long a charge lasts.",
+          "daMisurare": "Plug, cable and screw",
+          "introMisurare": "Before printing, check these measurements with a ruler on your power bank and on the light's cable."
         }
       }
     },
@@ -1952,7 +2033,9 @@
       "lumenMin": "Minimum flux",
       "lumenMax": "Maximum flux",
       "ricaricabili": "Rechargeable only",
-      "aiutoRicaricabili": "Shows only [[lampadina-ricaricabile|rechargeable bulbs]], with the battery inside."
+      "aiutoRicaricabili": "Shows only [[lampadina-ricaricabile|rechargeable bulbs]], with the battery inside.",
+      "usb": "5 V USB lights only",
+      "aiutoUsb": "Shows only the lights that work with a [[power-bank|power bank]]."
     },
     "controlli": {
       "fixed": "Not dimmable",
@@ -2406,7 +2489,19 @@
       "mostraTutte": "Show all bulbs",
       "lumenIgnoti": "The data sheet does not say how much light it gives on battery: the simulation uses the declared [[lumen|lumens]], but many of these bulbs give less on battery.",
       "lumenABatteria": "On battery the simulation uses {lumen} lm, the value declared for this use.",
-      "usb": "This light runs from a [[usb-5v|5 V USB socket]] and has no battery of its own: never connect it to the 230 V mains. The base with a power bank is not available yet: for now choose another light."
+      "usb": "This light runs from a [[usb-5v|5 V USB socket]] and has no battery of its own: never connect it to the 230 V mains. It needs the base with a [[power-bank|power bank]].",
+      "rete": "You chose the power bank, but this bulb needs 230 V mains power: it does not light up from a power bank. You need a [[usb-5v|5 V USB]] light.",
+      "haBatteria": "This bulb already has the battery inside: it does not need the power bank and is not powered by it.",
+      "mostraUsb": "Show USB lights",
+      "passaggio": {
+        "titolo": "the light has to come up from the compartment",
+        "attacco": "The strip is glued to a column inside the shade: in step 2 choose the built-in “LED strip” holder.",
+        "stretto": "The strip runs from the power bank compartment up to the shade, through the centre of the base. The narrowest hole is {foro} mm and about {servono} are needed.",
+        "chiuso": "The strip runs from the power bank compartment up to the shade, but the hole in the centre of the shade is closed. One of about {servono} mm is needed.",
+        "nonPassa": "It does not fit even with the widest hole: choose a narrower strip.",
+        "allarga": "Widen the hole",
+        "vaiForma": "Go to step 2"
+      }
     },
     "ricariche": {
       "usb": "with a USB cable",

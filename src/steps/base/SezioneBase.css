@@ -91,6 +91,12 @@
   stroke: var(--accento);
 }
 
+.base-ingombro--vano {
+  fill: var(--successo);
+  fill-opacity: 0.2;
+  stroke: var(--successo);
+}
+
 .base-ingombro--sabbia {
   fill: var(--attenzione);
   fill-opacity: 0.2;
@@ -124,6 +130,16 @@
 .base-legenda svg {
   width: 1rem;
   height: 1rem;
+}
+
+.base-power-bank select {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
 }
 
 .base-consiglio {

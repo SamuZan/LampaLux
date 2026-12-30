@@ -2,20 +2,29 @@ import type { Lampadina } from '../data/schemaLampadina.ts';
 import testi from '../i18n/testi.ts';
 import {
   alimentazioneInUso,
-  alimentazioneLuce,
   alimentazioniLampadina,
+  passaA,
+  type FiltroAlimentazione,
 } from '../store/alimentazione.ts';
 import { useApp } from '../store/progetto.ts';
+import type { Alimentazione } from '../store/schema.ts';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 
 const t = testi.passoLampadina.alimentazione;
 const cambia = testi.passoTipo.base.controlli.cambiaAlimentazione;
 
+/** Perché una luce che vuole `adatta` non va con l'alimentazione `inUso`. */
+function motivo(inUso: Alimentazione['tipo'], adatta: Alimentazione['tipo']): string {
+  if (adatta === 'power_bank') return t.usb;
+  if (inUso === 'power_bank') return adatta === 'filo' ? t.rete : t.haBatteria;
+  return inUso === 'filo' ? t.soloBatteria : t.nonRicaricabile;
+}
+
 export interface AvvisoAlimentazioneProps {
   lampadina: Lampadina;
-  /** Mostra nell'elenco le sole ricaricabili, oppure tutte. */
-  onMostra: (soloRicaricabili: boolean) => void;
+  /** Mostra nell'elenco le sole luci per quell'alimentazione, oppure tutte (null). */
+  onMostra: (solo: FiltroAlimentazione | null) => void;
 }
 
 /**
@@ -27,28 +36,25 @@ export function AvvisoAlimentazione({ lampadina, onMostra }: AvvisoAlimentazione
   const aggiorna = useApp((s) => s.aggiornaSezione);
   const adatte = alimentazioniLampadina(lampadina);
   const inUso = alimentazioneInUso(lampada);
-  if (adatte.includes(inUso)) return null;
-  const adatta = adatte.find((a) => a !== 'power_bank');
-  const usb = alimentazioneLuce(lampadina).tipo === 'usb_5V';
-  const servonoRicaricabili = usb
-    ? inUso === 'lampadina_ricaricabile'
-    : lampadina.ricaricabile === null;
-  const testo = usb ? t.usb : servonoRicaricabili ? t.nonRicaricabile : t.soloBatteria;
+  const [adatta] = adatte;
+  if (!adatta || adatte.includes(inUso)) return null;
+  const mostra = {
+    filo: t.mostraTutte,
+    lampadina_ricaricabile: t.mostraRicaricabili,
+    power_bank: t.mostraUsb,
+  }[inUso];
   return (
     <Warning livello="attenzione" titolo={t.titolo}>
       <p>
-        <TestoConTermini testo={testo} />
+        <TestoConTermini testo={motivo(inUso, adatta)} />
       </p>
       <div className="lampadina-uscite">
-        <button type="button" onClick={() => onMostra(servonoRicaricabili)}>
-          {servonoRicaricabili ? t.mostraRicaricabili : t.mostraTutte}
+        <button type="button" onClick={() => onMostra(inUso === 'filo' ? null : inUso)}>
+          {mostra}
         </button>
         {/* La sospensione pende dal suo cavo: lì la scelta «a batteria» non c'è. */}
-        {adatta && lampada.tipo !== 'sospensione' && (
-          <button
-            type="button"
-            onClick={() => aggiorna('lampada', { alimentazione: { tipo: adatta } })}
-          >
+        {lampada.tipo !== 'sospensione' && (
+          <button type="button" onClick={() => aggiorna('lampada', passaA(lampada, adatta))}>
             {cambia[adatta]}
           </button>
         )}

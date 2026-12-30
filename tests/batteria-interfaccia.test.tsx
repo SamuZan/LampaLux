@@ -58,6 +58,7 @@ describe('step 1', () => {
       p.lampada.base.modo = 'personalizzata';
       p.lampada.base.personalizzata.uscitaCavoDeg = 90;
       p.lampada.base.personalizzata.pianta.proporzione = 0.8;
+      p.lampadina.bulbId = null;
     });
     render(<Step1Tipo />);
     const uscita = () => screen.queryByRole('slider', { name: base.interno.uscita });

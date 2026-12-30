@@ -12,7 +12,7 @@ const { Step7Export } = await import('../src/steps/Step7Export.tsx');
 const { registraCattura } = await import('../src/store/realistica.ts');
 
 function pulsantePng(): HTMLButtonElement {
-  fireEvent.click(screen.getByRole('button', { name: 'Download' }));
+  fireEvent.click(screen.getByRole('button', { name: testi.passoExport.titoloDownload }));
   return screen.getByRole('button', { name: testi.passoExport.pngScarica });
 }
 
@@ -55,5 +55,21 @@ describe('step 7, Scarica PNG', () => {
     expect(file).toBe(blob);
     expect(nome).toMatch(/-veloce-640x480\.png$/);
     expect(await screen.findByText(new RegExp(testi.passoExport.pngNota))).toBeTruthy();
+  });
+});
+
+describe('step 7, file da stampare e guida', () => {
+  it('i file da stampare si vedono subito e nessun pulsante è senza nome', () => {
+    render(<Step7Export />);
+    expect(
+      screen
+        .getByRole('button', { name: testi.progetto.esporta3mf })
+        .classList.contains('primario'),
+    ).toBe(true);
+    screen.getByRole('button', { name: testi.progetto.esportaStl });
+    for (const t of ['titoloStampa', 'titoloDownload', 'titoloSlicer'] as const)
+      fireEvent.click(screen.getByRole('button', { name: testi.passoExport[t] }));
+    for (const b of document.querySelectorAll('button'))
+      expect(b.textContent || b.getAttribute('aria-label')).toBeTruthy();
   });
 });

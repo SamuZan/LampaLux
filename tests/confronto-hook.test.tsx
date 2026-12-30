@@ -197,8 +197,11 @@ async function confronta(p: Progetto) {
 }
 
 describe('stessa funzione, stessi numeri degli hook', () => {
-  it('progetto predefinito (senza lampadina né filamento)', async () => {
-    const r = await confronta(creaProgettoPredefinito('Predefinito'));
+  it('progetto senza lampadina né filamento', async () => {
+    const p = creaProgettoPredefinito('Vuoto');
+    p.lampadina.bulbId = null;
+    p.materiale.filamentId = null;
+    const r = await confronta(p);
     expect(r.paralume.luce).toEqual({ ok: false, motivo: 'lampadina' });
     expect(r.notte).toEqual({ ok: false, motivo: 'lampadina' });
   }, 120_000);

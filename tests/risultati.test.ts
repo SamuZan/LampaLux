@@ -60,6 +60,7 @@ describe('parete dalla griglia del worker', () => {
 describe('luce in uscita', () => {
   it('senza lampadina, spenta, senza materiale o senza forma: dice cosa manca', () => {
     const vuoto = creaProgettoPredefinito('Vuoto');
+    vuoto.lampadina.bulbId = null;
     expect(calcolaRisultati(vuoto, DATI, null).luce).toEqual({ ok: false, motivo: 'lampadina' });
     const spenta = progetto((p) => ({ ...p, lampadina: { ...p.lampadina, acceso: false } }));
     expect(calcolaRisultati(spenta, DATI, null).luce).toEqual({ ok: false, motivo: 'spenta' });

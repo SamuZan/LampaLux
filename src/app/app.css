@@ -518,6 +518,11 @@ button.pericolo {
   color: var(--accento);
 }
 
+.avanzamento-voce--incompleto .avanzamento-numero {
+  border-color: var(--attenzione);
+  color: var(--attenzione);
+}
+
 .avanzamento-voce--corrente .avanzamento-numero {
   border-color: var(--luce);
   background: var(--luce);
@@ -824,7 +829,8 @@ button.pericolo {
 
 .pannello {
   flex: 1;
-  padding: 1rem var(--gutter) 1.5rem;
+  /* In fondo niente spazio: c'è la barra Indietro / Avanti. */
+  padding: 1rem var(--gutter) 0;
 }
 
 .step h2 {
@@ -849,7 +855,25 @@ button.pericolo {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2rem;
+  /* Sempre visibile: resta attaccata al fondo mentre il pannello, o la pagina, scorre. */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 2rem calc(-1 * var(--gutter)) 0;
+  padding: 0.6rem var(--gutter);
+  border-top: 1px solid var(--bordo);
+  background: var(--superficie);
+}
+
+/* Lo spazio per la barra: un campo con il focus non ci finisce dietro (WCAG 2.4.11). */
+:root:has(.navigazione-step),
+.pannello {
+  scroll-padding-bottom: 5rem;
+}
+
+/* L'avviso della nuova versione sta sopra la barra (e sopra il piede, su desktop). */
+:root:has(.navigazione-step) .avviso-aggiornamento {
+  bottom: 4.75rem;
 }
 
 /* Telefono e tablet: è la pagina a scorrere, quindi l'anteprima resta fissa in alto e si vede cosa
@@ -920,6 +944,10 @@ button.pericolo {
     flex: 1 1 45%;
     max-width: 40rem;
     overflow-y: auto;
+  }
+
+  :root:has(.navigazione-step) .avviso-aggiornamento {
+    bottom: 7.5rem;
   }
 }
 
@@ -1387,6 +1415,26 @@ button.pericolo {
   background: var(--superficie);
   color: var(--testo);
   font: inherit;
+}
+
+/* Step 7: file da stampare in evidenza, poi gli altri. */
+.export-principale {
+  border-color: var(--accento);
+}
+
+.export-item .tooltip {
+  margin-left: 0.4rem;
+}
+
+.export-item {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.export-item p {
+  margin: 0;
 }
 
 .scheda-stampante {

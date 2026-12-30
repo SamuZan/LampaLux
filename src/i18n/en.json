@@ -122,7 +122,8 @@
     "avanti": "Next",
     "segnaposto": "This step is being prepared.",
     "etichettaStep": "Step {numero} of {totale}: {nome}",
-    "etichettaStepFatto": "Step {numero} of {totale}: {nome}, before the current one"
+    "etichettaStepFatto": "Step {numero} of {totale}: {nome}, before the current one",
+    "etichettaStepIncompleto": "Step {numero} of {totale}: {nome}, a choice is missing"
   },
   "step": {
     "tipo": {
@@ -3025,6 +3026,12 @@
     }
   },
   "passoSimulazione": {
+    "scelteMancanti": {
+      "titolo": "A choice is missing",
+      "testo": "To calculate the light you need a bulb that suits your lamp and the material of the shade.",
+      "lampadina": "Choose the bulb",
+      "materiale": "Choose the material"
+    },
     "risultati": {
       "titolo": "Results",
       "introduzione": "Estimates calculated by the Lampalux physical model with the chosen bulb, shape and material. They update themselves when you change something in the previous steps.",
@@ -3332,10 +3339,12 @@
     }
   },
   "passoExport": {
-    "titoloStampa": "Printing",
-    "introduzioneStampa": "Choose the printer, the multi-material system and the slicer. These settings affect the files you download below.",
-    "titoloDownload": "Download",
-    "introduzioneDownload": "Download the files to print, to export the calculated light and to save the project.",
+    "titoloStampa": "Print settings",
+    "introduzioneStampa": "Printer, multi-material system and slicer: the files to print depend on these choices.",
+    "titoloPrincipale": "Files to print",
+    "perChi": "Prepared for {stampante}, to open with {slicer}.",
+    "titoloDownload": "Other files",
+    "introduzioneDownload": "The project to reopen later, an image and the files with the calculated light.",
     "titoloSlicer": "In the slicer",
     "introduzioneSlicer": "Quick instructions to follow in the slicer when you open the .3mf files.",
     "sistemaMultimateriale": "Multi-material system",

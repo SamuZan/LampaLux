@@ -31,7 +31,7 @@ L'utente finale è un maker, non un ingegnere illuminotecnico. Possiede una stam
 
 ## Struttura dell'app: procedura guidata a step
 
-L'app è un **wizard** con barra di avanzamento. Si può tornare indietro in qualsiasi momento, e l'anteprima 3D resta sempre visibile accanto (o sopra, su mobile).
+L'app è un **wizard** con barra di avanzamento. Si può tornare indietro in qualsiasi momento, e l'anteprima 3D resta sempre visibile accanto (o sopra, su mobile). I pulsanti Indietro e Avanti restano visibili mentre il pannello scorre. Un progetto nuovo ha già una lampadina e un filamento, quindi i risultati ci sono da subito; se in uno step superato manca una scelta necessaria, la barra lo segna con «!» invece di ✓.
 
 Ogni step contiene:
 - un titolo e una spiegazione breve (2-3 frasi) di cosa si sta decidendo e perché conta;
@@ -127,6 +127,7 @@ Ogni step contiene:
 - **Realistica** (path tracing progressivo con rimbalzi sulle pareti): per una vista "fotografica", avviabile con un pulsante.
 
 ### Step 7 – Export
+I file da stampare (3MF e STL) sono in evidenza in cima; sotto, le impostazioni di stampa, gli altri file e le istruzioni per lo slicer.
 - **STL** e **3MF** per la famiglia di slicer scelta (Bambu Studio/OrcaSlicer e derivati, PrusaSlicer, 3MF standard per Cura e altri): colori e filamenti per zona o cambi colore alle quote dei confini e, se il formato lo permette, impostazioni consigliate (vase mode, altezza strato, strati di fondo e di coperchio).
 - Parti separate se necessario: paralume, base, segmenti dello stelo, adattatore del portalampada, inserto del modulo LED, diffusore (con il suo filamento e le impostazioni consigliate, es. vase mode).
 - **File IES** (formato LM-63) generato dalla simulazione, da usare in DIALux evo o Blender. Spiega nel glossario cos'è e a cosa serve.

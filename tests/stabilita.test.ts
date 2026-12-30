@@ -240,6 +240,7 @@ describe('lampada montata', () => {
 
   it('senza materiale non si calcola', () => {
     const p = creaProgettoPredefinito('Prova');
+    p.materiale.filamentId = null;
     expect(calcolaStabilita(p, null, null)).toEqual({ stato: 'mancano_dati', motivo: 'materiale' });
   });
 });

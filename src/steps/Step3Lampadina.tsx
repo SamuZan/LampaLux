@@ -146,6 +146,11 @@ export function Step3Lampadina() {
         apertoIniziale
       >
         <p className="nota">{t.elenco.introduzione}</p>
+        {scelta && (
+          <p className="lampadina-scelta">
+            {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
+          </p>
+        )}
         {FILTRI_ALIMENTAZIONE.map(({ tipo, etichetta, aiuto }) => (
           <Interruttore
             key={tipo}
@@ -267,9 +272,6 @@ export function Step3Lampadina() {
       <Richiudibile livello={3} className="gruppo-parametri" titolo={t.luce.titolo} apertoIniziale>
         {scelta ? (
           <>
-            <p className="lampadina-scelta">
-              {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
-            </p>
             <ComeSiAccende lampadina={scelta} />
             <ControlliLuce lampadina={lampadinaInUso(scelta, lampada)} />
           </>

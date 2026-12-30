@@ -170,6 +170,14 @@ export function Step4Filamento({ children }: { children?: ReactNode }) {
         apertoIniziale
       >
         <p className="nota">{t.elenco.introduzione}</p>
+        {filamento && (
+          <p className="filamento-scelto">
+            <span className="colore-preview" style={{ backgroundColor: filamento.hex }} />
+            {formatta(t.elenco.scelto, {
+              nome: `${filamento.brand} ${filamento.line} ${filamento.colorName}`,
+            })}
+          </p>
+        )}
 
         <MenuFiltri
           campi={ORDINE_FILTRI_FILAMENTI}
@@ -249,15 +257,6 @@ export function Step4Filamento({ children }: { children?: ReactNode }) {
               })}
             </ul>
           </>
-        )}
-
-        {filamento && (
-          <p className="filamento-scelto">
-            <span className="colore-preview" style={{ backgroundColor: filamento.hex }} />
-            {formatta(t.elenco.scelto, {
-              nome: `${filamento.brand} ${filamento.line} ${filamento.colorName}`,
-            })}
-          </p>
         )}
       </Richiudibile>
 

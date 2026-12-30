@@ -132,6 +132,7 @@ describe('azioni sullo store', () => {
   const materiale = () => useApp.getState().progetto.materiale;
 
   it('senza filamento principale le fasce non si attivano', () => {
+    useApp.getState().aggiornaSezione('materiale', { filamentId: null });
     attivaZone(true);
     expect(materiale().zone).toEqual([]);
   });

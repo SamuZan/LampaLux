@@ -122,7 +122,8 @@
     "avanti": "Avanti",
     "segnaposto": "Questo passaggio è in preparazione.",
     "etichettaStep": "Passo {numero} di {totale}: {nome}",
-    "etichettaStepFatto": "Passo {numero} di {totale}: {nome}, precedente a quello attuale"
+    "etichettaStepFatto": "Passo {numero} di {totale}: {nome}, precedente a quello attuale",
+    "etichettaStepIncompleto": "Passo {numero} di {totale}: {nome}, manca una scelta"
   },
   "step": {
     "tipo": {
@@ -3025,6 +3026,12 @@
     }
   },
   "passoSimulazione": {
+    "scelteMancanti": {
+      "titolo": "Manca una scelta",
+      "testo": "Per calcolare la luce servono una lampadina adatta alla tua lampada e il materiale del paralume.",
+      "lampadina": "Scegli la lampadina",
+      "materiale": "Scegli il materiale"
+    },
     "risultati": {
       "titolo": "Risultati",
       "introduzione": "Stime calcolate dal modello fisico di Lampalux con la lampadina, la forma e il materiale scelti. Si aggiornano da sole quando cambi qualcosa negli step precedenti.",
@@ -3332,10 +3339,12 @@
     }
   },
   "passoExport": {
-    "titoloStampa": "Stampa",
-    "introduzioneStampa": "Scegli la stampante, il sistema multimateriale e lo slicer. Queste impostazioni influenzano i file che scarichi qui sotto.",
-    "titoloDownload": "Download",
-    "introduzioneDownload": "Scarica i file per stampare, per esportare la luce calcolata e per salvare il progetto.",
+    "titoloStampa": "Impostazioni di stampa",
+    "introduzioneStampa": "Stampante, sistema multimateriale e slicer: da queste scelte dipendono i file da stampare.",
+    "titoloPrincipale": "File da stampare",
+    "perChi": "Preparati per {stampante}, da aprire con {slicer}.",
+    "titoloDownload": "Altri file",
+    "introduzioneDownload": "Il progetto da riaprire più tardi, un'immagine e i file con la luce calcolata.",
     "titoloSlicer": "Nello slicer",
     "introduzioneSlicer": "Istruzioni rapide da seguire nello slicer quando apri i file .3mf.",
     "sistemaMultimateriale": "Sistema multimateriale",

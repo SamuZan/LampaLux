@@ -60,7 +60,9 @@ function progetto(
   const p = creaProgettoPredefinito('Prova');
   p.lampada.tipo = tipo;
   if (aBatteria) p.lampada.alimentazione = { ...A_BATTERIA };
-  if (lampadina) p.lampadina = { ...p.lampadina, ...statoIniziale(lampadina) };
+  p.lampadina = lampadina
+    ? { ...p.lampadina, ...statoIniziale(lampadina) }
+    : { ...p.lampadina, bulbId: null };
   return p;
 }
 

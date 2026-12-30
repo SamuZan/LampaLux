@@ -5,6 +5,7 @@ import {
   type AttivitaLuce,
 } from '../data/livelliLuce.ts';
 import { useApp } from '../store/progetto.ts';
+import { AvvisoScelteMancanti } from './AvvisoScelteMancanti.tsx';
 import { ControlliGiorno } from './ControlliGiorno.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { PannelloGiorno } from './PannelloGiorno.tsx';
@@ -27,6 +28,7 @@ export function Step6Simulazione() {
   return (
     <section className="step" aria-labelledby="titolo-step-simulazione">
       <IntestazioneStep id="simulazione" />
+      <AvvisoScelteMancanti />
       <ControlliGiorno />
       {modalita === 'giorno' && <PannelloGiorno livello={livello} />}
       <PannelloLuceStanza livello={livello} onCambiaLivello={setAttivita} />

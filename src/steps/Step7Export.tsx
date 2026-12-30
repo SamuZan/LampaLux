@@ -1,6 +1,7 @@
 /**
  * Step 7 – Esporta e stampa.
- * Tre sezioni: impostazioni di stampa, download dei file, istruzioni nello slicer.
+ * In evidenza i file da stampare; sotto le impostazioni di stampa, gli altri file e le istruzioni
+ * per lo slicer.
  */
 import { useState } from 'react';
 import { useApp } from '../store/progetto.ts';
@@ -9,7 +10,7 @@ import { useMappaParalume } from '../render/useMappaParalume.ts';
 import {
   multimaterialeDopoCambioStampante,
   SISTEMI_MULTIMATERIALE,
-  FAMIGLIE_3MF,
+  FAMIGLIE_SLICER,
 } from '../data/multimateriale.ts';
 import { stampantePerId, STAMPANTI, UGELLO_SE_NON_DICHIARATO_MM } from '../data/stampante.ts';
 import { guidaStampa } from '../export/3mf/guida.ts';
@@ -38,9 +39,9 @@ import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
 import { Tooltip } from '../ui/Tooltip.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
-import { Warning } from '../ui/Warning.tsx';
 import { AvvisiGeometria } from './AvvisiGeometria.tsx';
 import { TestoRigaGuida } from './TestoRigaGuida.tsx';
+import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { FinestraGuidaStampa } from '../app/FinestraGuidaStampa.tsx';
 
 const mm = (n: number) => formattaNumero(n, 0);
@@ -53,6 +54,10 @@ const lampadinaPerFile = ({ lampada, lampadina }: Progetto) =>
     lumen: null,
     watt: null,
   };
+
+/** Marca e modello, senza ripetere la marca se il modello la dice già. */
+const nomeCompleto = ({ marca, modello }: (typeof STAMPANTI)[number]) =>
+  modello.includes(marca.split(' ')[0] ?? marca) ? modello : `${marca} ${modello}`;
 
 export function Step7Export() {
   const progetto = useApp((s) => s.progetto);
@@ -84,6 +89,10 @@ export function Step7Export() {
   const motivoSenzaLuce = mappa.ok
     ? null
     : testi.passoSimulazione.risultati.luce.motivi[mappa.motivo];
+
+  const modello = stampantePerId(stampante.id);
+  const nomeStampante = modello ? nomeCompleto(modello) : testi.passoTipo.stampante.personalizzata;
+  const nomeSlicer = FAMIGLIE_SLICER.find((f) => f.id === slicer)?.nome ?? slicer;
 
   // ── Stampa ──────────────────────────────────────────────────────
 
@@ -244,17 +253,64 @@ export function Step7Export() {
   };
 
   return (
-    <div className="step-export">
-      {/* Titolo step */}
-      <section className="step-intro">
-        <h2>{testi.step.export.titolo}</h2>
-        <p>
-          <TestoConTermini testo={testi.step.export.introduzione} />
+    <section className="step" aria-labelledby="titolo-step-export">
+      <IntestazioneStep id="export" />
+
+      {/* ── File da stampare, in evidenza ────────────────────── */}
+      <section className="gruppo-parametri export-principale" aria-labelledby="titolo-file-stampa">
+        <h3 id="titolo-file-stampa">{testi.passoExport.titoloPrincipale}</h3>
+        <p className="nota">
+          {formatta(testi.passoExport.perChi, { stampante: nomeStampante, slicer: nomeSlicer })}
         </p>
+        <AvvisiGeometria parti={['paralume']} />
+        {/* 3MF */}
+        <div className="export-item">
+          <div>
+            <strong>
+              <GlossaryTerm id="3mf">{testi.passoExport.treMfNome}</GlossaryTerm>
+            </strong>
+            <Tooltip argomento={testi.passoExport.treMfAiuto}>
+              {testi.passoExport.treMfAiuto}
+            </Tooltip>
+          </div>
+          <button className="primario" onClick={scarica3mf} disabled={scaricando.treMf}>
+            {scaricando.treMf ? testi.progetto.treMfInCorso : testi.progetto.esporta3mf}
+          </button>
+          {errore3mf && (
+            <p className="motivo-scarica" role="alert">
+              {errore3mf}
+            </p>
+          )}
+        </div>
+        {/* STL */}
+        <div className="export-item">
+          <div>
+            <strong>
+              <GlossaryTerm id="stl">{testi.passoExport.stlNome}</GlossaryTerm>
+            </strong>
+            <Tooltip argomento={testi.passoExport.stlAiuto}>{testi.passoExport.stlAiuto}</Tooltip>
+          </div>
+          <button onClick={scaricaStl} disabled={bloccatoStl || scaricando.stl}>
+            {scaricando.stl
+              ? testi.progetto.stlInCorso
+              : bloccatoStl
+                ? testi.passoExport.stlBloccato
+                : testi.progetto.esportaStl}
+          </button>
+          {esitoStl && (
+            <p className="motivo-scarica" role="status">
+              {esitoStl}
+            </p>
+          )}
+        </div>
       </section>
 
       {/* ── Sezione: Stampa ──────────────────────────────────── */}
-      <Richiudibile livello={3} titolo={testi.passoExport.titoloStampa}>
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={testi.passoExport.titoloStampa}
+      >
         <p className="nota">{testi.passoExport.introduzioneStampa}</p>
 
         {/* Scelta stampante */}
@@ -269,9 +325,7 @@ export function Step7Export() {
               <optgroup key={marca} label={marca}>
                 {stampanti.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.modello.includes(s.marca.split(' ')[0] ?? s.marca)
-                      ? s.modello
-                      : `${s.marca} ${s.modello}`}
+                    {nomeCompleto(s)}
                   </option>
                 ))}
               </optgroup>
@@ -326,12 +380,7 @@ export function Step7Export() {
         <SceltaOpzioni
           legenda={testi.passoExport.slicer}
           valore={slicer}
-          opzioni={FAMIGLIE_3MF.map((fam) => ({
-            valore: fam,
-            etichetta:
-              fam === 'bambu_orca' ? 'Bambu Studio / OrcaSlicer' : 'PrusaSlicer / Bambu Studio',
-            aiuto: '',
-          }))}
+          opzioni={FAMIGLIE_SLICER.map((f) => ({ valore: f.id, etichetta: f.nome }))}
           onCambia={(val: 'bambu_orca' | 'prusaslicer' | '3mf_standard') =>
             aggiorna('export', { slicer: val })
           }
@@ -345,74 +394,23 @@ export function Step7Export() {
           onCambia={(v: boolean) => aggiorna('export', { dividiInParti: v })}
           aiuto={testi.passoExport.dividiAiuto}
         />
-
-        {/* Avvisi di stampabilità */}
-        <AvvisiGeometria parti={['paralume']} />
       </Richiudibile>
 
       {/* ── Sezione: Download ──────────────────────────────────── */}
-      <Richiudibile livello={3} titolo={testi.passoExport.titoloDownload}>
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={testi.passoExport.titoloDownload}
+      >
         <p className="nota">{testi.passoExport.introduzioneDownload}</p>
 
         <div className="export-lista">
-          {/* STL */}
-          <div className="export-item">
-            <div>
-              <strong>{testi.passoExport.stlNome}</strong> <GlossaryTerm id="stl" />
-              <Tooltip argomento={testi.passoExport.stlAiuto}>{testi.passoExport.stlAiuto}</Tooltip>
-            </div>
-            <button
-              onClick={scaricaStl}
-              disabled={bloccatoStl || scaricando.stl}
-              aria-describedby={bloccatoStl ? 'stl-motivo' : undefined}
-            >
-              {scaricando.stl
-                ? testi.progetto.stlInCorso
-                : bloccatoStl
-                  ? testi.passoExport.stlBloccato
-                  : testi.progetto.esportaStl}
-            </button>
-            {bloccatoStl && (
-              <p id="stl-motivo" className="motivo-scarica">
-                <Warning livello="problema" titolo={testi.passoForma.nonStampabile}>
-                  <TestoConTermini
-                    testo={formatta(testi.geometria.avvisi.isole_sospese, {
-                      dove: 'nel paralume',
-                      quota: '0',
-                    })}
-                  />
-                </Warning>
-              </p>
-            )}
-            {esitoStl && (
-              <p className="motivo-scarica" role="status">
-                {esitoStl}
-              </p>
-            )}
-          </div>
-
-          {/* 3MF */}
-          <div className="export-item">
-            <div>
-              <strong>{testi.passoExport.treMfNome}</strong> <GlossaryTerm id="3mf" />
-              <Tooltip argomento={testi.passoExport.treMfAiuto}>
-                {testi.passoExport.treMfAiuto}
-              </Tooltip>
-            </div>
-            <button onClick={scarica3mf} disabled={scaricando.treMf}>
-              {scaricando.treMf ? testi.progetto.treMfInCorso : testi.progetto.esporta3mf}
-            </button>
-            {errore3mf && (
-              <p className="motivo-scarica" role="alert">
-                {errore3mf}
-              </p>
-            )}
-          </div>
-
           {/* IES */}
           <div className="export-item">
             <div>
-              <strong>{testi.passoExport.iesNome}</strong> <GlossaryTerm id="ies" />
+              <strong>
+                <GlossaryTerm id="ies">{testi.passoExport.iesNome}</GlossaryTerm>
+              </strong>
               <Tooltip argomento={testi.passoExport.iesAiuto}>{testi.passoExport.iesAiuto}</Tooltip>
             </div>
             <button
@@ -436,7 +434,9 @@ export function Step7Export() {
           {/* LDT / EULUMDAT */}
           <div className="export-item">
             <div>
-              <strong>{testi.passoExport.ldtNome}</strong> <GlossaryTerm id="eulumdat" />
+              <strong>
+                <GlossaryTerm id="eulumdat">{testi.passoExport.ldtNome}</GlossaryTerm>
+              </strong>
               <Tooltip argomento={testi.passoExport.ldtAiuto}>{testi.passoExport.ldtAiuto}</Tooltip>
             </div>
             <button
@@ -460,7 +460,9 @@ export function Step7Export() {
           {/* PNG */}
           <div className="export-item">
             <div>
-              <strong>{testi.passoExport.pngNome}</strong> <GlossaryTerm id="png" />
+              <strong>
+                <GlossaryTerm id="png">{testi.passoExport.pngNome}</GlossaryTerm>
+              </strong>
               <Tooltip argomento={testi.passoExport.pngAiuto}>{testi.passoExport.pngAiuto}</Tooltip>
             </div>
             <button onClick={scaricaPng} disabled={!pngSalvabile || scaricando.png}>
@@ -476,7 +478,9 @@ export function Step7Export() {
           {/* JSON */}
           <div className="export-item">
             <div>
-              <strong>{testi.passoExport.jsonNome}</strong> <GlossaryTerm id="json" />
+              <strong>
+                <GlossaryTerm id="json">{testi.passoExport.jsonNome}</GlossaryTerm>
+              </strong>
               <Tooltip argomento={testi.passoExport.jsonAiuto}>
                 {testi.passoExport.jsonAiuto}
               </Tooltip>
@@ -487,32 +491,36 @@ export function Step7Export() {
       </Richiudibile>
 
       {/* ── Sezione: Nello slicer ──────────────────────────────── */}
-      <Richiudibile livello={3} titolo={testi.passoExport.titoloSlicer}>
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={testi.passoExport.titoloSlicer}
+      >
         <p className="nota">{testi.passoExport.introduzioneSlicer}</p>
         {(() => {
           const g = generaGuida();
           if (!g) return null;
           return (
             <div className="slicer-istruzioni">
-              {g.sezioni.map((sez, i) => (
-                <Richiudibile key={i} livello={4} titolo={sez.titolo ?? undefined}>
-                  {sez.righe.map((riga, j) => (
-                    <p key={j} className="nota" style={{ marginLeft: riga.rientro ? '1.5rem' : 0 }}>
-                      <TestoRigaGuida riga={riga} />
-                    </p>
-                  ))}
-                  {sez.precauzioni && (
-                    <Warning livello="attenzione" titolo={testi.ui.avviso.attenzione}>
-                      {testi.passoExport.vediGuida}
-                    </Warning>
-                  )}
-                </Richiudibile>
-              ))}
+              {g.sezioni.map((sez, i) => {
+                const righe = sez.righe.map((riga, j) => (
+                  <p key={j} className="nota" style={{ marginLeft: riga.rientro ? '1.5rem' : 0 }}>
+                    <TestoRigaGuida riga={riga} />
+                  </p>
+                ));
+                // La prima parte della guida non ha titolo: si legge subito, senza un pulsante vuoto.
+                return sez.titolo ? (
+                  <Richiudibile key={i} livello={4} titolo={sez.titolo}>
+                    {righe}
+                  </Richiudibile>
+                ) : (
+                  <div key={i}>{righe}</div>
+                );
+              })}
             </div>
           );
         })()}
         <button
-          className="pulsante-primario"
           onClick={() => {
             const g = generaGuida();
             if (g) {
@@ -534,6 +542,6 @@ export function Step7Export() {
           onChiudi={() => setMostraGuida(false)}
         />
       )}
-    </div>
+    </section>
   );
 }

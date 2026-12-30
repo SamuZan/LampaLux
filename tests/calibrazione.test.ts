@@ -306,6 +306,8 @@ describe('controllo termico', () => {
 
   it('dal progetto: serve una lampadina e un materiale; distanza = raggio + distanza minima', () => {
     const p = creaProgettoPredefinito('Prova');
+    p.lampadina.bulbId = null;
+    p.materiale.filamentId = null;
     expect(datiTermici(p)).toEqual({ ok: false, manca: 'lampadina' });
     const lampadina = LAMPADINE.find((l) => l.sizeMm !== null) ?? LAMPADINE[0];
     if (!lampadina) throw new Error('database vuoto');

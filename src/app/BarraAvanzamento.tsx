@@ -1,12 +1,18 @@
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { ID_STEP, NUMERO_STEP, useApp } from '../store/progetto.ts';
-import { etichettaStep, statoStep } from './etichetteStep.ts';
+import { etichettaStep, statoStep, type StatoStep } from './etichetteStep.ts';
+import { scelteMancanti } from './scelteMancanti.ts';
+
+/** Al posto del numero: lo stato non è solo un colore. */
+const SEGNI: Partial<Record<StatoStep, string>> = { fatto: '✓', incompleto: '!' };
 
 // Barra di avanzamento del wizard: ogni step è cliccabile, si può tornare indietro o saltare avanti.
 export function BarraAvanzamento() {
   const stepCorrente = useApp((s) => s.stepCorrente);
   const vaiAStep = useApp((s) => s.vaiAStep);
+  const progetto = useApp((s) => s.progetto);
+  const mancanti = scelteMancanti(progetto);
   const percentuale = (stepCorrente / (NUMERO_STEP - 1)) * 100;
 
   return (
@@ -19,7 +25,8 @@ export function BarraAvanzamento() {
       </div>
       <ol className="avanzamento-elenco">
         {ID_STEP.map((id, indice) => {
-          const stato = statoStep(indice, stepCorrente);
+          const manca = mancanti.includes(id);
+          const stato = statoStep(indice, stepCorrente, manca);
           return (
             <li key={id} className={`avanzamento-voce avanzamento-voce--${stato}`}>
               {/* Il nome accessibile è nell'aria-label: su smartphone il nome visibile è nascosto. */}
@@ -27,11 +34,10 @@ export function BarraAvanzamento() {
                 type="button"
                 onClick={() => vaiAStep(indice)}
                 aria-current={indice === stepCorrente ? 'step' : undefined}
-                aria-label={etichettaStep(indice, stepCorrente)}
+                aria-label={etichettaStep(indice, stepCorrente, manca)}
               >
-                {/* Gli step precedenti mostrano ✓ al posto del numero: lo stato non è solo un colore. */}
                 <span className="avanzamento-numero" aria-hidden="true">
-                  {stato === 'fatto' ? '✓' : indice + 1}
+                  {SEGNI[stato] ?? indice + 1}
                 </span>
                 <span className="avanzamento-nome" aria-hidden="true">
                   {testi.step[id].nome}

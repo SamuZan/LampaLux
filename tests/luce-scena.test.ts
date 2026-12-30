@@ -32,6 +32,7 @@ describe('luce nella scena', () => {
 
   it('trova la lampadina scelta nel progetto', () => {
     const p = creaProgettoPredefinito('Prova');
+    p.lampadina.bulbId = null;
     expect(lampadinaScelta(p.lampadina)).toBeNull();
     expect(lampadinaScelta({ ...p.lampadina, ...statoIniziale(rgbcct) })?.id).toBe(rgbcct.id);
   });

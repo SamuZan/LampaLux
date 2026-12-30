@@ -22,6 +22,15 @@ import {
  * non li inserisce.
  */
 
+/**
+ * Lampadina e filamento di partenza, presi dal database: con questi un progetto nuovo ha subito i
+ * risultati della luce, il controllo termico e la stabilità. Lampadina E27 come l'attacco di
+ * partenza, con misure e temperatura massima dichiarate; filamento bianco con densità e Tg
+ * dichiarate (il TD è stimato, e lo step 4 lo dice).
+ */
+export const LAMPADINA_INIZIALE = 'ledvance-classic-a60-p-8-5w-827-e27';
+export const FILAMENTO_INIZIALE = 'bambu-pla-basic-jade-white';
+
 /** Superficie da un preset di riflettanza (gli id sono controllati da tests/stanza-azioni.test.ts). */
 function superficieDaPreset(id: string): Progetto['stanza']['superfici']['pareti'] {
   const p = presetRiflettanzaPerId(id);
@@ -157,7 +166,7 @@ export function creaProgettoPredefinito(nome: string, adesso: Date = new Date())
       diffusore: { ...DIFFUSORE_PREDEFINITO },
     },
     lampadina: {
-      bulbId: null,
+      bulbId: LAMPADINA_INIZIALE,
       acceso: true,
       intensita: 1,
       cctK: null,
@@ -167,7 +176,7 @@ export function creaProgettoPredefinito(nome: string, adesso: Date = new Date())
       personalizzate: [],
     },
     materiale: {
-      filamentId: null,
+      filamentId: FILAMENTO_INIZIALE,
       zone: [],
       stampa: { altezzaStratoMm: 0.2, pareti: 2 },
       personalizzati: [],

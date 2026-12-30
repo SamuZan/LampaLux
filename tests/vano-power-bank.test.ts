@@ -16,7 +16,6 @@ import {
 import {
   controllaBase,
   correggiBase,
-  direzioneUscita,
   postoVano,
   type ContestoBase,
   type PostoVano,
@@ -27,6 +26,13 @@ import { calcolaStabilita } from '../src/steps/stabilitaProgetto.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 import { basePersonalizzataPredefinita, type BasePersonalizzata } from '../src/store/schema.ts';
 import { manifoldLocale } from './aiuti/calcolatoriLocali.ts';
+import {
+  conMemoria,
+  difettiPowerBank,
+  pezziVano,
+  urto,
+  URTO_NULLO_MM3,
+} from './aiuti/montaggioBase.ts';
 
 /** Vano del power bank (compito 14.4c). */
 
@@ -126,42 +132,6 @@ const parte = (r: RisultatoSupporto, ...tipi: ParteSupporto['tipo'][]): ParteSup
   return p;
 };
 
-type Tieni = <T extends { delete(): void }>(o: T) => T;
-function conMemoria(prova: (tieni: Tieni) => void) {
-  const oggetti: { delete(): void }[] = [];
-  try {
-    prova((o) => {
-      oggetti.push(o);
-      return o;
-    });
-  } finally {
-    for (const o of oggetti) o.delete();
-  }
-}
-
-/** Base e coperchio montato, girati così che la finestra guardi verso +x. */
-function pezzi(l: ParametriLampada, r: RisultatoSupporto, tieni: Tieni) {
-  const solido = (p: ParteSupporto) => {
-    const mesh = new wasm.Mesh({ numProp: 3, vertProperties: p.posizioni, triVerts: p.indici });
-    const s = tieni(tieni(new wasm.Manifold(mesh)).rotate([0, 0, -direzioneUscita(l)]));
-    return tieni(s.translate([0, 0, p.quoteMontaggioMm[0] ?? 0]));
-  };
-  return {
-    base: solido(parte(r, 'base', 'zoccolo')),
-    coperchio: solido(parte(r, 'coperchio_batteria')),
-  };
-}
-
-/** Il power bank nudo, al centro del vano; `giu` lo allunga verso il basso: è il percorso d'ingresso. */
-function batteria({ l, w, h }: Misure, p: PostoVano, tieni: Tieni, giu = 0): Manifold {
-  const [x, z] = [p.finestraMm - p.misure.lunghezza / 2, p.misure.fondo - giu];
-  return tieni(tieni(wasm.Manifold.cube([l, w, h + giu])).translate([x - l / 2, -w / 2, z]));
-}
-
-/** Volume in comune (mm³). */
-const urto = (a: Manifold, b: Manifold, tieni: Tieni) => tieni(a.intersect(b)).volume();
-const NULLO = 0.05;
-
 function postoDi(l: ParametriLampada, paralume = PARALUME): PostoVano {
   const c = costruita(l, paralume);
   const p = postoVano(c, contesto(c, paralume).fondoParalume);
@@ -169,64 +139,19 @@ function postoDi(l: ParametriLampada, paralume = PARALUME): PostoVano {
   return p;
 }
 
-function controlla(l: ParametriLampada, misure: Misure, nome: string) {
+function controlla(l: ParametriLampada, nome: string) {
   const r = genera(l);
   const posto = postoDi(l);
   expect(r.avvisi, nome).not.toContain('sbalzi');
   expect(r.avvisi, nome).not.toContain('power_bank_non_entra');
   for (const p of r.parti) expect(verificaVarieta(p).manifold, `${nome} ${p.tipo}`).toBe(true);
+  expect(difettiPowerBank(wasm, l, r, posto), nome).toEqual([]);
   conMemoria((tieni) => {
-    const { base, coperchio } = pezzi(l, r, tieni);
+    const { base, coperchio } = pezziVano(wasm, l, r, tieni);
     for (const s of [base, coperchio]) {
       const intero = tieni(s.decompose()[0] as Manifold);
       expect(intero.volume(), `${nome}: un pezzo solo`).toBeCloseTo(s.volume(), 0);
     }
-    const pb = batteria(misure, posto, tieni);
-
-    // Entra dal basso e a coperchio chiuso non urta niente.
-    expect(urto(base, batteria(misure, posto, tieni, 100), tieni), nome).toBeLessThan(NULLO);
-    expect(urto(coperchio, pb, tieni), nome).toBeLessThan(NULLO);
-    expect(urto(coperchio, base, tieni), nome).toBeLessThan(NULLO);
-
-    // Non esce: né dal fondo né di lato, nemmeno appoggiato a un angolo della finestra.
-    const chiuso = tieni(base.add(coperchio));
-    const mosso = (x: number, y: number, z: number) =>
-      urto(chiuso, tieni(pb.translate([x, y, z])), tieni);
-    expect(mosso(0, 0, -1), nome).toBeGreaterThan(1);
-    const spostamenti: [number, number][] = [
-      [3, 0],
-      [3, 1],
-      [3, -1],
-      [-3, 0],
-      [0, 3],
-      [0, -3],
-    ];
-    for (const [x, y] of spostamenti)
-      expect(mosso(x, y, 0), `${nome} verso ${x},${y}`).toBeGreaterThan(1);
-
-    // Il coperchio si infila dalle linguette (y−), inclinato, e poi si chiude.
-    const { larghezza } = posto.misure;
-    const cerniera = [0, -larghezza / 2, 4] as const;
-    const inclinato = (gradi: number, indietro: number) =>
-      tieni(
-        tieni(
-          tieni(coperchio.translate([0, -cerniera[1], -cerniera[2]])).rotate([-gradi, 0, 0]),
-        ).translate([0, cerniera[1] + indietro, cerniera[2]]),
-      );
-    for (const [gradi, indietro] of [
-      [5, 2],
-      [5, 1],
-      [5, 0.3],
-      [4, 0],
-      [2, 0],
-      [1, 0],
-    ] as const)
-      expect(
-        urto(base, inclinato(gradi, indietro), tieni),
-        `${nome} a ${gradi}°, ${indietro} mm`,
-      ).toBeLessThan(1);
-    // Chiuso, dal lato delle linguette non scende.
-    expect(urto(base, tieni(coperchio.translate([0, 0, -1.5])), tieni), nome).toBeGreaterThan(1);
 
     // La base poggia sul suo bordo: il coperchio resta più in alto.
     expect(base.boundingBox().min[2], nome).toBeCloseTo(0, 5);
@@ -286,7 +211,7 @@ describe('vano, coperchio e power bank', () => {
     for (const pb of POWER_BANK)
       it(`${tipo}, base classica, ${pb.id}`, () => {
         for (const forma of ['rotonda', 'quadrata'] as const)
-          controlla(sistemata(lampada(tipo, pb.misureMm, { forma })), pb.misureMm, forma);
+          controlla(sistemata(lampada(tipo, pb.misureMm, { forma })), forma);
       }, 60000);
 
   for (const tipo of TIPI)
@@ -296,7 +221,7 @@ describe('vano, coperchio e power bank', () => {
           for (const pb of [SOTTILE, SPESSO]) {
             const base = disegno(fianco, 200, { tipo: pianta, rotazioneDeg: 20 });
             const l = sistemata(lampada(tipo, pb.misureMm, base));
-            controlla(l, pb.misureMm, `${pianta} ${pb.id}`);
+            controlla(l, `${pianta} ${pb.id}`);
           }
       }, 120000);
 
@@ -305,7 +230,7 @@ describe('vano, coperchio e power bank', () => {
       for (const diametroMm of [200, 250]) {
         const piantana = { ...LAMPADA.piantana, stelo };
         const l = lampada('piantana', SPESSO.misureMm, { diametroMm }, { piantana });
-        controlla(l, SPESSO.misureMm, `${stelo} ${diametroMm}`);
+        controlla(l, `${stelo} ${diametroMm}`);
       }
   }, 60000);
 
@@ -313,7 +238,7 @@ describe('vano, coperchio e power bank', () => {
     const base = disegno(FIANCHI['dritto'] as BasePersonalizzata['fianco'], 90, {
       tipo: 'segue_paralume',
     });
-    controlla(lampada('terra', SPESSO.misureMm, base), SPESSO.misureMm, 'segue');
+    controlla(lampada('terra', SPESSO.misureMm, base), 'segue');
   });
 });
 
@@ -333,7 +258,7 @@ describe('posizione', () => {
       const l = lampada('tavolo', SPESSO.misureMm, { diametroMm });
       const { misure, finestraMm } = postoDi(l);
       conMemoria((tieni) => {
-        const { base } = pezzi(l, genera(l), tieni);
+        const { base } = pezziVano(wasm, l, genera(l), tieni);
         const lato = misure.cavetto - 0.2;
         const tratto = (da: number, a: number, z: number, spesso = lato) =>
           tieni(
@@ -342,10 +267,10 @@ describe('posizione', () => {
         const x0 = finestraMm - misure.lunghezza;
         // Nel solco sopra il power bank…
         expect(urto(base, tratto(Math.max(x0, 0), finestraMm, misure.cima), tieni)).toBeLessThan(
-          NULLO,
+          URTO_NULLO_MM3,
         );
         // …e, accanto, giù lungo la discesa fino al centro.
-        if (x0 > 0) expect(urto(base, tratto(0, x0, 0, 8.8), tieni)).toBeLessThan(NULLO);
+        if (x0 > 0) expect(urto(base, tratto(0, x0, 0, 8.8), tieni)).toBeLessThan(URTO_NULLO_MM3);
       });
     }
   });
@@ -391,7 +316,7 @@ describe('sabbia, texture e stabilità', () => {
       altezzaMm: 40,
       zavorra: 'cavita_sabbia',
     });
-    const { r, posto } = controlla(l, SPESSO.misureMm, 'sabbia');
+    const { r, posto } = controlla(l, 'sabbia');
     const senza = genera({ ...l, alimentazione: { tipo: 'filo' } });
     expect(r.zavorra?.volumeMm3).toBeGreaterThan(0);
     expect(r.zavorra?.volumeMm3).toBeLessThan(senza.zavorra?.volumeMm3 ?? 0);
@@ -414,7 +339,7 @@ describe('sabbia, texture e stabilità', () => {
             -1,
           ]),
         );
-        expect(urto(coperchio, zona, tieni)).toBeLessThan(NULLO);
+        expect(urto(coperchio, zona, tieni)).toBeLessThan(URTO_NULLO_MM3);
       }
     });
   });

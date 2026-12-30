@@ -435,6 +435,8 @@ For the shade see the `texture` layer in "Layered lithophane": same sources and 
 - **Fixes to the side only widen it** (design choice): walls don't get thinner, the footprint doesn't shrink and one rule doesn't undo another. `limitaFianco` picks the orientation that moves the most-moved point least, and leaves an already valid side alone.
 - **Upright base with the nut**: the recess ceiling is a 45° cone (`cimaIncassoMm`) and `altezzaMinimaMm` accounts for it.
 - **Floor lamp**: `pareti` also checks that the void under the crossbar stays as wide as the nut recess (or as the shade bottom, if smaller).
+- **Sand**: `cavo` and `sabbia` estimate the room from the point farthest from the centre, which is generous for pointed plans. If the geometry finds no room it raises `sabbia_non_entra`: with `contesto.sabbiaFatta: false` the rule says so and proposes removing it.
+- **Random bases** (`tests/basi-casuali.test.ts`): 600 lamps with a fixed seed, within the step 1 slider limits. `tests/aiuti/montaggioBase.ts` checks meshes, overhangs, walls and that every part fits in its place. A new case that slips through is added with its seed.
 - `correggiBase` applies the automatic fixes one at a time for as long as needed. The rules look at the base already raised to its minimum height.
 
 ### Base editor
@@ -442,7 +444,7 @@ Step 1, `src/steps/base/` (task 14.3).
 - **Ready-made models**: `src/data/presets/basi.json`, read and validated by `src/store/basiPronte.ts`. They are custom bases like any other: which one it is comes from the drawing (`modelloDi`, plan and side), it is not a saved field.
 - **Calculations without React**: `baseProgetto.ts` (applying a model, changing lamp type, side minimums); `contestoBase.ts` prepares the context for `controllaBase`.
 - **`internoBase(lampada, contesto)`** in `regoleBase.ts`: what sits inside the base and the minimum radii of the side, with the same measures as the rules. A point cannot go below the minimum at its height; if the segment between two points cuts the zone, the `pareti` rule fixes it.
-- **Design checks**: they read `controllaBase` on the chosen lamp. For the plate the real mesh wins (`datiSupporto.parti[].entraNelPiatto`).
+- **Design checks**: they read `controllaBase` on the chosen lamp. For the plate the real mesh wins (`datiSupporto.parti[].entraNelPiatto`), and so it does for the sand (`contesto.sabbiaFatta`). They are the only place for warnings about the base: the "Stability" panel gives numbers and remedies, with no second warning.
 
 ### Power supply: wired or with a rechargeable bulb
 Task 14.4a. The field is `lampada.alimentazione`; `src/store/alimentazione.ts` is the only place that derives its consequences.
@@ -461,6 +463,7 @@ Task 14.4c. `supporto/postoVano.ts` (sizes and position, no manifold), `postoVan
 - **Cable**: from the sockets it runs back in a groove in the ceiling. With the compartment beside the centre it goes down and passes below to the centre, in a passage as wide as the plug.
 - **Cover** (`coperchio_batteria`): recessed by 0.8 mm, two pointed tabs on one long side, one countersunk screw on the other, vents. Tabs, lug and their seats are at 45° above and below: the same part suits a base printed either way up.
 - **Parameters** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): clearance, plug width and thickness, cable diameter, screw. They are to be measured with a ruler, not product data.
+- **Cover clearance**: it follows `giocoMm`, but between 0.2 and 0.4 mm; the tabs grow with it and always hold by 1 mm. With less the cover would not close, with more it fell out.
 - **Rule `batteria`**: it tries the compartment on the base already corrected by `correggiBase`, because widening the side also moves the curve. It takes about 25 ms, up to 250 when the compartment does not fit.
 - **Stability**: `RisultatoSupporto.powerBank.baricentroMm`, with the mass written in `lampada.alimentazione`.
 
@@ -470,7 +473,7 @@ Task 14.4d.
 - **Model**: the project only holds sizes, mass and capacity; `modelloPowerBank` recognises the model from them. Maximum current and automatic switch-off are only stated for a recognised model.
 - **The plug does not pass through the centre of the lamp**: the strip goes up from the compartment, starting with the end that has no cable, and the plug stays below. `geometry/passaggioStriscia.ts` checks the holes (diagonal of the cross-section plus 0.3 mm, a design choice) and suggests the right cable passage. The M10×1 tube is not used: the shade is glued. With a power bank the hole in the table base follows the cable passage when that is wider than the tube.
 - **`luce` rule**: `limite` is the light's preferred supply; the button in steps 1 and 3 applies it with `passaA`, power bank included.
-- **Instructions**: `guidaAlimentazione(progetto, vanoFatto)`. If the compartment was not made it says so and leaves out the screw and the cover.
+- **Instructions**: `guidaAlimentazione(progetto, vani)`, with `vani = vaniFatti(parti)`: the power bank and sand compartments the geometry really made. If the compartment was not made it says so and leaves out the screw and the cover; without the cavity there is no sand step.
 
 ### Printability and splitting into parts
 - **Data:** `src/data/stampante.json` → volume 256×256×256 mm and nozzle 0.4 mm (`bambu-a1-specifiche`, verified) and overhang limit 45° from vertical (`bambu-wiki-overhang`, **not verified**: the Bambu Lab wiki answers HTTP 402 to programs; the value comes from the search-engine excerpt and is also the one required by the specification. To be checked again by opening the page).

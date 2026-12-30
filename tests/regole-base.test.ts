@@ -35,6 +35,7 @@ import {
   type BasePersonalizzata,
   type Progetto,
 } from '../src/store/schema.ts';
+import { casuale } from './aiuti/basiCasuali.ts';
 import { manifoldLocale } from './aiuti/calcolatoriLocali.ts';
 
 /** Linee guida della base (compito 14.1). */
@@ -98,17 +99,6 @@ function siCorregge(l: ParametriLampada, id: IdRegolaBase, c = contesto()): Para
   const corretta = { ...l, ...correzione };
   expect(regola(corretta, id, c).esito).toBe('ok');
   return corretta;
-}
-
-/** Numeri pseudocasuali ripetibili (mulberry32). */
-function casuale(seme: number) {
-  let a = seme;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function fiancoCasuale(caso: () => number): Fianco {

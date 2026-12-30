@@ -58,6 +58,12 @@ function testoFuori(
     if (valore === 'power_bank') return limite === 'filo' ? luci.rete : luci.haBatteria;
     return valore === 'filo' ? t.luceAFilo : fuori;
   }
+  // Gli stessi gradi del pannello «Stabilità».
+  if (id === 'stabilita' && typeof valore === 'number')
+    return formatta(fuori, {
+      valore: formattaNumero(Math.max(valore, 0), 1),
+      limite: numero(limite, Math.ceil),
+    });
   if (id === 'pareti')
     return formatta(fuori, { limite: typeof limite === 'number' ? formattaNumero(limite, 1) : '' });
   const oltre = id === 'sbalzi' || id === 'piatto';
@@ -66,6 +72,10 @@ function testoFuori(
     limite: numero(limite, oltre ? Math.floor : Math.ceil),
   });
 }
+
+/** Con il power bank la regola `batteria` guarda se entra nel vano, non la ricarica. */
+const nomeRegola = (id: IdRegolaBase, { alimentazione }: Progetto['lampada']) =>
+  id === 'batteria' && alimentazione.tipo === 'power_bank' ? t.powerBank.nome : t.regole[id].nome;
 
 function versoScelto(lampada: Progetto['lampada']): string {
   const { base } = lampada;
@@ -92,6 +102,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
   const paralume = useApp((s) => s.progetto.paralume);
   const datiParalume = useEsitoGeometria((s) => s.datiParalume);
   const datiSupporto = useEsitoGeometria((s) => s.datiSupporto);
+  const sabbiaFatta = useEsitoGeometria((s) => !s.supporto.avvisi.includes('sabbia_non_entra'));
   const titolo = useRef<HTMLHeadingElement>(null);
   const [fatto, setFatto] = useState('');
 
@@ -101,8 +112,8 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
       datiParalume,
       datiSupporto,
     );
-    return { ...contesto, stabilita: s.stato === 'calcolato' ? s : null };
-  }, [contesto, lampada, lampadina, materiale, paralume, datiParalume, datiSupporto]);
+    return { ...contesto, sabbiaFatta, stabilita: s.stato === 'calcolato' ? s : null };
+  }, [contesto, sabbiaFatta, lampada, lampadina, materiale, paralume, datiParalume, datiSupporto]);
 
   // La mesh vera ha l'ultima parola sul piatto: il rilievo su un fianco inclinato sporge un po' di più.
   const fuoriDalPiatto = datiSupporto?.parti.some(
@@ -143,7 +154,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
     const adatta = regola && alimentazioneAdatta(regola);
     if (adatta) aggiornaSezione('lampada', passaA(progetto.lampada, adatta));
     else if (regola?.correzione) aggiornaSezione('lampada', regola.correzione);
-    setFatto(formatta(t.sistemato, { regola: t.regole[id].nome }));
+    setFatto(formatta(t.sistemato, { regola: nomeRegola(id, lampada) }));
     // Il pulsante sparisce: il focus non deve perdersi.
     titolo.current?.focus();
   };
@@ -167,7 +178,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
             </span>
             <div>
               <p>
-                <strong>{t.regole[id].nome}</strong>
+                <strong>{nomeRegola(id, lampada)}</strong>
                 <span className="base-controllo-esito">{t.esiti[esito]}</span>
               </p>
               <p>
@@ -181,7 +192,7 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
                       aria-label={
                         adatta
                           ? undefined
-                          : formatta(t.sistemaEtichetta, { regola: t.regole[id].nome })
+                          : formatta(t.sistemaEtichetta, { regola: nomeRegola(id, lampada) })
                       }
                       onClick={() => sistema(id)}
                     >

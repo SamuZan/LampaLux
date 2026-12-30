@@ -43,9 +43,9 @@ export function vuotiInnesto(
       femmina(wasm, innesto.giunto, m, segmenti, tieni).translate([0, 0, altezza]),
     );
     const fondo = altezza - m.incastro - 0.5;
-    // Diritta, un cono largo quanto le scanalature della baionetta avrebbe un gradino a sbalzo
-    // attorno al perno: lì basta il perno.
-    const cimaCono = verso === 'diritta' ? innesto.giunto.raggioMaschio + m.gioco : centroMm;
+    // Diritta, un cono più largo del foro che ha sopra (scanalature della baionetta, creste del filetto)
+    // lascerebbe un gradino a sbalzo: basta il nucleo.
+    const cimaCono = verso === 'diritta' ? innesto.giunto.raggioNucleo + m.gioco : centroMm;
     return [
       cima,
       fondoACono(wasm, cimaCono, raggioForo, fondo, segmenti, tieni),

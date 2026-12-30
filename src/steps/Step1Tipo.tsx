@@ -56,6 +56,7 @@ export function Step1Tipo() {
         nascondi={[
           'base_alzata',
           'power_bank_non_entra',
+          'sabbia_non_entra',
           ...(altreFuoriDalPiatto ? [] : (['non_entra_nel_piatto'] as const)),
         ]}
       />

@@ -4,7 +4,7 @@ import testi from '../../i18n/testi.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
 import { analizzaTesto } from '../../ui/termini.ts';
-import { guidaAlimentazione } from '../alimentazione.ts';
+import { guidaAlimentazione, type VaniFatti } from '../alimentazione.ts';
 import { guidaDiffusore } from '../diffusore.ts';
 import { guidaKitLed } from '../kitLed.ts';
 import type { PiattoPronto } from './index.ts';
@@ -49,8 +49,8 @@ export interface IngressoGuida {
   diviso: boolean;
   /** C'è la parte `diffusore` tra i pezzi (compito 9.2c). */
   diffusoreStampato: boolean;
-  /** La geometria ha fatto il vano del power bank (parte `coperchio_batteria`, compito 14.4d). */
-  vanoFatto: boolean;
+  /** Vani del power bank e della sabbia fatti dalla geometria (compito 14.4d). */
+  vani: VaniFatti;
 }
 
 /** Sotto questa profondità un rilievo è «sottile» e si consigliano strati più bassi: scelta di progetto. */
@@ -72,7 +72,7 @@ export function guidaStampa({
   capovolta,
   diviso,
   diffusoreStampato,
-  vanoFatto,
+  vani,
 }: IngressoGuida): GuidaStampa {
   const famiglia = FAMIGLIE_SLICER.find((f) => f.id === progetto.export.slicer);
   const sistema = sistemaPerId(progetto.export.sistemaMultimateriale);
@@ -171,7 +171,7 @@ export function guidaStampa({
   sezioni.push(...guidaDiffusore(progetto, diffusoreStampato));
 
   // Montaggio a filo o a batteria e come si accende (compiti 14.4a e 14.4d).
-  const alimentazione = guidaAlimentazione(progetto, vanoFatto);
+  const alimentazione = guidaAlimentazione(progetto, vani);
   sezioni.push(...alimentazione.sezioni);
 
   const precauzioni: RigaGuida[] = [...kit.precauzioni, ...alimentazione.precauzioni];

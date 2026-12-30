@@ -511,7 +511,7 @@
       "note": "EAN 4099854448874 con spina USB-A, 4099854448898 con USB-C: stessi dati. Cavo di 1 m. Fascio di ogni tratto 120°. Le istruzioni vietano di usarla coperta o incassata in una superficie, e avvolta sulla bobina: nella lampada lasciala in vista sulla colonna, con aria attorno. Il foglio non parla di regolazione, quindi vale come luce fissa; telecomando e CRI non sono dichiarati.",
       "sourceIds": ["ledvance-flex-cob-usb-foglio"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     },
     {
       "id": "ledvance-flex-tv-mood-light-3500k-usb",
@@ -543,7 +543,7 @@
       "note": "La scheda dà due flussi: 110 lm per il prodotto e 200 lm per i soli LED; qui vale il primo, il più prudente. L'efficienza scritta (110 lm/W) non torna con nessuno dei due. Anche la corrente (640 mA) è più alta di 2,7 W ÷ 5 V. Ra > 80, fascio di ogni tratto 120°, non dimmerabile; telecomando o pulsante non dichiarati.",
       "sourceIds": ["ledvance-flex-tv-mood-light-usb-scheda"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     }
   ]
 }

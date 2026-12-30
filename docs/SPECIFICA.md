@@ -44,6 +44,9 @@ Ogni step contiene:
 - **Con piantana / stelo**: altezza dello stelo regolabile, diametro e forma della base. Lo stelo può essere stampato a segmenti con incastro filettato o a baionetta, oppure essere un tubo commerciale con diametro a scelta.
 - (extra) **Da tavolo** e **a sospensione** (altezza dal soffitto, lunghezza del cavo).
 - Controllo di **stabilità**: calcolo del baricentro (considerando il peso stimato di filamento, portalampada e lampadina) e avviso di ribaltamento. Se la base è troppo leggera, suggerisci di aumentarne il diametro o di aggiungere zavorra (per esempio una cavità da riempire di sabbia).
+- **Base** in due modi. **Base pronta**: modello, misure e zavorra. **Crea la tua**: pianta, fianco disegnato a punti, altezza, uscita del cavo. Per la lampada da terra la pianta può seguire il paralume.
+  - Linee guida sempre visibili («Controlli di progetto»): altezza, pareti, cima, sbalzi, cavo, piatto, stabilità. Ciò che si può correggere si corregge da solo in anteprima e nei file; «Sistema» lo scrive nel disegno.
+- **Alimentazione**: a filo; con una **lampadina ricaricabile** (base chiusa, senza parti elettriche: la scelta consigliata); con un **power bank** in un vano sotto la base, solo per luci USB a 5 V. L'app non progetta circuiti.
 - **Texture a rilievo** sul **fianco** della base (tavolo, piantana) o dello zoccolo (terra); faccia superiore e stelo restano lisci.
   - Catalogo incluso nell'app: motivi geometrici disegnati dal codice e mappe di altezza **solo CC0** (Poly Haven, ambientCG), con autore e licenza accanto alla scelta e nei crediti. Nessuna richiesta di rete.
   - Regolazioni: profondità (0,2-2 mm), larghezza della ripetizione (5-100 mm, adattata a un numero intero sul giro: nessuna giunta), quarto di giro, inversione, parametri del motivo.

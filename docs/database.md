@@ -262,7 +262,7 @@ Il database contiene 46 lampadine, tutte con `verified: true` (aggiornato il 202
 | Parmida | 1 | Striscia COB USB a 5 V da 2 m: 600 lm, tasti sul cavo, senza CE dichiarata |
 | Generiche (V-TAC) | 3 | E27, GU10 con CRI 95, G9 |
 
-I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione (per esempio 0,5 m per Govee e 1 m per Tapo), non alla striscia venduta. Per questo l'unica striscia del database (Nanoleaf) viene dalla scheda del produttore.
+I dati delle strisce LED nelle schede EPREL si riferiscono a un tratto campione (per esempio 0,5 m per Govee e 1 m per Tapo), non alla striscia venduta. Per questo i dati delle strisce del database vengono dalle schede dei produttori.
 
 ## Power bank (`src/data/powerbank.json`)
 

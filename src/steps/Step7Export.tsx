@@ -13,6 +13,7 @@ import {
 } from '../data/multimateriale.ts';
 import { stampantePerId, STAMPANTI, UGELLO_SE_NON_DICHIARATO_MM } from '../data/stampante.ts';
 import { guidaStampa } from '../export/3mf/guida.ts';
+import { vaniFatti } from '../export/alimentazione.ts';
 import { scaricaFile } from '../export/scarica.ts';
 import { baseNomeFile } from '../store/fileProgetto.ts';
 import { immagineSalvabile, salvaImmagine, useRealistica } from '../store/realistica.ts';
@@ -60,6 +61,7 @@ export function Step7Export() {
   const { stampante, sistemaMultimateriale, slicer, dividiInParti } = esportazione;
 
   const esiti = useEsitoGeometria();
+  const { datiSupporto } = esiti;
   const mappa = useMappaParalume();
 
   const [scaricando, setScaricando] = useState<Record<string, boolean>>({});
@@ -237,7 +239,7 @@ export function Step7Export() {
       diffusoreStampato:
         progetto.paralume.diffusore.attivo &&
         !esiti.paralume.avvisi.includes('diffusore_senza_guida'),
-      vanoFatto: !esiti.supporto.avvisi.includes('power_bank_non_entra'),
+      vani: vaniFatti(datiSupporto?.parti ?? []),
     });
   };
 

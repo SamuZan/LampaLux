@@ -1,7 +1,7 @@
 import { risolviParametri } from '../parametri.ts';
 import type { Punto2 } from '../stabilita.ts';
 import type { DefinizioneParametro, ParametriLampada } from '../tipi.ts';
-import { PARETE_MINIMA_MM } from './parametri.ts';
+import { PARETE_MINIMA_MM, type MisureSupporto } from './parametri.ts';
 
 /**
  * Vano del power bank (compito 14.4c): misure e posizione in pianta. Funzioni pure; i solidi sono in
@@ -28,8 +28,15 @@ export const PARAMETRI_POWER_BANK: DefinizioneParametro[] = [
 export const RIENTRO_COPERCHIO_MM = 0.8;
 /** Coperchio del power bank: abbastanza spesso per linguette e testa svasata della vite. */
 export const SPESSORE_COPERCHIO_BATTERIA_MM = 4;
-/** Linguette a punta (45° sopra e sotto): sporgenza, larghezza, mezzeria dal fondo del coperchio. */
-export const LINGUETTA = { sporgenza: 1.6, larghezza: 10, quota: 2.4 };
+/** Linguette a punta (45° sopra e sotto): larghezza, mezzeria dal fondo del coperchio. */
+export const LINGUETTA = { larghezza: 10, quota: 2.4 };
+/** Quanto la linguetta resta sotto la base anche con il coperchio spinto tutto dall'altra parte. */
+const PRESA_LINGUETTA_MM = 1;
+/**
+ * Limiti del gioco del coperchio, quando quello di stampa è insolito. Con meno, inclinato, non entrerebbe
+ * dalle linguette; con più scenderebbe del doppio del gioco, fino a toccare il piano d'appoggio.
+ */
+const GIOCO_COPERCHIO_MM = { min: 0.2, max: RIENTRO_COPERCHIO_MM / 2 };
 /** Distanza delle linguette dal centro del vano, in frazioni della sua lunghezza. */
 export const POSTO_LINGUETTE = 0.3;
 /** Quanto la finestra lascia coperto ogni angolo del power bank, oltre al gioco: lo tiene dentro. */
@@ -49,12 +56,18 @@ export interface MisureVano {
   /** Lato del solco nel soffitto in cui passa il cavetto. */
   cavetto: number;
   vite: number;
+  /** Gioco del coperchio nella base, da ogni lato, e sporgenza delle sue linguette. */
+  gioco: number;
+  linguetta: number;
   /** Raggio dell'orecchio del coperchio attorno alla vite. */
   orecchio: number;
 }
 
 /** null se la lampada non va con un power bank. */
-export function misureVano(lampada: ParametriLampada, parete: number): MisureVano | null {
+export function misureVano(
+  lampada: ParametriLampada,
+  { parete, gioco: giocoStampa }: MisureSupporto,
+): MisureVano | null {
   const { alimentazione } = lampada;
   if (alimentazione.tipo !== 'power_bank') return null;
   const v = risolviParametri(PARAMETRI_POWER_BANK, lampada.parametri);
@@ -63,6 +76,10 @@ export function misureVano(lampada: ParametriLampada, parete: number): MisureVan
   const gioco = v['giocoPowerBankMm'] ?? 1;
   const cavetto = v['diametroCavettoMm'] ?? 5;
   const vite = v['viteCoperchioMm'] ?? 3;
+  const giocoCoperchio = Math.min(
+    Math.max(giocoStampa, GIOCO_COPERCHIO_MM.min),
+    GIOCO_COPERCHIO_MM.max,
+  );
   const fondo = RIENTRO_COPERCHIO_MM + SPESSORE_COPERCHIO_BATTERIA_MM;
   return {
     lunghezza: lungo + 2 * gioco,
@@ -74,6 +91,8 @@ export function misureVano(lampada: ParametriLampada, parete: number): MisureVan
     spina: { larghezza: v['larghezzaSpinaMm'] ?? 16, altezza: v['spessoreSpinaMm'] ?? 9 },
     cavetto,
     vite,
+    gioco: giocoCoperchio,
+    linguetta: PRESA_LINGUETTA_MM + 2 * giocoCoperchio,
     orecchio: vite + 2.5,
   };
 }
@@ -85,15 +104,15 @@ export interface Riquadro {
 }
 
 /** Il vano, e l'ingombro in pianta del coperchio con linguette e orecchio. */
-export function ingombroVano(v: MisureVano, giocoCoperchio: number): [Riquadro, ...Riquadro[]] {
+export function ingombroVano(v: MisureVano): [Riquadro, ...Riquadro[]] {
   const [l, meta] = [v.lunghezza, v.larghezza / 2];
   const linguetta = LINGUETTA.larghezza / 2 + 1;
-  const orecchio = v.orecchio + giocoCoperchio;
+  const orecchio = v.orecchio + v.gioco;
   return [
     { x: [-l, 0], y: [-meta, meta] },
     {
       x: [(-0.5 - POSTO_LINGUETTE) * l - linguetta, (-0.5 + POSTO_LINGUETTE) * l + linguetta],
-      y: [-meta - LINGUETTA.sporgenza - giocoCoperchio, -meta],
+      y: [-meta - v.linguetta - v.gioco, -meta],
     },
     { x: [-l / 2 - orecchio, -l / 2 + orecchio], y: [meta, meta + v.orecchio + orecchio] },
   ];

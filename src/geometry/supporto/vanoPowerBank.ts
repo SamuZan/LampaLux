@@ -1,6 +1,6 @@
 import type { CrossSection, Manifold, ManifoldToplevel } from 'manifold-3d';
 import type { Punto3 } from '../stabilita.ts';
-import { PARETE_MINIMA_MM, type MisureSupporto } from './parametri.ts';
+import { PARETE_MINIMA_MM } from './parametri.ts';
 import {
   ingombroVano,
   LINGUETTA,
@@ -41,7 +41,6 @@ export interface VanoPowerBank {
 export function vanoPowerBank(
   wasm: ManifoldToplevel,
   { posizione, finestraMm: x1, misure: v }: PostoVano,
-  m: MisureSupporto,
   { altezzaMm, verso, uscitaDeg }: { altezzaMm: number; verso: VersoStampa; uscitaDeg: number },
   segmenti: number,
   tieni: Tieni,
@@ -116,7 +115,7 @@ export function vanoPowerBank(
   // ── Vuoti nella base ──
   const mezzaFinestra = v.finestra / 2;
   const pilota = raggioPilota(v.vite);
-  const sedeOrecchio = v.orecchio + m.gioco;
+  const sedeOrecchio = v.orecchio + v.gioco;
   // Nella lampada da terra sopra il vano c'è già lo spazio aperto sotto il paralume.
   const tetto = aperto ? altezzaMm + 1 : v.cima;
   const cimaPilota = Math.min(
@@ -140,11 +139,11 @@ export function vanoPowerBank(
         )
       : // Capovolta: il bordo alto è il fondo di un incavo, e sotto non resta niente a fare da ponte.
         scatola([x1 - 1, LONTANO_MM], [-mezzaFinestra, mezzaFinestra], [-1, v.cima]),
-    ...linguette(-meta, LINGUETTA.sporgenza + m.gioco, LINGUETTA.larghezza + 1),
+    ...linguette(-meta, v.linguetta + v.gioco, LINGUETTA.larghezza + 1),
     orecchio(sedeOrecchio, -1, zCono + sedeOrecchio - pilota),
     foroVite(pilota, 0, cimaPilota),
   ];
-  const zone = ingombroVano(v, m.gioco).map((r): [[number, number], [number, number]] => [
+  const zone = ingombroVano(v).map((r): [[number, number], [number, number]] => [
     [x1 + r.x[0], x1 + r.x[1]],
     [r.y[0], r.y[1]],
   ]);
@@ -171,13 +170,13 @@ export function vanoPowerBank(
 
   // ── Coperchio ──
   const cimaCoperchio = RIENTRO_COPERCHIO_MM + SPESSORE_COPERCHIO_BATTERIA_MM;
-  const g = m.gioco;
+  const g = v.gioco;
   const pieno = tieni(
     wasm.Manifold.union([
       scatola([x0 + g, x1 - g], [-meta + g, meta - g], [RIENTRO_COPERCHIO_MM, cimaCoperchio]),
       tieni(
         tieni(
-          wasm.Manifold.union(linguette(-meta + g, LINGUETTA.sporgenza, LINGUETTA.larghezza)),
+          wasm.Manifold.union(linguette(-meta + g, v.linguetta, LINGUETTA.larghezza)),
         ).intersect(scatola([x0, x1], [-meta - 10, 0], [RIENTRO_COPERCHIO_MM, cimaCoperchio])),
       ),
       orecchio(v.orecchio, RIENTRO_COPERCHIO_MM, cimaCoperchio),

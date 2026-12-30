@@ -27,11 +27,11 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://cdn.shopify.com/s/files/1/0023/4225/6707/files/Strip_Lights_-_USB_kit_-_specification_sheet.pdf> |
 | Tipo | Scheda tecnica del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Codici, potenza, flusso, tensione, corrente della presa USB, temperatura di colore, angolo del fascio, misure, tasti sul cavo |
 | Voci che la usano | 1 |
-| Note | PDF letto il 2026-12-29. Misure in pollici convertite in millimetri. I tasti sul cavo si vedono nella foto della scheda. |
+| Note | PDF letto il 2026-12-30. Misure in pollici convertite in millimetri. I tasti sul cavo si vedono nella foto della scheda. |
 
 ### <a id="fonte-newgarden-catalogo-2026"></a>Catalogo New Garden 2026 – Lapera
 
@@ -57,7 +57,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.kliklik.be/wp-content/uploads/2026/02/LAPERA-BULB-BATTERY-A60_LUMLPR070BXWLNW.pdf> |
 | Tipo | Scheda tecnica del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Codice, attacco, misure, peso netto, potenza, flusso, temperature di colore, CRI, angolo del fascio, batteria, autonomia, ricarica USB-C, telecomando, temperatura d'uso |
 | Voci che la usano | 2 |
@@ -87,7 +87,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://materielelectrique.com/content/fichiers_produits/paulmann/fiche-technique-70455-fr-d41bc36c.pdf> |
 | Tipo | Scheda tecnica del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Conferma di flusso, potenza, tensione a 5 V e misure |
 | Voci che la usano | 1 |
@@ -102,11 +102,11 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.ledvance.com/media/resource/original/asset-13301215> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Codici EAN, potenza, flusso, temperatura di colore, tensione, corrente, angolo del fascio, misure, divieto di uso coperta o incassata |
 | Voci che la usano | 1 |
-| Note | PDF letto il 2026-12-29. Le schede prodotto sul sito LEDVANCE rifiutano la lettura automatica (403). |
+| Note | PDF letto il 2026-12-30. Le schede prodotto sul sito LEDVANCE rifiutano la lettura automatica (403). |
 
 ### <a id="fonte-philips-led-classic-g93-e27-806-scheda"></a>Foglio prodotto Philips LED classic 60W G93 E27 (EAN 8718696742457)
 
@@ -386,7 +386,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://blob-cdn.lampa.lv/b9/b9fecf1fd6623899549a3a2047fa70aff6914c35.pdf> |
 | Tipo | Scheda tecnica del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Codice, potenza, tensione, corrente, flusso, temperatura di colore, CRI, angolo del fascio, misure, dimmerabilità |
 | Voci che la usano | 1 |
@@ -487,7 +487,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://static.toom.de/produkte/docs/PDB/produktdatenblatt_9210127.pdf> |
 | Tipo | Scheda tecnica del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Codice, potenza, flusso, temperatura di colore, tensione, spina USB, misure, dimmerabilità |
 | Voci che la usano | 1 |
@@ -2235,7 +2235,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57976_524308_a770978727e51a4385f4de6c27a45e65895b4898.pdf> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
 | Voci che la usano | 1 |
@@ -2249,7 +2249,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57977_524308_50399db12c3028c9dc7a506eb5d600475342594c.pdf> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
 | Voci che la usano | 1 |
@@ -2263,7 +2263,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/fileadmin/prisma/documents/7175-57975_524308_cd53e1bbf46452402bd2df0dfbd9a88a2353d5cc.pdf> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Corrente in uscita a 5 V di ogni presa e potenza massima |
 | Voci che la usano | 1 |
@@ -2652,7 +2652,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.tp-link.com/baltic/products/details/tl-pb10000.html> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Misure, massa, corrente in uscita |
 | Voci che la usano | 1 |
@@ -2682,7 +2682,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-10000> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
 | Voci che la usano | 1 |
@@ -2697,7 +2697,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-15000> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
 | Voci che la usano | 1 |
@@ -2712,7 +2712,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Link | <https://www.varta-ag.com/en/consumer/product-categories/portable-power/power-bank-energy-5000> |
 | Tipo | Documentazione del produttore |
 | Affidabilità | alta |
-| Consultata il | 2026-12-29 |
+| Consultata il | 2026-12-30 |
 | Licenza o termini | Da verificare – singoli valori citati. |
 | Dati usati | Misure, massa, capacità nominale in uscita a 5 V |
 | Voci che la usano | 1 |

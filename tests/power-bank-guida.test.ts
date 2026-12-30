@@ -41,6 +41,7 @@ const modello = (prova: (m: Modello) => boolean): Modello => {
 };
 const TIPI = ['terra', 'tavolo', 'piantana'] as const;
 const p = testi.esportazioneAlimentazione;
+const CON_VANO = { powerBank: true, sabbia: false };
 
 function progetto(
   tipo: Progetto['lampada']['tipo'],
@@ -55,7 +56,7 @@ function progetto(
   return nuovo;
 }
 const testo = (x: Progetto, vano = true) => {
-  const g = guidaAlimentazione(x, vano);
+  const g = guidaAlimentazione(x, { powerBank: vano, sabbia: false });
   return sezioniInRighe([...g.sezioni, { titolo: null, righe: g.precauzioni }]).join('\n');
 };
 
@@ -184,7 +185,7 @@ describe('disegno del fianco', () => {
 
 describe('istruzioni ed export', () => {
   it.each(TIPI)('%s: cose da comprare, passi numerati e avvertenze', (tipo) => {
-    const g = guidaAlimentazione(progetto(tipo), true);
+    const g = guidaAlimentazione(progetto(tipo), CON_VANO);
     expect(g.sezioni.map((s) => s.titolo)).toEqual([
       p.sezioneComprare,
       p.sezioneMontaggio.power_bank,
@@ -216,7 +217,7 @@ describe('istruzioni ed export', () => {
     expect(rete).toContain('a 230 V');
     expect(rete).toContain(p.comprare.luceDaScegliere);
     expect(rete).not.toContain(p.sezioneAccensione);
-    expect(guidaAlimentazione(progetto('sospensione'), true).sezioni).toEqual([]);
+    expect(guidaAlimentazione(progetto('sospensione'), CON_VANO).sezioni).toEqual([]);
   });
 
   describe('file', () => {
@@ -229,7 +230,7 @@ describe('istruzioni ed export', () => {
       const x = progetto('tavolo');
       const paralume = generaParalume(wasm, x.paralume, 'anteprima');
       const supporto = generaSupporto(wasm, x.lampada, x.paralume);
-      const { sezioni } = guidaAlimentazione(x, true);
+      const { sezioni } = guidaAlimentazione(x, CON_VANO);
       const { zip } = zipDaStampare('Prova', paralume, supporto, sezioni);
       const file = leggiZip(zip);
       expect([...file.keys()]).toContain('coperchio-del-power-bank.stl');

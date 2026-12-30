@@ -18,7 +18,7 @@
       "note": "Corrente a 5 V della presa USB-C; anche la USB-A dà 2,4 A, in tutto al massimo 12 W.",
       "sourceIds": ["varta-energy-5000-pagina", "varta-energy-5000-istruzioni"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     },
     {
       "id": "varta-energy-10000",
@@ -37,7 +37,7 @@
       "note": "Corrente a 5 V della presa USB-C; la USB-A dà 2,4 A, in tutto al massimo 15 W.",
       "sourceIds": ["varta-energy-10000-pagina", "varta-energy-10000-istruzioni"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     },
     {
       "id": "varta-energy-15000",
@@ -56,7 +56,7 @@
       "note": "Corrente a 5 V della presa USB-C; la USB-A dà 2,4 A, in tutto al massimo 15 W.",
       "sourceIds": ["varta-energy-15000-pagina", "varta-energy-15000-istruzioni"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     },
     {
       "id": "xiaomi-10000-22w-lite",
@@ -122,7 +122,7 @@
       "note": "La pagina dichiara solo la capacità delle celle (10000 mAh a 3,7 V): senza quella in uscita l'autonomia non si stima.",
       "sourceIds": ["tp-link-tl-pb10000-pagina"],
       "verified": true,
-      "checkedOn": "2026-12-29"
+      "checkedOn": "2026-12-30"
     }
   ]
 }

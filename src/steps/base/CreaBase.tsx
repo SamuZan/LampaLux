@@ -126,11 +126,14 @@ export function CreaBase({ lampada, contesto, conFocus, onCambia }: CreaBaseProp
               valori={{ proporzioneBase: pianta.proporzione }}
               onCambia={(_, proporzione) => cambiaPianta({ proporzione })}
             />
-            <SliderParametro
-              definizione={MISURE_LAMPADA.rotazioneBase}
-              valori={{ rotazioneBaseDeg: pianta.rotazioneDeg }}
-              onCambia={(_, rotazioneDeg) => cambiaPianta({ rotazioneDeg })}
-            />
+            {/* Un cerchio pieno girato resta uguale. */}
+            {(pianta.tipo !== 'cerchio' || pianta.proporzione < 1) && (
+              <SliderParametro
+                definizione={MISURE_LAMPADA.rotazioneBase}
+                valori={{ rotazioneBaseDeg: pianta.rotazioneDeg }}
+                onCambia={(_, rotazioneDeg) => cambiaPianta({ rotazioneDeg })}
+              />
+            )}
           </>
         )}
       </Richiudibile>

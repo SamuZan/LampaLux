@@ -437,6 +437,8 @@ Per il paralume vedi il livello `texture` in «Litofania a livelli»: stesse sor
 - **Le correzioni del fianco lo allargano soltanto** (scelta di progetto): così le pareti non si assottigliano, l'appoggio a terra non si riduce e una regola non disfa l'altra. `limitaFianco` sceglie il verso che sposta meno il punto più spostato e non tocca un fianco già valido.
 - **Base diritta con il dado**: il soffitto dell'incasso è un cono a 45° (`cimaIncassoMm`) e `altezzaMinimaMm` ne tiene conto.
 - **Lampada da terra**: `pareti` controlla anche che sotto la crociera resti un vuoto largo quanto l'incasso del dado (o quanto il fondo del paralume, se è più piccolo).
+- **Sabbia**: `cavo` e `sabbia` stimano il posto dal punto più lontano dal centro, larga con le piante a punte. Se la geometria non trova posto dà l'avviso `sabbia_non_entra`: con `contesto.sabbiaFatta: false` la regola lo dice e propone di toglierla.
+- **Basi casuali** (`tests/basi-casuali.test.ts`): 600 lampade a seme fisso, dentro i limiti degli slider dello step 1. `tests/aiuti/montaggioBase.ts` controlla mesh, sbalzi, pareti e che ogni pezzo entri al suo posto. Un caso nuovo che sfugge si aggiunge con il suo seme.
 - `correggiBase` applica le correzioni automatiche una alla volta finché ce n'è bisogno. Le regole guardano la base già alzata all'altezza minima.
 
 ### Editor della base
@@ -444,7 +446,7 @@ Step 1, `src/steps/base/` (compito 14.3).
 - **Modelli pronti**: `src/data/presets/basi.json`, letti e validati da `src/store/basiPronte.ts`. Sono basi personalizzate come le altre: quale sia si ricava dal disegno (`modelloDi`, pianta e fianco), non è un campo salvato.
 - **Calcoli senza React**: `baseProgetto.ts` (applicare un modello, cambiare tipo di lampada, minimi del fianco); `contestoBase.ts` prepara il contesto di `controllaBase`.
 - **`internoBase(lampada, contesto)`** in `regoleBase.ts`: ciò che sta dentro la base e i raggi minimi del fianco, con le stesse misure delle regole. Un punto non può scendere sotto il minimo alla sua quota; se la zona la taglia il tratto fra due punti, lo corregge la regola `pareti`.
-- **Controlli di progetto**: leggono `controllaBase` sulla lampada scelta. Per il piatto vince la mesh vera (`datiSupporto.parti[].entraNelPiatto`).
+- **Controlli di progetto**: leggono `controllaBase` sulla lampada scelta. Per il piatto vince la mesh vera (`datiSupporto.parti[].entraNelPiatto`), e così per la sabbia (`contesto.sabbiaFatta`). Sono l'unico posto degli avvisi sulla base: il pannello «Stabilità» dà numeri e rimedi, senza un secondo avviso.
 
 ### Alimentazione: a filo o con lampadina ricaricabile
 Compito 14.4a. Il campo è `lampada.alimentazione`; `src/store/alimentazione.ts` è l'unico posto che ne ricava le conseguenze.
@@ -463,6 +465,7 @@ Compito 14.4c. `supporto/postoVano.ts` (misure e posizione, senza manifold), `po
 - **Cavetto**: dalle prese torna indietro in un solco del soffitto. Con il vano accanto scende e passa sotto fino al centro, in un passaggio largo quanto la spina.
 - **Coperchio** (`coperchio_batteria`): rientra di 0,8 mm, due linguette a punta su un lato lungo, una vite svasata sull'altro, feritoie. Linguette, orecchio e sedi sono a 45° sopra e sotto: lo stesso pezzo va bene con la base stampata nei due versi.
 - **Parametri** (`PARAMETRI_POWER_BANK`, in `lampada.parametri`): gioco, larghezza e spessore della spina, diametro del cavetto, vite. Sono misure da prendere con il righello, non dati di prodotto.
+- **Gioco del coperchio**: segue `giocoMm`, ma tra 0,2 e 0,4 mm; le linguette si allungano con lui e tengono sempre 1 mm. Con meno il coperchio non si chiudeva, con di più cadeva.
 - **Regola `batteria`**: prova il vano sulla base già corretta da `correggiBase`, perché allargare il fianco sposta anche la curva. Costa circa 25 ms, fino a 250 quando il vano non entra.
 - **Stabilità**: `RisultatoSupporto.powerBank.baricentroMm`, con la massa scritta in `lampada.alimentazione`.
 
@@ -472,7 +475,7 @@ Compito 14.4d.
 - **Modello**: nel progetto ci sono solo misure, massa e capacità; `modelloPowerBank` riconosce il modello dell'elenco da questi dati. Corrente massima e spegnimento automatico si dicono solo se il modello è riconosciuto.
 - **La spina non passa dal centro della lampada**: è la striscia a salire dal vano, dal capo senza cavo, e la spina resta nel vano. `geometry/passaggioStriscia.ts` controlla i fori (diagonale della sezione più 0,3 mm, scelta di progetto) e propone il passacavo giusto. Il tubetto M10×1 non si usa: il paralume si incolla. Con il power bank il foro della base da tavolo segue il passacavo, se è più largo del tubetto.
 - **Regola `luce`**: `limite` è l'alimentazione preferita della luce; il pulsante degli step 1 e 3 la mette con `passaA`, power bank compreso.
-- **Istruzioni**: `guidaAlimentazione(progetto, vanoFatto)`. Se il vano non è stato fatto lo dice e toglie vite e coperchio.
+- **Istruzioni**: `guidaAlimentazione(progetto, vani)`, con `vani = vaniFatti(parti)`: power bank e sabbia che la geometria ha fatto davvero. Se il vano non è stato fatto lo dice e toglie vite e coperchio; senza cavità non c'è il passo della sabbia.
 
 ### Stampabilità e divisione in parti
 - **Dati:** `src/data/stampante.json` → volume 256×256×256 mm e ugello 0,4 mm (`bambu-a1-specifiche`, verificata) e limite degli sbalzi 45° dalla verticale (`bambu-wiki-overhang`, **non verificata**: il wiki Bambu Lab risponde HTTP 402 ai programmi; il valore viene dall'estratto del motore di ricerca ed è anche quello richiesto dalla SPECIFICA. Da ricontrollare aprendo la pagina).

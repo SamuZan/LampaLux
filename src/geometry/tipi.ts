@@ -243,6 +243,7 @@ export type CodiceAvviso =
   | 'cupola_troppo_bassa'
   | 'base_alzata'
   | 'power_bank_non_entra'
+  | 'sabbia_non_entra'
   | 'stelo_troppo_sottile'
   | 'sbalzi'
   | 'isole_sospese'

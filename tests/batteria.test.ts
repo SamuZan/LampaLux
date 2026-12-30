@@ -45,6 +45,7 @@ const trova = (prova: (l: Lampadina) => boolean) => {
 };
 const LAPERA = trova((l) => l.id === 'newgarden-lapera-e27');
 const NORMALE = trova((l) => l.base === 'E27' && !l.ricaricabile && !l.smart);
+const SENZA_VANI = { powerBank: false, sabbia: false };
 const RICARICABILE = LAPERA.ricaricabile as NonNullable<Lampadina['ricaricabile']>;
 const con = (r: Partial<typeof RICARICABILE>): Lampadina => ({
   ...LAPERA,
@@ -265,8 +266,8 @@ describe('peso, accensione e istruzioni', () => {
   it('istruzioni: passi numerati e avvertenze giuste per ogni alimentazione', () => {
     const t = testi.esportazioneAlimentazione;
     for (const tipo of TIPI) {
-      const batteria = guidaAlimentazione(progetto(tipo, true, LAPERA), false);
-      const filo = guidaAlimentazione(progetto(tipo, false, NORMALE), false);
+      const batteria = guidaAlimentazione(progetto(tipo, true, LAPERA), SENZA_VANI);
+      const filo = guidaAlimentazione(progetto(tipo, false, NORMALE), SENZA_VANI);
       const testo = (g: typeof filo) => g.sezioni[0]?.righe.map((r) => r.testo).join('\n') ?? '';
       expect(testo(batteria)).toMatch(/^1\. /);
       expect(testo(batteria)).toContain(t.passi.ricarica.usb);
@@ -276,8 +277,10 @@ describe('peso, accensione e istruzioni', () => {
       expect(avvertenze(batteria)).toEqual([t.precauzioni.maiRete, t.precauzioni.batteriaRovinata]);
       expect(avvertenze(filo)).toEqual([t.precauzioni.ce, t.precauzioni.spina]);
     }
-    expect(guidaAlimentazione(progetto('sospensione', true, LAPERA), false).sezioni).toEqual([]);
-    const sbagliata = guidaAlimentazione(progetto('tavolo', true, NORMALE), false);
+    expect(guidaAlimentazione(progetto('sospensione', true, LAPERA), SENZA_VANI).sezioni).toEqual(
+      [],
+    );
+    const sbagliata = guidaAlimentazione(progetto('tavolo', true, NORMALE), SENZA_VANI);
     expect(sbagliata.sezioni[0]?.righe[0]?.testo).toBe(t.nonRicaricabile);
     // Con quell'alimentazione non si accende: niente «Come si accende».
     expect(sbagliata.sezioni).toHaveLength(1);

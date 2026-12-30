@@ -1,0 +1,4731 @@
+[
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:21.388Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "e440fe6f-c9b2-4727-8401-af2baad6a7bd",
+          "nome": "Predefinito",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 180,
+            "altezzaMm": 20,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 160,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbbttIDP0X7qscyIoTp3rbXrYo2iwCdPvSoihoiZIJjGYEDuVNHfjfFxxdaif7sMA-SZoLL4fnkHqCJkiHGqAEh12Pbnhc9RJaUg2QgQanDOW37xksq-UTHEgiB0-fqz11COU2g44UbYtrKIE2m7yh22ZVvdoVq8222K7uNvl6hU2xQ6xvcburIQMfOoISHoRqathzclkJoYYPDkoo8uJ2tS5W1_lf63V5U5RFfvUq33yFDLpQc8PVfzh5QGH0SlD6wblTNuZZp2CVe8tcSQQhgx1GsuWECZQgQYOvbadm7Egl3HdQru_yDNApHY9o30WewREPwWyU4CnGwdsdpUcdJBmMQVpKMSw-53OnhGwTfM2azOVXdxkI96R8NIxnFzIERcO4QRcpA_YHEuVl5WSWLFP0Kbcpws9Kbgy7yPNfiSzLZjraB5QQqe3IK_9o2KVSnzKIIfbkU7XNqht8uze7b_CQ7t_luTlGSXYZyie7pLhjxyMjOowRPyXQ2eP7sQ7ZuPwQRHEqyLIjTF3PFkl4jZEeSCp7h3KTnyZfbuhSOF2oyVns483zqhT5s7Ld5iPU7MJZHSp27Gsx5j1Loh-88pvgVUJy8e27ZUbHGYrZAEm15xf3T-cclVlDqEriX9DgX7zXBrria4wxGClulqXfnc4r3HXYsqe3qPhF3AxD6HbGxYnvPQrpjBaOVYHYU4xBCLLlNYF0dWv4O6ZDAglV2d4mzj1jagaOD-Rcys4yRlWsqnN43xVbMK4qtZLajMpAGTQcI7Yt2xGxK1InDELkCV8TY7Q1N1Q0J_a8QkahCg-LWSTB6f64UHNU9Ee8Z89dCvra6Fpz0wwp_Zc5XnCmuJT6-ia_xCuJtdrzEIekfuxJUhdrOVRhPHFt-VcYVSzbXiiOakoFVfZnoDhMrP9QT8VbuhWPmt4NbjdvZoBVRXG5bRgnfkC5zqCq9ON8rgpuSnVv-WcQU-0OUK5PGewYvZUsqYMi6QI2SQweHR-PaPxJ_O9QSRjd2CengH-FdEzYG9WjWuAXjcgIMEJSTKxkKIvTM088Ky0VzgxchuVQxg50D-XmgpLpe64WlMXVNoM49CQNV5wMTT6fFkjgt6ZoctqBsb6xpjc6TXUd_Vpy0LPqILhKYOHYF5uGp3H4_631eBgb3qW56hVut9VLc9c3F_YctT6sqj2jBEg6NBqm2WOlQBGqpw50NvweDaMMfo6P432igAQdFfSWWihNKy2NQbGmxmGKRGUdavaLLl3w7bOlIExeRz7_GaSe7Bly3A0OlzZ61pR8UE26SHPubKjbwGc_KL8l956DmGbWhTX0iufRJZTaqJCvSdi3UMKBXKjM4J5QO-wXjU8keWD04ZON7mDZX21vTCxxpEgQ-hLD7C0xjY7H8M6TtIzvBgkf_94vWkl7f8wCTrvtLxHTYx9EzWrNB675g39AMTeTdLs-xBF3fo3dbvhsWC7KHqU0_T6k_6udHVrhGp5pJ9X1EGw6mtCe4BHK4uY2g5_T85iepwyG1ubmqMbNWJWo1OH94JTPRD676uLKcSpOdFyRzDs_ghiDT6d_AA",
+    "supporto": {
+      "quotaParalumeMm": 17,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 46548.3281350542
+        }
+      ]
+    },
+    "qualita": "stampa"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:23.314Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "0fb117e8-aef8-4c96-992d-fd43b9a58f07",
+          "nome": "Cilindro Voronoi",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 180,
+            "altezzaMm": 20,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "altezzaMm": 200,
+          "diametroMm": 150,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "voronoi",
+            "parametri": {
+              "celle": 60,
+              "seme": 3,
+              "costolaMm": 2.4,
+              "margineMm": 14
+            },
+            "densitaBasso": 0.7,
+            "densitaAlto": 0.7,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          },
+          "modello": null
+        },
+        "lampadina": {
+          "bulbId": "ledvance-classic-a60-p-8-5w-827-e27",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-vanilla-white",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca",
+          "impostazioniBambuStudio": true
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbBbtw2EP2VYnqVDK289q51q5M0CBIXBtL00CAIZqmRdgCKFEhKcdbQvxdDSuqufSnQkyRSnOG8ee-Rz9BY12GwUIHGrkc9POW9sy2FYCGDYHVgqL5-y2AdrZ5hJOfZGvqsjtQhVLsMOgooU1xDBUVz2Gx2tM-Rmn2-VXe3-d1dWedNvb0-3OHNvil2kIGxHUEFb1izqZ395S_rrLEMGShHGOwHDRWURXmbb8r8uvhzs6luyqosru6K7d-QQWdrblj9hz9HdIwmEFRm0HrKUrF13HHgXsoPOFotNR_Qk4xHZKACZ4M1NUIGNWNHwdmHDqrNvsgAdaDTCeW7LDI44WidkzWGvB-MrAn0FAYXA3rrWoqbWJMu_00R38aamkMMV1ztM3DcU-CTIL2kcIMNKEg3qD1lwGYkF3gdmSSSlIomFjfv8HMgnbZdFsW_hazDEtrLB1Tgqe3IBP7esI4NnzLw1vdkYs8lqh5Me5S4b3CM6_dFIYnRxbgM1bMsCnhgzYkXHXqPnyLqbPB9akSWhh-tCzh3ZJ1xTF3PshN7j54eySl5h2pbTHMuPXR0VmQqpHjRp5siYcvangGvZs7Bq133gwn8xprgrJYlX79JKXRaal8CkFNHfrV-OmelW6SDIZAzZ6vHlennq0GR1gTVrXSDpLbrDJT1wepU3NVWEHMtJ0JstlMGtfQl4D16b4U3u3XoNx2WEe46lFVvMeAXpxeMbXcQus6a6NFRYmdna0yNA9-T99YRZOtrTH11Ky3STGOEFUNgeZtp-YLMGWgeSeuIh2CEIaBS5w15V4ojsAnUuuhHwQ2UQcPeY9uy_OJkiasj5tbz3BHRq5cxPShaCnvZU2GZwnENi-RwXp8GavYBzQkf2HAXN30tjK65aYZY_usaL1hWXrpBZN05XlHP6siDH6JBYE8uOmzLVtn0x7XUr9AHJ9X2jnwSXGxoYHMGisYojA_12rzO1hT5emFwnFzgMOiD_Aua6hGNolxp9J5VjrdF3uf7_OZHvi93OcUuoFLk12zSk8gnqDYZKBU-Ligrq2dojoJXBj72eoRqM2VwYDTS4qg_8hTW5pDz1qDm0wmFb1FhHQZyjDpZ71xg3HPvBh-_8l5jPqJhrTH_ceQg0JxiE0VlPkjJF6YnTErYljO9GapyerEFXkQeGSABLver0SW3e4Bqe8Ht-L20XfS5y8APPbmGVRT0kvN5xQp-bcqmoAOIfBox2JQ0EiTlTVVzCIPDPKKIyYObhucD-P9H63FM5noZTt3hbqdeh7u-uYinqTU2V0dGZyEKWvgczzlpBTpH9Wx-Zyftk2CUwc_0OD1EbjgbkhTfUguViK6ltCkO0YFE2hg4DDWbVeDamvbFkHVMJiRh_GFdPccT5LgbNK4OfuZuxobIojqeqWc3CLldsBkCvyX9nq0T8W1KMWbFyzHpyIiCHZmaHJtWfJ20VRLwSBg67FezmEnyyGjsJ7km2IdozTfJ4CNFrKMv3i7ZItPodLLvDLmW8d3g7Mcfx1VEce73xQnibDurf8qAnnrrgkSteeSaP5hHdJImaTppZb6LxCvbAbvDkOMGXogjNm60ctSKkp7hCary5jaDn_PzFJ9TBkMrBpTktk2w-0AdPgw68Jm8l1Sdz3XSsNesyC0z361TcnPirrc-cYPvZeKz9Hu2pWma_gE",
+    "supporto": {
+      "quotaParalumeMm": 20,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 497659.19508923247
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:24.220Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "28ea626a-3a71-4e45-9545-c167e4e8b667",
+          "nome": "Cono con torsione",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 180,
+            "altezzaMm": 20,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "altezzaMm": 240,
+          "diametroMm": 180,
+          "profilo": {
+            "tipo": "cono",
+            "parametri": {
+              "rapportoAlto": 0.55
+            },
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {
+              "lati": 8
+            }
+          },
+          "modificatori": [
+            {
+              "id": "torsione-1",
+              "tipo": "torsione",
+              "attivo": true,
+              "parametri": {
+                "gradi": 90
+              }
+            }
+          ],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          },
+          "modello": null
+        },
+        "lampadina": {
+          "bulbId": "hue-wa-a60-e27-1100",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-petg-signal-white",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca",
+          "impostazioniBambuStudio": true
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9s2EP4rxfQqLWStH7u6NY8GQbJFgDSXBkEwlsbyABRHICln44X-ezGkpNibHAr0ZIuU5vE9hnyCg7gOg0AFBrsezfCY905aCkEggyAmMFSfv2SwrFZPcCLnWSx9rI_UIVS7DDoKqFvcQAXlHeG23GJ-i7tVvqb1Jr_frDd5vdruaE13--12BxlY6QgqeClWfqvF_hYkhYUMakcY5K3RYEW5zVdlflv8vVpVm7Iqi5v7Yv0PZNBJwweu_8ObJ3SMNhBUdjBmzFK3TSw5cK_9B3IOIYM9etLliAxU4CSIbXSnYewoOHnooFrdFRmgCXQ-oz6XRQZnPInGqMCS94PVbwI9hsHFgF5cS7GGJef83hjxPYhtOMRwxc1dBo57CnxWSOYUbpCAivQBjacM2J7IBV5WRo2knaKNvU0VfgxkUtllUfxoZFnW0F4foAJPbUc28NcDm0j4mIEX35NN5FRPYAbbHjXuSzzF7--KQhOji3EZqif9KOCeDSdddOg9vo-gs8U3iYcsLX8QF3AiZNlxTF3PWom8QE8fyNX6H6p1MU65zNDRRZOxkXXxC54UWzZyAXwtVvV9WTE47HtxQf4wmqa42Ww0z2ADvxQbnBiN8PmLdkbnGYopXi-G21_ENKj-udOKf4hVtz5PVpk1n69ULJMSf_gAQ-CTQBXcQM9Ctw4bhuq-GEe1J4ZAzv6krecVjRk0ymTAF-h96nNZWjrPgLsOW7b0CgN-cmZmRbq9CnwyUY-Okp47aTBRDb4n78Vp9fPfSMTNVkk1TKdIxNzZJORn8s_A8ImMicNH0cMQsK4vKXxd6gxhG6h1cYIljA7sPbYt6ytOP3FNxEA8T6Spw72umaGmubFnGPWqyxp_QI_kcPo-LTTsA9ozPrDlLhZ9qx5o-HAYYvs_93ily_J6fqw2xTVecQLURx78EEcK9uTiTG5Zaklv3Gr_NfrgogYd-Vk3jTrYXoBiMFrpbbOQ10lDUdJXE5HT3NgPZq_vwnGg_BvmuC1yKnf5alUUKsu6Jr9EVw6ifqBaZVDX4d2Mai1mguKo-GTgI7cnqFZjBntGq5RGh5KnsJBBzotFw-czqr6i6ToM5BhNGs5TQ7HG3g0-PuU9hTb33Fo0-bcjB4XiHEnTI8wHbfFqLKpyEpblJGeGqhyflcCz7yPjGuC6XoMuzcMHqNZXWo7PM81QlTe7DPzQkztwHV0853xasILfD-WhoD2oXQ46glPSKIiUN3XNIQwO84gipil9OPB0RP__aD2e0vi9Dlff425X_xzudnMVz1BrJa-PjE4gGlj1G09CpQKdo2a6WVwcxY-KUQbf08_5IWrDSUjWe0UtVGqyllJRHOLEUStj4DA0bBdDG7HtsyVxTDYkI_wlrpniKXLcDQaXoX4xzayEqKImnroXVwy9frAdAr8i84bFqdlW5bbIoOb5IHUU568j25Bj20IFJzJSa8AjYeiwX4bDJJIPjFbe60VCtPub3UZd5JNExNEnL3O2qDQ6n-W1Jdcyvh6cvPt2XEwU9_6cnR9328ntYwb0qIedRm34xA2_tR_QaZrk6eSV6bYST6o9dvshRz2nrswRiTuJHsbqpCd4hKrcbDP4Pv2e4--YwdDqwEl2WyfYfaAOHwYT-MLec6rO5yZ52Buuyc07X8XVerfirheftMEvdOOj8j2NpXEc_wU",
+    "supporto": {
+      "quotaParalumeMm": 17,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 50979.817820534765
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:28.409Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "82d5ef85-722e-4631-9583-a9f7b60eb540",
+          "nome": "Clessidra a onde in due colori",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 180,
+            "altezzaMm": 20,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "altezzaMm": 220,
+          "diametroMm": 170,
+          "profilo": {
+            "tipo": "clessidra",
+            "parametri": {
+              "vita": 0.7
+            },
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [
+            {
+              "id": "onde-1",
+              "tipo": "onde_verticali",
+              "attivo": true,
+              "parametri": {
+                "ampiezza": 4,
+                "onde": 4
+              }
+            }
+          ],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          },
+          "modello": null
+        },
+        "lampadina": {
+          "bulbId": "tapo-l530e-v3",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-pristine-white",
+          "zone": [
+            {
+              "id": "fascia-1",
+              "filamentId": "prusament-pla-pristine-white",
+              "da": 0,
+              "a": 0.25
+            },
+            {
+              "id": "fascia-2",
+              "filamentId": "prusament-pla-azure-blue",
+              "da": 0.25,
+              "a": 0.5
+            },
+            {
+              "id": "fascia-3",
+              "filamentId": "prusament-pla-pristine-white",
+              "da": 0.5,
+              "a": 0.75
+            },
+            {
+              "id": "fascia-4",
+              "filamentId": "prusament-pla-azure-blue",
+              "da": 0.75,
+              "a": 1
+            }
+          ],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca",
+          "impostazioniBambuStudio": true
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZNb9s4EP0rwexVCmTZjhPdth9bFG0WAdpetiiKsTSSB6BIgaTU1IH--2JISbEdYLHdPdkkxceZN28e-QS1sS16AwUobDtU_WPaWdOQ9wYS8EZ5huLrtwSW2eIJBrKOjaZP5YFahGKXQEseZYkrKOA2r7ZU327TXZ5TurlZr9K77e06xbt6t7_JaL_dZJCANi1BAa8VOceVxSu8MrqiK9ZXVU9XpVHGMiRQWkJv3isoIM_ym3SVp-vs82pVbPMiz67vss1fkEBrKq65_BdfDmgZtScodK_UmMTUqxC_507I8DgYJQzs0ZHMB56gAGu80RVCAhVjS96a-xaK1W2WACpPxyPKOM8SOOJgrJU9mpzrtezx9Oh7GwCdsQ2FIJZD5-_GwHZtdMU-wGXXtwlY7sjzUXifj7C98Si816gcJcB6IOt5mRkFSVJFHZKbIvzkScWw8yx7TmSZFmgnAyjAUdOS9vy9ZhXKPybgjOtIBwUIqup1cxDc1ziE_bdZJgejDbgMxZNs8rhnxVElLTqHHwPrrPFdLEQSpx-M9ThVZFmxTG3HEol5hY4eyJbyH4pNNk5nqb6lkyRDInl2UaddFrllZU6IL2cFwnnYMIR4s-udnNFrz6-N9tYo2f31m2RFx5mGGYtseWBzgSRBPgtUpr5OvSKKT1eijbhfxt9DGUtUon70ngcDhbc9XYSHbceSKxSbJGyEYjOO0qzoPVn9Qlsvwkqgkkp6fIXOGUl1u0z9rvw8w22LDWt6gx6_WDVXxbR7EfjURR1ainpuTYWx1OA6cs5YgmT5GwpxfSNFVUxDKMSc5CTkC_knoHggpYIVCZXoPZblaQnf5juQBvDU2OBnka6ancOmYfnEyhZbBQ6M46lw0uFO5lRf0pzYBUed6LLE5yogWZz2x4mKnUd9xHvW3Iag19IDFdd1H9J_meOZLvNz_1hts3O-ggOUB-5dHywFO7LBoRs2pYlfrCX_Ep23km1nRdMSYiioZ31CisLQSu-rpXitqSjI-swSOfrGvld7-RY8diZV23VG6bAWbZYluQVX2A_KgWKVQFn6DzOfwcoDCQdhJgEXqjpAsRoT2DNqKWboTXLklzKQdUaj4uMRRVmh5Vr0ZBlVtOUplRBdZ3sXRmmnMO0sO8-a0h8H9sLCMdRr7rsaXckYOu9XQOSWkFoJ4fl2TM7R8n9Gw2NvKd2rfkG6zrcT2Aus9X-J7HqG273A2_xybLsIthJHcV4EcXaJSJ9F5eVT8zMU-XhRNp6dMvSHAJzXWKGNt8d9cLGTzg_juSmgyK93Cbi-I1tzGexvPvNp0Rf8Vud1RnsQc6nlwoqHhvaJ58bU2fveYhqUh_FOq2uenjf_H63DIV5W53DlHe525Uu49fYMT1GjTVoeGK2BYHfS7eHdIC8xtJaq6VV28nJ5FI4S-Bl_jvdBp9b4aFRvqIFCLKmhGBT74M9ifOjZ9xXrxf6U0c3FlLFM2kfb-NPYasIT5rjtFS7X4In3a-MnZYbh84tMXmuse89vSL1jY8WaVvlNlkDJ87PDUritLOmKLOsGChhImVIAD4S-xW6x0kkkD4zafJRnl7mf9VsaFyViLH1xZj4tKI2OR_NWk20Y3_bWfPhxWIwnrP0x-2RYbSZvHBOgx85YL6gVD1zxe_2AVo6JPhh7ZXrbhRbcY7vvUxSzOWuOULjByNNFOukJHqHItzcJ_Jx-j-F3TKBvxJ5ju20i7c5Ti_e98nxiifNRrUtV9AWnuCQ7r3w3tpRnDredcVEb_EoWPkm9Jysfx_Fv",
+    "supporto": {
+      "quotaParalumeMm": 20,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 497659.19508923247
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:29.953Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "75c6359a-c3fc-4569-b583-ccea0e8767e9",
+          "nome": "Litofania notturna",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 180,
+            "altezzaMm": 20,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "altezzaMm": 160,
+          "diametroMm": 150,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 0.8,
+            "rilievo": {
+              "attivo": true,
+              "profonditaMm": 2.2,
+              "livelli": [
+                {
+                  "tipo": "immagine",
+                  "id": "paesaggio",
+                  "u": 0.5,
+                  "v": 0.6,
+                  "larghezza": 1,
+                  "altezza": 0.8,
+                  "proporzioniBloccate": false,
+                  "rotazioneDeg": 0,
+                  "visibile": true,
+                  "immagineDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAACgCAAAAAAgd+ThAAAIY0lEQVR42u2c+ZabNhSH9Sa8AS+n10sme7O0zdam7XQds5nN+76Ne4Qd22AJBEgIH93vj5wJh0H3/j4LwdgGRYBSUAgoBQSoFhAASgEBIEBzAT6gFBCgWkAXUAoIAAGaC/CANF3fD4IgDMMgCHy/K3s4EJAOPwjCKIrjuNfrxXEcRWEQyJWAXOCI1/XDKI57/f5gMBgOh4PBoN/vxXEU+l1P2qgg4BR/EEZxrz8Yjkbj8YQwHo9Gw0G/F0dhIE0BCDhAXv1J+uPJdDqbzQmz2XQ6GScOyCyQJMABHMfzAxI/SX82XyyWyxVhuVws5jPigCgIfE/G0CDAcVzPD2MSP0l/uVqvN5stYbNZr1dL4oAoiEPfcyUIsLXH7ZKX/3A8mc2Xq/Vmu9s9Pu4Jj4+73XazXi3ns8l4SCZB1xU+OghI8h+MJlMS/3Z3yP7M425LFEwno4EUAwjyP+Q/W9DiPylYzCQZQJbekPz7wzF5+W+o8R8UbMgkGA/7xIDYAjQX4HhB1EvyX29Z8ScKtuvEQC8KPEesgI7O2J4f9QbF+Z8MDHqR79kiS9BagO36YW8wms6Xm92+iN1mOZ+OBr3Qd20QIATL6QZxfzSZL9fF+e/3u/VyPhn146DrWAIFPOgLOQH1h5PZcr3d87BdL2eTYZ+chMQVobEAy+2GZAFYrArO/+d1YLUgy0DYdS1xAv7TFtsLInICWm348t/vHzcrchKKAs8WVoW+AiwnmQAzvgXgtAzMkingWCCg/gTwo/5oOuc9AR1PQvPpKFkFhAn4V1M6TjeMsxPg/sDFf6hTIA67TkdQHdoKsFw/6g0nqQlwf39pgCaATIHJsBf5riVKwD+aYnvkHmC6uJgA9/cpAzQB+916MSX3Ap4tqA5dBXQcL0jOQJvHUgIeN8k5KPCcDgioJ6AbHs5A+1IC9odzEFkEBAn4W0/IEpA5A2UFsK5EF8l1kGuJKQQEqBbwl57Y10sAn4DTImCLKQQEgAB1AtJrcPY+gPU30dV8IlLAn3pie1cXQdk74RwBw17o2WIK0VZAlyaA612B43WoKAH3ekKfASUEeLaYQvQVQFkDuAUkawAIqC0gcxXE+abM96sgQQL+0BMBAsQUoqsA2p0wheuLovOdsCABv+sJnwDKZelZgJhCdBVA+2sol4DzX0NBQD0BPIvAtYCL9wMECfhNUyjviPEIOL8jJqgObQXQ3hMuFnDxnrAoAd80hfqpiMKroItPRQiqQ1sB32p+LugbCKhJzU/GCRPwq7bU+myosCo0FlDr09HiBPyiLzW+HyCuCJ0F1PiGDAgQMwWqfkdMYA3oq8ZU/pakwBq0FvC14veERZaAvmhNpW/KC61AcwFfKjwr4gsIEMhD6aelPAgW8FlzOiWfF9QRPL72Aj4/2CWemGU/fAYBwrG4nxlniR8cfQI+WTbXUxNtS8LYIIDQsZ3C54Y6dkfG0OgjQLDsgifn2pacgUHAWYHDfHa0Iyt+EJBR4FKenu5KjP/jR/QzcKZj2Y7jusmD1Mk/rus4ttWROSQIyDroWNbpmZKW1elIHg/9BCgFBIAAzQX8CCgFBKgW8KFxcMKH2wV/R8TBkKrib9YBxkJ7QAqLv0UFGAvuAb1vDkzh/U2BxbeAFFd/UwqwhBbQu4bATN7dClJaQMqLvxkFclpALSj+JgxgSS2gt01QVD1+23awrBZQO6pvuwIsrQX0g3y4qsc/tBgsrwXUmupbrABLbAG1qPq2KpDaAXojGVyOwuO8aRxRHdBBrSqe3kDNFhtvoZyA1zLB1Sg+wOvGqNkA40DnzaiF+VdtsVUdFB2lCQFYKu3On7sB9EoaWDKvpNNEB+hmq5euoJkG0Es54EZ4KZGGOkC3XH11A4WHaKoBjOoUrzr+igYKD9Ng/Ri9KMf1ETh2kcmL2g2kDoab5kKAYRhVi1eVfnkDuG2g5ycMw3ieB24pz/lpYfUI8wrA+NYNtLJ4dK4/VwBuNbebPxGAnyUYhGcMcMt5lkvSGPexDMNoqGoyEjqVnyMAt58iASVjaVgAvru7u0sE3NHAt8BdDkoF5BzuLIDUzxKAb4SGBXAfk1MANoyUge8/tjVu8wiPgaQx/mzyo/0+cH0Bh8CzAp4eOf7ImYSq+DNjP6VxbI07G+be6YEbEVAmCEXxp4em5i9QwCn7wz+c+TMOdxRgpAU8OcIhmJ1Ds/mnRn6S5qIz3mzYiV28+M1kL56eeQUYRspA7jxkxGAqip+pIP3Sqi3ApAgwqwswGAKyv0aN1yyModn8c4cuJ4C592X+R3iaLhZg5AgwS6Iq/tyhWZHStzP2Nk2WgPyumT7zBaQHaIuBakNnXlrVBFDz5zGQP/3OAi4OWkuAPAWVhxYhwMwXcBqbe0KlBBjiBPBem4kJnM8ASwB9O3UrK3+D1n+6lgoCjIv/VRFgKkqfYSDz0qog4KpFLgGHapjTT6YAU1X8VAV1BVBaZBq42lR4/jsIMFL51xDAfXEsK36KApYAxvbMRjM//yIBZiUBRm0BpsL8cxIrJaD4cKy06wvIOcnx9FrLgMT8GUlfbE7tzpN/kYDi899BQHYVqC+gqgKzKQHX27O7cwkwhAkQMAPK3CA2lT+/AJNLQN5elG1cAigFVTPAvD3hvUszpcJcmy//5qJCgJENQaCAUnfKpmy43ubiaZ26E2UjzwKEru/5Kgrg/yVF+TMNcN5lFewlQoCos22VJExTlQFTrYBzVQJXu/JJmA2Rb76GANpGpoCLcZGUy42ySZjNIUA8twCejpGpDgXxZ4JQNfLFNpUCVJtvRS1aCmgTIAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgAAABIAAAASAAAAEgABAEv8DQIoOgVIJOhsAAAAASUVORK5CYII="
+                },
+                {
+                  "tipo": "testo",
+                  "id": "scritta",
+                  "u": 0.5,
+                  "v": 0.11,
+                  "larghezza": 0.4,
+                  "altezza": 0.18,
+                  "proporzioniBloccate": true,
+                  "rotazioneDeg": 0,
+                  "visibile": true,
+                  "contenuto": "Buonanotte",
+                  "font": "atkinson",
+                  "dimensioneMm": 18,
+                  "grassetto": true,
+                  "allineamento": "centro",
+                  "interlinea": 1.2
+                }
+              ]
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          },
+          "modello": null
+        },
+        "lampadina": {
+          "bulbId": "hue-white-filament-a60-e27",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-pristine-white",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca",
+          "impostazioniBambuStudio": true
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbBbtw2EP2VYnqVDK3s9dq61UkaBIkLA2kuDYJglhppB6VIlaQ2zhr692JISd5dp2iBniSR4nDmzXuPfILGug6DhQo0dj3q4THvnW0pBAsZBKsDQ_X5CZT1CBVw12HLhr9q3pPWDBn8NaCRn1bjlwyWtdUT7Ml5toY-qh11CNUmg44CyhTXUMFmra4v17eYq8tG5Vfr69t8u765zJUiLOhmc72hW8jA2I6ggg8cbIOG8SdjQxicQchAOcJg32mooCzK63xV5pfF76tVtS6rsri4La7-gAw6W3PD6j_8uUfHaAJBZQatxyyBUsecA_cCU8C91YLNFj3JeEQQKnA2WFNLVjVjR8HZ-w6q1U2RAepAhwPKd1lkcMC9dU7WGPJ-iJUEegyDiwG9dS3FJJZN5__GiHBjTc0hhisubjJw3FPgg2A9b-EGG1CwblB7yoDNnlzgZWSUSFIqmljclOHHQDqlXRbFcyHLsIT28gEVeGo7MoG_Nqxjy8cMvPU9mdh1iaoH0-4k7ivcx_U3RSEbo4txGaonWRRwy5oTMzr0Hj9E1Nng29SILA0_WBdw6sgy45i6niUTe4eeHsgpeYfqqhinvfTQ0VGRsb7r4qxP6yJhy9oeAa9Ys6md9Pss634wgV9ZE5zVsuTzFymFDnPtcwByascv1o_HrJShzyIeDIGcedH3H-xeC8oB79B7KyxYL0O_6DCPTGKl1xjwk9MzYrbbCvkmhvfoKHGtszWmNoDvyXvrCLLl9YhtmmkfQcIQWN6CG-icmeVFmcHsEuIgU0lzUpAlF-iRPLZthGiYEt_L81rU5xJ_oFotKprS6J3trRO4-U5bpVCKmNjubMDYiNfUQlVksGfPW9Y0p_pDZMbsWeTko__FDL1yHAKe57danSRYXFydpLj6pxxTBv-aorImkBmiNd8N1qDYnqDWWBOgAgx_svHWRL_pJtElx8mgdeh98uEUDbVmQ9glaYBIJJKaTSAXp6BaXZTjF2EmhoBKHcvgTbmZfm4dPkdt2E-9q8DJEldHrlrPkw7EJb2M6UHRTMBzJYm2FT4TCcnhtD4N1OwDmgPes-EusutSfKTmphkiTY-4OFHgRNvlqQdHrb_gtdrx4Idoy9iTi_1v2Sqb_riU-hV6wa2C3pFPNheFF9gcgaITzu_qRWSdrSm6xMmxwsl7t4Peyr-wGyj_tuNA-Rwjx-sipwg-KkV-2URaEeUelaFUeD-Dq6yeENkJTBn4RC85oDPYMhrpbDQ78hSWnpDz1qDmwyGyNNpZh4Eco07n3JRTTLV3g08Z9hrz3rEPbKbsIYNDbJ54mg9S6skRIwxKmJaT_TBU5XiWA8-WGjsvAU4TXqR3D9XVifnE77ndYkSbDPzQk2tYcQw07fm0gAU_N2VT0BbE3ho5ztKmk9PIvqlslqsH5hFGTCde0_B04fn_0Xrc86TR43DqFjcb9TLc5foknqbW2FztGJ2FKGThcbxVSCvQOaqno-boXvMoGGXwPT0O95EcZ_Y0ZtBSSipaYQUiaQwchlq8fO6JNe3ZkHVMJiRB_GZdPcUT5LgbNC7n5dHpMztdHW8wR_c1ucuxGQK_Jv2WrRPRrUo5yhXPlxJH8bx0ZGpybFqoYE_aKgm4Iwwd9otJTCR5YDT2g1zKrFR_sVmLjHyiiHX0ydt5t8g0OhzsG0OuZXwzOPv-225RUZz7dXaAONtOqh8zoMfeuiBRa95zze_MAzrZJok6aWW6-cWjZ4vddshxBWfiiI3bW7nYiJKe4BGqcn2dwffpeYjPMYOhFeNJcrtKsPtAHd4POvCRvuetOp_rpGGvWZGbZ75ap-QI5K63PnGD72Tio_R78qVxHP8G",
+    "supporto": {
+      "quotaParalumeMm": 20,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 498414.96906482446
+        }
+      ]
+    },
+    "qualita": "stampa"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:31.808Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "5f24f127-f94a-48af-bb59-ee106e00ff9f",
+          "nome": "Piantana a segmenti",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 240,
+            "altezzaMm": 30,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "motivo",
+                "id": "millerighe",
+                "parametri": {}
+              },
+              "profonditaMm": 1.2,
+              "ripetizioneMm": 10,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 24,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "altezzaMm": 240,
+          "diametroMm": 280,
+          "profilo": {
+            "tipo": "cono",
+            "parametri": {
+              "rapportoAlto": 0.6
+            },
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [
+            {
+              "id": "nervature-1",
+              "tipo": "nervature",
+              "attivo": true,
+              "parametri": {}
+            }
+          ],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          },
+          "modello": null
+        },
+        "lampadina": {
+          "bulbId": "hue-white-a67-e27-1600",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-petg-prusa-orange",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca",
+          "impostazioniBambuStudio": true
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9w2DP4rBXuVFx7vPHZ9ax4NgmSLBdJcGgQBx6Y9BGTJkGRnMwv_94KS7cxsLgV6mjFlk-L3oPQMjXUdBgslaOx61MNT1jvbUggWFASrA0P55auCNVo-w0jOszX0qTpRh1AeFHQUUJa4hhJ2TbFtNsUha-63mG3vsMmOx919RrTJ95TnTXPfgAJjO4ISHhlNQIO_4W-e2o5MYFBQOcJg32soociLfbYpstv8782m3BVlkd_c59t_QEFna264-g9vjuikDkFpBq0nlfqt46YD94JAP28EFBzRk6xEeKAEZ4M1tazUjB0FZx86KIttrgB1oPMZ5fk2V3DG0Ton31Q4csBvHo9Hli8DPYXBxbTeupbiZtbinQ08CuYRwY61JsftiUBBjy7WZCifpylS0VhTc4hFNzeFAsc9BT4LKTGWK3CDDSikNKg9KWAzkgu8RmKmpePyeenjUyAdm9sUef6z3TVcbBV4eYASFrq-NayjNiYF3vqeTJSHZNWDaU-S9zWO8fu7PJ9etCQJ8ciak4Q69B4_RnbY4LtEmErhR-sCzsytK46p61l2Yl-hp0dylfyHcptPcy09dHTR5EreFZt3ecKWtb0gprLGviABHPa9dcH-oaVMfrOXMoMJ_Nqa4KyWBF--SmN0XpBY0pGrTvwyo-zzp5Yl9GX2kiE3ougm24iGUpI1CAowROGUwQ30Mqn4FkMgZy52YMj74ZeeJgW18BbwFXofu9qtoaXPnQLuOmzZ0BsM-NnphQPbHUX0s7d6dJTU3dkaE7Hge_Lexj0vf5N-90KhZhoj7Es_s2yvxZ4r0DyS1nEqCWoYAlbVJWFvi4PYyARqXRxtCZmGvce2ZXnFySeujhhYzzNH4novMT1UtDT2AqNeVFjhT8CRHM7fp0DNPqA54wMb7uaxIOBy0wyx_V97vFThprieKZtdfo1XfnOnoDrx4Ic4ZrAnF4d1y7ay6Y1b6b9CH1yca458MmQkNLC5AEVjNM77eiWvszVFBV8NSk5T4jjoo7wLp4Gy7ycOlOH-kFFxyDb7PBc9VhX5tYDQECUE5UZBVYUPC7CV1TMapzQ5faR3hHIzKTgyGmE1WpI8hZUPct4a1Hw-o0gs2qzDQI5Rp5k99xS32bvBx6esp9Bm8TGzDk0raJwjb3K8-SBdXs1BEU-Cs5gVzVAW04st8OL0SLokuN6vRpcG4AOU2ys5x-eFaSiLm4MCP_TkGq7ilFlqPq9Ywe9N0eR0BHFMIzM3FY2aSHVT1xzC4DCLKGIay03D8_H9_7P1OKZ5e52uusfDofo13e3uKp-m1tisOjE6C9HDIuF4NAoV6BzV863j4pB-EowU_Eg_54eoDWdDct8baqEUn7WUNsUhDh1xMwYOQ81m9bS2pn0Rso7JhOSFv6yr53yCHHeDxnWMXww0Y0OInorH7MXlQy4mbIbAb0i_Y-vEb5tinyuoeDk5HcUR7MjU5Ni0UMJI2laS8EQYOuzX-TCLRC5K9qPcL6x0f3PYiYt8koh19NnbpVpUGp3P9q0h1zK-HZz98P20miiu_bmYP662s-EnBfQkp5tkrXnkmt-bR3RSJnk6eWW-vsRD6ojdcchQTqgrc0TiRiunrzjpGZ6gLHZ7BT_m33P8nRQMrcycZLdtgt0H6vBh0IEv7L2U6nymOaLvNVfklpVv1lVy2eKutz5pg1_Jwifhex5L0zT9Cw",
+    "supporto": {
+      "quotaParalumeMm": 1236,
+      "sabbiaMm3": 1268313.3897321296,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 283268.9967182942
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 81226.91952823976
+        },
+        {
+          "tipo": "segmento_stelo",
+          "volumeMm3": 94909.5976898986
+        },
+        {
+          "tipo": "segmento_stelo_alto",
+          "volumeMm3": 98309.72407970445
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:32.315Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "2d06aaa0-9b66-4d5e-a821-4862e25db513",
+          "nome": "v7 1",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 165,
+            "altezzaMm": 57,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "motivo",
+                "id": "mattoni",
+                "parametri": {}
+              },
+              "profonditaMm": 1.0207431411370635,
+              "ripetizioneMm": 22.77390856295824,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1450,
+            "diametroSteloMm": 29,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "diametroPassacavoMm": 10,
+            "passoFilettoMm": 3,
+            "profonditaIncassoMm": 6
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 105,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbbuM4DP2VBfdVKWzn1vpt54piposCs_Oyg8GAsRmHgCwZEp3tpMi_LyhfJmlfFtgnJ5TEy-E5lJ5h70OL4qEEi22Htn9adME3JOLBgHgrDOW37wZma_kMRwqRvaMv1YFahHJroCVBXeIaSijqbIOI2eJut9ksVvWaFnhb5IvV7aagYl3v1vkSDDjfEpRw3P6Wg4EqEIq_t3o-KzaLvFgss7_yvFwXZZHd3GWrv8FA62vec_Ufdh4xMDohKF1v7dkMBdYpS-FOS-50AzoEAzuMpCsJDyghePGu1pWasSUJ_qGFMt-sDaAVOp1Q_6-3Bk549CHomQqPLPgj4m7HelLoSfqQ3EYfGkrJzMFbL3xUkBNkLYp4x2Cgw5ACMpTP53MCfu9dzZIi5jdZkW1Xy3yV58tttlmuDQTuSPikHdEtRXGz3S7vstv1prhb3xYrA6H3gtqgPdpIBtgdKQjPlhRnAqN8nkr8ImSHulfr7BcSs7m4MxD1D5QQqWnJCf_YoSYignA2EH3syCWyqF_bu-agnt_iMXm4zbLzdclzlEeMEatxX57prhj9B7bKQrUtL7G5d5Uuq32jcQV3bHngZKuePqfus8OPAyHMYH70QXBkxrwSmNqOtRz_BiM9Uqj0N5Sr7Dyma_s2VdT6mqwCMJy84EZRZC_Ik62HjNn6Cx5UbNnVwb9svYGud8JvvZPgU4hv37UyOk1oTiz2lhvvXjk4X6olTDJGEQru4rijGPvXpw3U2jjBN4orlNnNejb9YWWycNtiw47eoeDXYCccfLtTSYzK6zCQTHDh0BaIHcXoA4GZfw4E32gDLNMxoYSSZDIx91oNmQHLR7I2VacVowhW1SW-74utiswJNSFNOgk9GdhzjNg0rFuCHgl1wsBHHgHWmRDVZvuKpsJetmgi6eQWKeB4fjDUHAXdCR_YcZuSXirla97v-1T-6xqvSKMsumBVrkK8xCu7uTVQHbiPfRpC2FFIs7thX_lhx1LrrzBKSHwJFAdFpoYKuwtQLCba39dj8-a5ycNk2PV2Ny0awKqiOJ9WjBM_oMwNVJV8mvZV3o6lHrR-AzH17ghlfjawY3TaMtV4oEgyg00heoeWTydU_iQBtCgUGO0wrseEf6V0Stgr1aNo4lfjTAkwQFKMrGQoi_OLSDxJLTVOHVynZTEMU-wBytUVJdP_qVtQFjdbA7HvKOy5SsNtivk8QwK_74t9RjtQ1u91uA1BU1-HuFocdCzSB1wksMbZut_zeCP_f28dHoeJd-2uusPttnrtbrm-8mepcX5RHRiDh6RDpWG6_LQVGALV4wS6uIafFCMDP4fP6SFRIHgZFPSOGihVKw0NSbGkwaGKRGHpa3azLq13zQuTD0xOBj7_6UM9-lPkuO0tznP0Yig5L5J0kW7Li-eFPj3Y9cLvyH5kH1QzebHJDFQ8XYCB0hgN5GoK7Bp925D1lTo8EEqL3azxkSSPjM5_1heE1-pvtmsVSxwo4gN9jX6KlphGp5N_7yg0jO_74D_9c5i1ktY-TAJOq80vEdNT54MM9-uRa753jxg0zCjdtvNxwJ3fYLvrvyiWs7IHKY3vl_Re2emmBerD7Uo7qa9Hr9ejCu0ZnqAs1hsDP8fvKX3PBvpGL85BjauhK1GoxYfeCl-IfArVxoXl1JxouaIwrfzwQRl8Pv8L",
+    "supporto": {
+      "quotaParalumeMm": 1507,
+      "sabbiaMm3": 936167.7762109138,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 245448.98453928033
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 35588.90164852915
+        },
+        {
+          "tipo": "segmento_stelo",
+          "volumeMm3": 118156.23066703229
+        },
+        {
+          "tipo": "segmento_stelo_alto",
+          "volumeMm3": 123457.00528561007
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:32.664Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "75f8bf3d-592b-4571-9785-1c7a397645bd",
+          "nome": "v7 2",
+          "creatoIl": "2026-12-30T11:52:20.904Z",
+          "modificatoIl": "2026-12-30T11:52:20.904Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 125,
+            "altezzaMm": 34,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 850,
+            "diametroSteloMm": 26,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "diametroPassacavoMm": 9.5,
+            "spessorePareteBaseMm": 4.6
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 245,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLb9tGEP4rxfRKGRQtWTZvzaNBkLgwkObSIAiG5JAaYLlL7A5VR4b-ezG7JC3ZPRToieQ-Zna-xyyfoHW-R3FQgsF-QDM-rgbvOhJxkIE4Iwzlt-8ZLKPlExzIB3aWvtR76hHKXQY9CeoUN1DCbtveVu11s9reFdVqs92tV3e72-1qXe_w-m53s9lWDWRgXU9QwmH3SwEZ1J5Q3EcDJRR5cbNaF6vr_M_1utwWZZFf3eWbvyCD3jXccv0fVh7QM1ohKO1ozClLBTbxlMKDljzoArQIGVQYSGciHlCCd-JsozMNY0_i3X0P5brYZoBG6HhE_b7eZHDEg_Ne99R4YMEfAauKdafQo4w-hg3OdxQPsyS3FMJoEU4R29bZhiUGza9uM_A8kPBRUdaxIs_Aj05QUW7RBMqA7YG88DJy0khzReXTfM4vQiYe_nabP1ezjBY3GQT9gBJkrNyP2vU9-ZrRkJ4tuDCQjXRrUDPabq9h3-IhRc1zzYs-xmVdM-d4wBCwntbdXW0zCAOF4Dw9oCehNxhicZurG00kWLHhJKNet36OhLHFD4nDLA0_OC84kbnMeKZ-4J6sOA37QL7Wdyg3-Wk6nxn7WELvGjJab9p5RmdR5Jd8F5ttYoeNO6OuZsO28eqQ88I1z2iF3zor3sUU375rZXSc4ZsDkK_3_Gr_6VzffjYeipC3r5TzL9kbJUrwDYbgVEfbZeg3I_MI9z12bOkdCn71ZobB9ZWKePLKEAma0MLEysIePBMZTXF1o_gbpkMECUVY3yaZvhB3BoYPZEysTitGEazrc3jfFztQeQt1PvYm8SNl0HII2HWsS7xu8U3EwAWe8FUXBx0zY01zYS8ZmkU5h0XyOO1PAw0HQXvEe7bcJ5urxBtu2zGW_7rGyx6RX4hqrbY7xyv6u97zGMbYNnAgH7ttx652acW11l9jEB_7lKeQHBgJFbZnoBiMqv_YTOQtnY5TG6hGU82TGWBdU1h2K8ZRH1CuM6hr-TSvq52ZSt1r_RmEyN0ByvUpg4rRKmV5Fs9GsoBNPjiLho9HVP1E_fco5GM_0QY7Hfj5SMeIvUo9iB78onepABIkxaRKhrI4vcjEs9MicRrg8lgGfepa91BuLiQZv2e2oCyudhmEcSDfch2b2ZzzaYEEfm2LNqcKVPWtIZmSRl5TXi0OBhYZPa4iWJh6advydIf-_2gDHlLDuwxX3-FuV78Od729iGeos25V7xm9g-hDlWG8rpQK9J6aqQOdXZyPilEGP9PjeB8l4J0kB72jDkr1SkfpUCyxcagjUVjGhu3iS-Ns92LIeSYrSc9_ON9M8RQ57keDSxs9a0rWiURfxKvx7IdAfxbYjsLvyHxg59Uz6-Imz6DmdN0F8hTbqCfbkGfb6d8IGVdrwD2h9DgsHp9E8sBo3We9851Wf7XbqllCkojz9DW4OVtUGh2P7r0l3zG-H7379Pd-8Uqc-302cJztnk1Mj4Pzku7TAzf80T6g1zSTdfvBhYQ7v8G-Gr8olouzk5WmP474U1bpohWu4YV3Iq8Hp7ejGu0JHqEstjcZ_Jyex_g8ZTB2em8mN24SK0Gox_vRCJ-ZfE7Vh5XhSE4wXJOfZ344rwo-nf4B",
+    "supporto": {
+      "quotaParalumeMm": 890,
+      "sabbiaMm3": 292234.5887211195,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 161860.4809591582
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 17187.041955232573
+        },
+        {
+          "tipo": "adattatore_tubo",
+          "volumeMm3": 7125.830419216604
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:34.245Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "ab4b6f45-43f4-4db9-a3e6-dbb76923bf91",
+          "nome": "v7 3",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 155,
+            "altezzaMm": 11,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 850,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "giocoMm": 0.3,
+            "lunghezzaIncastroMm": 30
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 140,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "stella",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9w2DP4rBXv1LDyeV9a35tFgkWyxQJpLgyCgbdpDQJYMiXY3s5j_XlB-7MxuDwV6si1ZFPk9KD1B7XyL4iAHg22Hpn9cdd41JOIgAXFGGPJv3xNYRvMnGMgHdpa-lEdqEfJDAi0J6hRXkAMW22Jfb3er7aberrZVcbvCDe1XVVEc9rfZpqhv15CAdS1BDsPhlw0kUHpCcXcGcsjSbL9aZ6tN-ud6ne-yPEtvbtPdX5BA6yquufwPfw7oGa0Q5LY35pyMBVYxS-FOS-70B7QICRQYSGciHpCDd-JspTMVY0vi3X0L-Xq3SwCN0OmE8XudwAkH572uKXFgwR8Bi4J1pdCj9D6GDc43FJNZNrcUQm8RzhHb2tmKJQZNb94k4Lkj4ZOirGNZmoDvnaCiXKMJlADbgbzwMnLWSHNF-dOc5xchE5N_s0ufq1lGNXLQD8ghUNOSFf5Rs4lcnxMILnRkI90a1PS2OWrYdziMUdNU90Uf47L-07Ar3VjJJnlecWdLDBOQG10UBAs2PAqnxRDwc6SILX4cWUvG4QfnBSf6lhnP1Has-bq3GOiBfKnvkG_T85SR6duYdOsqMlrhuPKCwCxLXzC8TUc-2LgLsko2bCuvnrgsVffprfA7Z8W7uMW371oZnWbApgAKscGXy8-Xgvaz01CEvH0llX_ZvFJmBN9iCE7h3i1DvxmZR7htsWFL71HwqzczCq4tVLWTOTr0JDNYOJICoaMQnCdIlteI0c1e4TdMQ8QIRVjfJl2-UHMChgcyJlanFaMIluUluh-yA6iehRofm5H4nhKoOQRsGtZfvC7xVcTABZ7gVdsGHTN9SXNhLwlSBZU4LGGRPE7rx4GKg6A94T1bbnGRZ8V13cfyX9d4JRnV0GVTUJ9d4hUNXR65D33sE9iRj-312ig8-UMbk6cwWi4SKmwvQDEYRX9XTeQtrY1H3xe9KebJBLAsKSyrFeOoD8jXCZSlfJr_K52ZSj1q_QmEyN0A-fqcQMFolbJoDgokC9jkg7No-HRC1U-Uf4tCntGMHXVK-DmlU8RepR5EE79qViqAEZJsUiVDnp1f7MSz0SJxGuA6LYN-bDr3kG-vJBm_Z7Ygz24OCYS-I19zGbvXvOfTAgn8Wmd1SgWo6mvtjOOmkddxXy0OOhbpPa4iWDg2z7rm6dD8_9E6HMZ-dx2uvMXDoXwdbrO7imeosW5VHhm9g-hDlWE8n5QK9J6qqQNdnJSPilECP8fH6T5KwDsZHfSeGsjVKw2NSbHExqGORGHpK7aLL42zzYsh55msjHr-w_lqiqfIcdsbXLroRVOyTiT6Ip6FFzcAvR2w7YXfk_nIzqtn1tk-TaDk-XzzFNuoJ1uRZ9vo9YOMKzXgkVBa7BaPTyJ5YLTusx7yTqu_OezULGGUiPP0Nbh5t6g0Op3cB0u-YfzQe_fp7-PilTj3-2zgONs8m5geO-dFo1Y8cMV39gG9bjNZt-1cGHHnt9gW_RfFcnH2aKXpihFvYYX-tEK9aV15J_I6OD0c1WhP8Ah5ttsn8HN6nuLznEDf6LE5unE7shKEWrzvjfCFyeet2rAyHMkJhkvy88wP51XB5_M_",
+    "supporto": {
+      "quotaParalumeMm": 899,
+      "sabbiaMm3": 708731.7035821566,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 169094.81670385806
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 31831.311582694307
+        },
+        {
+          "tipo": "segmento_stelo",
+          "volumeMm3": 54566.0204762109
+        },
+        {
+          "tipo": "segmento_stelo_alto",
+          "volumeMm3": 58312.59950421433
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:34.889Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "1b27e676-2b8a-4cc7-88b4-4bcaa43ed5c5",
+          "nome": "v7 5",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 115,
+            "altezzaMm": 39,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1150,
+            "diametroSteloMm": 29,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "diametroIncassoMm": 37
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 140,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9s2EP4rxfQqL2ytvd7VrXk0WCRbLJDm0iAIRtRYHoAiVXLkbrzwfw-GlBSv00OBniTxMZz5HkM9w86HDsVDBRa7Hu3wtOiDb0nEQwHirTBUn78UMI9Wz3CgENk7-mj21CFU2wI6EtQpbqCCVV1u6WZ7syjrW1ysjdkubm_r9WJdG8T1NTUbs4ECnO8IKjhsf9EvEwjF31uooFyWN4tVubhe_rlaVZuyKpdXd8vNX1BA5xvesfkPKw8YGJ0QVG6w9lTkApuUpXCvJfe6AB1CATVG0pmEB1Tw94BNQNGphrEjCf6hg2q12hSAVuh4RP2-vivgiAcfgm5yFOOQwgk9yRBSxOhDSymP-dxp3SnBuvOuYUnhlle3BQTuSfioAOtYuSwgDF40mWqHNlIB7A4UhOeRk0aaiqmepww_Ctkp7eWPQubh8q6AqB9QgQy1_2p811EwjJY0uehjTy5RrVHt4Nq9xn2Nh7T_drnUgzGkuKxrpjPuncEY06rrrYYSrNlyFkmHMeKHRAc7fJcZKvLwow-CI1XzTGDqeu7IiX-FkR4pGH2Har08jRnYoUtJdr4hqxXlnWdcleXygsz1MhPA1p-xY9iya4Lq_7w0PWdwwq-9k-DTEZ-_aGV0nAAaA8Shp0DWcox0GeR0LuEweQtFKLifFPIvKTTKh-ArBVf1spmHfrMyjXDXYcuO3qDgp2AnLHxXq0xHO_QYSCbIMFMDsacYfdC0p9eE1NWNkmCZDgkpFGF9G-V4IeICLB-0_oTQqdDlaMw5xm_LLaiMhdqQ2o-EgQrYcYzYtqxLgm4JTcLARx5BVqNGHbODoamwS5pURwYPc1ikgOP-PNBwFHRHfGDHXTayKrnh3W5I5f9c4wvhqJLOlJXcdY5X8rHZ8xCH1Biwp5Aaasve-LziWus3GCWkVhQoZqMlQoXdGSgWk_Tvm5G8uZlxtns92HqaLACNoTjvVoyTPqBaFWCMvJ_WGW_HUvdafwExcXeAanUqoGZ0SlmyCEWSGWwK0Tu0fDyi6ieZoEOhkNqG9tAx4R8pHRP2KvUomviLHqUCyJCUoyoZqvJ0cRJPdkvEaYCXaVkMuTk9QLV-Icn0PbEFVXm1LbJFd2xSz5rOfJ4hgV935W5JNajqd5ZkPDTxms_V4qBnkSHgIoGFuWXudjxek_8_Wo-H3PVehjN3uN2an8Ndb17Es9Q6vzB7xuAh-VBlmK4lpQJDoGbsQGd345NiVMC3_Dg-JAkEL9lBb6iFSr3SUk6KJTUOdSQKy9Cwm31pvWsvhnxgcpL1_IcPzRhPkeNusDj30rOm5LxI8kW6As_ufP0fYDcIvyH7jn1Qz6zKm2UBhvOtFilQaqOBXEOBXas_HGS90YB7Qumwnz0-iuSR0fkPeqt7rf5qu1GzxCwRH-hT9NNpSWl0PPq3jkLL-HYI_v0_-9krae73ycBptv1hYnrqfZB8bR644Xv3iEGPGa3b9T5m3PkVdvXwUbGcnZ2tNP5ZpP-uWhctcAUX3km8HrxekWq0Z3iCqtzcFPBtfB7T81TA0Orlmd24zqxEoQ4fBit8ZvLpqC4uLCdyomVDYZr56oMq-HT6Dg",
+    "supporto": {
+      "quotaParalumeMm": 1190,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 510279.6406228257
+        },
+        {
+          "tipo": "adattatore_tubo",
+          "volumeMm3": 8196.648073888993
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:35.653Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "d7d7d863-2863-48da-983c-ea06bccdff66",
+          "nome": "v7 7",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 245,
+            "altezzaMm": 42,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 850,
+            "diametroSteloMm": 23,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "lunghezzaIncastroMm": 17,
+            "profonditaIncassoMm": 12
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 140,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9s2EP4rxfQqL2R5bW90ax4NFskWC6S5NAiCsTSSB6BIgRypGy_834shJcXe9FCgFz9Iah7fY6hnaJzvUByUYLDr0QxPq967lkQcZCDOCEP55WsGy2r5DCP5wM7Sp-pIHUK5z6AjQd3iGkqo9_W-vtttVoV-3N7VuHp1t6lWhPnuUFV10-x2kIF1HUEJ4_6XPWRQeUJx9wZKKPJit1oXq03-53pdbouyyG9e5du_IIPO1dxw9R9OjugZrRCUdjDmnKUG61ilcK8tC3mPkMEBA-lyBANK8E6crXWnZuxIvHvooCxutxmgETqdUP_fFhmccHQao4QKRxb8FvBwYH1S6EkGH8MG51uKlSyZLYUwWIRzBLZxtmaJQfObuww89yR8Uohj4jwDPzhBhbhBEygDtiN54WXlrJG0X7Sxw6nOT0ImFn-3zX90s6wWmwyC_oESArUdWeFvB9TEIrG64EJPNrKtYc1g26MGfoNjipvnmhl9jMxXZ-5thWECb72_7DTuhLRRaBbBAxtOEuowBPwYyWKL7xN_WVp-dF5wInLZ8Uxdz1q8e42BHslX-hvK2_w8FWeGLtbfuZqMtpuevGCzKPJrute3eSqZjbtgrmLDtvbqjsuuNc9ghd84K97FFF--amd0mrGbAoShJ0_GcAj0Msj5UuB-dh6KkLc_qedfSqiVKsHXCq5qabss_WZkXuGuw5YtvUXBz97MWLjuoEKezNKjJ5khw0QNhJ5CcF7Lnn9GpG52SoJhGiNSKML6a5LqC4FnYHjU_iNC50yPY1VdYvyu0IHAVqj1cTiJHyiDhkPAtmU94vURX0cMXOAJZHVy0DUzVDQ39pIm1VGF4xIWyeP0fFqoOQjaEz6w5S4WvVGR19w0Q2z_5x6vhKNKulDWWq13iVf0eHXkIQxxdGBPPo7bll3l0omN9p_sAyX0nkLyYCRU2F6AYjBK_76eyFtGHadRcBjMYd7MAKuKwvK0Yhz1AeU6g6qSD_O5ypmp1aP2n0GI3I1Qrs8ZHBitUhYtQoFkAZt8cBYNn06o-okm6FDIM5o0ZKeCf5R0itir1INo4VfzSwWQICkmVTKUOjOuMvFst0icBrguy6BPM-kBytsrScb_M1tQFjf7LFm04SqOsznn8wIJ_NoUTU4HUNU3RkdlTBp5TXm1OehZZPC4imBN07RpeLpE_3-0Hsc09a7DVa9wv69-DrfZXsUz1Fq3qo6M3kH0ocowXllKBXpP9TSBLm7OJ8Uog-_p6_QQJeCdJAe9pRZK9UpLqSiWODjUkSgsQ8128aVxtn2x5DyTlaTnP5yvp3iKHHeDwWWWXgwl60SiL-L1ePFGoG8LbAfht2Tes_PqmXWxyzOoeL7yPMUx6snW5Nm2-jpCxlUa8EgoHfaLxyeRPDJa91Hvfafd3-y3apaQJOI8fQ5uzhaVRqeTe2fJt4zvBu8-_H1cvBL3fp8NHHfbHyamp9550ag1j1zzvX1Er2km63a9Cwl3fo3dYfikWC7OTlaa3jriW9lBD61wDS-8E3kdnV6RarRneIKy2O4y-D59n-L3OYOh1cszufE2sRKEOnwYjPCFyedUXVgZjuQEwxX5eeeb86rg8_kf",
+    "supporto": {
+      "quotaParalumeMm": 39,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 83314.33899320771
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:36.043Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "26fd4381-0f3a-4430-9e7c-fa2b2045af4f",
+          "nome": "v7 8",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 130,
+            "altezzaMm": 42,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1250,
+            "diametroSteloMm": 23,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "diametroPassacavoMm": 9.5,
+            "lunghezzaIncastroMm": 11,
+            "profonditaIncassoMm": 5
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 105,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "stella",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbjts2EP2VYvpKL2TZXu_qrbk0WCRbLJDmpUEQjKWRPABFquTI3Xrhfy-Guqzt9KFAnyQNybmcOWeoF6h9aFE8FGCx7dD2z4su-IZEPBgQb4Wh-PrNwGwtXuBAIbJ39LncU4tQbA20JKhLXEEB-W1drVd3y0VWr3CxXq-yxT1ty0WN-S7P1hus1zUYcL4lKOCw_ekODJSBUPyD1fNZfrtY5otV9vtyWWzyIs9u7rPNH2Cg9RXXXP6HnQcMjE4ICtdbezJDgVXKUrjTkoVCQDCww0hqTmBAAX_2WAUUXaoYW5LgH1solqvMAFqh4xH1e50bOOLBq5MCSjyw4PeIux3rSaFn6UPyG31oKKUyh3YUY-8QTgnZ2ruKJTnNbu4MBO5I-KgYqy3PDITei6ZU1GgjGWB3oCA8W07qSQtGl0oc8_wsZIfk8032Ws5szlcGon5AAZGalpzw9x1qZJGUXvSxI5f6rX5t75q9en6Lh-ThLss0NIbkmXXPFOUJY8Ry3Hd_szGvpx9ciXHCdXkOQlqJaWGj4QV3bHlgV6sOP6U-ssMPQ2vNYH7yQXDs8bwSmNqOtSr_BiM9USj1HYp1dhqztn2bCmt9RVZxGE6e9TnPsysiZJshY7b-rKclW3ZVUOGcw6Fxeif81jsJPoX4-k0ro-ME6uhAG2Hx-vjpnPVhkiOKUHA_MOpfglfaPcE3iqryazObfrEyWbhtsWFH71DwS7ATCr7dKblHBXUYSCawcGgKxI5i9IHAzK8Jo5tbhd8yHRJGKML6NtL3ivQGLB_I2lSdVowiWJbn6L7Pt6C0F2pCmlgSejJQc4zYNKxbgh4JVcLARx7hVXlHtdm-pKmw6wZNTJ3cIgUczw-GiqOgO-IjO25T0ivlfcV13afyf6zxgjL55exYqhrP8Uq6L_fcxz6NE-wopBncsC_9sGOl9Q-6gQK6QHGQZWqosDsDxWIi_UM1Nm-efzyMh11vd9OiASxLivNpxTjxA4qlgbKUj9O-0tux1L3WbyCm3h2gWJ4M7BidtiwzKTeSGWwK0Tu0fDyi8ifRv0WhwGiHyTsm_JrSMWGvVI-iiV_MNCXAAEk-spKhyE9XkXgSWmqcOrhMy2IYhtEjFOsLSqbvqVtQ5DdbA7HvKNRcpgk3xXyZIYGf67zOaAfK-trq9ExBU1-HuFocdCzSB1wksMYBW9c83qz_31uHh2HeXbor73G7LX90t9pc-LPUOL8o94zBQ9Kh0jBdY9oKDIGqcQKdXafPipGBv4fH8TFRIHgZFPSOGihUKw0NSbGkwaGKRGHpK3azLq13zZXJByYnA59_86Ea_Sly3PYW5yl6NpScF0m6SFfm2W-C_kKw64Xfkf3APqhmlvltZqDk6RYMlMZoIFdRYNfoPwpZX6rDPaG02M0aH0nyxOj8J_0X8Fr9zXajYokDRXygL9FP0RLT6Hj07x2FhvF9H_zHv_azVtLar5OA02rzKmJ67nyQ4ZI9cMUP7gmDhhml23Y-DrjzG2x3_WfFclb2IKXxTyT9qu100wKXcKWd1NeD18tRhfYCz1Dkm1sDf4_PY3qeDPSNXpuDGtdDV6JQi4-9FT4T-RSqjQvLqTnRcklhWvnugzL4dPoH",
+    "supporto": {
+      "quotaParalumeMm": 39,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 65473.09389351437
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:37.438Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "780eb1fb-104c-46ac-880d-3b86b9c301c9",
+          "nome": "v7 10",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 195,
+            "altezzaMm": 48,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 500,
+            "diametroSteloMm": 18,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "lunghezzaIncastroMm": 17
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 220,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9s2EP4rxfRKLyTteu3VrXk0WCRbLJDm0iAIxtRIHoAiVZJyN174vwdDSoq96aFAT5L4GM58j6GeoXW-x-igBoP9gGZ8Wg3edRSjAwXRmchQf_6iYBmtn-FAPrCz9FHvqUeoNwp6iihT3EANm21Bu7LdrcriRq9ublGvttuiWV3vtre7O31dlPoOFFjXE9Rw2PxSFqBAe8Lo7g3UUBXV7aqsVtfFn2VZr6u6Kq7uivVfoKB3Dbes_8PKA3pGGwlqOxpzUrnCJqUZeZCaB1mAFkHBDgPJTAIEavh7xMZjlKmGsafo3UMPdXm3VoAm0vGI8n2zVXDEg_NeNlkKYUzhIj3F0aeIwfmOUh7LufO6U8K1dbbhmMIVV1sFngeKfBSEZawqFPjRRUmmbtEEUsD2QD7yMnKSSHMx9fOc4cdIJqW9LoofdSyj5VZBkA-oIVDXk438tWWTeD4pCC4MZBPVEtSMtttL2Nd4SPu3RSHnok9x-WLNvdUYZtA2Eizijg1nmfQYAn5IfLDFd5kilYcfnY84cbXMeKZ-YMnQvcJAj-S1vEN9U5ymHMzYpzR715CRmvLOM7KqqrhkMw0IA2zcGT2aDdvGiwPOi5NzRhv5tbPRu3TE5y9SGR1niKYAYRzIkzEcAr0McjrXsJ_dhTGStz9J5F9SaISRiK8wBCeCWS9Dv5k4j3DfY8eW3mDET97MWLh-Jzqd_DCgpzhDhpkaCAOF4LykPb8mCq9uhQTDdEhIYYwsb5MeX6hYgeGD1J8QOilZjlqfY_y22oDoOFLnUwOKfiQFLYeAXceyxMsW3yQMXOAJZHFqkDEzapoLe0mT6EjjYQmL5HHanwcaDhHtER_Ycp-SvhYtN9y2Yyr_5xov2oAI50xZ5bq4xCsZWe95DGPqDDiQTy21Y6ddXnEt9WeXSC_yFLLVEqGR7RkoBpP075uJvKWbcfb7bjS7eVIBak1h2S0YJ31AXSrQOr6f12lnplL3Ur-CkLg7QF2eFOwYrVCWLEKB4gI2-eAsGj4eUfSTTNBjJM9ochOdEv6R0jFhL1IPURK_aFIigAxJNamSoa5OL07i2W6JOAlwmZZBn1vPA9Q3F5JM3zNbUFdXG5Ut2rJOXWs-83mBBH5tq7agHYjqW-mI-dDEaz5XioOBYxw9rhJYmJtm2_J0Uf7_aAMecte7DKfvcLPRP4e7Xl_EM9RZt9J7Ru8g-VBkmO4loQK9p2bqQGeX45NgpOBbfhwfkgS8i9lBb6iDWrzSUU6KY2oc4kiMHMeG7eJL42z3Ysh5Jhuznv9wvpniCXLcjwaXXnrWlKyLMfki3YFnl778ELAdI78h846dF8-U1W2hQPN8r3lKbdSTbciz7eSXg4zTEnBPGHscFo9PInlktO6DXOtOqr_arMUsIUvEefoU3HxaUhodj-6tJd8xvh29e__PfvFKmvt9NnCa7X6YmJ4G56NEbfjADd_bR_RyzGTdfnAh486vsN-NHwXLxdnZStOvRfrz2smiFZbwwjuJ14OTK1KM9gxPUFfrWwXfpucxPU8Kxk4uz-zGm8xKiNTjw2gin5l8PqoPK8OJnGBYk59nvjovCj6dvgM",
+    "supporto": {
+      "quotaParalumeMm": 548,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 1813309.231660269
+        },
+        {
+          "tipo": "segmento_stelo",
+          "volumeMm3": 32987.02050836663
+        },
+        {
+          "tipo": "segmento_stelo_alto",
+          "volumeMm3": 34148.81849588144
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:37.824Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "03c35627-7350-4e0f-9d02-69ff55281c6c",
+          "nome": "v7 11",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "piantana",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 180,
+            "altezzaMm": 37,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 350,
+            "diametroSteloMm": 31,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "spessorePareteBaseMm": 3
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 140,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLb9tGEP4rxfRKGRRlWTZvzaNBkLgwkObSIAhGyyE1wHKX3R2yrgz992KWD0t2DwV6IrlLzuN7zPIJah9aFA8lWGw7tP3jqgu-IREPGYi3wlB--57Bslo-wUAhsnf0xRyoRSh3GbQkqFtcQQn5xmy2N8Vutdts89U15fXqrsqL1c1dXW-3xe3a3BjIwPmWoIRh99N6DRmYQCj-o4USiry4Wa2L1Sb_fb0ut0VZ5Fd3-fYPyKD1Fdds_sObAwZGJwSl6609ZWOHVSpTuNOeO30BHUIGe4ykOwkQKOHPHquAolsVY0sS_H0L5fo2zwCt0PGI-rzZZXDEwYegHxkcWPBHxP2e9UuhR-lDiht9aChVs2R3FGPvEE4J3dq7iiUFza9uMwjckfBRcda1Is8g9F60pLJGGykDdgMF4WXlpJHmlsqnuc4vQjYVv9nmz908r64ziPoAJURqWnLCP_aoiUVSddHHjlyiXMPa3jUHDfwWhxThNs81M4YUmVO7HcXoAz1gIKE3GFMTGw0muGfLo1xajBE_J17Y4YeRqmxcfvBBcOJs2QlMbcdao9egDxSM3kN5nZ-mGmzfpjJbX5HVrsYvz0grivwFq9f5yAFbf0aQYcuuCuqE8-Y0T--E33onwacU375rZ3ScIZr15S033r0KcDrXcZgdhiIU3CuB_Ev6StkQfIMxepXLdln6xcq8wm2LDTt6h4Jfg51x8O1etTp5okv8THDhSMtCHmTLbULp6kYJsExDQglFWO8mNb7QcAaWB7I2dacdowgac47v-2IHqmKhJqQhJKGnDGqOEZuG9ZWgn4QqYeAjTwCrW6Ou2d7Q3NhLilRDBoclLFLA6ftxoeIo6I54z47b0c2q44rruk_tv-7xQjTF5ShYq7vO8Uo2NgfuY5-mA3YU0lht2Bs_vrHR_g1GCUkvgeJos0SosDsDxWKS_cdqIm-ZaDy6fd_b_byZARpDcflaMU76gHKdgTHyaX7PeDu1etD-M4iJuwHK9SmDPaNTypI9KJIsYFOI3qHl4xFVP8kALQoFRjsO0qng55KOCXuVehQt_GJEqQBGSIpJlQxlcXqRiWerJeI0wGVZFsM4mu6hvL6QZHqe2YKyuNplEPuOQs0mTaw559MCCfxcF3VOe1DV11anYUqaeB3zanPQsUgfcJXAmgZmXfN0WP7_aB0O48S7DGfucLczr8NtthfxLDXOr8yBMXhIPlQZplNJqcAQqJom0NkB-agYZfD3eDneJwkEL6OD3lEDpXqlobEoljQ41JEoLH3FbvGl9a55seQDk5NRz7_5UE3xFDlue4vLHD0bSs6LJF-kE_Ds4NefAna98DuyH9gH9cy6uMkzMDyfaoHSGA3kKgrsGv3tIOuNBjwQSovd4vFJJA-Mzn_Wo91r91e7rZoljhLxgb5GP2dLSqPj0b93FBrG933wn_46LF5Je7_OBk67zbOJ6bHzQTRqxQNX_NE9YNA0k3XbzscRd36D7b7_olguzh6tNP1YpL-vvb60Qv2luvBO4nXwejyq0Z7gEcpie5PB39P1mK6nDPpGD87RjdcjK1GoxfveCp-ZfE7VxpXlRE60bCjMOz98UAWfTv8A",
+    "supporto": {
+      "quotaParalumeMm": 389,
+      "sabbiaMm3": 965315.2980504496,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 223348.67612723963
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 56233.89146581342
+        },
+        {
+          "tipo": "segmento_stelo",
+          "volumeMm3": 121083.90832331103
+        },
+        {
+          "tipo": "segmento_stelo_alto",
+          "volumeMm3": 127560.8188342292
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:38.233Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "ce7b6526-e8fa-4cc0-b9b0-bca44a72cd12",
+          "nome": "v7 12",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 175,
+            "altezzaMm": 55,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "motivo",
+                "id": "squame",
+                "parametri": {}
+              },
+              "profonditaMm": 0.9401303138118238,
+              "ripetizioneMm": 26.64427689742297,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1150,
+            "diametroSteloMm": 16,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 135,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLj9s2EP4rxfRKL2T5tatb82gQJFsskObSIAjG1FgegCJVklI3Xvi_B0NKWq_TQ4GebPExw_keQz7BwfkWo4MKDLYdmv5x0XnXUIwOFERnIkP15auCebR6goF8YGfpkz5Si1DtFLQUUaa4hgo07fbbTbld0O0BF2uti8X-bl8s9hrXa9yVul6WoMC6lqCCYfdL-tSeMLr3Biooi3K7WJaLVfHnclltyqosbu6KzV-goHU1H1j_h5UDekYbCSrbG3NWucI6HTNyJzVHHJyRQvcYSMYTHFCBd9HZGkFBzdhS9O6-hWq52yhAE-l0QvnebBSccHDeyx5LIfRW9kR6jL1PAYPzDaVDzElbF3mQpAmr8HePLYGCDn3KxFA9nc8J8IOzNceUqri5WxfLVbFarm6Xy9tydavAc0eRT8KELCm3N9v1utxtb-9267K82ynwvYsoxBzQBFLAdiAfeR5JeQQktAmWsbZPkUwueLkpniF4Ht4qCPIhEPZ79027tiWvGQ3BWUFwoSObJCJRTW-bo8R9jUPaf1sU56uCJSDu2XCWUYsh4MfEF1t8lylUefjB-Ygjl_OMZ2o7bslG9woDPZDX8h-qdXEec5m-TcdpXU1Gzp53XvBZlsUV4atNJoKNu2BQs2Fbe3fNmoKut5FfOxu9Sym-fJXK6DRBMQbonOHG2Z8CnC_17SfnYYzk7cX2rLR_SV8L6hFfYQhONLOZh34zcRrhtsWGLb3BiJ-9mXBw7V5kPHqlQ09xggszLRA6CsF5Uev0N6F0sxUCDNOQUMKYBD6J7krICgwPZEyqTirGGFHrS3zfljuxh43U-NScou9JwYFDwKZhWeJli68TBi7wCLD4OMiY6TVNhV1TJBrSOMxhkTyO-_NAzSGiPeE9W27ToVei15oPhz6V_3ONL0QjKrpQVfLQJV7Fza0CfeQ-9KlxYEc-tduGnXZ5xUrq1xiiT3rxFLKdEqGR7QUoBpPs39cjeXOn42zqfW_206QC1JrCvFswTvqAaqlA6_hhWqedGUs9Sv0KQuJugGp5VrBntEJZodLZKM5gkw_OouHTCUU_yQAtRvKpOUiLHQ_8fKRTwl6kHqIc_EUnEgFkSMpRlQxVeb7KxJPVEnES4OWxDPrcgu6hWr-QZPqe2IKqvNkpCH1H_sCaU6Ax59MMCfx6KA8F7UFUfzAUx6SJ15xXioOOY-w9LhJYmBvj4cDjJfr_o3U45I73Mpy-w91O_xwu97I5nqHGuoU-MnoHyYciw3RtCRXoPdVjB7q4OB8FIwXf88_pPknAu5gd9IYaqMQrDeVDcUyNQxyJkWNfs519aZxtroacZ7Ix6_kP5-sxniDHbW9w7qMXTcm6GJMv0kV38SCQxwLbPvIbMu_YefHMstwWCjTnuyuQp9RGPdmaPNtGniNknJaAR8LYYjd7fBTJA6N1H-XWd1L9jbwJtAtZIs7T5-CmbElpdDq5t5Z8w_i29-7DP8fZK2nu98nAabZ5NjE9ds5HiVrzwDW_tw_oJc1o3bZzIePOr7Dd958Ey9nZ2UrjyyO9NPayaIFLuPJO4nVwcj2K0Z7gEapys1Xwffw9pd-zgr6RizO7cZ1ZCZFavO9N5AuTT6nasDCcyAmGNflp5pvzouDz-Qc",
+    "supporto": {
+      "quotaParalumeMm": 55,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 1320007.3994536619
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:38.273Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "55c05fdc-1b82-4209-98cf-4ffc5bebc791",
+          "nome": "v7 14",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 165,
+            "altezzaMm": 25,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1100,
+            "diametroSteloMm": 16,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "lunghezzaIncastroMm": 22,
+            "diametroIncassoMm": 38,
+            "profonditaIncassoMm": 4
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 195,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZNb9w2EP0rxfSqNbSy12vrVidpYCQuDKS5NAiCWWqkHYAiBXKkOmvsfy-G-vCu3UOBnlY7JOfjzXtDPkPtQ4vioQSLbYe2f1p1wTck4iED8VYYym_fM1is5TMMFCJ7R1_MnlqEcptBS4K6xBWUsNmYfFNXZrXe3RSrqyK_Xd3emHp1Vddms6Od2d6uIQPnW4IShu0v6yvIwARC8fcWSijy4nq1LlaX-Z_rdbkpyiK_uM03f0EGra-4ZvMfdg4YGJ0QlK639piNFVYpTeFOaxYcvNVCdxhJ7QkOKCF48a5CyKBibEmCf2ihXF9vMkArdDig_i82GRxw8CHoGUcx9k7PCD1JH5LD6ENDKYkl6LzvmECtvatYkrv84iaDwB0JHxTeFCLPIPReUOGt0UbKgN1AQXixHNWTloouFTdl-EXIjmmv8_ylkBfzdQZR_ygQ_c7_ML5tKRhGS5pc9LEjlxqtXm3vmr36fYdDOn-T5xoYQ_LLZ3vuncE4oVYUL8GTPSbz5c1p_ScLVxpbcMeWR061GCN-Ts1jhx_Hfmaj-dEHwamxy0pgajtuyYm_w0iPFIx-Q3mVH6eUbd-mqlpfkVUIxpOnzS3yV92_3YwZs_Un7TRs2VVBWXSKhcbpnfA77yT4FOLbd62MDjOik4POW268e-PgeEr2MMsQRSi4N3T6l_CVNk_wTnFVcm0W029WZgu3LTbs6D0Kfg12xsG3O-X0JJwOA8kMF45tgdhRjD4QZMtnQuniWhtgmYaEEoqwfk3cfcX4DCwPZG2qTitGETTmFN8PxRaU80JNSJNKQk8Z1BwjNg3rlqBHQpUw8JEngFXUUW22NzQX9rpFyiGDw-IWKeB0fjRUHAXdAR_YcZuSvlTaV1zXfSr_bY1npFEWnbBqvcnP8UqiN3vuY5-mCHYU0uxt2Bs_7rjU-kdBKV8CxVGVqaHC7gQUi4n299XUvGXs8Tgbdr3dzYsZoDEUl9OKceIHlOsMjJFP8z7j7VTqXuvPIKbeDVCujxnsGJ22LM9SbiQL2BSid2j5cEDlTxJAi0IhzRidt1PCLykdEvZK9Sia-NlAUwKMkBQTKxnK4vgqEs9SS41TB-dpWQzjlHqA8uqMkun_3C0oi4ttBrHvKNRs0oCbYz4vkMCvdVHntANlfW1JpqCpr2NcLQ46FukDrhJYOM7XuubpRv3_3jocxol37s7c4nZr3rq73Jz5s9Q4vzJ7xuAh6VBpmO4wbQWGQNU0gU5u0SfFKIOf48_hIVEgeBkV9J4aKFUrDY1JsaTBoYpEYekrdosurXfNK5MPTE5GPv_hQzX5U-S47S0uc_RkKDkvknSR7suT14G-HNj1wu_JfmQfVDPr4jrPwPB4BUYKlMZoIFdRYNfo24SsN-pwTygtdovGJ5I8Mjr_WZ8AXqu_2G5ULHGkiA_0Nfo5WmIaHQ7-g6PQMH7og__0937RSlr7fRZwWm1eRExPnQ-iXiseuOJ794hBw0zSbTsfR9z5Dttd_0WxXJQ9Sml6hqQn2k43rVCfYWfaSX0dvF6PKrRneNJnznUGP6ffQ_o9ZtA3enGOarwauxKFWnzorfCJyOdQbVxZTs2Jlg2FeeWHD8rg4_Ef",
+    "supporto": {
+      "quotaParalumeMm": 25,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 522452.65632571396
+        }
+      ]
+    },
+    "qualita": "stampa"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:38.282Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "48a3da3d-0709-476f-bfc8-4bb2a02d8743",
+          "nome": "v7 15",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 145,
+            "altezzaMm": 30,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1400,
+            "diametroSteloMm": 25,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "passoFilettoMm": 2.5
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 240,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZNj9s2EP0rxfQqL2TZXm90az4RJFsskOTSIAjG0kgegCIFcqRuvPB_L4aUFHvTQ4GeJA3J-Xjz3lBP0DjfoTgowWDXoxkeV713LYk4yECcEYby67cMFmv5BCP5wM7Sp-pIHUK5z6AjQV3iGkrY3uGmxk29yvf5i9V2f9usDk11t9oeDgXmRX23324gA-s6ghLG_W_rHWRQeUJx7w2UUOTF7WpdrDb55_W63BVlkd-8yHd_QQadq7nh6j_sHNEzWiEo7WDMOUsV1jFN4V5rFvIeIYMDBlJzRANK8E6crXWlZuxIvLvvoFxvdxmgETqdUL83eQYnHJ36KMFSCIPVM0KPMvjoMDjfUsxhiTnvO0dMG2drluguv7nLwHNPwidFV21FnoEfnKCi26AJlAHbkbzwYjmrJ60UbaxtyvCTkJnSzvOfhSzmYpdB0A8oIVDbkRX-3rCJTT5nEFzoycY-q1cz2Paofl_hGM_f5bkGRh_9su7pMQT3NrmIIW526kjwwIYTPzoMAT_GRrDFd6k3WTI_OC84NWlZ8Uxdz5qde4mBHshX-g7lNj9P8c3QxRQ7V5PRetLJi04VRX7dymKbJ_jZuIveVGzY1l6pf1mYxhms8CtnxbsY4us3rYxOMzyTgzD05MkYDoGeOzlfktfPskIR8vYXfvxLCrV2Q_Clgqxs2S2mP4zMFu46bNnSaxT84s2MhesOStJJCD16khkyTK2B0FMIzmva82tkz82tNsEwjREpFGF9m8j4jMIZGB61_ojQOdPtWFWXGL8p9qAkFmp9nDziB8qg4RCwbVm3eD3i64iBCzyBrCoNajNDRXNhz9ukPKpwXNwieZzOJ0PNQdCe8J4td5OMFVxumiGW_2uNVzNAmXTBrPUuv8Yrqrg68hCGOBawJx9nacuucmnHRuuvMIjXantPIcksNlTYXoBiMFL_fT01bxljnMR-GMxhXswAq4rCcloxjvyAcp1BVcmHeV_lzFTqMY2xEHs3Qrk-Z3BgtNqyKBEKJAvY5IOzaPh0QuVPFEGHQp7RpAE6JfwzpVPEXqkeRBO_mlBKgARJMbGSoSzOzyLxLLfYuDhortIy6NNouodye0XJ-D13S-fRPksSbbiaJlaK-bRAAr83RZPTAZT1jY6yFDT2NcXV4qBnkcHjKoKFaWA2DU835P_31uOYpt61u-oF7vfVr-42uyt_hlrrVtWR0TuIOlQaxktJW4HeUz1NoItb8VExyuBHepzuIwW8k6Sg19RCqVppKSXFEgeHKhKFZajZLro0zrbPTM4zWUl8_tP5evKnyHE3GFxm6cVQsk4k6iJegBe3vf4JsB2EX5N5x86rZtbFbZ5BxfOd5imOUU-2Js-21X8NMq5Sh0dC6bBfND6R5IHRuo96pzut_ma_U7GERBHn6Utwc7TINDqd3BtLvmV8M3j34e_jopW49nYWcFxtf4qYHnvnRb3WPHLN7-0Deg0zSbfrXUi480vsDsMnxXJRdpLS9F8Rf7kOummFa3imndjX0ekVqUJ7gke9-W8z-DE9T_F5zmBo9fJMatymrgShDu8HI3wh8jlUF1aGY3OC4Yr8vPLdeWXw-fwP",
+    "supporto": {
+      "quotaParalumeMm": 27,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 100388.83548078916
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:38.995Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "538bb6b8-1aa1-42f1-bfa3-0170da69eba8",
+          "nome": "v7 18",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 165,
+            "altezzaMm": 17,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1150,
+            "diametroSteloMm": 22,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "spessorePareteBaseMm": 9.6
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 200,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLb9w2EP4rxfSqNbSyd9fWrXk0CBIXBtJcGgTBSBrJA1CkSo5Ud43978WQkrLr9FCgJ0l8DGe-x1DP0DrfozgowWA_oBmfNoN3HYk4yECcEYbyy9cM1tHyGSbygZ2lT_Uj9QjlIYOeBHWKGyhhd31bVfvqdrNF3G5uina7qVq83uTbQ97g_o4qvIUMrOsJSpgOP231s_aE4t4bKKHIi_1mW2yu89-323JXlEV-dZfv_oAMetdwy_V_WDmhZ7RCUNrRmFOWKmximsKD1iw4OaOFVhhIxyMcUMKfIzYeBSGDhrEn8e6-h3K732WARuh4xPh9yOCIk_NeN9U4seC3gFXFulPoSUYf4wbnO4q5rGdbCmG0CKeIbetswxKD5le3GXgeSPioKOtYkWfgRyeaUtmiCZQB24m88Dpy0khaMdpY45znJyGTkt_u8u_lrMNFkUHQDyghUNeTFf7WsolknzIILgxkI98a1Yy2e9S4r3GK-2_zXA9GH-NyrHagEJynB_Qk9ApDrOHuaq_hBCs2nNTSYwj4MdLCFt8lprI0_OC84EzZOuOZ-oE1R6dhH8jX-g7lTX6aszBjHxPtXUNGq0o7z1grivyS1iLPEwls3BlDNRu2jVd9nJen54xW-LWz4l084stXrYyOC0hzgDAO5MkYDoFeBjmdS9kvJkMR8vYHlfxLCo1yIvgKQ3Cqmd069IuRZYT7Hju29AYFP3uzYOH6SgU722KILM2QYaJmpRCy9TVq6GqvJBimKSKFIqxvsyRfCDkDw5PWHxE6Zboc6_oc47fFAVTKQp2PfUj8SBm0HAJ2HesSr1t8EzFwgWeQ1bJBx8xY01LYS5pURzVOa1gkj_P-NNBwELRHvGfLfUz6WtXccNuOsfwfa7zoB6qk836gDjvHK3q5fuQxjLFF4EA-dtaOXe3Simutv8YgXqsdPIVktkiosD0DxWCU_vtmJm9tapwsX42mWiYzwLqmsO5WjKM-oNxmUNfyYVlXOzOX-qj1ZxAidxOU21MGFaNVyqJFKJCsYJMPzqLh4xFVP9EEPQp5RpO66Zzw95SOEXuVehBN_KJPqQASJMWsSoayOL04iRe7ReI0wGVaBn1qUPdQ3lxIMn4vbEFZXB2yZNGW69i3ljOfV0jg57Zoc6pAVd9qT0yHRl7TuVocDCwyetxEsDC1zbbl-b78_9EGnFLXuwxX3-HhUP8Y7np3Ec9QZ92mfmT0DqIPVYbxalIq0Htq5g50dkc-KUYZ_J0ex_soAe8kOegNdVCqVzpKSbHExqGORGEZG7arL42z3Ysh55msJD3_5nwzx1PkuB8Nrr30rClZJxJ9Ea_Bs7tf_wvYjsJvyLxj59Uz22KfZ1DzcrN5im3Uk23Is-30z4OMqzXgI6H0OKwen0XywGjdR73fnVZ_ddipWUKSiPP0ObjltKg0Oh7dW0u-Y3w7evfhr8fVK3Hu18XAcbb7bmJ6GpwXjdrwxA2_tw_o9ZjZuv3gQsKdX2FfjZ8Uy9XZyUrz30X8Aat00Qa38MI7kdfJ6RWpRnuGJyiL3T6Dv-fnMT5PGYydXp7JjTeJlSDU4_1ohM9MvhzVh43hSE4wXJNfZr45rwo-nf4B",
+    "supporto": {
+      "quotaParalumeMm": 17,
+      "sabbiaMm3": 99682.21972402875,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 316604.01030402165
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 36457.81185094662
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:39.384Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "26142b73-e04f-442e-9fa6-113f440dc9a7",
+          "nome": "v7 19",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 155,
+            "altezzaMm": 45,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "motivo",
+                "id": "intreccio",
+                "parametri": {}
+              },
+              "profonditaMm": 0.8312770754098893,
+              "ripetizioneMm": 25.890962479170412,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1250,
+            "diametroSteloMm": 19,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "passoFilettoMm": 5.5,
+            "diametroIncassoMm": 25
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 125,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbjts2EP2VYvoqG5Jsr9d6a65YJFsskOalQRCMpZE8AEUK5MjdeOF_L4a6rL2bhwJ9kj0k53LmnCGfoHa-RXFQgMG2Q9M_LjrvGhJxkIA4IwzFt-8JzNbiCY7kAztLX8oDtQjFNoGWBHWJKyggv8nW-X67WlC6rhfrdU6LXY03iyxb1et1WpU73EIC1rUEBRy3v2U7SKD0hOLujDpI85tFli9W6V9ZVmzyIk-Xu3TzNyTQuoprLv_DziN6RisEhe2NOSdDhVVMU7jTmoW8R0hgj4HUHNGAArwTZytdqRhbEu_uWyiyzSYBNEKnE-r_9SaBEx6d-iigxCML_gi437OeFHqU3ke3wfmGYiZz5NYJHxXiCBhb8VSWrIYOfQzJUDydzxH42tmKJcZMl7erLN9u0-1mne5ub3erBDx3JHzSjuiWfLO83aW7m3y93WXbdJ3lCfjeCWqHajSBEmB7JC88W2IgRQttxGes8ouQGUrPN-kzGM_mXQJB_0ABgZqWrPCPPWomIgjnBIILHdnIFvVretsc1PNbPEYPt2l6vq4ZOgzBfWCjbNMtm-XmOfSdLXV5qFP9C-7Z8EC-FkPAz7HLbPHj0PhkMD84LzgyYF7xTG3HmrZ7g4EeyJf6G4p1eh7TMn0bM29dRUYLHU5e0CDP0xc8yTdD29i4i5aXbNhW_lWPE-h6K_zWWfEuhvj2XSuj04Ta5IB8efglR55F4Se5ogh5e3HaUgi9_UX0Svsj-EZxVYJtZtMfRiYLty02bOkdCn71ZoLBtXsl_yiwDj3JhBYOXYHQUQjOEyTzzwjS8kbxN0zHCBJKFMRE0BesT8DwkYyJ1WnFKIJleQnv-1xnCluhxseJJr6nBGoOAZuGdYvXI76KGLjAI76q_qA205c0FfayQ0qhEo-zWySP4_nBUHEQtCe8Z8ttTHqlzK64rvtY_usarzmTXpEqU71d4pUubxMoD9yHPo4b7MjHGd2wK92wY6X1lxjEa7WdpzAILzZU2F6AYjCy_q4amzePRx4GwL43-2kxASxLCvNpxTjyA4osgbKUT9O-0pmx1IPWn0CIvTtCkZ0T2DNabVmaxNxIZrDJB2fR8OmEyp_I_xaFPKMZBvOY8HNKp4i9Uj2IJn41tZQAAyT5yEqGIj-_iMST0mLj4ui5SsugH4bVPRTrK0rG_1O3oMiX2wRC35GvuRxn2BDzaYYEfq_zOqU9KOtrHW5D0NjXIa4WBx2L9B4XEaxxhNY1jzfv__fW4XEYeNfu9Erelq_drTZX_gw11i3KA6N3EHWoNIzXnLYCvadqnEAXt-2jYpTAz-Fzuo8U8E4GBb2jBgrVSkNDUixxcKgiUVj6iu2sS-Ns88LkPJOVgc9_Ol-N_hQ5bnuD8xi9GErWiURdxEvx4hWhLwy2vfA7Mh_ZedVMlt-kCZQ83XOe4hj1ZCvybBt9w5BxpTo8EEqL3azxkSQPjNZ91reC0-qX242KJQwUcZ6-BjdFi0yj08m9t-Qbxve9d5_-OcxaiWsfJgHH1eZZxPTYOS_qteIjV3xnH9BrmFG6befCgDu_wXbff1EsZ2UPUhpfKvFlstdNC8zghXZiX49Ob0cV2hM86oV8k8DP8XuK33MCfaP35qDG9dCVINTifW-EL0Q-hWrDwnBsTjBckp9WfjivDD6f_wU",
+    "supporto": {
+      "quotaParalumeMm": 42,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 95304.46774442133
+        }
+      ]
+    },
+    "qualita": "stampa"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:41.505Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "02cc2f73-a32e-424b-940e-9724aa5c024b",
+          "nome": "v7 45",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "terra",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 210,
+            "altezzaMm": 26,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 300,
+            "diametroSteloMm": 37,
+            "stelo": "segmenti_baionetta"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "diametroIncassoMm": 29.5
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 220,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "poligono",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVZLb9tGEP4rxfRKGRQtWTVvzaOBkbgwkObSIAhG5IgaYLnLzg5VR4b-ezHLhyW7hwI9idpdzuN7zPIJdkFa1AAlOGw7dP3jopPQkGqADDQ4ZSi_fstgXi2f4EASOXj6XO2pRSg3GbSkaFtcQwl5UVXFbnO9wOuCFqtitV3crnJa3G6KFeK6yovVFjLwoSUo4bD5abWGDCoh1HDnoIQiL24Wy2Jxnf-xXJbroizyq9t8_Sdk0Iaad1z9h5MHFEavBKXvnTtlQ4d1KlO5s56VRBAy2GIkW05oQAl_9VgLqm3VjC2phPsWymKZZ4BO6XjE9P8mgyMeggUpwVOMvbd3lB61lxQxBmkoFTEnnc6dEqi74GvWFC6_-iUD4Y6UjwZvSpFnIH1QK6bcoYuUAfsDifK8crJI1ir61NxY4Wcll8q-zvPnPp5XNxlE-wMlRGpa8srft2iJVVN1McSOfGLawrreN3sL_BYPKcIveW6ZUVJktjNTljtfYYwDaLdXawumuGXHg0pajBE_JTrY44eBoWxYfgiiOFI17whT27HVGN5gpAeSyp6hXOWnsQbXt6nMNtTkrKvhzXO6ivwFn7ZgHLALZwRV7NjXYgY4b87y9F75bfAqIaX4-s06o-ME0RigC46b4F8FOJ3LVyZjoSqJfyWQf0lfGxuKbwxak8t6XvrV6bTCbYsNe3qHil_ETTiEdmsqHa3QoZBOcOFAC8SOYgxCkM2PhtLy6sYIcEyHhBKqsj2Nanyh4QwcH8i51J11jKpYVef4vi82YCpWaiTNHpWeMthxjNg0bEfEXpE6YRAijwCbT6Otub6iqbGXFJmGKjzMYZEEx_eHhZqjoj_iPXtucTCIgcu7XZ_af93juWiWxeUQWK7zS7ySjas997FPcwE7kjRNGw5VGE5cW_8VRpWkF6E42CwRquzPQHGYZH9Xj-TNg4wHt297t502M8Cqoji_bRgnfUC5zKCq9ON0rgpubHVv_WcQE3cHKJenDLaM3ihL9qBIOoNNEoNHx8cjmn6SAVpUEkY3jNCx4OeSjgl7k3pUK_xiRJkABkiKUZUMZXF6kYknqyXiLMBlWQ5lGE33UK4uJJn-T2xBWVzZ1Os7kh1XaWJNOZ9mSODnXbHLyW4o4Z2zaZiSJl6HvNYcdKzaCy4SWOPA3O14vCP_f7QOD8PEuwxX3eJmU70Od72-iOeo8WFR7RklQPKhyTDdSkYFilA9TqCze_HRMMrgx_BzvE8SkKCDg95RA6V5paGhKNY0OMyRqKx9zX72pQu-ebEUhMnroOffg9RjPEOO297hPEfPhpIPqskX6QY8u-_tW4B9r_yO3AcOYp5ZFjd5BhVPt5pQGqNCviZh39jXBrlQWcA9obbYzR4fRfLA6MMnu9SDdX-1WZtZ4iCRIPQlhilbUhodj-G9J2kY3_cSPv69n72S9n6bDJx2m2cT02MXRIdL88A13_kHFEszWrftQhxw5zfYbvvPhuXs7MFK44dF-uja2qEFLuGFdxKvh2DXoxntCR6hLNY3GfwYf4_p95RB39jFObhxNbASlVq8753ymcmnVG1cOE7kRMcVybTzPYgp-HT6Bw",
+    "supporto": {
+      "quotaParalumeMm": 23,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "zoccolo",
+          "volumeMm3": 80559.55089953447
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:42.403Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "d9ab36d3-3c43-4dbb-8d76-383bebfd1d32",
+          "nome": "v7 54",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "quadrata",
+            "diametroMm": 130,
+            "altezzaMm": 32,
+            "zavorra": "nessuna",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 950,
+            "diametroSteloMm": 38,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "giocoMm": 0.7
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 200,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "stella",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbjttGDP2Vgn2VF7K8Xu_qrbk0CJItFkjz0iAIKInWEhjNqBzK3Xrhfy84usTe9KFAnyTNhZfDc0g9wz5IhxqgBIddj254WvUSWlINkIEGpwzll68ZLKvlMxxIIgdPn-pH6hDKXQYdKdoWN1BCc4fV5qbZrDb19WZ13VTV6rbZ3aw2t5uKqn2zbjYFZOBDR1DCYffT9hoyqIVQw3sHJRR5cbNaF6tN_vt6XW6Lssiv7vLtH5BBFxrec_0fTh5QGL0SlH5w7pSNGTYpTOXeclY8BGeJVhjJ1hMcUMKfAzaCipBBw9iRSrjvoFxv8gzQKR2PaN-bIoMjHoKIXfIU4-DtjtKTDpIsxiAtpSgWr_O5U0J1H3zDmszlV7cZCPekfDR8ba3IM5AhqAVT7tFFyoD9gUR5WTmZJcsVfcpuivCTkkth323z73ksq5vbDKJ9GBBDFb7VoetIakZHFlsMsSefCm1G3eDbRzP7Gg_p_m2em1-UZJftTMuhDmMmO7OgWLHjkRkdxogfUwnY47uxKtm4_BBEcSrPsiNMXc8deQ2vMNIDSW3vUF7np8mxG7oUWxcacpbIePOsQkWRX5awyPMRdnbhrCY1O_aNGBfOMzI_g1d-HbxKSC6-fLXM6DjjMhkwJB2-vH46J6zMUkJVEv8DI_7FeWMFUHyFMQZDdbss_eJ0XuGuw5Y9vUHFz-JmFEJXGS0n8vcopDNYOBYFYk8xBiHIltdE86sbg98xHRJGqMr2NtHvBWkzcHwg51J2ljGqYl2fo_u22IHRVqmV1G1UBspgzzFi27IdEbsiTcIgRJ7gNWFGW3NDTXNiLwtkDKrxsJhFEpzujwsNR0V_xHv23I3CNeo2vN8PKf0fc7xQfXGp-rXJ6RyvpNv6kYc4pEaAPUnqn2d62Fj-NUYVy7YXiqOyUkGV_RkoDhPp3zdT8ZbWxaO8q8FV82YGWNcUl9uGceIHlOsM6lo_zOfq4KZUHy3_DGKq3QHK9SmDitFbyZI4KJIuYJPE4NHx8YjGn0T_DpUk9QnrmVPA30M6JuyN6lEt8IueZAQYISkmVjKUxemFJ56FlgpnBi7DcihjN7qH8vqCkul7rhaUxdUugzj0JHuuU5OafT4vkMDP-2KfUwXG-r0jnZymuo5-LTnoWXUQXCWwcOyR-z1PU_H_W-vxMPa7S3P1He529Y_mNtsLe45aH1b1I6MESDo0GqYxZKVAEWqmDnQ2CZ8Mowz-Hh_H-0QBCToq6A21UJpWWhqDYk2NwxSJyjo07BdduuDbF0tBmLyOfP4tSDPZM-S4GxwuXfSsKfmgmnSRRt7ZhLfpz35QfkPuHQcxzayLmzyDmscxFkkotVEh35Cwb-3_glyozeAjoXbYLxqfSPLA6MNHm-LhPk2urYkljhQJQp9jmL0lptHxGN56kpbx7SDhw1-Pi1bS3q-zgNNu-13E9NQHUbPa8IEbfu8fUMzNJN2uD3HEnV9hVw2fDMtF2aOUpj-J9JtV2aEVruGFdlJdD8GGowntGZ6gLLY3Gfw9PY_pecpgaG1sjmq8HqsSlTq8H5zymchnV11cOU7FiY5rknnnWxBj8On0Dw",
+    "supporto": {
+      "quotaParalumeMm": 32,
+      "sabbiaMm3": null,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 531170.8417912003
+        }
+      ]
+    },
+    "qualita": "stampa"
+  },
+  {
+    "file": {
+      "formato": "lampalux-progetto",
+      "esportatoIl": "2026-12-30T11:52:42.562Z",
+      "progetto": {
+        "versioneSchema": 7,
+        "meta": {
+          "id": "333cbcd5-bf81-4e40-a3c6-590b06ddefb4",
+          "nome": "v7 60",
+          "creatoIl": "2026-12-30T11:52:20.905Z",
+          "modificatoIl": "2026-12-30T11:52:20.905Z",
+          "variante": null
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 120,
+            "altezzaMm": 39,
+            "zavorra": "cavita_sabbia",
+            "texture": {
+              "sorgente": {
+                "tipo": "nessuna"
+              },
+              "profonditaMm": 0.8,
+              "ripetizioneMm": 20,
+              "ruotata": false,
+              "invertita": false
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1300,
+            "diametroSteloMm": 43,
+            "stelo": "tubo_commerciale"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {
+            "giocoMm": 0.35,
+            "passoFilettoMm": 4.5
+          },
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 220,
+          "diametroMm": 160,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "stella",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null,
+            "ombra": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "luce": null,
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          },
+          "diffusore": {
+            "attivo": false,
+            "diametroMm": 120,
+            "altezzaMm": 150,
+            "spessoreMm": 0.8,
+            "chiusura": "aperto",
+            "giocoMm": 0.3,
+            "incastro": "pressione",
+            "dentino": true,
+            "filamentoId": null
+          }
+        },
+        "lampadina": {
+          "bulbId": null,
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": null,
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2026-12-30",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    "link": "https://esempio.test/#progetto=1.pVbbbtw2EP2VYvqqNbRarx3rrbkiSFwYSPPSIAhG1EgegCIFcqQ6a-y_F0NdvF4XRYE-SRqSczlzzlCP0PjQoXgowWLXox0eNn3wLYl4yEC8FYby2_cMVmv5CCOFyN7RF3NPHUJ5nUFHgrrENZSw2-1MZer9pmpebTeXdJlvcGeuNvubvMqv6pqa6hIycL4jKGG8_uUqhwxMIBT_0UIJRV5cbbbFZpf_sd2W-6Is8oubfP8nZND5mhs2_2HniIHRCUHpBmuP2VRhndIU7rVmwdFbLbTCSGpPcEAJwYt3NUIGNWNHEvxtB-W2yDNAK3Q4oH7vbjI44OhD0DMGRxb8EbGqWE8KPcgQktvoQ0splTW0oxgHh3BM0Dbe1SzJaX7xKoPAPQkfFGS1adwweEEFuUEbKQN2IwXh1XJUT1owulTinOcXITslv8vzp3JW8-Uug6gfCsdQ-R_Gdx0Fw2hJk4s-9uRSu9WrHVx7r37f4JjOv8pzDYwh-WXd07I3fiplt9e1GP17tsqeFPFir34FK7Y8sabDGPFzag87_DB1LJvMdz4Izq1bVwJT13NHTvxrjHRHweg7lJf5cU7HDl3KuPM1WS1vOnnSvqLIz_p7lU_dYOtPWmXYsquD8uS0To0zOOE33knwKcS371oZHRa0ZgeKr8Xz48dTModFZihCwb0gyj8Er7Utgq8VXsV6v5p-s7JYuOuwZUdvUfBrsAsKvquUs7MwegwkC1g4NQViTzH6QJCtrwmjiyuF3zKNCSMUYX2bWXnG5Qwsj2Rtqk4rRhE05hTdd8U1KJuF2pAmkYSBMmg4Rmxb1i1Bj4Q6YeAjz_CqaKPa7GBoKey8Qcogg-PqFingfH4y1BwF3QFv2XE3qVoJXXPTDKn8lzX-20jY7vPneCU5m3se4pCmBPYU0mw9VYnWbzBK0Gr7QHHSW2qosDsBxWIi_cd6bt461nhSfTXYalnMAI2huJ5WjBM_oNxmYIx8WvYZb-dS77X-DGLq3Qjl9phBxei0ZUkcFElWsClE79Dy4YDKn0T_DoVCmh46T-eEn1I6JOyV6lE08WejSgkwQVLMrGQoi-NZJF6ElhqnDp6nZTFMM-oWystnlEzfS7egLC6uM4hDT6Fhk0bXEvNxhQR-bYompwqU9Y0OsSlo6usUV4uDnkWGgJsEFk6Ts2l4vjH_v7cex2nePXdnbvD62rx0lwbvkz9LrfMbc88YPCQdKg3T7aStwBConifQyS35oBhl8HN6HG4TBYKXSUFvqYVStdLSlBRLGhyqSBSWoWa36tJ6156ZfGByMvH5dx_q2Z8ix91gcZ2iJ0PJeZGki3QTntz--mfAbhB-S_YD-6Ca2RY6zw1Pl1ukQGmMBnI1BXat_nuQ9UYd3hNKh_2q8Zkkd4zOf9Yr3mv1F9d7FUucKOIDfY1-iZaYRoeDf-cotIzvhuA__XW_aiWtvV8EnFbbJxHTQ--DqNeaR675o7vDoGFm6Xa9jxPu_Bq7aviiWK7KnqQ0_2CkX7BKN21wC2faSX0dvV6OKrRHeICy2F9l8HN-HtLzmMHQ6rU5qfFy6koU6vB2sMInIl9CdXFjOTUnWjYUlpUfPiiDj8e_AQ",
+    "supporto": {
+      "quotaParalumeMm": 39,
+      "sabbiaMm3": 304863.6584186683,
+      "parti": [
+        {
+          "tipo": "base",
+          "volumeMm3": 107907.66639340056
+        },
+        {
+          "tipo": "coperchio_zavorra",
+          "volumeMm3": 17579.901226987167
+        }
+      ]
+    },
+    "qualita": "anteprima"
+  }
+]

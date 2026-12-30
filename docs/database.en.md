@@ -263,7 +263,7 @@ The database contains 46 bulbs, all with `verified: true` (updated on 2026-12-22
 | Parmida | 1 | 2 m 5 V USB COB strip: 600 lm, buttons on the cable, no CE declared |
 | Generic (V-TAC) | 3 | E27, GU10 with CRI 95, G9 |
 
-LED strip data in EPREL records refers to a sample length (for example 0.5 m for Govee and 1 m for Tapo), not to the strip as sold. That is why the only strip in the database (Nanoleaf) comes from the manufacturer's data sheet.
+LED strip data in EPREL records refers to a sample length (for example 0.5 m for Govee and 1 m for Tapo), not to the strip as sold. That is why the data of the strips in the database comes from the manufacturers' data sheets.
 
 ## Power banks (`src/data/powerbank.json`)
 

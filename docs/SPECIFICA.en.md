@@ -46,6 +46,9 @@ Each step contains:
 - **With a stand / stem**: adjustable stem height, base diameter and shape. The stem can be printed in segments with a threaded or bayonet joint, or be a commercial tube with a diameter of choice.
 - (extra) **Table** and **pendant** (height from the ceiling, cable length).
 - **Stability** check: calculation of the centre of gravity (considering the estimated weight of filament, holder and bulb) and a tipping warning. If the base is too light, suggest increasing its diameter or adding ballast (for example a cavity to fill with sand).
+- **Base** in two ways. **Ready-made base**: model, measures and ballast. **Create your own**: plan, side drawn with points, height, cable exit. For the floor lamp the plan can follow the shade.
+  - Guidelines always in view ("Design checks"): height, walls, top, overhangs, cable, plate, stability. What can be corrected is corrected in the preview and in the files; "Fix" writes it into the drawing.
+- **Power**: cable; a **rechargeable bulb** (closed base, no electrical parts: the recommended choice); a **power bank** in a compartment under the base, only for 5 V USB lights. The app does not design circuits.
 - **Relief textures** on the **side** of the base (table, stand) or plinth (floor); the top face and the stem stay smooth.
   - Catalogue included in the app: geometric motifs drawn by the code and **CC0-only** height maps (Poly Haven, ambientCG), with author and licence next to the choice and in the credits. No network requests.
   - Settings: depth (0.2–2 mm), repeat width (5–100 mm, adapted to a whole number of repeats around: no seam), quarter turn, inversion, motif parameters.

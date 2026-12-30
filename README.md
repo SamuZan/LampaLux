@@ -39,6 +39,7 @@ The story behind the project is in [How Lampalux came about](docs/HOW_IT_STARTED
 |---|---|
 | **7-step wizard** | lamp type, shade shape, bulb, material and colours, the room at night, the room by day, export |
 | **Parametric shapes** | profiles, sections, patterns, lithophane layers, threads and bayonets, base and stand, circular LED kits and diffuser |
+| **Custom base** | five ready-made models or a base you draw yourself, with checks that keep it printable; powered by cable, by a rechargeable bulb or by a power bank in a compartment under the base |
 | **Relief textures** | bricks, wood, stone, weaves and geometric motifs on the side of the base or inside the shade; an editor turns your own photo into a texture, and it stays on your device |
 | **Real bulbs and filaments** | a database where every value has a source (EPREL, manufacturer data sheets); you can add your own bulb |
 | **Room at night** | light through the shade, shadows on the walls (gobo), illuminance map in lux, optional realistic rendering |

@@ -114,12 +114,13 @@ function base(
   creaCorpo: CreaCorpo,
   posto: PostoVano | null,
   tieni: Tieni,
+  senzaSabbia: () => void,
 ): { pezzi: Pezzo[]; altezza: number; sabbia: Manifold | null; powerBank: VanoPowerBank | null } {
   const { diametroMm, zavorra } = lampada.base;
   const uscitaDeg = uscitaCavo(lampada);
   const corpo = creaCorpo();
   const altezza = corpo.altezzaMm;
-  const powerBank = posto && creaVano(wasm, lampada, m, posto, corpo, segmenti, tieni);
+  const powerBank = posto && creaVano(wasm, lampada, posto, corpo, segmenti, tieni);
   const daTogliere = [
     ...(uscitaDeg === null ? [] : [canaleCavo(wasm, m.passacavo, diametroMm, uscitaDeg, tieni)]),
     ...vuotiInnesto(
@@ -156,7 +157,7 @@ function base(
         capovolta: false,
       });
       sabbia = vano.sabbia;
-    }
+    } else senzaSabbia();
   }
   const solido = tieni(corpo.solido().subtract(tieni(wasm.Manifold.union(daTogliere))));
   pezzi.unshift({ tipo: 'base', solido, quote: [0], capovolta: corpo.verso === 'capovolta' });
@@ -166,7 +167,6 @@ function base(
 const creaVano = (
   wasm: ManifoldToplevel,
   lampada: ParametriLampada,
-  m: MisureSupporto,
   posto: PostoVano,
   { altezzaMm, verso }: Corpo,
   segmenti: number,
@@ -175,7 +175,6 @@ const creaVano = (
   vanoPowerBank(
     wasm,
     posto,
-    m,
     { altezzaMm, verso, uscitaDeg: direzioneUscita(lampada) },
     segmenti,
     tieni,
@@ -348,7 +347,7 @@ function zoccolo(
   }
   const lunghezza = lampada.base.diametroMm + paralume.diametroMm;
   const uscitaDeg = uscitaCavo(lampada);
-  const powerBank = posto && creaVano(wasm, lampada, m, posto, corpo, segmenti, tieni);
+  const powerBank = posto && creaVano(wasm, lampada, posto, corpo, segmenti, tieni);
   const daTogliere = [
     sedeParalume(wasm, sede, altezza, tieni),
     vuotoSottoParalume(wasm, vuoto, altezza, tieni, posto?.misure.cima),
@@ -497,6 +496,7 @@ export function generaSupporto(
     oggetti.push(o);
     return o;
   };
+  const senzaSabbia = () => avvisi.add('sabbia_non_entra');
   let applicata: TextureApplicata | null = null;
   const uscitaDeg = uscitaCavo(lampada);
   /** Corpo con la texture sul fianco, prima di ogni sottrazione; null = nessuna texture. */
@@ -574,7 +574,7 @@ export function generaSupporto(
       powerBank = z.powerBank;
       quotaParalume = z.quotaParalume;
     } else if (lampada.tipo === 'tavolo') {
-      const b = base(wasm, lampada, m, null, segmenti, creaCorpo, posto, tieni);
+      const b = base(wasm, lampada, m, null, segmenti, creaCorpo, posto, tieni, senzaSabbia);
       pezzi = b.pezzi;
       powerBank = b.powerBank;
       sabbia = b.sabbia;
@@ -584,7 +584,7 @@ export function generaSupporto(
       const innesto = innestoBase(lampada, m);
       if (innesto && 'raggioTubo' in innesto) {
         const { raggioTubo } = innesto;
-        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni);
+        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni, senzaSabbia);
         sabbia = b.sabbia;
         powerBank = b.powerBank;
         pezzi = [
@@ -600,7 +600,7 @@ export function generaSupporto(
         lunghezzaTubo = altezzaSteloMm - CAPPELLO_TUBO_MM + m.incastro;
       } else {
         if (!innesto) avvisi.add('stelo_troppo_sottile');
-        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni);
+        const b = base(wasm, lampada, m, innesto, segmenti, creaCorpo, posto, tieni, senzaSabbia);
         pezzi = b.pezzi;
         powerBank = b.powerBank;
         sabbia = b.sabbia;

@@ -12,7 +12,6 @@ import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { Slider } from '../ui/Slider.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
-import { Warning } from '../ui/Warning.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
 import { calcolaStabilita, massaLampadinaPredefinita } from './stabilitaProgetto.ts';
 import './PannelloStabilita.css';
@@ -105,19 +104,14 @@ export function PannelloStabilita() {
 
       {r.stato === 'calcolato' && (
         <>
-          {r.livello === 'stabile' ? (
-            <p className="stabilita-esito">{soglia('stabile')}</p>
-          ) : (
-            <Warning livello={r.livello} titolo={t.titoloAvviso}>
-              <p>{soglia(r.livello)}</p>
-              {suggerimenti.length > 0 && (
-                <ul>
-                  {suggerimenti.map((testo) => (
-                    <li key={testo}>{testo}</li>
-                  ))}
-                </ul>
-              )}
-            </Warning>
+          {/* L'avviso è uno solo, nei «Controlli di progetto»: qui ci sono numeri e rimedi. */}
+          <p className="stabilita-esito">{soglia(r.livello)}</p>
+          {suggerimenti.length > 0 && (
+            <ul>
+              {suggerimenti.map((testo) => (
+                <li key={testo}>{testo}</li>
+              ))}
+            </ul>
           )}
           <dl className="stabilita-elenco">
             <Riga etichetta={t.angoloEtichetta}>

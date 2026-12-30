@@ -12,6 +12,7 @@ import testi from '../../i18n/testi.ts';
 import { COLORE_PARALUME_PREDEFINITO } from '../../render/coloreParalume.ts';
 import { descriviFilamento } from '../../steps/zoneColore.ts';
 import type { Progetto } from '../../store/schema.ts';
+import { vaniFatti } from '../alimentazione.ts';
 import { vociDaStampare } from '../pezzi.ts';
 import { creaZipCompresso, type FileZip } from '../zip.ts';
 import { file3mf, type CambioColore, type Piatto3mf, type Scritto3mf } from './famiglie.ts';
@@ -318,7 +319,7 @@ export function contenuto3mf({
     capovolta: paralume.capovolta,
     diviso: paralume.pezzi.length > 0,
     diffusoreStampato: conDiffusore,
-    vanoFatto: supporto?.parti.some((p) => p.tipo === 'coperchio_batteria') ?? false,
+    vani: vaniFatti(supporto?.parti ?? []),
   });
   return { modo, filamenti, piatti, guida, istruzioni: guidaInTesto(guida) };
 }

@@ -2,6 +2,7 @@ import { autonomiaPowerBankH, type PowerBank } from '../data/powerbank.ts';
 import type { Lampadina } from '../data/schemaLampadina.ts';
 import { passaggioStriscia } from '../geometry/passaggioStriscia.ts';
 import { misureVano } from '../geometry/supporto/postoVano.ts';
+import type { TipoParte } from '../geometry/tipi.ts';
 import { misureSupporto } from '../geometry/supporto/parametri.ts';
 import { altezzaEffettivaMm } from '../geometry/supporto/regoleBase.ts';
 import { formatta } from '../i18n/formatta.ts';
@@ -112,6 +113,17 @@ export interface GuidaAlimentazione {
   precauzioni: RigaGuida[];
 }
 
+/** Vani che la geometria ha fatto davvero nella base: quello chiesto può non entrare. */
+export interface VaniFatti {
+  powerBank: boolean;
+  sabbia: boolean;
+}
+
+export const vaniFatti = (parti: readonly { tipo: TipoParte }[]): VaniFatti => ({
+  powerBank: parti.some((p) => p.tipo === 'coperchio_batteria'),
+  sabbia: parti.some((p) => p.tipo === 'coperchio_zavorra'),
+});
+
 type ProgettoGuida = Pick<Progetto, 'lampada' | 'lampadina' | 'paralume'>;
 
 /**
@@ -121,7 +133,7 @@ type ProgettoGuida = Pick<Progetto, 'lampada' | 'lampadina' | 'paralume'>;
 function guidaPowerBank(
   { lampada, paralume }: ProgettoGuida,
   luce: Lampadina | null,
-  vanoFatto: boolean,
+  vani: VaniFatti,
 ): GuidaAlimentazione {
   const { alimentazione, tipo } = lampada;
   if (alimentazione.tipo !== 'power_bank' || tipo === 'sospensione')
@@ -137,7 +149,7 @@ function guidaPowerBank(
   const modello = modelloPowerBank(alimentazione);
   const { l: lungo, w, h } = alimentazione.misureMm;
   const misure = { l: mm(lungo), w: mm(w), h: mm(h) };
-  const vite = misureVano(lampada, misureSupporto(lampada).parete)?.vite ?? 0;
+  const vite = misureVano(lampada, misureSupporto(lampada))?.vite ?? 0;
   const comprare: RigaGuida[] = [
     riga(
       !nomeLuce
@@ -152,7 +164,7 @@ function guidaPowerBank(
           sourceIds: modello.sourceIds,
         }
       : riga(formatta(c.powerBankProprio, misure)),
-    ...(vanoFatto ? [riga(formatta(c.vite, { d: mm(vite) }))] : []),
+    ...(vani.powerBank ? [riga(formatta(c.vite, { d: mm(vite) }))] : []),
     riga(c.colla),
   ];
 
@@ -166,14 +178,14 @@ function guidaPowerBank(
     p.prova,
     ...(kit ? [] : [formatta(p.cavo, { cm: Math.ceil(cavoMm / 50) * 5 })]),
     ...(tipo === 'piantana' ? [t.passi.stelo] : []),
-    ...(tipo !== 'terra' && lampada.base.zavorra === 'cavita_sabbia' ? [t.passi.sabbia] : []),
+    ...(vani.sabbia ? [t.passi.sabbia] : []),
     p.fissa[tipo],
     ...(kit ? [p.kit] : [p.sali, p.incolla]),
-    ...(vanoFatto ? [p.powerBank, p.avanzo, p.coperchio, p.ricarica] : []),
+    ...(vani.powerBank ? [p.powerBank, p.avanzo, p.coperchio, p.ricarica] : []),
   ]);
 
   const attenzioni: string[] = [];
-  if (!vanoFatto) attenzioni.push(t.vanoAssente);
+  if (!vani.powerBank) attenzioni.push(t.vanoAssente);
   if (luce && !adatta) attenzioni.push(adatte?.includes('filo') ? l.rete : l.haBatteria);
   if (adatta?.base === 'LED_STRIP' && adatta.sizeMm) {
     const { colonna, passa, foroMm, servonoMm } = passaggioStriscia(
@@ -205,17 +217,17 @@ function guidaPowerBank(
 
 /**
  * Vuota per la sospensione e, senza power bank, per le strisce e i kit LED, che hanno le loro
- * istruzioni. `vanoFatto`: la geometria ha trovato posto per il power bank.
+ * istruzioni.
  */
 export function guidaAlimentazione(
   progetto: ProgettoGuida,
-  vanoFatto: boolean,
+  vani: VaniFatti,
   lampadina: Lampadina | null = lampadinaScelta(progetto.lampadina),
 ): GuidaAlimentazione {
   const { lampada, paralume } = progetto;
   const { tipo } = lampada;
   const alimentazione = alimentazioneInUso(lampada);
-  if (alimentazione === 'power_bank') return guidaPowerBank(progetto, lampadina, vanoFatto);
+  if (alimentazione === 'power_bank') return guidaPowerBank(progetto, lampadina, vani);
   const senzaPortalampada = [lampadina?.base, paralume.attacco.tipo].some(
     (a) => a === 'LED_STRIP' || a === 'MODULO_LED',
   );
@@ -225,7 +237,7 @@ export function guidaAlimentazione(
   const p = t.passi;
   const passi = [
     ...(tipo === 'piantana' ? [p.stelo] : []),
-    ...(tipo !== 'terra' && lampada.base.zavorra === 'cavita_sabbia' ? [p.sabbia] : []),
+    ...(vani.sabbia ? [p.sabbia] : []),
     ...(aBatteria ? [] : [p.cavo[tipo]]),
     p.tubetto[tipo],
     ...(aBatteria

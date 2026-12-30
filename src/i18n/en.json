@@ -601,7 +601,7 @@
       "cerchio": "Circle",
       "poligono": "Polygon",
       "stella": "Star",
-      "superellisse": "Superellipse"
+      "superellisse": "Rounded square"
     },
     "parametri": {
       "rapportoAlto": {
@@ -944,6 +944,7 @@
       "coperchio_sporge": "With the light facing the inside of the shade, the back of the insert faces outwards: the driver cover passes through the ring hole and sticks out of the shade. On a table, on the floor or on a stand it may touch the base: make the light come out the other side (step 2, mount) or check there is room underneath.",
       "base_alzata": "The base was too low for the joint, the nut or the cable: it has been raised just enough.",
       "power_bank_non_entra": "The power bank does not fit in the base: its compartment has not been made. Widen the base or, for the floor lamp, the bottom of the shade.",
+      "sabbia_non_entra": "There is no room for sand in the base: the cavity has not been made. Widen the base or remove the ballast.",
       "stelo_troppo_sottile": "The stem is too thin for a joint with the cable passage: widen it, reduce the cable passage or use a commercial tube. The stem has not been generated.",
       "sbalzi": "Some surfaces slope down more than 45°: without supports they may come out badly. Enable supports in the slicer or change the shape.",
       "isole_sospese": "Printed layer by layer, {dove} the shade would start in mid-air ([[isola-sospesa|floating islands]]), the lowest about {quota} mm above the plate: the print would fail, so the STL file cannot be exported. It usually happens when the ribs between the holes are too thin, especially with a strong twist. Widen the rib between the holes, reduce the twist or use more cells.",
@@ -1326,7 +1327,7 @@
         "legendaPowerBank": "In the drawing: half of the base in cross-section, from the centre (left) to the side with the charging window."
       },
       "interno": {
-        "titolo": "Inside and cable",
+        "titolo": "Inside and power",
         "uscita": "Cable exit",
         "aiutoUscita": "Drag the dot to the side where the cable should come out. With the keyboard: the arrows move it by {passo}°, Page Up and Page Down by {passoGrande}°.",
         "valoreUscita": "{gradi}°",
@@ -1372,7 +1373,7 @@
           },
           "sbalzi": {
             "nome": "Printing without supports",
-            "ok": "The side prints without supports ([[verso-di-stampa|print orientation]]: {verso}).",
+            "ok": "The base prints [[verso-di-stampa|{verso}]], without supports.",
             "fuori": "The side leans by up to {valore}° and without supports the limit is {limite}°."
           },
           "cavo": {
@@ -1417,6 +1418,7 @@
           "power_bank": "Switch to power bank"
         },
         "powerBank": {
+          "nome": "Power bank",
           "ok": "The power bank fits in its compartment and charges through the window in the side.",
           "base": "The power bank does not fit in a base {valore} mm wide: at least {limite} are needed. Until it fits, the compartment is not made.",
           "paralume": "In the floor lamp the power bank sits under the shade, which is {valore} mm wide at the bottom: about {limite} are needed. Widen it in step 2. Until it fits, the compartment is not made.",
@@ -1655,7 +1657,6 @@
         "attenzione": "Not very stable: below {soglia}° a push or an uneven floor can knock it over.",
         "problema": "Unstable: below {soglia}° it falls over very easily."
       },
-      "titoloAvviso": "Risk of tipping over",
       "suggerimenti": {
         "diametro": "Widen the base to at least {diametro} mm.",
         "diametroNonBasta": "Even a {diametro} mm base is not enough: add ballast, lower the stem or lighten the shade.",

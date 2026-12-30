@@ -292,7 +292,7 @@ describe('guida «Come stampare»', () => {
       capovolta: false,
       diviso: false,
       diffusoreStampato: false,
-      vanoFatto: false,
+      vani: { powerBank: false, sabbia: false },
     });
     return guida.sezioni.find((s) => s.precauzioni)?.righe.map((r) => r.testo) ?? [];
   };

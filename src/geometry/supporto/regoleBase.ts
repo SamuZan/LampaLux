@@ -82,6 +82,11 @@ export interface ContestoBase {
    * serve: il posto per il vano lo calcola la regola (`postoVano`).
    */
   batteria: { valoreMm: number; limiteMm: number; diametroMinimoMm?: number | null } | null;
+  /**
+   * false se la geometria non ha trovato posto per la cavità della sabbia (avviso `sabbia_non_entra`).
+   * Senza, la regola fa una stima sul punto più lontano dal centro, larga con le piante a punte.
+   */
+  sabbiaFatta?: boolean;
   /** Alimentazioni con cui la luce scelta funziona, dalla preferita. */
   luce: { alimentazioni: readonly Alimentazione['tipo'][] } | null;
 }
@@ -152,7 +157,7 @@ export function altezzaMinimaMm(
   lampada: ParametriLampada,
   m: MisureSupporto = misureSupporto(lampada),
 ): number {
-  const vano = misureVano(lampada, m.parete);
+  const vano = misureVano(lampada, m);
   if (!vano) return minimaCon(lampada, m, null);
   // Nella lampada da terra il vano sta sotto il paralume: l'altezza non dipende dalla pianta.
   if (lampada.tipo === 'terra') return minimaCon(lampada, m, { posizione: 'sotto', vano });
@@ -605,13 +610,13 @@ export function postoVano(
   fondoParalume: readonly Punto2[] | null,
   m: MisureSupporto = misureSupporto(lampada),
 ): PostoVano | null {
-  const misure = misureVano(lampada, m.parete);
+  const misure = misureVano(lampada, m);
   if (!misure || lampada.tipo === 'sospensione') return null;
   const sagoma = sagomaBase(lampada, fondoParalume, m);
   if (!sagoma) return null;
   const terra = lampada.tipo === 'terra';
   const direzione = direzioneUscita(lampada);
-  const riquadri = ingombroVano(misure, m.gioco);
+  const riquadri = ingombroVano(misure);
   const { lunghezza } = misure;
   const centro = raggioCentro(innestoBase(lampada, m), m);
   const limiti = {
@@ -886,15 +891,18 @@ const sbalzi: Regola = ({ lampada, altezzaMm, sagoma }) => {
  * Se tra il centro e il fianco più stretto non resta posto (`valore`, in mm) la cavità della sabbia
  * non si fa.
  */
-const postoSabbia = ({ lampada, m, altezzaMm }: Caso, sagoma: Sagoma): Omit<EsitoRegola, 'id'> => {
+const postoSabbia = (
+  { lampada, contesto, m, altezzaMm }: Caso,
+  sagoma: Sagoma,
+): Omit<EsitoRegola, 'id'> => {
   const stretto =
     raggioMinimoTra(sagoma.fianco, 0, Math.max(0, 1 - m.parete / altezzaMm)) * sagoma.raggioMm;
   const occupato = raggioCentro(innestoBase(lampada, m), m) + 2 * m.parete;
   const valore = stretto * raggioMassimo(sagoma.contorno) - occupato;
-  if (valore > 0) return ok(valore, 0);
+  if (valore > 0 && contesto.sabbiaFatta !== false) return ok(valore, 0);
   return {
     esito: 'corretta',
-    valore,
+    valore: Math.min(valore, 0),
     limite: 0,
     correzione: { base: { ...lampada.base, zavorra: 'nessuna' } },
   };

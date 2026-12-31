@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { LAMPADINE } from '../src/data/lampadine.ts';
 import {
+  aloneLampadina,
+  coloreBagliore,
   COLORE_PREDEFINITO,
   FATTORE_MASSIMO,
   LUMEN_RIFERIMENTO,
@@ -115,5 +117,20 @@ describe('ambiente della scena secondo il tema', () => {
     expect(ambienteScena('dark', 'stanza', false).ambiente.intensita).toBeGreaterThan(
       ambienteScena('dark', 'stanza', true).ambiente.intensita,
     );
+  });
+});
+
+describe('tinta della plastica accesa e dell’alone', () => {
+  it('schiarisce le luci bianche e lascia saturi i colori', () => {
+    expect(coloreBagliore('#ff0000')).toBe('#ff0000');
+    expect(coloreBagliore('#ffffff')).toBe('#ffffff');
+    expect(coloreBagliore('#ffb46b')).toBe('#ffd2a6');
+  });
+
+  it('l’alone è il colore della lampadina scelta', () => {
+    const { lampadina } = creaProgettoPredefinito('Prova');
+    const calda = Number(aloneLampadina({ ...lampadina, bulbId: null }).split(' ')[2]);
+    expect(calda).toBe(66);
+    expect(aloneLampadina(lampadina)).not.toBe(aloneLampadina({ ...lampadina, bulbId: null }));
   });
 });

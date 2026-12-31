@@ -1,36 +1,22 @@
 /*
- * Pagina di inizio (src/pages/Inizio.tsx). La vetrina in alto è sempre «la stanza la sera», anche
- * col tema chiaro: una lampada si guarda al buio. Per questo dentro .vetrina i colori del tema
- * sono ridefiniti con i valori della notte. Il resto della pagina segue il tema.
+ * Pagina di inizio (src/pages/Inizio.tsx). La vetrina in alto è sempre al buio, anche col tema
+ * chiaro: una lampada si guarda di notte. Per questo barra e vetrina hanno color-scheme: dark, e
+ * le variabili del tema (app.css) danno lì i valori della notte. Il resto segue il tema.
  *
- * Un solo momento animato: all'apertura la seconda riga del titolo si accende insieme alla
- * lampada 3D (VetrinaLampada.tsx). Con «riduci movimento» tutto è già acceso.
+ * La seconda riga del titolo si accende e si spegne insieme alla lampada 3D (VetrinaLampada.tsx).
  */
 
 .inizio {
-  --notte-vetrina: #16122b;
-  --notte-vetrina-2: #221c3f;
-
   display: flex;
   flex-direction: column;
   min-height: 100svh;
 }
 
-/* Notte fissa: barra e vetrina formano un'unica stanza buia. */
 .inizio-barra,
 .vetrina {
   color-scheme: dark;
-  --sfondo: var(--notte-vetrina);
-  --superficie: var(--notte-vetrina-2);
-  --superficie-2: #2e2752;
-  --bordo: #3e3763;
-  --bordo-campo: #77729f;
-  --testo: #efeff9;
-  --testo-tenue: #afacd1;
-  --accento: #ffb547;
-
   color: var(--testo);
-  background: var(--notte-vetrina);
+  background: var(--sfondo);
 }
 
 /* ── Barra ──────────────────────────────────────────────────────────────── */
@@ -39,15 +25,24 @@
   display: flex;
   align-items: center;
   gap: 0.5rem 1.25rem;
-  padding: 0.75rem var(--gutter);
+  /* A destra resta il posto per il pulsante della lingua (App.tsx). */
+  padding: 0.6rem calc(var(--gutter) + 3.5rem) 0.6rem var(--gutter);
+}
+
+/* Sulla barra scura anche la lingua è scura, e scorre via con lei. */
+:root:has(.inizio) .pulsante-lingua--fisso {
+  position: absolute;
+  color-scheme: dark;
+  color: var(--testo);
+}
+
+.inizio-barra .pulsante-tema {
+  flex: none;
 }
 
 .inizio-marchio {
   font-family: var(--carattere-titoli);
   font-size: var(--t-grande);
-  font-weight: 800;
-  font-stretch: 80%;
-  color: var(--accento);
 }
 
 .inizio-barra-link {
@@ -69,11 +64,14 @@
 /* ── Vetrina ────────────────────────────────────────────────────────────── */
 
 .vetrina {
+  --luce-calda: #ffd9a3;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'testo'
     'scena'
+    'comandi'
     'esempio'
     'striscia';
   gap: 1.5rem var(--gutter);
@@ -85,15 +83,15 @@
   .vetrina {
     position: relative;
     isolation: isolate;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       'testo .'
-      'esempio .'
+      'esempio comandi'
       'striscia striscia';
-    gap: 2rem 3rem;
+    gap: 1.5rem 3rem;
     min-height: calc(100svh - 4.25rem);
-    padding: 3rem clamp(1.5rem, 5vw, 5rem) 2.5rem;
+    padding: 2.5rem clamp(1.5rem, 5vw, 5rem) 1.5rem;
   }
 }
 
@@ -103,9 +101,8 @@
 
 .vetrina-titolo {
   margin: 0;
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 1.4rem + 2.4vw, 4rem);
+  line-height: 1.05;
   text-wrap: pretty;
 }
 
@@ -113,45 +110,15 @@
   display: block;
 }
 
-/* Prima riga: stretta e pesante, come il marchio. */
-.vetrina-titolo span:first-child {
-  font-weight: 800;
-  font-stretch: 75%;
-}
-
-/* Seconda riga: la luce. Leggera e larga, si accende con la lampada. */
+/* Seconda riga: il colore della luce, l'unico della pagina. Si accende con la lampada. */
 .vetrina-titolo span:last-child {
-  margin-top: 0.12em;
-  font-weight: 300;
-  font-stretch: 100%;
-  color: var(--luce);
-  text-shadow:
-    0 0 0.35em rgb(var(--alone) / 0.55),
-    0 0 1.2em rgb(var(--alone) / 0.3);
+  color: var(--testo-tenue);
+  transition: color 0.5s ease-out;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .vetrina-titolo span:last-child {
-    animation: vetrina-accensione 1.6s 0.5s both;
-  }
-}
-
-@keyframes vetrina-accensione {
-  0% {
-    color: #6b6691;
-    text-shadow: none;
-  }
-  12% {
-    color: var(--luce);
-  }
-  18% {
-    color: #8481a1;
-    text-shadow: none;
-  }
-  30%,
-  100% {
-    color: var(--luce);
-  }
+.vetrina--accesa .vetrina-titolo span:last-child {
+  color: var(--luce-calda);
+  transition-duration: 1.4s;
 }
 
 .vetrina-sottotitolo {
@@ -234,17 +201,17 @@
     inset: 0;
     background: linear-gradient(
       90deg,
-      var(--notte-vetrina) 0%,
-      rgb(22 18 43 / 0.94) 15%,
-      rgb(22 18 43 / 0.85) 30%,
-      rgb(22 18 43 / 0.81) 33.125%,
-      rgb(22 18 43 / 0.72) 36.25%,
-      rgb(22 18 43 / 0.58) 39.375%,
-      rgb(22 18 43 / 0.425) 42.5%,
-      rgb(22 18 43 / 0.27) 45.625%,
-      rgb(22 18 43 / 0.13) 48.75%,
-      rgb(22 18 43 / 0.04) 51.875%,
-      rgb(22 18 43 / 0) 55%
+      var(--sfondo) 0%,
+      rgb(11 11 13 / 0.94) 15%,
+      rgb(11 11 13 / 0.85) 30%,
+      rgb(11 11 13 / 0.81) 33.125%,
+      rgb(11 11 13 / 0.72) 36.25%,
+      rgb(11 11 13 / 0.58) 39.375%,
+      rgb(11 11 13 / 0.425) 42.5%,
+      rgb(11 11 13 / 0.27) 45.625%,
+      rgb(11 11 13 / 0.13) 48.75%,
+      rgb(11 11 13 / 0.04) 51.875%,
+      rgb(11 11 13 / 0) 55%
     );
     pointer-events: none;
   }
@@ -272,7 +239,7 @@
   transition: opacity 1.2s ease-out;
 }
 
-.vetrina-scena--pronta::before {
+.vetrina--accesa .vetrina-scena--pronta::before {
   opacity: 1;
 }
 
@@ -338,32 +305,34 @@
   max-width: 34rem;
 }
 
-.vetrina-contatore {
-  margin: 0;
-  font-size: var(--t-piccolo);
-  color: var(--testo-tenue);
-  font-variant-numeric: tabular-nums;
-}
-
 .vetrina-nome {
-  margin: 0.15rem 0 0.5rem;
+  margin: 0 0 0.75rem;
   font-size: var(--t-titolo);
 }
 
-.vetrina-descrizione {
-  margin: 0 0 1rem;
-  color: var(--testo-tenue);
-}
-
 .vetrina-esempio button {
-  border-color: var(--luce);
+  border-color: var(--testo);
   background: transparent;
-  color: var(--luce);
   font-weight: 600;
 }
 
 .vetrina-esempio button:hover:not(:disabled) {
-  background: rgb(var(--alone) / 0.12);
+  background: var(--superficie-2);
+}
+
+/* Accendi o torna al disegno, e ferma la rotazione: sotto la lampada. */
+.vetrina-comandi {
+  grid-area: comandi;
+  display: flex;
+  align-self: end;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 960px) {
+  .vetrina-comandi {
+    justify-content: end;
+  }
 }
 
 /* Striscia degli esempi: sagome in fila, come lampade su uno scaffale. */
@@ -411,6 +380,28 @@
   color: var(--testo);
 }
 
+/* Sagome come disegni, solo il contorno; quella scelta ha i colori della plastica. */
+.vetrina-striscia button:not([aria-pressed='true']),
+.vetrina-sagoma {
+  rect[fill^='#'],
+  .galleria-supporto,
+  .galleria-foro {
+    fill: none;
+  }
+
+  .galleria-supporto,
+  .galleria-foro {
+    stroke: var(--testo-tenue);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .galleria-rilievo {
+    stroke: var(--testo-tenue);
+    stroke-width: 1;
+  }
+}
+
 .vetrina-striscia-svg {
   height: 4.5rem;
   max-width: 100%;
@@ -419,105 +410,27 @@
 
 .vetrina-striscia button[aria-pressed='true'] .vetrina-striscia-svg {
   opacity: 1;
-  filter: drop-shadow(0 0 10px rgb(var(--alone) / 0.55));
 }
 
-/* ── Funzionalità ───────────────────────────────────────────────────────── */
+/* ── Sezioni sotto la vetrina ───────────────────────────────────────────── */
 
-/*
- * Elenco a colonne con un filo sopra ogni voce (niente schede): la prima, la simulazione della
- * luce, è il cuore dell'app e occupa due colonne con un titolo più grande.
- */
-.inizio-funzioni {
+.inizio-sezione {
   width: 100%;
-  max-width: 76rem;
+  max-width: 82rem;
   margin: 0 auto;
-  padding: 3.5rem var(--gutter) 0;
+  padding: clamp(3rem, 7vw, 6rem) clamp(var(--gutter), 5vw, 5rem);
 }
 
-@media (min-width: 960px) {
-  .inizio-funzioni {
-    padding-inline: clamp(1.5rem, 5vw, 5rem);
-  }
-}
-
-.inizio-funzioni > h2 {
+.inizio-sezione > h2,
+.inizio-luce h2 {
   margin: 0 0 0.35rem;
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 800;
-  font-stretch: 80%;
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-.inizio-funzioni > .nota {
-  max-width: 40rem;
-  margin: 0 0 2rem;
-  font-size: var(--t-medio);
-  color: var(--testo-tenue);
-}
-
-.inizio-funzioni ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 2rem 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.inizio-funzioni li {
-  padding-top: 1rem;
-  border-top: 1px solid var(--bordo);
-}
-
-.inizio-funzioni h3 {
-  margin: 0 0 0.4rem;
-  font-size: var(--t-grande);
-}
-
-.inizio-funzioni li p {
-  max-width: 38rem;
-  margin: 0;
-  color: var(--testo-tenue);
-}
-
-@media (min-width: 720px) {
-  .inizio-funzioni li:first-child {
-    grid-column: span 2;
-    border-top: 2px solid var(--accento);
-  }
-
-  .inizio-funzioni li:first-child h3 {
-    font-size: var(--t-display);
-    font-stretch: 85%;
-  }
-}
-
-/* ── Progetti e percorso ────────────────────────────────────────────────── */
-
-.inizio-contenuto {
-  display: grid;
-  gap: 3rem;
-  width: 100%;
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 3rem var(--gutter) 4rem;
-}
-
-@media (min-width: 960px) {
-  .inizio-contenuto {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 4rem;
-    padding-inline: clamp(1.5rem, 5vw, 5rem);
-  }
-}
-
-.inizio-contenuto h2 {
-  margin: 0 0 0.35rem;
-  font-size: var(--t-titolo);
-}
-
-.inizio-contenuto .nota {
-  margin: 0 0 1.25rem;
+.inizio-sezione > .nota {
+  margin: 0 0 1.5rem;
   color: var(--testo-tenue);
 }
 
@@ -539,7 +452,7 @@
 
 .inizio-elenco-testo {
   display: flex;
-  flex: 1 1 14rem;
+  flex: 1 1 8rem;
   flex-direction: column;
   min-width: 0;
 }
@@ -561,6 +474,10 @@
   background: transparent;
 }
 
+.inizio-tutti {
+  margin-top: 1rem;
+}
+
 .inizio-importa {
   display: flex;
   flex-wrap: wrap;
@@ -574,55 +491,127 @@
   color: var(--testo-tenue);
 }
 
-/* Percorso: è davvero una sequenza, quindi numeri e un filo che li unisce. */
+/* La stanza vista in tre modi: immagini del programma, sempre al buio come la vetrina. */
+.inizio-luce {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(var(--gutter), 5vw, 5rem);
+  color-scheme: dark;
+  color: var(--testo);
+  /* Lo stesso nero dei bordi delle immagini: la stanza sta sulla pagina senza cornice. */
+  background: #050505;
+}
+
+@media (min-width: 960px) {
+  .inizio-luce {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+  }
+}
+
+.inizio-luce-testo p {
+  min-height: 4.5em;
+  margin: 1rem 0;
+  font-size: var(--t-medio);
+  color: var(--testo-tenue);
+}
+
+.inizio-luce-scelta {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.inizio-luce-scelta button {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--testo-tenue);
+  font-size: var(--t-medio);
+}
+
+.inizio-luce-scelta button:hover {
+  color: var(--testo);
+}
+
+.inizio-luce-scelta button[aria-pressed='true'] {
+  border-bottom-color: currentcolor;
+  color: var(--testo);
+}
+
+.inizio-luce-immagini {
+  display: grid;
+}
+
+.inizio-luce-immagini img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+
+.inizio-luce-immagini img[data-vista='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inizio-luce-immagini img,
+  .vetrina-titolo span:last-child,
+  .vetrina-scena::before {
+    transition: none;
+  }
+}
+
+/* Percorso: è davvero una sequenza, quindi numeri, in fila su schermi larghi. */
 .inizio-percorso ol {
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 2rem 0 0;
   padding: 0;
   list-style: none;
   counter-reset: passo;
 }
 
 .inizio-percorso li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  column-gap: 0.75rem;
-  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--testo);
   counter-increment: passo;
-  isolation: isolate;
 }
 
 .inizio-percorso li::before {
   content: counter(passo);
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--bordo-campo);
-  border-radius: 50%;
-  background: var(--sfondo);
   font-family: var(--carattere-titoli);
-  font-weight: 700;
-  color: var(--accento);
-}
-
-/* Filo tra un passo e il successivo. */
-.inizio-percorso li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 2.25rem;
-  bottom: 0;
-  left: calc(1.125rem - 0.5px);
-  z-index: -1;
-  border-left: 1px solid var(--bordo);
+  font-size: var(--t-display);
+  line-height: 1.1;
 }
 
 .inizio-percorso li strong {
-  padding-top: 0.3rem;
-  font-family: var(--carattere-titoli);
+  font-weight: 600;
 }
 
 .inizio-percorso li span {
   color: var(--testo-tenue);
+}
+
+.inizio-guida {
+  margin: 2rem 0 0;
+}
+
+.inizio-guida a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--testo);
+}
+
+/* Telefono: in alto resta la Guida; le altre pagine sono in fondo. */
+@media (max-width: 720px) {
+  .inizio-barra-link a:not(:first-child) {
+    display: none;
+  }
 }

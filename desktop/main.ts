@@ -33,7 +33,7 @@ const URL_SVILUPPO = 'http://localhost:5173';
 const URL_INIZIO = SVILUPPO ? `${URL_SVILUPPO}/` : `${ORIGINE_APP}/`;
 
 /** `--sfondo` di src/app/app.css (chiaro, scuro): colore della finestra mentre la pagina carica. */
-const SFONDO = { chiaro: '#f1f0f8', scuro: '#141127' } as const;
+const SFONDO = { chiaro: '#ecece9', scuro: '#0b0b0d' } as const;
 
 /**
  * Content-Security-Policy di ogni risposta del protocollo (pagina e worker): solo file dell'app,

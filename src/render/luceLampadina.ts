@@ -49,6 +49,29 @@ export interface LuceScena {
   fattore: number;
 }
 
+/**
+ * Tinta con cui si vede la plastica accesa: chi guarda si abitua alla luce calda, che così appare
+ * crema e non arancione. Verso il bianco solo per le luci bianche; i colori saturi restano tali.
+ */
+export function coloreBagliore(hex: string): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const canali = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const quota = Math.min(0.4, Math.min(...canali) / 255);
+  return `#${canali
+    .map((c) =>
+      Math.round(c + (255 - c) * quota)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
+}
+
+/** Tinta dell'alone dietro la lampada, per la variabile CSS `--alone` («r g b»). */
+export function aloneLampadina(stato: Progetto['lampadina']): string {
+  const n = Number.parseInt(luceScena(lampadinaScelta(stato), stato).colore.slice(1), 16);
+  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+}
+
 export function luceScena(lampadina: Lampadina | null, stato: StatoLuce): LuceScena {
   if (!lampadina) return { colore: COLORE_PREDEFINITO, fattore: stato.acceso ? 1 : 0 };
   const r = regolazioni(lampadina.control);

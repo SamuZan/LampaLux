@@ -9,8 +9,11 @@ import {
   useSyncExternalStore,
   type ChangeEvent,
   type RefObject,
+  type CSSProperties,
 } from 'react';
 import { MiniaturaSvg } from '../app/MiniaturaSvg.tsx';
+import { PulsanteGira } from '../ui/PulsanteGira.tsx';
+import { aloneLampadina } from '../render/luceLampadina.ts';
 import { Protezione3D } from '../render/Protezione3D.tsx';
 import { INDIRIZZI } from '../app/rotte.ts';
 import { useTema } from '../app/tema.ts';
@@ -30,11 +33,14 @@ import {
 import { ESEMPI, progettoDaEsempio } from '../store/esempi.ts';
 import { ID_STEP } from '../store/progetto.ts';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import stanzaGiorno from './immagini/stanza-giorno.webp';
+import stanzaLux from './immagini/stanza-lux.webp';
+import stanzaNotte from './immagini/stanza-notte.webp';
 import './inizio.css';
 
 /**
- * Pagina di inizio (#): vetrina 3D degli esempi, progetti salvati in questo browser e i passi del
- * wizard. Da qui si apre o si crea un progetto, poi si va al wizard (#progetto).
+ * Pagina di inizio (#): vetrina 3D degli esempi, progetti salvati in questo browser, la luce nella
+ * stanza e i passi del wizard. Da qui si apre o si crea un progetto, poi si va al wizard (#progetto).
  */
 
 // Three.js arriva solo con la vetrina, dopo il primo disegno della pagina.
@@ -43,9 +49,16 @@ const VetrinaLampada = lazy(() => import('../render/VetrinaLampada.tsx'));
 const t = testi.inizio;
 const formatoData = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
 
-function descrizioneEsempio(id: string): string {
-  return (testi.galleria.descrizioni as Record<string, string | undefined>)[id] ?? '';
-}
+/** Tempo in cui la lampada resta un disegno con le quote, prima di accendersi da sola (ms). */
+const DISEGNO_MS = 2600;
+
+/** Progetti mostrati subito; gli altri con «Mostra tutti». */
+const RECENTI = 4;
+
+/** La stessa stanza vista in tre modi: immagini prese dal passo «Simulazione» del programma. */
+const VISTE = { notte: stanzaNotte, giorno: stanzaGiorno, lux: stanzaLux };
+type Vista = keyof typeof VISTE;
+const ID_VISTE: readonly Vista[] = ['notte', 'giorno', 'lux'];
 
 const QUERY_MOVIMENTO = '(prefers-reduced-motion: reduce)';
 function iscriviMovimento(avvisa: () => void) {
@@ -91,9 +104,17 @@ export default function Inizio() {
   const [indice, setIndice] = useState(0);
   const [pronta, setPronta] = useState(false);
   const [elenco, setElenco] = useState<RiepilogoProgetto[] | null>(null);
+  const [tutti, setTutti] = useState(false);
   const [messaggio, setMessaggio] = useState('');
   const vetrina = useRef<HTMLDivElement>(null);
   const visibile = useVisibile(vetrina);
+  // null = decide la pagina: prima disegno, poi luce. Dopo il primo clic decide chi guarda.
+  const [scelta, setScelta] = useState<boolean | null>(null);
+  const [scattata, setScattata] = useState(false);
+  const accesa = scelta ?? (scattata || !movimento);
+  const [fermata, setFermata] = useState(false);
+  const gira = movimento && !fermata;
+  const [vista, setVista] = useState<Vista>('notte');
   const sceltaFile = useRef<HTMLInputElement>(null);
   const esempio = ESEMPI[indice] ?? ESEMPI[0];
 
@@ -112,6 +133,19 @@ export default function Inizio() {
 
   // Cambiando esempio la vetrina resta sull'ultimo pronto finché il nuovo non arriva.
   const suPronta = useCallback((valore: boolean) => setPronta(valore), []);
+
+  useEffect(() => {
+    if (!pronta || !movimento) return;
+    const attesa = window.setTimeout(() => setScattata(true), DISEGNO_MS);
+    return () => window.clearTimeout(attesa);
+  }, [pronta, movimento, indice]);
+
+  const mostraEsempio = (i: number) => {
+    if (i === indice) return;
+    setIndice(i);
+    setScelta(null);
+    setScattata(false);
+  };
 
   const ultimo = elenco?.find((voce) => voce.apribile);
 
@@ -158,6 +192,7 @@ export default function Inizio() {
       <header className="inizio-barra">
         <span className="inizio-marchio">{testi.app.titolo}</span>
         <nav aria-label={testi.info.navigazione} className="inizio-barra-link">
+          <a href={INDIRIZZI.guida}>{testi.info.guida}</a>
           <a href={INDIRIZZI.crediti}>{testi.info.crediti}</a>
           <a href={INDIRIZZI.fonti}>{testi.info.fonti}</a>
           <VoceInstalla />
@@ -175,7 +210,10 @@ export default function Inizio() {
       </header>
 
       <main>
-        <section className="vetrina" aria-labelledby="titolo-inizio">
+        <section
+          className={`vetrina${accesa ? ' vetrina--accesa' : ''}`}
+          aria-labelledby="titolo-inizio"
+        >
           <div className="vetrina-testo">
             <h1 id="titolo-inizio" className="vetrina-titolo">
               <span>{t.titoloRiga1}</span> <span>{t.titoloRiga2}</span>
@@ -196,8 +234,9 @@ export default function Inizio() {
           <div
             className={`vetrina-scena${pronta ? ' vetrina-scena--pronta' : ''}`}
             ref={vetrina}
+            style={{ '--alone': aloneLampadina(esempio.progetto.lampadina) } as CSSProperties}
             role="img"
-            aria-label={formatta(t.scena, { nome: nomeEsempio })}
+            aria-label={formatta(accesa ? t.scena : t.scenaDisegno, { nome: nomeEsempio })}
           >
             {/* Sagoma dell'esempio: subito visibile, poi si spegne quando arriva il 3D. */}
             <div className="vetrina-sagoma" aria-hidden="true">
@@ -215,6 +254,8 @@ export default function Inizio() {
                   <VetrinaLampada
                     id={esempio.id}
                     progetto={esempio.progetto}
+                    accesa={accesa}
+                    gira={gira}
                     movimento={movimento}
                     visibile={visibile}
                     onPronta={suPronta}
@@ -228,19 +269,22 @@ export default function Inizio() {
           </div>
 
           <div className="vetrina-esempio">
-            <p className="vetrina-contatore">
-              {formatta(t.esempio, { numero: indice + 1, totale: ESEMPI.length })}
-            </p>
             <h2 className="vetrina-nome" aria-live="polite">
               {nomeEsempio}
             </h2>
-            <p className="vetrina-descrizione">
-              <TestoConTermini testo={descrizioneEsempio(esempio.id)} />
-            </p>
             <button type="button" onClick={() => void usaEsempio()}>
               {t.usaEsempio}
             </button>
           </div>
+
+          {con3d && (
+            <div className="vetrina-comandi">
+              <button type="button" onClick={() => setScelta(!accesa)}>
+                {accesa ? t.spegni : t.accendi}
+              </button>
+              {movimento && <PulsanteGira gira={gira} onGira={(valore) => setFermata(!valore)} />}
+            </div>
+          )}
 
           <ul className="vetrina-striscia" aria-label={t.esempi}>
             {ESEMPI.map((voce, i) => (
@@ -249,7 +293,7 @@ export default function Inizio() {
                   type="button"
                   aria-pressed={i === indice}
                   aria-label={formatta(t.mostra, { nome: voce.progetto.meta.nome })}
-                  onClick={() => setIndice(i)}
+                  onClick={() => mostraEsempio(i)}
                 >
                   <MiniaturaSvg esempio={voce} classe="vetrina-striscia-svg" />
                   <span aria-hidden="true">{voce.progetto.meta.nome}</span>
@@ -259,106 +303,138 @@ export default function Inizio() {
           </ul>
         </section>
 
-        <section className="inizio-funzioni" aria-labelledby="titolo-funzioni">
-          <h2 id="titolo-funzioni">{t.funzioni.titolo}</h2>
-          <p className="nota">{t.funzioni.intro}</p>
-          <ul>
-            {t.funzioni.voci.map((voce) => (
-              <li key={voce.titolo}>
-                <h3>{voce.titolo}</h3>
-                <p>
-                  <TestoConTermini testo={voce.testo} />
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="inizio-contenuto">
-          <section className="inizio-progetti" aria-labelledby="titolo-progetti-inizio">
-            <h2 id="titolo-progetti-inizio">{t.progetti.titolo}</h2>
-            <p className="nota">{t.progetti.nota}</p>
-            {messaggio && (
-              <p className="errore" role="alert">
-                {messaggio}
-              </p>
-            )}
-            {elenco?.length === 0 && <p>{t.progetti.vuoto}</p>}
-            {elenco && elenco.length > 0 && (
-              <ul className="inizio-elenco">
-                {elenco.map((voce) => (
-                  <li key={voce.id}>
-                    <div className="inizio-elenco-testo">
-                      <strong>{voce.nome}</strong>
-                      <small>
-                        {voce.modificatoIl
-                          ? formatta(testi.progetto.modificatoIl, {
-                              data: formatoData.format(new Date(voce.modificatoIl)),
-                            })
-                          : testi.progetto.dataSconosciuta}
+        <section
+          className="inizio-sezione inizio-progetti"
+          aria-labelledby="titolo-progetti-inizio"
+        >
+          <h2 id="titolo-progetti-inizio">{t.progetti.titolo}</h2>
+          <p className="nota">{t.progetti.nota}</p>
+          {messaggio && (
+            <p className="errore" role="alert">
+              {messaggio}
+            </p>
+          )}
+          {elenco?.length === 0 && <p>{t.progetti.vuoto}</p>}
+          {elenco && elenco.length > 0 && (
+            <ul className="inizio-elenco">
+              {(tutti ? elenco : elenco.slice(0, RECENTI)).map((voce) => (
+                <li key={voce.id}>
+                  <div className="inizio-elenco-testo">
+                    <strong>{voce.nome}</strong>
+                    <small>
+                      {voce.modificatoIl
+                        ? formatta(testi.progetto.modificatoIl, {
+                            data: formatoData.format(new Date(voce.modificatoIl)),
+                          })
+                        : testi.progetto.dataSconosciuta}
+                    </small>
+                    {!voce.apribile && (
+                      <small className="inizio-elenco-avviso">
+                        {testi.progetto.nonApribile}:{' '}
+                        {testi.progetto.motivoNonApribile[voce.motivo]}
                       </small>
-                      {!voce.apribile && (
-                        <small className="inizio-elenco-avviso">
-                          {testi.progetto.nonApribile}:{' '}
-                          {testi.progetto.motivoNonApribile[voce.motivo]}
-                        </small>
-                      )}
-                    </div>
-                    {voce.apribile ? (
-                      <button type="button" onClick={() => void apri(voce.id)}>
-                        {testi.progetto.apri}
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => void scaricaProgettoGrezzo(voce.id, voce.nome)}
-                      >
-                        {testi.progetto.scaricaCopia}
-                      </button>
                     )}
+                  </div>
+                  {voce.apribile ? (
+                    <button type="button" onClick={() => void apri(voce.id)}>
+                      {testi.progetto.apri}
+                    </button>
+                  ) : (
                     <button
                       type="button"
-                      className="pericolo"
-                      aria-label={`${testi.progetto.elimina}: ${voce.nome}`}
-                      onClick={() => void elimina(voce)}
+                      onClick={() => void scaricaProgettoGrezzo(voce.id, voce.nome)}
                     >
-                      {testi.progetto.elimina}
+                      {testi.progetto.scaricaCopia}
                     </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="inizio-importa">
-              <button type="button" onClick={() => sceltaFile.current?.click()}>
-                {t.progetti.importa}
-              </button>
-              <small>{t.progetti.importaAiuto}</small>
-              <input
-                ref={sceltaFile}
-                type="file"
-                accept=".json,application/json"
-                hidden
-                onChange={(evento) => void suFileScelto(evento)}
-              />
-            </p>
-          </section>
-
-          <section className="inizio-percorso" aria-labelledby="titolo-percorso">
-            <h2 id="titolo-percorso">{t.percorso.titolo}</h2>
-            <p className="nota">{t.percorso.intro}</p>
-            <ol>
-              {ID_STEP.map((id) => (
-                <li key={id}>
-                  <strong>{testi.step[id].nome}</strong>
-                  <span>{t.percorso.passi[id]}</span>
+                  )}
+                  <button
+                    type="button"
+                    className="pericolo"
+                    aria-label={`${testi.progetto.elimina}: ${voce.nome}`}
+                    onClick={() => void elimina(voce)}
+                  >
+                    {testi.progetto.elimina}
+                  </button>
                 </li>
               ))}
-            </ol>
-          </section>
-        </div>
+            </ul>
+          )}
+          {elenco && elenco.length > RECENTI && (
+            <button type="button" className="inizio-tutti" onClick={() => setTutti(!tutti)}>
+              {tutti ? t.progetti.meno : formatta(t.progetti.tutti, { totale: elenco.length })}
+            </button>
+          )}
+          <p className="inizio-importa">
+            <button type="button" onClick={() => sceltaFile.current?.click()}>
+              {t.progetti.importa}
+            </button>
+            <small>{t.progetti.importaAiuto}</small>
+            <input
+              ref={sceltaFile}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              onChange={(evento) => void suFileScelto(evento)}
+            />
+          </p>
+        </section>
+
+        <section className="inizio-luce" aria-labelledby="titolo-luce">
+          <div className="inizio-luce-testo">
+            <h2 id="titolo-luce">{t.luce.titolo}</h2>
+            <p>
+              <TestoConTermini testo={t.luce.viste[vista].testo} />
+            </p>
+            <div className="inizio-luce-scelta" role="group" aria-label={t.luce.scelta}>
+              {ID_VISTE.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={id === vista}
+                  onClick={() => setVista(id)}
+                >
+                  {t.luce.viste[id].nome}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div
+            className="inizio-luce-immagini"
+            role="img"
+            aria-label={t.luce.viste[vista].immagine}
+          >
+            {ID_VISTE.map((id) => (
+              <img
+                key={id}
+                src={VISTE[id]}
+                width={1046}
+                height={697}
+                loading="lazy"
+                alt=""
+                data-vista={id === vista}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="inizio-sezione inizio-percorso" aria-labelledby="titolo-percorso">
+          <h2 id="titolo-percorso">{t.percorso.titolo}</h2>
+          <ol>
+            {ID_STEP.map((id) => (
+              <li key={id}>
+                <strong>{testi.step[id].nome}</strong>
+                <span>{t.percorso.passi[id]}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="inizio-guida">
+            <a href={INDIRIZZI.guida}>{t.guida}</a>
+          </p>
+        </section>
       </main>
 
       <footer className="piede">
+        <a href={INDIRIZZI.guida}>{testi.info.guida}</a>
         <a href={INDIRIZZI.crediti}>{testi.info.crediti}</a>
         <a href={INDIRIZZI.fonti}>{testi.info.fonti}</a>
         <VoceInstalla />

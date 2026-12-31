@@ -82,7 +82,8 @@ export function PulsantiImmagine({ realisticaPossibile }: { realisticaPossibile:
       )}
       <button
         type="button"
-        className="anteprima-pianta"
+        className="anteprima-pianta anteprima-salva"
+        title={t.salva}
         disabled={!salvabile}
         onClick={() => void salva()}
       >

@@ -18,7 +18,7 @@ type Vista = 'lampada' | 'stanza';
 
 /** Intensità [lampada accesa, lampada spenta] per vista. */
 const NOTTE: Record<Vista, { ambiente: [number, number]; direzionale: [number, number] }> = {
-  lampada: { ambiente: [0.35, 0.5], direzionale: [0.5, 0.8] },
+  lampada: { ambiente: [0.15, 0.5], direzionale: [0.25, 0.8] },
   stanza: { ambiente: [0.25, 0.45], direzionale: [0.25, 0.5] },
 };
 
@@ -39,14 +39,14 @@ export function ambienteScena(
     return {
       ambiente: { colore: '#ffffff', intensita: g.ambiente },
       direzionale: { colore: '#fff6e8', intensita: g.direzionale },
-      griglia: ['#918eb1', '#cac8de'],
+      griglia: ['#9b9b9f', '#cfcfcc'],
     };
   }
   const n = NOTTE[vista];
   const i = acceso ? 0 : 1;
   return {
-    ambiente: { colore: '#8fa3d9', intensita: n.ambiente[i] },
-    direzionale: { colore: '#b9c6ee', intensita: n.direzionale[i] },
-    griglia: ['#443e6c', '#272440'],
+    ambiente: { colore: '#b9bcc6', intensita: n.ambiente[i] },
+    direzionale: { colore: '#c9cedb', intensita: n.direzionale[i] },
+    griglia: ['#3a3a3e', '#1c1c1f'],
   };
 }

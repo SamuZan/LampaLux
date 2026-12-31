@@ -449,7 +449,7 @@
   min-height: 3rem;
   font-size: inherit;
   font-family: var(--carattere-titoli);
-  font-weight: 650;
+  font-weight: 400;
   color: var(--testo);
 }
 
@@ -560,6 +560,9 @@
 /* ── EditorLivelli (litofania) ───────────────────────────────────────── */
 
 .editor-livelli {
+  /* Contorni e maniglie stanno sopra un'immagine: ambra, che si vede su ogni grigio. */
+  --luce: #ffb547;
+  --su-luce: #221504;
   margin: 1rem 0;
 }
 

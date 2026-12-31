@@ -166,6 +166,18 @@
     "titolo": "3D preview",
     "provvisoria": "Reduced-quality preview: the print file has more detail.",
     "vediDiffusore": "Show the diffuser",
+    "disegno": {
+      "accendi": "Switch the lamp on",
+      "spegni": "Back to the drawing",
+      "senzaLampadina": "To switch it on, choose the bulb first, in step 3.",
+      "ferma": "Stop the rotation",
+      "gira": "Rotate the lamp",
+      "etichetta": "Technical drawing of the lamp with its measurements, rotatable",
+      "descrizione": "Line drawing: {tipo} lamp with a shade {altezza} mm tall and {diametro} mm wide.",
+      "altezza": "{mm} mm",
+      "diametro": "Ø {mm} mm",
+      "totale": "{mm} mm overall"
+    },
     "aiuto": "Drag to rotate; right button, Shift + drag or two fingers to move up and down; wheel or pinch to zoom. With the keyboard: arrows to rotate, PgUp and PgDn to move, + and − to zoom in.",
     "caricamento": "Preparing the preview…",
     "senzaWebgl": "The 3D preview cannot be shown: on this computer the program cannot use the graphics card. Everything else works: you can set up the project, see the calculations and export the files to print. To see the 3D, try updating the graphics card driver.",
@@ -248,6 +260,16 @@
       },
       "impostazioni": "Samples, resolution and measurements",
       "buio": "At night, without a bulb switched on, the room is dark: choose the bulb in step 3 or switch to daytime in step 6."
+    },
+    "spazio": {
+      "mostra": "Space to keep clear",
+      "libero": "Clear: {cosa} at {mm} mm, minimum {minimo}.",
+      "occupato": "Too close: {cosa} at {mm} mm, minimum {minimo}.",
+      "senzaDistanza": "Keep at least {minimo} mm clear around the bulb.",
+      "cosa": {
+        "parete": "wall",
+        "diffusore": "diffuser"
+      }
     }
   },
   "unita": {
@@ -369,6 +391,7 @@
   },
   "info": {
     "menu": "Info",
+    "guida": "Guide",
     "crediti": "Credits and licences",
     "fonti": "Data sources",
     "torna": "Back to the project",
@@ -3409,75 +3432,62 @@
   "inizio": {
     "titoloRiga1": "Design a lamp.",
     "titoloRiga2": "Switch it on before you print it.",
-    "sottotitolo": "Lampalux creates 3D-printable lampshades and shows you how they light your room, by day and by night, before you even heat up the printer.",
+    "sottotitolo": "3D-printable lampshades, with the light simulated in your room.",
     "nuovo": "Create a new project",
     "riprendi": "Resume “{nome}”",
     "esempi": "Examples to start from",
-    "esempio": "Example {numero} of {totale}",
     "mostra": "Show “{nome}” in the showcase",
     "usaEsempio": "Start from this example",
     "accensione": "Switching the lamp on…",
     "senza3d": "This browser does not show the lamp in 3D: here you see its silhouette.",
     "scena": "Example lamp “{nome}”, lit in a dark room.",
     "torna": "Lampalux, back to the start page",
-    "funzioni": {
-      "titolo": "What you can do with Lampalux",
-      "intro": "Not just the shape: Lampalux tells you what the light will be like before the printer starts.",
-      "voci": [
-        {
-          "titolo": "The light in your room, calculated",
-          "testo": "You draw the room with windows and furniture and Lampalux calculates the [[lux|lux]] point by point, with the light bouncing off walls and ceiling. You see them as a [[heatmap|heatmap]] on the floor and on the table."
-        },
-        {
-          "titolo": "Lithophanes",
-          "testo": "An image becomes a relief in the shade wall: off, it looks smooth; on, it shows the picture: it is a [[litofania|lithophane]]."
-        },
-        {
-          "titolo": "Day and night",
-          "testo": "The sun comes through the windows at the time and on the day you choose; at night the shade holes cast their shadows on the walls, like a [[gobo|gobo]]. For a photo-like image there is [[path-tracing|path tracing]] rendering."
-        },
-        {
-          "titolo": "Real bulbs",
-          "testo": "A database of bulbs from Philips, IKEA, Ledvance, Govee, Nanoleaf and others, with [[lumen|lumens]] and [[cct|colour temperature]], each with its source. Dimmable and colour ones too."
-        },
-        {
-          "titolo": "Filaments and the light they let through",
-          "testo": "Choose the filament by brand and colour: Lampalux estimates how much light passes through the wall from the material's [[trasmissione|transmission]], and you can calibrate it by printing a small sample."
-        },
-        {
-          "titolo": "Several colours, one shade",
-          "testo": "Bands of different colours, exported as [[3mf|3MF]] for a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]]."
-        },
-        {
-          "titolo": "Designed for your printer",
-          "testo": "If the shade does not fit on the plate it splits it into parts that fit together; it checks [[sbalzo|overhangs]], [[isola-sospesa|floating islands]] and that the lamp will not tip over."
-        },
-        {
-          "titolo": "Files for lighting designers",
-          "testo": "Export your lamp's light distribution as [[ies|IES]] or [[eulumdat|EULUMDAT]], for use in lighting calculation software."
-        }
-      ]
-    },
     "progetti": {
       "titolo": "Your projects",
-      "nota": "They are saved in this browser. Choose one to continue where you left off.",
-      "vuoto": "You have no saved projects yet. Create a new project or start from one of the examples.",
+      "nota": "Saved in this browser.",
+      "vuoto": "The projects you save will appear here. One of the examples above is a good start too.",
       "importa": "Open a project file",
-      "importaAiuto": "A .json file exported from Lampalux, even from another browser or computer."
+      "importaAiuto": ".json file exported from Lampalux.",
+      "tutti": "Show all ({totale})",
+      "meno": "Show only the latest"
     },
     "percorso": {
       "titolo": "From design to print",
-      "intro": "Seven steps, in this order. You can go back whenever you like: the project saves itself.",
       "passi": {
-        "tipo": "Table, floor, on a stand or hanging from the ceiling.",
-        "forma": "Profile, decorations and holes of the shade.",
-        "lampadina": "How much light it gives and in what colour.",
-        "materiale": "The filament and how much light it lets through.",
-        "stanza": "Dimensions, walls, windows and furniture.",
-        "simulazione": "How it lights the room, by day and by night.",
-        "export": "The files for the slicer and the parts to buy."
+        "tipo": "Table, floor or hanging.",
+        "forma": "Profile, decorations and holes.",
+        "lampadina": "How much light, in what colour.",
+        "materiale": "Filament and colours.",
+        "stanza": "Dimensions, windows and furniture.",
+        "simulazione": "The light, by day and by night.",
+        "export": "The files for the printer."
       }
-    }
+    },
+    "accendi": "Switch the lamp on",
+    "spegni": "Back to the drawing",
+    "scenaDisegno": "Example lamp “{nome}”, drawn in lines with its dimensions.",
+    "luce": {
+      "titolo": "One room, three ways to see it",
+      "scelta": "How to see the room",
+      "viste": {
+        "notte": {
+          "nome": "Night",
+          "testo": "The holes in the shade draw shadows on the walls and floor.",
+          "immagine": "Dark living room: a lamp on the floor casts the shadows of its holes on the nearby wall."
+        },
+        "giorno": {
+          "nome": "Day",
+          "testo": "The light from the windows, on the day and at the time you choose.",
+          "immagine": "The same living room by day: light walls and barely visible lamp shadows."
+        },
+        "lux": {
+          "nome": "Lux",
+          "testo": "How much light reaches each point, in [[lux|lux]]: yellow where there is a lot, blue where there is little.",
+          "immagine": "The same living room coloured by the light it receives: yellow near the lamp, blue far away."
+        }
+      }
+    },
+    "guida": "Read the full guide"
   },
   "pwa": {
     "aggiornamento": {
@@ -3828,5 +3838,66 @@
         "operazione": "The operation failed: the saved projects could not be read or written."
       }
     }
+  },
+  "guida": {
+    "titolo": "Guide",
+    "intro": "Lampalux creates 3D-printable lampshades and shows you how they light your room, by day and by night, before you even heat up the printer.",
+    "funzioni": {
+      "titolo": "What you can do with Lampalux",
+      "intro": "Not just the shape: Lampalux tells you what the light will be like before the printer starts.",
+      "voci": [
+        {
+          "titolo": "The light in your room, calculated",
+          "testo": "You draw the room with windows and furniture and Lampalux calculates the [[lux|lux]] point by point, with the light bouncing off walls and ceiling. You see them as a [[heatmap|heatmap]] on the floor and on the table."
+        },
+        {
+          "titolo": "Lithophanes",
+          "testo": "An image becomes a relief in the shade wall: off, it looks smooth; on, it shows the picture: it is a [[litofania|lithophane]]."
+        },
+        {
+          "titolo": "Day and night",
+          "testo": "The sun comes through the windows at the time and on the day you choose; at night the shade holes cast their shadows on the walls, like a [[gobo|gobo]]. For a photo-like image there is [[path-tracing|path tracing]] rendering."
+        },
+        {
+          "titolo": "Real bulbs",
+          "testo": "A database of bulbs from Philips, IKEA, Ledvance, Govee, Nanoleaf and others, with [[lumen|lumens]] and [[cct|colour temperature]], each with its source. Dimmable and colour ones too."
+        },
+        {
+          "titolo": "Filaments and the light they let through",
+          "testo": "Choose the filament by brand and colour: Lampalux estimates how much light passes through the wall from the material's [[trasmissione|transmission]], and you can calibrate it by printing a small sample."
+        },
+        {
+          "titolo": "Several colours, one shade",
+          "testo": "Bands of different colours, exported as [[3mf|3MF]] for a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]]."
+        },
+        {
+          "titolo": "Designed for your printer",
+          "testo": "If the shade does not fit on the plate it splits it into parts that fit together; it checks [[sbalzo|overhangs]], [[isola-sospesa|floating islands]] and that the lamp will not tip over."
+        },
+        {
+          "titolo": "Files for lighting designers",
+          "testo": "Export your lamp's light distribution as [[ies|IES]] or [[eulumdat|EULUMDAT]], for use in lighting calculation software."
+        }
+      ]
+    },
+    "percorso": {
+      "titolo": "From design to print",
+      "intro": "Seven steps, in this order. You can go back whenever you like: the project saves itself.",
+      "passi": {
+        "tipo": "Table, floor, on a stand or hanging from the ceiling.",
+        "forma": "Profile, decorations and holes of the shade.",
+        "lampadina": "How much light it gives and in what colour. The green volume is the space to keep clear around the bulb: it turns red if the wall is too close.",
+        "materiale": "The filament and how much light it lets through.",
+        "stanza": "Dimensions, walls, windows and furniture.",
+        "simulazione": "How it lights the room, by day and by night.",
+        "export": "The files for the slicer and the parts to buy."
+      }
+    },
+    "esempi": {
+      "titolo": "The examples",
+      "intro": "Six ready-made lamps to open and change as you like.",
+      "vai": "See them on the start page"
+    },
+    "indice": "Guide contents"
   }
 }

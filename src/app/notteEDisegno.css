@@ -1,0 +1,256 @@
+/*
+ * «Notte e disegno» nel progetto guidato: le forme dei comandi (cursori, scelte, sezioni) e
+ * l'anteprima. Colori e caratteri sono le variabili di app.css, uguali in tutto il sito.
+ */
+
+/* Il premuto non può più essere solo di un altro colore: si riempie. */
+.app button[aria-pressed='true'] {
+  border-color: var(--testo);
+  background: var(--testo);
+  color: var(--sfondo);
+}
+
+.app .navigazione-step button {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+
+/* ── Avanzamento ────────────────────────────────────────────────────────── */
+
+.app :is(.avanzamento, .intestazione, .navigazione-step) {
+  background: var(--sfondo);
+}
+
+.app .avanzamento-traccia {
+  height: 1px;
+  border-radius: 0;
+  background: var(--bordo);
+  overflow: visible;
+}
+
+.app .avanzamento-riempimento {
+  height: 3px;
+  translate: 0 -1px;
+}
+
+.app .avanzamento-numero {
+  border-width: 1px;
+  border-radius: 0;
+}
+
+/* ── Sezioni, cursori e scelte ──────────────────────────────────────────── */
+
+.app .gruppo-parametri {
+  margin-top: 0;
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  background: none;
+}
+
+.app .gruppo-parametri > .richiudibile-titolo {
+  font-size: var(--t-grande);
+}
+
+.app .slider-numero {
+  border-width: 0 0 1px;
+  background: none;
+}
+
+.app .slider-numero input {
+  font-size: var(--t-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.app .slider-piede,
+.app .slider-ripristina {
+  font-size: var(--t-piccolo);
+}
+
+.app .slider-ripristina {
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Cursore: una riga sottile con una tacca, come su un regolo. */
+.app .slider-controlli input[type='range'] {
+  appearance: none;
+  background: linear-gradient(var(--bordo-campo), var(--bordo-campo)) center / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+.app .slider-controlli input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 7px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--testo);
+}
+
+.app .slider-controlli input[type='range']::-moz-range-thumb {
+  width: 7px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--testo);
+}
+
+/* Scelte brevi: parole su una riga, quella scelta sottolineata e in grassetto. */
+.app .scelta--compatta .scelta-opzioni {
+  gap: 0.25rem 1.25rem;
+}
+
+.app .scelta--compatta .scelta-opzione {
+  padding: 0.5rem 0;
+  border-width: 0 0 2px;
+  border-color: transparent;
+  background: none;
+  color: var(--testo-tenue);
+}
+
+.app .scelta--compatta .scelta-opzione:hover {
+  border-color: var(--bordo-campo);
+  color: var(--testo);
+}
+
+.app .scelta--compatta .scelta-opzione:has(input:checked) {
+  border-color: var(--testo);
+  box-shadow: none;
+  color: var(--testo);
+  font-weight: 700;
+}
+
+/* Il pallino non si vede ma resta: tastiera e lettori di schermo usano quello. */
+.app .scelta--compatta .scelta-opzione input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ── Anteprima ──────────────────────────────────────────────────────────── */
+
+/* Il disegno segue il tema; la lampada accesa si guarda sempre al buio. */
+.app .anteprima--notte {
+  color-scheme: dark;
+}
+
+.app .anteprima-nota {
+  font-size: var(--t-piccolo);
+}
+
+.app .anteprima-accendi:not(:disabled) {
+  border-color: var(--testo);
+  background: var(--testo);
+  color: var(--sfondo);
+  font-weight: 600;
+}
+
+.anteprima-gira {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}
+
+.disegno-quote {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  fill: none;
+}
+
+.disegno-linee {
+  stroke: var(--testo-tenue);
+  stroke-width: 1;
+}
+
+.disegno-asse {
+  stroke: var(--bordo-campo);
+  stroke-width: 1;
+  stroke-dasharray: 14 4 2 4;
+}
+
+.disegno-quote text {
+  fill: var(--testo);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Telefono: i comandi stanno su una riga sola sopra la lampada, che comincia sotto di loro. Salva e
+   Aiuto diventano segni; il nome per i lettori di schermo resta il testo del pulsante. */
+@media (max-width: 720px) {
+  .app .anteprima:has(.anteprima-gira) .anteprima-scena {
+    top: 3.75rem;
+  }
+
+  .app .anteprima:has(.anteprima-spazio) .anteprima-scena {
+    top: 6rem;
+  }
+
+  .app .anteprima-comandi:has(.anteprima-gira) .anteprima-salva,
+  .app .anteprima-volume,
+  .app .anteprima-nota--chiusa .anteprima-nota__pulsante {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    font-size: 0;
+    text-decoration: none;
+  }
+
+  .app .anteprima-comandi:has(.anteprima-gira) .anteprima-salva::before,
+  .app .anteprima-volume::before,
+  .app .anteprima-nota--chiusa .anteprima-nota__pulsante::before {
+    content: '↓' / '';
+    font-size: 1.25rem;
+  }
+
+  /* Una lampadina con il suo spazio intorno. */
+  .app .anteprima-volume::before {
+    content: '◎' / '';
+  }
+
+  .app .anteprima-nota--chiusa .anteprima-nota__pulsante::before {
+    content: '?' / '';
+  }
+
+  /* Il nome del passo in corso si legge intero. */
+  .app .avanzamento-voce button {
+    padding-inline: 0.15rem;
+  }
+}
+
+/* La lampada si accende: la scena sale dal buio in un secondo e mezzo. */
+@media (prefers-reduced-motion: no-preference) {
+  .anteprima-scena--accende canvas {
+    animation: accende 1.5s ease-out;
+  }
+}
+
+@keyframes accende {
+  from {
+    filter: brightness(0.15);
+    opacity: 0.2;
+  }
+}
+
+/* Quanto spazio resta intorno alla lampadina: sotto i pulsanti, lontano dalle quote. */
+.anteprima-spazio {
+  margin: 0 0 0 auto;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid var(--successo);
+  background: var(--velo-anteprima);
+  color: var(--testo-anteprima);
+  font-size: var(--t-piccolo);
+}
+
+.anteprima-spazio--occupato {
+  border-left-color: var(--pericolo);
+}

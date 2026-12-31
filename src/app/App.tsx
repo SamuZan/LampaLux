@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import testi from '../i18n/testi.ts';
 import { Protezione3D } from '../render/Protezione3D.tsx';
 import { avviaAutosalvataggio } from '../store/autosalvataggio.ts';
@@ -22,9 +22,13 @@ import { NotaAnteprima } from './NotaAnteprima.tsx';
 import { AvvisoAggiornamento } from '../ui/AvvisoAggiornamento.tsx';
 import './app.css';
 import '../ui/ui.css';
+import './notteEDisegno.css';
 import { vistaPerStep } from '../render/descrizioneAnteprima.ts';
+import { aloneLampadina } from '../render/luceLampadina.ts';
+import { lampadaIlluminata } from '../render/vistaDisegno.ts';
 
 // Pagine informative: caricate solo quando servono (Crediti include il testo di tutte le licenze).
+const Guida = lazy(() => import('../pages/Guida.tsx'));
 const Crediti = lazy(() => import('../pages/Crediti.tsx'));
 const FontiDati = lazy(() => import('../pages/FontiDati.tsx'));
 const Installa = lazy(() => import('../pages/Installa.tsx'));
@@ -53,12 +57,13 @@ const leggiHash = () => window.location.hash;
 
 export function App() {
   const stepCorrente = useApp((s) => s.stepCorrente);
-  const lampadaAccesa = useApp((s) => s.progetto.lampadina.acceso);
   const vistaPianta = useApp((s) => s.vistaPianta);
   const daFuori = useApp(
     (s) => !s.vistaPianta && s.progetto.stanza.aperture.some((a) => a.id === s.vistaDaFuori),
   );
   const idStep = ID_STEP[stepCorrente] ?? 'tipo';
+  const lampadaAccesa = useApp((s) => lampadaIlluminata(s, vistaPerStep(idStep)));
+  const alone = { '--alone': useApp((s) => aloneLampadina(s.progetto.lampadina)) } as CSSProperties;
   const Step = COMPONENTI_STEP[idStep];
   const pannello = useRef<HTMLElement>(null);
   const primoRender = useRef(true);
@@ -108,6 +113,7 @@ export function App() {
       <>
         <Suspense fallback={<p className="anteprima-attesa">{testi.app.caricamento}</p>}>
           {rotta.pagina === 'inizio' && <Inizio />}
+          {rotta.pagina === 'guida' && <Guida parte={rotta.parte} />}
           {rotta.pagina === 'crediti' && <Crediti />}
           {rotta.pagina === 'fonti' && <FontiDati idFonte={rotta.idFonte} />}
           {rotta.pagina === 'installa' && <Installa />}
@@ -131,7 +137,10 @@ export function App() {
       <BarraAvanzamento />
       <div className="area-lavoro">
         <section
-          className={`anteprima${lampadaAccesa ? '' : ' anteprima--spenta'}`}
+          className={`anteprima${lampadaAccesa ? '' : ' anteprima--spenta'}${
+            lampadaAccesa && vistaPerStep(idStep) === 'lampada' ? ' anteprima--notte' : ''
+          }`}
+          style={alone}
           aria-label={testi.anteprima.titolo}
         >
           <Protezione3D>
@@ -157,6 +166,7 @@ export function App() {
         </main>
       </div>
       <footer className="piede">
+        <a href={INDIRIZZI.guida}>{testi.info.guida}</a>
         <a href={INDIRIZZI.crediti}>{testi.info.crediti}</a>
         <a href={INDIRIZZI.fonti}>{testi.info.fonti}</a>
         <VoceInstalla />

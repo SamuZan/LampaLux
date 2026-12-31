@@ -8,10 +8,12 @@ import { LAMPADINE } from '../src/data/lampadine.ts';
 import { profiloStampa } from '../src/data/stampante.ts';
 import { mappaRilievo, sviluppoParalume, type Contesto2D } from '../src/geometry/livelli.ts';
 import { generaParalume, REGISTRI } from '../src/geometry/pipeline.ts';
+import { distanzaParete, spazioLibero } from '../src/geometry/spazioLibero.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MappaGrigi } from '../src/geometry/tipi.ts';
 import testi from '../src/i18n/it.json';
+import { lampadinaScelta } from '../src/render/luceLampadina.ts';
 import { modelloDi } from '../src/store/basiPronte.ts';
 import { caricaEsempi, ESEMPI, progettoDaEsempio, type Esempio } from '../src/store/esempi.ts';
 import { leggiProgetto, migra } from '../src/store/fileProgetto.ts';
@@ -256,6 +258,11 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
       expect(r.avvisi).not.toContain('non_entra_nel_piatto');
       expect(r.avvisi).not.toContain('giunzioni_omesse');
       expect(r.avvisi).not.toContain('immagine_mancante');
+      // Intorno alla lampadina resta libera la distanza minima dello step 2.
+      const lampadina = lampadinaScelta(progetto.lampadina);
+      const spazio = lampadina && spazioLibero(progetto.paralume, lampadina);
+      if (!spazio || !r.pareteFisica) throw new Error('spazio o parete mancante');
+      expect(distanzaParete(spazio, r.pareteFisica, true)).toBeGreaterThanOrEqual(spazio.minimoMm);
       if (r.divisione) {
         expect(r.pezzi.length).toBeGreaterThan(1);
         for (const pezzo of r.pezzi) expect(pezzo.stampa.entraNelPiatto).toBe(true);

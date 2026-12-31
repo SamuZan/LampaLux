@@ -7,6 +7,8 @@ import { inDesktop } from './desktop.ts';
  *   # (o nessuna)        pagina di inizio (esempi e progetti salvati)
  *   #progetto            wizard del progetto aperto
  *   #confronto           confronto A/B (A = progetto aperto, B scelto dal menu Progetto)
+ *   #guida               Guida: funzioni, passi ed esempi spiegati per intero
+ *   #guida/<parte>       Guida, posizionata su una parte dell'indice
  *   #crediti             Crediti e licenze
  *   #fonti               Fonti dei dati
  *   #fonti/<idFonte>     Fonti dei dati, posizionata sulla fonte (ancora fonte-<idFonte>)
@@ -18,6 +20,7 @@ export type Rotta =
   | { pagina: 'inizio' }
   | { pagina: 'app' }
   | { pagina: 'confronto' }
+  | { pagina: 'guida'; parte: string | null }
   | { pagina: 'crediti' }
   | { pagina: 'fonti'; idFonte: string | null }
   | { pagina: 'installa' }
@@ -32,6 +35,10 @@ export function leggiRotta(hash: string): Rotta {
   }
   if (percorso === 'progetto') return { pagina: 'app' };
   if (percorso === 'confronto') return { pagina: 'confronto' };
+  if (percorso === 'guida') return { pagina: 'guida', parte: null };
+  if (percorso.startsWith('guida/')) {
+    return { pagina: 'guida', parte: percorso.slice('guida/'.length) || null };
+  }
   if (percorso === 'crediti') return { pagina: 'crediti' };
   if (percorso === 'fonti') return { pagina: 'fonti', idFonte: null };
   if (percorso.startsWith('fonti/')) {
@@ -46,6 +53,8 @@ export const INDIRIZZI = {
   inizio: '#',
   app: '#progetto',
   confronto: '#confronto',
+  guida: '#guida',
+  parteGuida: (parte: string) => `#guida/${encodeURIComponent(parte)}`,
   crediti: '#crediti',
   fonti: '#fonti',
   installa: '#installa',

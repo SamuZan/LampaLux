@@ -1,4 +1,4 @@
-/* Pagine informative (Crediti, Fonti, Installa l'app). Usano le variabili di tema di src/app/app.css. */
+/* Pagine informative (Guida, Crediti, Fonti, Installa l'app). Usano le variabili di tema di src/app/app.css. */
 
 .pagina-info {
   min-height: 100svh;
@@ -14,7 +14,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  padding: 0.15rem var(--gutter);
+  /* A destra resta il posto per il pulsante della lingua (App.tsx). */
+  padding: 0.6rem calc(var(--gutter) + 3.5rem) 0.6rem var(--gutter);
   border-bottom: 1px solid var(--bordo);
   background: var(--superficie);
 }
@@ -324,4 +325,141 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
+}
+
+/* Guida: indice che resta in vista a sinistra, immagini del programma accanto al testo. */
+.pagina-info-contenuto:has(.guida) {
+  max-width: 68rem;
+}
+
+.guida {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1rem 3rem;
+}
+
+.guida-indice {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  max-height: calc(100svh - 6rem);
+  margin-top: 2rem;
+  overflow-y: auto;
+}
+
+.guida-indice ul,
+.guida-indice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guida-indice ol {
+  margin-left: 0.75rem;
+  border-left: 1px solid var(--bordo);
+  padding-left: 0.75rem;
+}
+
+.guida-indice a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--testo);
+  text-decoration: none;
+}
+
+.guida-indice a:hover {
+  text-decoration: underline;
+}
+
+.guida-indice a[aria-current] {
+  font-weight: 600;
+}
+
+.guida h2,
+.guida-passi li {
+  scroll-margin-top: 5rem;
+}
+
+.guida img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guida-voci {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1rem;
+}
+
+.guida-voci h3,
+.guida-riga h3 {
+  margin: 0 0 0.35rem;
+}
+
+.guida-voci img + h3 {
+  margin-top: 0.75rem;
+}
+
+.guida-voci p,
+.guida-riga p {
+  margin: 0;
+}
+
+.guida-riga {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.guida-passi {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guida-numero {
+  color: var(--testo-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .guida {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guida-indice {
+    position: static;
+    max-height: none;
+    margin-top: 0.5rem;
+  }
+
+  .guida-indice ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  /* Qui la barra in alto va su più righe. */
+  .guida h2,
+  .guida-passi li {
+    scroll-margin-top: 11rem;
+  }
+
+  .guida-voci,
+  .guida-riga {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .guida-voci {
+    gap: 1.75rem;
+  }
 }

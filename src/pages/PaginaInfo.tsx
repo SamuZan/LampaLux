@@ -6,13 +6,13 @@ import './pagine.css';
 
 export interface PaginaInfoProps {
   titolo: string;
-  pagina: 'crediti' | 'fonti' | 'installa';
+  pagina: 'guida' | 'crediti' | 'fonti' | 'installa';
   children: ReactNode;
   /** false quando la pagina deve scorrere fino a un'ancora invece di partire dall'alto. */
   focusSulTitolo?: boolean;
 }
 
-/** Struttura comune delle pagine Crediti, Fonti e Installa: ritorno al progetto, navigazione, titolo. */
+/** Struttura comune delle pagine Guida, Crediti, Fonti e Installa: ritorno al progetto, navigazione, titolo. */
 export function PaginaInfo({ titolo, pagina, children, focusSulTitolo = true }: PaginaInfoProps) {
   const intestazione = useRef<HTMLHeadingElement>(null);
 
@@ -30,6 +30,9 @@ export function PaginaInfo({ titolo, pagina, children, focusSulTitolo = true }: 
           <span aria-hidden="true">←</span> {testi.info.torna}
         </a>
         <span className="pagina-info-collegamenti">
+          <a href={INDIRIZZI.guida} aria-current={pagina === 'guida' ? 'page' : undefined}>
+            {testi.info.guida}
+          </a>
           <a href={INDIRIZZI.crediti} aria-current={pagina === 'crediti' ? 'page' : undefined}>
             {testi.info.crediti}
           </a>

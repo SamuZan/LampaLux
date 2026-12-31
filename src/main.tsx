@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 // Font inclusi nell'app (SIL OFL 1.1, crediti in src/data/credits.manual.json).
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource/marcellus/index.css';
 import { App } from './app/App.tsx';
 import { avviaPwa } from './app/pwa.ts';
 import { applicaTemaSalvato } from './app/tema.ts';

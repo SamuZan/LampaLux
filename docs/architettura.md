@@ -8,7 +8,7 @@ Come è fatta l'app dentro: stato e salvataggio, componenti dell'interfaccia, ge
 - [Schema dello stato](#schema-dello-stato)
 - [Componenti di base](#componenti-di-base)
 - [Crediti e fonti: infrastruttura](#crediti-e-fonti-infrastruttura)
-- [Sistema visivo «la stanza la sera»](#sistema-visivo-la-stanza-la-sera)
+- [Sistema visivo «Notte e disegno»](#sistema-visivo-notte-e-disegno)
 - [Generatore di geometria](#generatore-di-geometria)
 - [Editor dei livelli della litofania](#editor-dei-livelli-della-litofania)
 - [Stanza: stato e azioni](#stanza-stato-e-azioni)
@@ -184,40 +184,25 @@ Come da specifica (`id, titolo, editore, url, tipo, consultatoIl, licenzaOTermin
 - `npm test` non rigenera i file: se un test chiede `npm run licenses` o `npm run sources`, i dati sono vecchi.
 
 
-## Sistema visivo «la stanza la sera»
+## Sistema visivo «Notte e disegno»
 
-Richiesta dell'utente: colore principale un giallo moderno che ricordi la luce calda e accogliente; colori secondari che facciano pensare a buio, ombre e notte, cioè al momento in cui la lampada si accende.
+Scelto dall'utente il 2026-12-31 al posto di «la stanza la sera» (ambra e viola): una lampada nasce come disegno e finisce come luce.
 
-**Colori in vigore** (token in `src/app/app.css`; la palette è un'evoluzione della prima, più fredda):
+- **Colori** (`src/app/app.css`): carta `#ecece9` e inchiostro `#17171a` di giorno, nero caldo `#0b0b0d` e avorio `#f3f1ed` di notte. Nessuna tinta nell'interfaccia, tranne successo, attenzione e pericolo. L'unico colore è quello della luce, nell'anteprima e nella vetrina.
+- **Forme** (`src/app/notteEDisegno.css`): linee da 1 px, angoli vivi, cursori come tacche su un regolo, scelte brevi sottolineate, pulsante principale pieno.
+- **Caratteri**: Marcellus (un solo peso) per titoli e marchio, Atkinson Hyperlegible Next per testi e comandi. Bricolage Grotesque resta solo tra i caratteri delle litofanie.
+- **Anteprima della lampada**: disegno a linee con le quote finché non si accende (`src/render/DisegnoLinee.tsx`, regole in `vistaDisegno.ts`), poi vista illuminata, sempre al buio.
+- **Paralume acceso** (`src/render/luceParete.ts`, `MaterialeParalume.tsx`): bagliore maggiore vicino alla lampadina e, con il rilievo, dove la parete è sottile. Spessore letto dalla mesh, trasmissione da `bilancioPareteDiffusa` relativa al punto più sottile; scala di visualizzazione, non lux.
+- **Alone**: `--alone` prende il colore della lampadina scelta (`aloneLampadina` in `src/render/luceLampadina.ts`).
+- **Spazio da lasciare libero** (`src/geometry/spazioLibero.ts`, `src/render/VolumeLibero.tsx`): ingombro della sorgente più la distanza minima dello step 2, verde se libero e rosso se parete o diffusore sono più vicini. Sta sul livello 1 della camera, che `DisegnoLinee` disegna dopo le linee.
+- Il movimento si disattiva con «riduci movimento» del sistema operativo.
 
-| Token | Notte | Giorno |
-|---|---|---|
-| `--luce` / `--su-luce` | `#ffb547` ambra da lampadina / `#241405` | uguali |
-| `--accento` | `#ffb547` | `#8a4600` ambra bruciata |
-| `--sfondo` | `#141127` inchiostro-viola | `#f2f0f7` intonaco bianco-lilla |
-| `--superficie` / `--superficie-2` | `#1d1934` / `#2a2546` | `#ffffff` / `#e7e3f1` |
-| `--bordo` / `--bordo-campo` | `#3b345a` / `#7a719e` | `#cdc7dd` / `#776f93` |
-| `--testo` / `--testo-tenue` | `#f1eef8` / `#aca4c8` | `#1b1730` / `#544c6f` |
-| `--alone` | RGB `255 181 71` | uguale |
-
-
-**Tipografia**:
-- Bricolage Grotesque (variabile, con assi di larghezza e dimensione ottica) per titoli e marchio; il marchio è stretto all'80% e in peso 800.
-- Atkinson Hyperlegible Next (variabile) per il testo, pensato per la massima leggibilità.
-- Scala classica: 14, 16, 18, 21, 24 e 36 px (`--t-piccolo` … `--t-display`).
-- Entrambi i font sono inclusi nell'app con licenza OFL, quindi funzionano anche senza rete. Crediti in `credits.manual.json` → `fontIcone`, badge «font» nella pagina Crediti.
-
-**Principi**:
-1. **L'anteprima 3D è l'unica fonte di luce.** È sempre «di notte», anche nel tema chiaro, con un alone caldo intorno alla lampada che sparisce quando la lampada è spenta (`anteprima--spenta`). La scena ha una luce lunare fredda e debole; il paralume acceso è del giallo della palette. In futuro `--alone` potrà seguire il colore reale della lampadina scelta (fase 4).
-2. **Il giallo si spende solo per ciò che si può fare** (azione principale, avanzamento) e per i termini cliccabili; il resto resta nei toni della notte.
-3. **Niente decorazioni da modello generico**: niente etichette in maiuscolo (tolta quella degli avvisi), niente righe con il puntino centrale «A · B» (tolta nei Crediti). I bordi indicano solo la gerarchia.
-4. Il movimento si disattiva con «riduci movimento» del sistema operativo.
-
+**Guida** (`#guida`, `src/pages/Guida.tsx`): i testi completi di cui la pagina di inizio mostra la versione breve. Indice con indirizzi `#guida/<parte>`; immagini in `src/pages/immagini/`, catturate dal programma.
 
 **Pagina di inizio** (`#`, `src/pages/Inizio.tsx` + `inizio.css`; il wizard è in `#progetto`):
-- Vetrina sempre notturna (anche col tema chiaro), con un esempio vero in 3D (`src/render/VetrinaLampada.tsx`): stesse geometrie dei worker dell'anteprima, senza toccare lo store; la lampada si accende all'apertura, ruota piano e proietta le ombre dei fori su pavimento e parete. Nebbia e intensità della luce si adattano alla misura della lampada.
-- Unico momento animato: la seconda riga del titolo («Accendila prima di stamparla.») si accende insieme alla lampada. Con «riduci movimento» niente rotazione né accensione graduale; fuori dallo schermo la scena smette di disegnare; senza WebGL 2 resta la sagoma SVG.
-- Striscia di sagome per cambiare esempio, «Parti da questo esempio», «I tuoi progetti» (apri, elimina, scarica copia dei non apribili, apri un file .json), i sette passi in sequenza.
+- Vetrina sempre notturna (anche col tema chiaro), con un esempio vero in 3D (`src/render/VetrinaLampada.tsx`): stesse geometrie dei worker dell'anteprima, senza toccare lo store; la lampada gira piano, compare come disegno a linee con le quote, dopo 2,6 s si accende («Accendi la lampada / Torna al disegno» lasciano la scelta a chi guarda) e proietta le ombre dei fori su pavimento e parete. Nebbia e intensità della luce si adattano alla misura della lampada.
+- La seconda riga del titolo («Accendila prima di stamparla.») si accende insieme alla lampada. Con «riduci movimento» niente rotazione né accensione graduale; fuori dallo schermo la scena smette di disegnare; senza WebGL 2 resta la sagoma SVG.
+- Striscia di sagome per cambiare esempio, «Parti da questo esempio», «I tuoi progetti» (quattro recenti, poi «Mostra tutti»; apri, elimina, scarica copia dei non apribili, apri un file .json), la stessa stanza in tre immagini del programma (`src/pages/immagini/`: notte, giorno, lux), i sette passi in sequenza.
 - Se WebGL non c'è, o cede dopo l'avvio (scheda video che non si inizializza), la vetrina mostra la sagoma dell'esempio al posto del 3D (`Protezione3D` con `onErrore`).
 
 ## Generatore di geometria

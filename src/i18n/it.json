@@ -166,6 +166,18 @@
     "titolo": "Anteprima 3D",
     "provvisoria": "Anteprima in qualità ridotta: il file per la stampa ha più dettagli.",
     "vediDiffusore": "Vedi il diffusore",
+    "disegno": {
+      "accendi": "Accendi la lampada",
+      "spegni": "Torna al disegno",
+      "senzaLampadina": "Per accenderla scegli prima la lampadina, nello step 3.",
+      "ferma": "Ferma la rotazione",
+      "gira": "Fai girare la lampada",
+      "etichetta": "Disegno tecnico della lampada con le misure, ruotabile",
+      "descrizione": "Disegno a linee: lampada {tipo} con paralume alto {altezza} mm e largo {diametro} mm.",
+      "altezza": "{mm} mm",
+      "diametro": "Ø {mm} mm",
+      "totale": "{mm} mm in tutto"
+    },
     "aiuto": "Trascina per ruotare; tasto destro, Maiusc + trascinamento o due dita per spostare su e giù; rotella o pizzico per lo zoom. Da tastiera: frecce per ruotare, Pag↑ e Pag↓ per spostare, + e − per avvicinare.",
     "caricamento": "Preparazione dell'anteprima…",
     "senzaWebgl": "L'anteprima 3D non si può mostrare: su questo computer il programma non riesce a usare la scheda video. Il resto funziona: puoi impostare il progetto, vedere i calcoli ed esportare i file da stampare. Per vedere il 3D prova ad aggiornare il driver della scheda video.",
@@ -248,6 +260,16 @@
       },
       "impostazioni": "Campioni, risoluzione e misure",
       "buio": "Di notte, senza una lampadina accesa, la stanza è buia: scegli la lampadina nello step 3 o passa al giorno nello step 6."
+    },
+    "spazio": {
+      "mostra": "Spazio da lasciare libero",
+      "libero": "Libero: {cosa} a {mm} mm, minimo {minimo}.",
+      "occupato": "Troppo vicino: {cosa} a {mm} mm, minimo {minimo}.",
+      "senzaDistanza": "Lascia almeno {minimo} mm liberi intorno alla lampadina.",
+      "cosa": {
+        "parete": "parete",
+        "diffusore": "diffusore"
+      }
     }
   },
   "unita": {
@@ -369,6 +391,7 @@
   },
   "info": {
     "menu": "Info",
+    "guida": "Guida",
     "crediti": "Crediti e licenze",
     "fonti": "Fonti dei dati",
     "torna": "Torna al progetto",
@@ -3409,75 +3432,62 @@
   "inizio": {
     "titoloRiga1": "Disegna una lampada.",
     "titoloRiga2": "Accendila prima di stamparla.",
-    "sottotitolo": "Lampalux crea paralumi da stampare in 3D e ti mostra come illuminano la tua stanza, di giorno e di notte, prima ancora di scaldare la stampante.",
+    "sottotitolo": "Paralumi da stampare in 3D, con la luce simulata nella tua stanza.",
     "nuovo": "Crea un nuovo progetto",
     "riprendi": "Riprendi «{nome}»",
     "esempi": "Esempi da cui partire",
-    "esempio": "Esempio {numero} di {totale}",
     "mostra": "Mostra «{nome}» nella vetrina",
     "usaEsempio": "Parti da questo esempio",
     "accensione": "Sto accendendo la lampada…",
     "senza3d": "Questo browser non mostra la lampada in 3D: qui vedi la sua sagoma.",
     "scena": "Lampada di esempio «{nome}», accesa in una stanza buia.",
     "torna": "Lampalux, torna alla pagina di inizio",
-    "funzioni": {
-      "titolo": "Cosa puoi fare con Lampalux",
-      "intro": "Non solo la forma: Lampalux ti dice come sarà la luce prima che la stampante parta.",
-      "voci": [
-        {
-          "titolo": "La luce nella tua stanza, calcolata",
-          "testo": "Disegni la stanza con finestre e mobili e Lampalux calcola i [[lux|lux]] punto per punto, con la luce che rimbalza su pareti e soffitto. Li vedi come [[heatmap|heatmap]] sul pavimento e sul tavolo."
-        },
-        {
-          "titolo": "Litofanie",
-          "testo": "Un’immagine diventa rilievo nella parete del paralume: spento sembra liscio, acceso mostra il disegno: è una [[litofania|litofania]]."
-        },
-        {
-          "titolo": "Giorno e notte",
-          "testo": "Il sole entra dalle finestre all’ora e nel giorno che scegli; di notte i fori del paralume proiettano le loro ombre sulle pareti, come un [[gobo|gobo]]. Per un’immagine come una foto c’è la resa con il [[path-tracing|path tracing]]."
-        },
-        {
-          "titolo": "Lampadine vere",
-          "testo": "Un database di lampadine Philips, IKEA, Ledvance, Govee, Nanoleaf e altre, con [[lumen|lumen]] e [[cct|temperatura di colore]], ciascuna con la sua fonte. Anche dimmerabili e a colori."
-        },
-        {
-          "titolo": "Filamenti e luce che passa",
-          "testo": "Scegli il filamento per marca e colore: Lampalux stima quanta luce attraversa la parete dalla [[trasmissione|trasmissione]] del materiale, e puoi calibrarla stampando un piccolo campione."
-        },
-        {
-          "titolo": "Più colori, un solo paralume",
-          "testo": "Fasce di colori diversi, esportate in [[3mf|3MF]] per un [[sistema-multimateriale|sistema multimateriale]] o con il [[cambio-colore-a-quota|cambio colore a quota]]."
-        },
-        {
-          "titolo": "Pensata per la tua stampante",
-          "testo": "Se il paralume non entra nel piatto lo divide in pezzi da incastrare; controlla [[sbalzo|sbalzi]], [[isola-sospesa|isole sospese]] e che la lampada non si ribalti."
-        },
-        {
-          "titolo": "File per chi progetta la luce",
-          "testo": "Esporta la distribuzione della luce della tua lampada in [[ies|IES]] o [[eulumdat|EULUMDAT]], da usare nei programmi di calcolo illuminotecnico."
-        }
-      ]
-    },
     "progetti": {
       "titolo": "I tuoi progetti",
-      "nota": "Sono salvati in questo browser. Scegline uno per continuare da dove eri rimasto.",
-      "vuoto": "Non hai ancora progetti salvati. Crea un nuovo progetto o parti da uno degli esempi.",
+      "nota": "Salvati in questo browser.",
+      "vuoto": "Qui troverai i progetti che salvi. Per cominciare va bene anche uno degli esempi qui sopra.",
       "importa": "Apri un file di progetto",
-      "importaAiuto": "Un file .json esportato da Lampalux, anche da un altro browser o computer."
+      "importaAiuto": "File .json esportato da Lampalux.",
+      "tutti": "Mostra tutti ({totale})",
+      "meno": "Mostra solo i più recenti"
     },
     "percorso": {
       "titolo": "Dal disegno alla stampa",
-      "intro": "Sette passi, in quest’ordine. Puoi tornare indietro quando vuoi: il progetto si salva da solo.",
       "passi": {
-        "tipo": "Da tavolo, da terra, su piantana o appesa al soffitto.",
-        "forma": "Profilo, decorazioni e fori del paralume.",
-        "lampadina": "Quanta luce fa e di che colore.",
-        "materiale": "Il filamento e quanta luce lascia passare.",
-        "stanza": "Misure, pareti, finestre e mobili.",
-        "simulazione": "Come illumina la stanza, di giorno e di notte.",
-        "export": "I file per lo slicer e i pezzi da comprare."
+        "tipo": "Da tavolo, da terra o appesa.",
+        "forma": "Profilo, decorazioni e fori.",
+        "lampadina": "Quanta luce, di che colore.",
+        "materiale": "Filamento e colori.",
+        "stanza": "Misure, finestre e mobili.",
+        "simulazione": "La luce, di giorno e di notte.",
+        "export": "I file per la stampante."
       }
-    }
+    },
+    "accendi": "Accendi la lampada",
+    "spegni": "Torna al disegno",
+    "scenaDisegno": "Lampada di esempio «{nome}», disegnata a linee con le sue misure.",
+    "luce": {
+      "titolo": "La stessa stanza, tre modi di vederla",
+      "scelta": "Come vedere la stanza",
+      "viste": {
+        "notte": {
+          "nome": "Notte",
+          "testo": "I fori del paralume disegnano le ombre su pareti e pavimento.",
+          "immagine": "Soggiorno buio: una lampada sul pavimento proietta le ombre dei fori sulla parete vicina."
+        },
+        "giorno": {
+          "nome": "Giorno",
+          "testo": "La luce delle finestre, nel giorno e all’ora che scegli.",
+          "immagine": "Lo stesso soggiorno di giorno: pareti chiare e ombre della lampada appena visibili."
+        },
+        "lux": {
+          "nome": "Lux",
+          "testo": "Quanta luce arriva in ogni punto, in [[lux|lux]]: giallo dove è tanta, blu dove è poca.",
+          "immagine": "Lo stesso soggiorno colorato secondo la luce ricevuta: giallo vicino alla lampada, blu lontano."
+        }
+      }
+    },
+    "guida": "Leggi la guida completa"
   },
   "pwa": {
     "aggiornamento": {
@@ -3828,5 +3838,66 @@
         "operazione": "L'operazione non è riuscita: i progetti salvati non si sono potuti leggere o scrivere."
       }
     }
+  },
+  "guida": {
+    "titolo": "Guida",
+    "intro": "Lampalux crea paralumi da stampare in 3D e ti mostra come illuminano la tua stanza, di giorno e di notte, prima ancora di scaldare la stampante.",
+    "funzioni": {
+      "titolo": "Cosa puoi fare con Lampalux",
+      "intro": "Non solo la forma: Lampalux ti dice come sarà la luce prima che la stampante parta.",
+      "voci": [
+        {
+          "titolo": "La luce nella tua stanza, calcolata",
+          "testo": "Disegni la stanza con finestre e mobili e Lampalux calcola i [[lux|lux]] punto per punto, con la luce che rimbalza su pareti e soffitto. Li vedi come [[heatmap|heatmap]] sul pavimento e sul tavolo."
+        },
+        {
+          "titolo": "Litofanie",
+          "testo": "Un’immagine diventa rilievo nella parete del paralume: spento sembra liscio, acceso mostra il disegno: è una [[litofania|litofania]]."
+        },
+        {
+          "titolo": "Giorno e notte",
+          "testo": "Il sole entra dalle finestre all’ora e nel giorno che scegli; di notte i fori del paralume proiettano le loro ombre sulle pareti, come un [[gobo|gobo]]. Per un’immagine come una foto c’è la resa con il [[path-tracing|path tracing]]."
+        },
+        {
+          "titolo": "Lampadine vere",
+          "testo": "Un database di lampadine Philips, IKEA, Ledvance, Govee, Nanoleaf e altre, con [[lumen|lumen]] e [[cct|temperatura di colore]], ciascuna con la sua fonte. Anche dimmerabili e a colori."
+        },
+        {
+          "titolo": "Filamenti e luce che passa",
+          "testo": "Scegli il filamento per marca e colore: Lampalux stima quanta luce attraversa la parete dalla [[trasmissione|trasmissione]] del materiale, e puoi calibrarla stampando un piccolo campione."
+        },
+        {
+          "titolo": "Più colori, un solo paralume",
+          "testo": "Fasce di colori diversi, esportate in [[3mf|3MF]] per un [[sistema-multimateriale|sistema multimateriale]] o con il [[cambio-colore-a-quota|cambio colore a quota]]."
+        },
+        {
+          "titolo": "Pensata per la tua stampante",
+          "testo": "Se il paralume non entra nel piatto lo divide in pezzi da incastrare; controlla [[sbalzo|sbalzi]], [[isola-sospesa|isole sospese]] e che la lampada non si ribalti."
+        },
+        {
+          "titolo": "File per chi progetta la luce",
+          "testo": "Esporta la distribuzione della luce della tua lampada in [[ies|IES]] o [[eulumdat|EULUMDAT]], da usare nei programmi di calcolo illuminotecnico."
+        }
+      ]
+    },
+    "percorso": {
+      "titolo": "Dal disegno alla stampa",
+      "intro": "Sette passi, in quest’ordine. Puoi tornare indietro quando vuoi: il progetto si salva da solo.",
+      "passi": {
+        "tipo": "Da tavolo, da terra, su piantana o appesa al soffitto.",
+        "forma": "Profilo, decorazioni e fori del paralume.",
+        "lampadina": "Quanta luce fa e di che colore. Il volume verde è lo spazio da lasciare libero intorno alla lampadina: diventa rosso se la parete è troppo vicina.",
+        "materiale": "Il filamento e quanta luce lascia passare.",
+        "stanza": "Misure, pareti, finestre e mobili.",
+        "simulazione": "Come illumina la stanza, di giorno e di notte.",
+        "export": "I file per lo slicer e i pezzi da comprare."
+      }
+    },
+    "esempi": {
+      "titolo": "Gli esempi",
+      "intro": "Sei lampade già pronte, da aprire e cambiare come vuoi.",
+      "vai": "Guardale nella pagina di inizio"
+    },
+    "indice": "Indice della guida"
   }
 }

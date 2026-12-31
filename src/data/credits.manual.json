@@ -170,6 +170,13 @@
       "autore": "The Atkinson Hyperlegible Next Project Authors",
       "licenza": "OFL-1.1",
       "url": "https://github.com/googlefonts/atkinson-hyperlegible-next"
+    },
+    {
+      "id": "marcellus",
+      "nome": "Marcellus",
+      "autore": "Astigmatic (AOETI)",
+      "licenza": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Marcellus"
     }
   ]
 }

@@ -1,7 +1,15 @@
 import { Bounds, OrbitControls, useBounds } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import type { BufferGeometry } from 'three';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react';
+import type { BufferGeometry, Group } from 'three';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { useTema } from '../app/tema.ts';
@@ -10,21 +18,32 @@ import { telaInPng } from '../export/png.ts';
 import { useIlluminamento } from '../store/illuminamento.ts';
 import { registraCattura, useRealistica } from '../store/realistica.ts';
 import { ID_STEP, useApp } from '../store/progetto.ts';
+import { formattaNumero } from '../ui/numeri.ts';
 import { LegendaLux } from '../ui/LegendaLux.tsx';
 import { ambienteScena } from './ambienteScena.ts';
 import { comandoDaTasto, correzioneBersaglio } from './cameraTastiera.ts';
 import { CameraDaTastiera, type Controlli, type EsegueComando } from './CameraDaTastiera.tsx';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
+import { DisegnoLinee } from './DisegnoLinee.tsx';
+import { ComandiDisegno, QuoteDisegno } from './ComandiDisegno.tsx';
 import { moduloScelto } from './luceLampadina.ts';
 import { misureLampada } from './misureLampada.ts';
 import { ModelloLampada } from './ModelloLampada.tsx';
-import { descrizioneAnteprima, descrizioneStanza, vistaPerStep } from './descrizioneAnteprima.ts';
+import {
+  descrizioneAnteprima,
+  descrizioneDisegno,
+  descrizioneStanza,
+  vistaPerStep,
+} from './descrizioneAnteprima.ts';
+import { inDisegno, lampadaIlluminata } from './vistaDisegno.ts';
 import { PulsantiImmagine, RiquadroRealistica } from './ControlliRealistica.tsx';
 import { ScenaStanza } from './ScenaStanza.tsx';
 import { TelaPerVideo } from './TelaPerVideo.tsx';
 import { scalaHeatmap } from './scalaLux.ts';
 import { useGeometriaParalume } from './useGeometriaParalume.ts';
 import { useSupportoLampada, type StatoSupporto } from './useSupportoLampada.ts';
+import { useSpazioLibero, type StatoSpazio } from './useSpazioLibero.ts';
+import { VolumeLibero } from './VolumeLibero.tsx';
 import { VistaRealtaAumentata } from './VistaRealtaAumentata.tsx';
 
 /**
@@ -52,21 +71,22 @@ const POLARE_MAX = Math.PI * 0.55;
 
 /**
  * Immagine PNG della vista veloce (compito 7.3): disegna la scena e legge la tela nello stesso
- * momento. In modalità realistica la cattura la registra il path tracer.
+ * momento. In modalità realistica la cattura la registra il path tracer, col disegno a linee
+ * DisegnoLinee.
  */
-function CatturaVeloce() {
+function CatturaVeloce({ disegno }: { disegno: boolean }) {
   const gl = useThree((s) => s.gl);
   const scena = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
   const realistica = useRealistica((s) => s.modalita === 'realistica');
   useEffect(() => {
-    if (realistica) return;
+    if (realistica || disegno) return;
     registraCattura(() => {
       gl.render(scena, camera);
       return telaInPng(gl.domElement);
     });
     return () => registraCattura(null);
-  }, [gl, scena, camera, realistica]);
+  }, [gl, scena, camera, realistica, disegno]);
   return null;
 }
 
@@ -108,23 +128,42 @@ interface ScenaLampadaProps {
   supporto: StatoSupporto;
   /** Paralume semitrasparente per vedere il diffusore. */
   paralumeTrasparente: boolean;
+  /** Disegno a linee con le quote (scritte nell'svg) al posto della vista illuminata. */
+  disegno: boolean;
+  quote: RefObject<SVGSVGElement>;
+  gira: boolean;
+  stira: readonly [number, number];
+  /** Volume da lasciare libero intorno alla lampadina, se si vede. */
+  spazio: StatoSpazio | null;
 }
+
+/** Rotazione lenta della lampada (rad/s): più svelta nel disegno, quasi ferma da accesa. */
+const GIRO = { disegno: 0.32, luce: 0.16 };
 
 const LUCE_ANTEPRIMA = { intensita: 0.8, distanza: 2, ombre: false };
 /** Nell'anteprima della sola lampada il cavo delle sospensioni si disegna accorciato. */
 const CAVO_ANTEPRIMA_M = 0.5;
+/** Nel disegno contano le misure del paralume: il cavo è appena accennato. */
+const CAVO_DISEGNO_M = 0.15;
 
 function ScenaLampada({
   registra,
   geometriaParalume,
   supporto,
   paralumeTrasparente,
+  disegno,
+  quote,
+  gira,
+  stira,
+  spazio,
 }: ScenaLampadaProps) {
   const lampada = useApp((s) => s.progetto.lampada);
   const paralume = useApp((s) => s.progetto.paralume);
   const acceso = useApp((s) => s.progetto.lampadina.acceso);
   const [tema] = useTema();
-  const ambiente = ambienteScena(tema, 'lampada', acceso);
+  // Accesa si guarda di notte, qualunque sia il tema (lo sfondo è .anteprima--notte).
+  const illuminata = useApp((s) => lampadaIlluminata(s, 'lampada'));
+  const ambiente = ambienteScena(illuminata ? 'dark' : tema, 'lampada', acceso);
 
   const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
   const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
@@ -133,7 +172,19 @@ function ScenaLampada({
   // dalla griglia, come una lampada appoggiata.
   const sollevamento = lampada.tipo === 'sospensione' ? misure.cavo - misure.quota : 0;
   const quota = misure.quota + sollevamento;
+  const raggioBase =
+    lampada.tipo === 'piantana' || lampada.tipo === 'tavolo' ? lampada.base.diametroMm / 2000 : 0;
+  // I pezzi arrivano dal worker dopo il cambio di tipo: allora si inquadra di nuovo.
+  const pezzi = supporto.parti.map((p) => p.tipo).join();
   const dimensione = Math.max(quota + altezza, raggio * 2);
+
+  const lampadaCheGira = useRef<Group>(null);
+  useFrame((_, secondi) => {
+    // Dopo una pausa (scheda in secondo piano) riparte da dov'era, senza saltare.
+    if (gira && lampadaCheGira.current)
+      lampadaCheGira.current.rotation.y +=
+        Math.min(secondi, 0.1) * (disegno ? GIRO.disegno : GIRO.luce);
+  });
 
   return (
     <>
@@ -145,26 +196,68 @@ function ScenaLampada({
         intensity={ambiente.direzionale.intensita}
       />
 
-      <Bounds fit clip margin={1.3}>
-        <Inquadra chiave={`${lampada.tipo}-${quota}-${altezza}-${raggio}`} />
-        <group position={[0, sollevamento, 0]}>
+      {/* Nel disegno serve più spazio intorno, per le quote. */}
+      <Bounds fit clip margin={disegno ? 1.6 : 1.3}>
+        <Inquadra
+          chiave={`${lampada.tipo}-${quota}-${altezza}-${raggio}-${raggioBase}-${pezzi}-${disegno}`}
+        />
+        <group ref={lampadaCheGira} position={[0, sollevamento, 0]}>
           <ModelloLampada
             misure={misure}
             geometriaParalume={geometriaParalume}
             supporto={supporto}
             luce={LUCE_ANTEPRIMA}
-            cavoDisegnatoM={CAVO_ANTEPRIMA_M}
+            cavoDisegnatoM={disegno ? CAVO_DISEGNO_M : CAVO_ANTEPRIMA_M}
             paralumeTrasparente={paralumeTrasparente}
+            stiraParalume={stira}
+            paralumeNascosto={disegno && paralumeTrasparente}
           />
+          {spazio && (
+            <group position={[0, misure.quota, 0]}>
+              <VolumeLibero
+                spazio={spazio.spazio}
+                occupato={spazio.occupato}
+                tema={illuminata ? 'dark' : tema}
+              />
+            </group>
+          )}
         </group>
       </Bounds>
 
-      <gridHelper args={[Math.max(1, dimensione * 2), 20, ...ambiente.griglia]} />
+      {disegno ? (
+        <DisegnoLinee
+          tema={tema}
+          quote={{
+            svg: quote,
+            misure: {
+              raggio,
+              altezza,
+              quota,
+              appoggio: lampada.tipo === 'sospensione' ? quota : 0,
+              raggioBase,
+            },
+          }}
+        />
+      ) : (
+        <gridHelper args={[Math.max(1, dimensione * 2), 20, ...ambiente.griglia]} />
+      )}
       <OrbitControls makeDefault maxPolarAngle={POLARE_MAX} />
       <PanVerticale altezzaMassima={quota + altezza} />
       <CameraDaTastiera registra={registra} polareMax={POLARE_MAX} />
     </>
   );
+}
+
+/** A parole, quanto spazio resta intorno alla lampadina. */
+function testoSpazio({ spazio, vicino, occupato }: StatoSpazio): string {
+  const t = testi.anteprima.spazio;
+  const minimo = formattaNumero(spazio.minimoMm, 0);
+  if (!vicino) return formatta(t.senzaDistanza, { minimo });
+  return formatta(occupato ? t.occupato : t.libero, {
+    cosa: t.cosa[vicino.cosa],
+    mm: formattaNumero(vicino.distanzaMm, 0),
+    minimo,
+  });
 }
 
 export default function Anteprima3D() {
@@ -174,6 +267,12 @@ export default function Anteprima3D() {
   const stanza = useApp((s) => s.progetto.stanza);
   const idStep = ID_STEP[useApp((s) => s.stepCorrente)] ?? 'tipo';
   const vista = vistaPerStep(idStep);
+  const disegno = useApp((s) => inDisegno(s, vista));
+  const quote = useRef<SVGSVGElement>(null);
+  // Con «riduci movimento» la lampada parte ferma; il pulsante la fa girare comunque.
+  const [gira, setGira] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const vistaPianta = useApp((s) => s.vistaPianta);
   const impostaVistaPianta = useApp((s) => s.impostaVistaPianta);
   const pianta = vista === 'stanza' && vistaPianta;
@@ -190,11 +289,26 @@ export default function Anteprima3D() {
   );
   const lux = useIlluminamento();
   const idDescrizione = useId();
-  const { geometria, errore } = useGeometriaParalume();
+  const { geometria, misureMm, errore } = useGeometriaParalume();
+  // Le misure si vedono subito, anche mentre il worker calcola la forma (un modello importato
+  // tiene le sue).
+  const stira: readonly [number, number] =
+    misureMm && !paralume.modello
+      ? [paralume.diametroMm / misureMm.diametro, paralume.altezzaMm / misureMm.altezza]
+      : [1, 1];
   const supporto = useSupportoLampada();
   // Diffusore (compito 9.2c): sta dentro il paralume, che si può rendere trasparente per vederlo.
   const [vediDiffusore, setVediDiffusore] = useState(false);
   const conDiffusore = vista === 'lampada' && supporto.parti.some((p) => p.tipo === 'diffusore');
+  // Volume da lasciare libero: da solo compare dove si sceglie la lampadina e quando è occupato.
+  const statoSpazio = useSpazioLibero();
+  const [sceltaSpazio, setSceltaSpazio] = useState<boolean | null>(null);
+  const spazio =
+    vista === 'lampada' &&
+    statoSpazio &&
+    (sceltaSpazio ?? (idStep === 'lampadina' || statoSpazio.occupato))
+      ? statoSpazio
+      : null;
   const esegui = useRef<EsegueComando | null>(null);
   const registra = useCallback((funzione: EsegueComando | null) => {
     esegui.current = funzione;
@@ -212,6 +326,7 @@ export default function Anteprima3D() {
   return (
     <>
       <div className="anteprima-comandi">
+        {vista === 'lampada' && <ComandiDisegno gira={gira} onGira={setGira} />}
         {vista === 'stanza' && (
           <button
             type="button"
@@ -250,8 +365,26 @@ export default function Anteprima3D() {
             {testi.anteprima.vediDiffusore}
           </button>
         )}
+        {vista === 'lampada' && statoSpazio && (
+          <button
+            type="button"
+            className="anteprima-pianta anteprima-volume"
+            aria-pressed={spazio !== null}
+            onClick={() => setSceltaSpazio(spazio === null)}
+          >
+            {testi.anteprima.spazio.mostra}
+          </button>
+        )}
         <VistaRealtaAumentata geometriaParalume={geometria} supporto={supporto} />
         <PulsantiImmagine realisticaPossibile={vista === 'stanza' && !pianta} />
+        {spazio && (
+          <p
+            className={`anteprima-spazio${spazio.occupato ? ' anteprima-spazio--occupato' : ''}`}
+            role="status"
+          >
+            {testoSpazio(spazio)}
+          </p>
+        )}
         {/* Dentro la colonna dei pulsanti: su smartphone, quando vanno a capo, resta sotto. */}
         {realistica && <RiquadroRealistica />}
       </div>
@@ -271,7 +404,7 @@ export default function Anteprima3D() {
         </div>
       )}
       <div
-        className="anteprima-scena"
+        className={`anteprima-scena${vista === 'lampada' && !disegno ? ' anteprima-scena--accende' : ''}`}
         role="group"
         tabIndex={0}
         aria-label={
@@ -285,7 +418,9 @@ export default function Anteprima3D() {
                 })
               : vista === 'stanza'
                 ? testi.anteprima.etichettaStanza
-                : testi.anteprima.etichettaScena
+                : disegno
+                  ? testi.anteprima.disegno.etichetta
+                  : testi.anteprima.etichettaScena
         }
         aria-describedby={idDescrizione}
         onKeyDown={suTasto}
@@ -298,7 +433,9 @@ export default function Anteprima3D() {
         <p id={idDescrizione} className="solo-lettori" aria-live="polite">
           {vista === 'stanza'
             ? descrizioneStanza(stanza, lampada, paralume, acceso)
-            : descrizioneAnteprima(lampada, paralume, acceso)}
+            : disegno
+              ? descrizioneDisegno(lampada, paralume)
+              : descrizioneAnteprima(lampada, paralume, acceso)}
         </p>
         {/* Una tela per vista: passando dalla lampada alla stanza (o alla pianta) la camera
           riparte da capo. */}
@@ -316,7 +453,7 @@ export default function Anteprima3D() {
           }}
           aria-hidden="true"
         >
-          <CatturaVeloce />
+          <CatturaVeloce disegno={disegno} />
           <TelaPerVideo />
           {vista === 'stanza' ? (
             <ScenaStanza
@@ -331,9 +468,15 @@ export default function Anteprima3D() {
               geometriaParalume={geometria}
               supporto={supporto}
               paralumeTrasparente={conDiffusore && vediDiffusore}
+              disegno={disegno}
+              quote={quote}
+              gira={gira}
+              stira={stira}
+              spazio={spazio}
             />
           )}
         </Canvas>
+        {disegno && <QuoteDisegno ref={quote} paralume={paralume} />}
       </div>
     </>
   );

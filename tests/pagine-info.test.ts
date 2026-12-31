@@ -17,6 +17,8 @@ describe('navigazione (rotte)', () => {
     expect(leggiRotta('')).toEqual({ pagina: 'inizio' });
     expect(leggiRotta('#')).toEqual({ pagina: 'inizio' });
     expect(leggiRotta('#progetto')).toEqual({ pagina: 'app' });
+    expect(leggiRotta('#guida')).toEqual({ pagina: 'guida', parte: null });
+    expect(leggiRotta('#guida/forma')).toEqual({ pagina: 'guida', parte: 'forma' });
     expect(leggiRotta('#crediti')).toEqual({ pagina: 'crediti' });
     expect(leggiRotta('#/crediti')).toEqual({ pagina: 'crediti' });
     expect(leggiRotta('#fonti')).toEqual({ pagina: 'fonti', idFonte: null });

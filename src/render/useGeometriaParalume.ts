@@ -12,6 +12,8 @@ import { moduloScelto } from './luceLampadina.ts';
 export interface StatoGeometria {
   /** Ultima geometria valida (resta visibile mentre se ne calcola una nuova o se c'è un errore). */
   geometria: BufferGeometry | null;
+  /** Misure con cui è stata calcolata: finché non arriva la nuova, l'anteprima la stira. */
+  misureMm: { altezza: number; diametro: number } | null;
   avvisi: CodiceAvviso[];
   errore: CodiceErrore | 'interno' | null;
 }
@@ -26,7 +28,12 @@ export function useGeometriaParalume(): StatoGeometria {
   const dividi = useApp((s) => s.progetto.export.dividiInParti);
   const stampante = useApp((s) => s.progetto.export.stampante);
   const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
-  const [stato, setStato] = useState<StatoGeometria>({ geometria: null, avvisi: [], errore: null });
+  const [stato, setStato] = useState<StatoGeometria>({
+    geometria: null,
+    misureMm: null,
+    avvisi: [],
+    errore: null,
+  });
 
   useEffect(() => {
     let attivo = true;
@@ -47,6 +54,7 @@ export function useGeometriaParalume(): StatoGeometria {
         // La geometria precedente la libera l'effetto qui sotto, quando viene sostituita.
         setStato({
           geometria: creaGeometriaScena(esito.risultato),
+          misureMm: { altezza: paralume.altezzaMm, diametro: paralume.diametroMm },
           avvisi: esito.risultato.avvisi,
           errore: null,
         });

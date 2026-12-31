@@ -23,6 +23,18 @@ export function descrizioneAnteprima(
   });
 }
 
+/** Testo alternativo del disegno a linee con le quote. */
+export function descrizioneDisegno(
+  lampada: Progetto['lampada'],
+  paralume: Progetto['paralume'],
+): string {
+  return formatta(testi.anteprima.disegno.descrizione, {
+    tipo: testi.anteprima.tipi[lampada.tipo],
+    altezza: formattaNumero(paralume.altezzaMm, 0),
+    diametro: formattaNumero(paralume.diametroMm, 0),
+  });
+}
+
 /** Negli step della stanza e della simulazione l'anteprima mostra la stanza, altrove la sola lampada. */
 export function vistaPerStep(idStep: IdStep): 'lampada' | 'stanza' {
   return idStep === 'stanza' || idStep === 'simulazione' ? 'stanza' : 'lampada';

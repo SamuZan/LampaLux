@@ -229,6 +229,9 @@ export function Intestazione() {
           <span className="solo-lettori">{testi.info.menu}</span>
         </summary>
         <div className="menu-voci">
+          <a href={INDIRIZZI.guida} onClick={() => menuInfo.current?.removeAttribute('open')}>
+            {testi.info.guida}
+          </a>
           <a href={INDIRIZZI.crediti} onClick={() => menuInfo.current?.removeAttribute('open')}>
             {testi.info.crediti}
           </a>

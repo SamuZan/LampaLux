@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const radice = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cartella = join(radice, 'public/icone');
-const SFONDO = '#141127';
+const SFONDO = '#0b0b0d';
 
 const logo = readFileSync(join(cartella, 'logo.svg'), 'utf8');
 // Contenuto del logo senza il tag <svg> esterno: viene annidato in un nuovo <svg>.

@@ -3,17 +3,12 @@ import testi from '../i18n/testi.ts';
 
 const t = testi.anteprima.nota;
 
-/** Schermo stretto (stesso limite di app.css): lì la nota coprirebbe gran parte della scena. */
-const schermoStretto = () =>
-  typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches;
-
 /**
- * Nota d'aiuto sotto l'anteprima 3D (compito 7.0a, da R5): si chiude e si riapre con un pulsante
- * (`aria-expanded`). Su smartphone parte chiusa, perché copriva quasi tutta la scena; sugli schermi
- * larghi parte aperta.
+ * Nota d'aiuto sotto l'anteprima 3D (compito 7.0a, da R5): si apre e si chiude con un pulsante
+ * (`aria-expanded`). Parte chiusa: aperta coprirebbe la scena e le quote del disegno.
  */
 export function NotaAnteprima({ testo }: { testo: string }) {
-  const [aperta, setAperta] = useState(() => !schermoStretto());
+  const [aperta, setAperta] = useState(false);
   const id = useId();
   return (
     <div className={`anteprima-nota${aperta ? '' : ' anteprima-nota--chiusa'}`}>

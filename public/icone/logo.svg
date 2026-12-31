@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <!--
-    Logo di Lampalux: lampada a sospensione con la luce accesa. Fatto in casa per il compito 8.1a.
-    Colori dal tema (src/app/app.css, variante notte): cavo = testo-tenue (#a8a5ca),
-    paralume e alone = luce (#ffb547). Il simbolo sta dentro un cerchio di raggio 230 centrato,
-    così scripts/genera-icone.mjs può ridurlo per l'icona «maskable» senza tagliarlo.
+    Logo di Lampalux: la stessa lampada a sospensione, a sinistra disegnata a linee e a destra
+    accesa. Fatto in casa. Colori dal tema (src/app/app.css, variante notte): fondo = sfondo,
+    linee = testo; luce = luce-calda della pagina di inizio. Il simbolo sta dentro un cerchio di
+    raggio 230 centrato, così scripts/genera-icone.mjs può ridurlo per l'icona «maskable».
   -->
-  <path d="M256 36v70" fill="none" stroke="#a8a5ca" stroke-width="14" stroke-linecap="round" />
-  <circle cx="256" cy="336" r="78" fill="#ffb547" opacity="0.28" />
-  <circle cx="256" cy="330" r="40" fill="#fff5e4" />
+  <rect width="512" height="512" rx="96" fill="#0b0b0d" />
+  <path d="M256 128h54l84 200H256z" fill="#ffd9a3" />
+  <path d="M256 328h84a84 84 0 0 1-84 84z" fill="#fff5e4" />
   <path
-    d="M206 106h100q14 0 20 13l78 150q8 21-14 21H122q-22 0-14-21l78-150q6-13 20-13z"
-    fill="#ffb547"
+    d="M256 60v352M256 128h-54l-84 200h138M172 328a84 84 0 0 0 84 84"
+    fill="none"
+    stroke="#f3f1ed"
+    stroke-width="16"
+    stroke-linejoin="miter"
   />
 </svg>

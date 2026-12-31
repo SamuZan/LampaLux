@@ -51,6 +51,12 @@ export interface StatoApp {
    * normale. Stato dell'interfaccia, non salvato.
    */
   vistaDaFuori: string | null;
+  /**
+   * L'anteprima della lampada mostra il disegno a linee con le quote: è la vista di partenza di
+   * ogni progetto. Finisce quando si accende la lampada dall'anteprima o si sceglie qualcosa che
+   * si vede solo con luce e colore (lampadina, materiale). Stato dell'interfaccia, non salvato.
+   */
+  vistaDisegno: boolean;
 
   vaiAStep: (indice: number) => void;
   impostaVistaPianta: (attiva: boolean) => void;
@@ -58,6 +64,7 @@ export interface StatoApp {
   impostaHeatmapSu: (superficie: 'stanza' | 'piano_lavoro') => void;
   impostaHeatmapGiorno: (grandezza: 'lux' | 'fattore_luce_diurna') => void;
   impostaVistaDaFuori: (idApertura: string | null) => void;
+  impostaVistaDisegno: (attiva: boolean) => void;
   avanti: () => void;
   indietro: () => void;
 
@@ -87,6 +94,7 @@ export const useApp = create<StatoApp>()((set) => ({
   heatmapSu: 'stanza',
   heatmapGiorno: 'lux',
   vistaDaFuori: null,
+  vistaDisegno: true,
 
   vaiAStep: (indice) => set({ stepCorrente: limitaStep(indice) }),
   impostaVistaPianta: (attiva) => set({ vistaPianta: attiva }),
@@ -94,6 +102,7 @@ export const useApp = create<StatoApp>()((set) => ({
   impostaHeatmapSu: (superficie) => set({ heatmapSu: superficie }),
   impostaHeatmapGiorno: (grandezza) => set({ heatmapGiorno: grandezza }),
   impostaVistaDaFuori: (idApertura) => set({ vistaDaFuori: idApertura }),
+  impostaVistaDisegno: (attiva) => set({ vistaDisegno: attiva }),
   avanti: () => set((s) => ({ stepCorrente: limitaStep(s.stepCorrente + 1) })),
   indietro: () => set((s) => ({ stepCorrente: limitaStep(s.stepCorrente - 1) })),
 
@@ -105,6 +114,7 @@ export const useApp = create<StatoApp>()((set) => ({
         [sezione]: { ...s.progetto[sezione], ...modifiche },
       },
       statoSalvataggio: 'modificato',
+      vistaDisegno: s.vistaDisegno && sezione !== 'lampadina' && sezione !== 'materiale',
     })),
 
   rinomina: (nome) =>
@@ -114,7 +124,13 @@ export const useApp = create<StatoApp>()((set) => ({
     })),
 
   apriProgetto: (progetto, stato) =>
-    set({ progetto, stepCorrente: 0, statoSalvataggio: stato, vistaDaFuori: null }),
+    set({
+      progetto,
+      stepCorrente: 0,
+      statoSalvataggio: stato,
+      vistaDaFuori: null,
+      vistaDisegno: true,
+    }),
 
   nuovoProgetto: () =>
     set({
@@ -122,6 +138,7 @@ export const useApp = create<StatoApp>()((set) => ({
       stepCorrente: 0,
       statoSalvataggio: 'nuovo',
       vistaDaFuori: null,
+      vistaDisegno: true,
     }),
 
   impostaStatoSalvataggio: (stato) => set({ statoSalvataggio: stato }),

@@ -40,8 +40,11 @@
   font-weight: 700;
 }
 
+/* A pieno, B solo contorno: si distinguono senza colori. */
 .confronto-segno--b {
-  background: var(--testo);
+  background: var(--superficie);
+  color: var(--testo);
+  box-shadow: inset 0 0 0 1px var(--testo);
 }
 
 .confronto-sezione {

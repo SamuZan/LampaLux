@@ -10,8 +10,10 @@ import {
 import { versoLuce } from '../geometry/attaccoModulo.ts';
 import { useApp } from '../store/progetto.ts';
 import { fasceParalume, hexDiffusore, pixelFasce } from './coloreParalume.ts';
-import { lampadinaScelta, luceScena } from './luceLampadina.ts';
+import { coloreBagliore, lampadinaScelta, luceScena } from './luceLampadina.ts';
 import { lampadinaInUso } from '../store/alimentazione.ts';
+import { BAGLIORE_PARALUME } from './luceParete.ts';
+import { MaterialeParalume } from './MaterialeParalume.tsx';
 import { MaterialeGobo } from './MaterialeGobo.tsx';
 import { baseProvvisoria, type MisureLampada } from './misureLampada.ts';
 import { ModelloLampadina } from './ModelloLampadina.tsx';
@@ -55,6 +57,10 @@ interface ModelloLampadaProps {
   sempreAccesa?: boolean;
   /** Paralume semitrasparente, per vedere il diffusore dentro (anteprima, compito 9.2c). */
   paralumeTrasparente?: boolean;
+  /** Senza paralume: nel disegno a linee il diffusore si vede solo così. */
+  paralumeNascosto?: boolean;
+  /** Scala del paralume (larghezza, altezza) mentre si calcola la forma con le nuove misure. */
+  stiraParalume?: readonly [number, number];
 }
 
 /** Opacità del paralume quando si guarda il diffusore attraverso. */
@@ -72,6 +78,8 @@ export function ModelloLampada({
   cavoDisegnatoM,
   sempreAccesa = false,
   paralumeTrasparente = false,
+  paralumeNascosto = false,
+  stiraParalume = [1, 1],
 }: ModelloLampadaProps) {
   const lampada = useApp((s) => s.progetto.lampada);
   const attacco = useApp((s) => s.progetto.paralume.attacco);
@@ -81,6 +89,7 @@ export function ModelloLampada({
     [sempreAccesa, statoProgetto],
   );
   const materiale = useApp((s) => s.progetto.materiale);
+  const parete = useApp((s) => s.progetto.paralume.parete);
   const diffusore = useApp((s) => s.progetto.paralume.diffusore);
   const fasce = useTexturaFasce(materiale);
   const coloreDiffusore = hexDiffusore(materiale, diffusore);
@@ -115,15 +124,22 @@ export function ModelloLampada({
         position={geometriaParalume ? [0, quota, 0] : [0, centro, 0]}
         geometry={geometriaParalume ?? undefined}
         userData={{ realistica: 'paralume' }}
+        visible={!paralumeNascosto}
+        scale={[stiraParalume[0], stiraParalume[1], stiraParalume[0]]}
       >
         {!geometriaParalume && <cylinderGeometry args={[raggio, raggio, altezza, 64, 1, true]} />}
         {/* La luce che attraversa il paralume prende la tinta di ogni zona: luce × texture a
             fasce, sia come colore (spento) sia come bagliore (acceso). */}
-        <meshStandardMaterial
+        <MaterialeParalume
+          geometria={geometriaParalume}
+          parete={parete}
+          materiale={materiale}
+          quotaLuce={centroLuce - (geometriaParalume ? quota : centro)}
+          raggio={raggio}
           map={fasce}
           emissiveMap={fasce}
-          emissive={acceso ? new Color(colore) : '#000000'}
-          emissiveIntensity={acceso ? 0.55 * Math.min(1, fattore) : 0}
+          emissive={acceso ? coloreBagliore(colore) : '#000000'}
+          emissiveIntensity={acceso ? BAGLIORE_PARALUME * Math.min(1, fattore) : 0}
           side={DoubleSide}
           roughness={0.8}
           transparent={paralumeTrasparente}

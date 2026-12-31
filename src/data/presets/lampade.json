@@ -209,7 +209,7 @@
         "paralume": {
           "modello": null,
           "altezzaMm": 240,
-          "diametroMm": 180,
+          "diametroMm": 205,
           "profilo": {
             "tipo": "cono",
             "parametri": {
@@ -388,8 +388,8 @@
         },
         "paralume": {
           "modello": null,
-          "altezzaMm": 190,
-          "diametroMm": 220,
+          "altezzaMm": 200,
+          "diametroMm": 230,
           "profilo": {
             "tipo": "sfera",
             "parametri": {
@@ -576,7 +576,7 @@
         "paralume": {
           "modello": null,
           "altezzaMm": 220,
-          "diametroMm": 170,
+          "diametroMm": 190,
           "profilo": {
             "tipo": "clessidra",
             "parametri": {

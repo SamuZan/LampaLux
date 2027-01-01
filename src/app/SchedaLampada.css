@@ -1,0 +1,304 @@
+/*
+ * Scheda riepilogativa (compito 7.4b): a schermo un foglio A4 sopra l'app, in stampa solo il foglio.
+ * Il foglio è carta: sempre bianco con l'inchiostro del tema chiaro, qualunque sia il tema.
+ */
+
+.scheda {
+  position: fixed;
+  inset: 0;
+  /* Sotto il pannello del glossario (40). */
+  z-index: 30;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--superficie-2);
+  outline: none;
+}
+
+.scheda-comandi {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--gutter);
+  border-bottom: 1px solid var(--bordo);
+  background: var(--superficie);
+}
+
+.scheda-prezzi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.scheda-prezzi .campo {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.scheda-prezzi input {
+  width: 9rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  font: inherit;
+}
+
+.scheda-attesa {
+  margin: 20vh auto;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.scheda-foglio {
+  /* Colori letterali, non light-dark(): dentro il foglio non conta il tema. */
+  --superficie: #fff;
+  --superficie-2: #ececea;
+  --testo: #17171a;
+  --testo-tenue: #55555b;
+  --accento: #17171a;
+  --bordo: #c3c3c0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6mm;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 1.5rem auto;
+  padding: 12mm;
+  background: #fff;
+  color: var(--testo);
+  color-scheme: light;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  box-shadow: 0 0 32px rgb(var(--ombra) / 0.25);
+}
+
+.scheda-foglio :is(h2, h3, p, dl, dd, ul) {
+  margin: 0;
+}
+
+.scheda-foglio h2 {
+  font-size: 26pt;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.scheda-foglio header p {
+  margin-top: 1mm;
+  color: var(--testo-tenue);
+}
+
+.scheda-foglio h3 {
+  margin-bottom: 1mm;
+  font-size: 13pt;
+}
+
+.scheda-apertura {
+  display: grid;
+  grid-template-columns: 84mm minmax(0, 1fr);
+  gap: 8mm;
+}
+
+.scheda-apertura--senza-immagine {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Una fotografia: il fondo scuro fa parte dell'immagine e si stampa. */
+.scheda-apertura img {
+  width: 100%;
+  height: 92mm;
+  object-fit: cover;
+  background: #ecece9;
+  print-color-adjust: exact;
+}
+
+.scheda-apertura .scheda-immagine--buio {
+  background: #0b0b0d;
+}
+
+.scheda-apertura > div,
+.scheda-colonne > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+}
+
+.scheda-colonne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8mm;
+}
+
+/* Righe etichetta – valore, separate da un filo. */
+.scheda-foglio section dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  padding: 0.9mm 0;
+  border-top: 1px solid var(--bordo);
+}
+
+.scheda-foglio section dt {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  color: var(--testo-tenue);
+}
+
+.scheda-foglio section dt small {
+  display: block;
+  font-size: 8pt;
+}
+
+.scheda-foglio section dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scheda-filamenti dd {
+  flex: none;
+}
+
+.scheda-foglio .termine-glossario {
+  color: inherit;
+}
+
+.scheda-foglio ul {
+  padding: 0;
+  list-style: none;
+}
+
+.scheda-foglio li {
+  padding: 0.9mm 0;
+  border-top: 1px solid var(--bordo);
+}
+
+.scheda-campione {
+  display: inline-block;
+  flex: none;
+  width: 3mm;
+  height: 3mm;
+  border: 1px solid var(--bordo);
+  print-color-adjust: exact;
+}
+
+.scheda-evidenza {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4mm;
+  padding: 4mm 0;
+  border-block: 1px solid var(--testo);
+}
+
+.scheda-evidenza dt {
+  color: var(--testo-tenue);
+}
+
+.scheda-evidenza dd {
+  font-family: var(--carattere-titoli);
+  font-size: 19pt;
+  line-height: 1.2;
+}
+
+.scheda-evidenza .scheda-campione {
+  margin-right: 1.5mm;
+}
+
+.scheda-nota {
+  padding-top: 1mm;
+  color: var(--testo-tenue);
+  font-size: 8pt;
+}
+
+.scheda-foglio footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: auto;
+  color: var(--testo-tenue);
+  font-size: 8pt;
+}
+
+/* Telefono e finestre strette: una colonna sola. In stampa vale sempre il foglio A4. */
+/* Scorre solo la scheda, non la pagina sotto. */
+@media screen {
+  :root:has(> body > .scheda) {
+    overflow: hidden;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .scheda-comandi {
+    position: static;
+  }
+
+  .scheda-foglio {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 1.25rem var(--gutter);
+    font-size: 1rem;
+  }
+
+  .scheda-foglio :is(small, footer, .scheda-nota) {
+    font-size: var(--t-piccolo);
+  }
+
+  .scheda-apertura,
+  .scheda-colonne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scheda-evidenza {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@page scheda {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  /* Con la scheda aperta si stampa solo il foglio, senza l'app. */
+  body:has(> .scheda) {
+    background: #fff;
+  }
+
+  body:has(> .scheda) > :not(.scheda),
+  .scheda-comandi,
+  .scheda .link-fonte {
+    display: none;
+  }
+
+  .scheda {
+    position: static;
+    overflow: visible;
+    background: none;
+  }
+
+  .scheda-foglio {
+    page: scheda;
+    width: auto;
+    /* L'altezza utile del foglio (297 − 2 × 12 mm), meno un margine per gli arrotondamenti. */
+    min-height: 272mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .scheda .termine-glossario {
+    border: none;
+  }
+
+  .scheda-foglio :is(section > dl > div, li, .scheda-apertura, .scheda-evidenza) {
+    break-inside: avoid;
+  }
+}

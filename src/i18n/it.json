@@ -3410,6 +3410,124 @@
     "jsonScarica": "Scarica JSON",
     "vediGuida": "Vedi guida completa"
   },
+  "scheda": {
+    "apriNome": "Scheda riepilogativa",
+    "apriAiuto": "Una pagina A4 con misure, pezzi, filamenti e cose da comprare, da stampare o salvare in PDF.",
+    "apri": "Apri la scheda",
+    "etichetta": "Scheda riepilogativa di {nome}",
+    "stampa": "Stampa o salva in PDF",
+    "chiudi": "Chiudi",
+    "calcolo": "Preparo la scheda: {fatti} di {totali}…",
+    "errore": "La scheda non è stata preparata. Chiudila e riprova.",
+    "stampaAiuto": "Per il PDF scegli «Salva come PDF» tra le stampanti.",
+    "immagine": "Immagine di {nome}",
+    "sottotitolo": "Lampada {tipo} · {data}",
+    "titoli": {
+      "misure": "Misure",
+      "lampadina": "Lampadina",
+      "pezzi": "Pezzi da stampare",
+      "filamenti": "Filamenti",
+      "risultati": "Luce, stabilità e consumo",
+      "comprare": "Da comprare"
+    },
+    "misure": {
+      "paralume": "Paralume",
+      "parete": "Spessore della parete",
+      "base": "Base",
+      "zoccolo": "Altezza dello zoccolo",
+      "stelo": "Stelo",
+      "cavo": "Cavo fino al paralume",
+      "totale": "Altezza totale",
+      "peso": "Peso stimato",
+      "tondo": "⌀ {d} × {h} mm",
+      "scatola": "{x} × {y} × {z} mm",
+      "massima": "larga {d} mm, alta {h} mm",
+      "mm": "{v} mm",
+      "pesoValore": "{g} g"
+    },
+    "lampadina": {
+      "modello": "Modello",
+      "codice": "Codice",
+      "attacco": "Attacco",
+      "luce": "Potenza e luce",
+      "luceValore": "{w} W, {lm} lm",
+      "cct": "[[cct|Temperatura di colore]]",
+      "cctValore": "{k} K",
+      "daScegliere": "da scegliere"
+    },
+    "pezzi": {
+      "paralume": "Paralume",
+      "paralumeDiviso": "Pezzi del paralume",
+      "quantita": "×{n}"
+    },
+    "filamenti": {
+      "paralume": "Paralume",
+      "altri": {
+        "terra": "Zoccolo e altri pezzi",
+        "tavolo": "Base e altri pezzi",
+        "piantana": "Base, stelo e altri pezzi",
+        "sospensione": "Altri pezzi"
+      },
+      "daScegliere": "da scegliere",
+      "grammi": "{g} g",
+      "grammiEuro": "{g} g · {euro} €",
+      "alMassimo": "fino a {quantita}",
+      "sistema": "Cambio dei colori con {nome}: il filamento spurgato non è contato.",
+      "cambi": "[[cambio-colore-a-quota|Cambi di filamento]], dal piatto: {elenco}.",
+      "cambio": "a {mm} mm {nome}",
+      "cambiNelleIstruzioni": "Le quote dei [[cambio-colore-a-quota|cambi di filamento]] sono nelle istruzioni del file 3MF.",
+      "notaMassimo": "«Fino a» vale per pezzi pieni: con il riempimento dello slicer pesano meno."
+    },
+    "evidenza": {
+      "uscita": "Luce in uscita",
+      "persa": "Persa nel paralume",
+      "colore": "Colore della luce",
+      "notte": "Sul pavimento, di notte",
+      "lm": "{v} lm",
+      "percento": "{v}%",
+      "kelvin": "{v} K",
+      "lux": "{v} lx"
+    },
+    "risultati": {
+      "notte": "Di notte in soggiorno",
+      "livello": {
+        "sotto": "sotto i {min}–{max} lx indicativi",
+        "dentro": "nei {min}–{max} lx indicativi",
+        "sopra": "sopra i {min}–{max} lx indicativi"
+      },
+      "giorno": "Di giorno, alle {ora}",
+      "luxPavimento": "{v} lx sul pavimento",
+      "fld": "[[fattore-di-luce-diurna|Fattore di luce diurna]]",
+      "stabilita": "Stabilità",
+      "stabile": {
+        "stabile": "stabile, si ribalta oltre {gradi}°",
+        "attenzione": "poco stabile, si ribalta oltre {gradi}°",
+        "problema": "instabile, si ribalta oltre {gradi}°"
+      },
+      "appesa": "appesa, non serve",
+      "nonCalcolata": "non calcolata",
+      "calore": "Calore",
+      "caloreValore": "{esito}, parete a circa {gradi} °C",
+      "consumo": "Consumo in un anno",
+      "consumoValore": "{kwh} kWh, {ore} h al giorno",
+      "consumoEuro": "{kwh} kWh, {euro} € ({ore} h al giorno)"
+    },
+    "comprare": {
+      "lampadina": "Lampadina {nome}",
+      "lampadinaDaScegliere": "Lampadina, da scegliere nello step 3",
+      "alimentatore": "Alimentatore della striscia LED, se non è compreso",
+      "portalampada": "Portalampada {tipo} con foro M10×1, serracavo e [[marcatura-ce|marcatura CE]]",
+      "portalampadaGhiera": "Portalampada {tipo} con ghiera {filetto} e [[marcatura-ce|marcatura CE]]",
+      "portalampadaBatteria": "Portalampada {tipo} con foro M10×1, che regge soltanto la lampadina",
+      "tubetto": "Tubetto filettato M10×1 con due dadi",
+      "cavo": "Cavo con spina e interruttore",
+      "cavoSospensione": "Cavo di almeno {m} m e rosone da soffitto",
+      "tubo": "Tubo da ⌀ {d} mm, tagliato a {mm} mm",
+      "sabbia": "Sabbia asciutta per la base, circa {g} g",
+      "colla": "Colla per unire i pezzi del paralume"
+    },
+    "stime": "Stime, ±20–30% senza calibrazione."
+  },
   "tema": {
     "scuro": "Tema scuro",
     "aiuto": "Passa dal tema chiaro a quello scuro e viceversa. La scelta resta salvata in questo browser."

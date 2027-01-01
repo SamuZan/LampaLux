@@ -34,7 +34,7 @@ interface CampoPrezzoProps {
 }
 
 /** Prezzo facoltativo: vuoto = non impostato (null), l'app non usa prezzi predefiniti. */
-function CampoPrezzo({ etichetta, valore, onCambia }: CampoPrezzoProps) {
+export function CampoPrezzo({ etichetta, valore, onCambia }: CampoPrezzoProps) {
   const id = useId();
   const [testo, setTesto] = useState(valore === null ? '' : formattaNumero(valore, 2));
   const numero = leggiNumero(testo);

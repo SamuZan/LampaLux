@@ -3410,6 +3410,124 @@
     "jsonScarica": "Download JSON",
     "vediGuida": "See the full guide"
   },
+  "scheda": {
+    "apriNome": "Summary sheet",
+    "apriAiuto": "An A4 page with dimensions, parts, filaments and things to buy, to print or save as a PDF.",
+    "apri": "Open the sheet",
+    "etichetta": "Summary sheet for {nome}",
+    "stampa": "Print or save as PDF",
+    "chiudi": "Close",
+    "calcolo": "Preparing the sheet: {fatti} of {totali}…",
+    "errore": "The sheet could not be prepared. Close it and try again.",
+    "stampaAiuto": "For a PDF, choose “Save as PDF” among the printers.",
+    "immagine": "Image of {nome}",
+    "sottotitolo": "{tipo} lamp · {data}",
+    "titoli": {
+      "misure": "Dimensions",
+      "lampadina": "Bulb",
+      "pezzi": "Parts to print",
+      "filamenti": "Filaments",
+      "risultati": "Light, stability and energy",
+      "comprare": "To buy"
+    },
+    "misure": {
+      "paralume": "Shade",
+      "parete": "Wall thickness",
+      "base": "Base",
+      "zoccolo": "Plinth height",
+      "stelo": "Stem",
+      "cavo": "Cable down to the shade",
+      "totale": "Total height",
+      "peso": "Estimated weight",
+      "tondo": "⌀ {d} × {h} mm",
+      "scatola": "{x} × {y} × {z} mm",
+      "massima": "{d} mm wide, {h} mm high",
+      "mm": "{v} mm",
+      "pesoValore": "{g} g"
+    },
+    "lampadina": {
+      "modello": "Model",
+      "codice": "Code",
+      "attacco": "Cap",
+      "luce": "Power and light",
+      "luceValore": "{w} W, {lm} lm",
+      "cct": "[[cct|Colour temperature]]",
+      "cctValore": "{k} K",
+      "daScegliere": "to be chosen"
+    },
+    "pezzi": {
+      "paralume": "Shade",
+      "paralumeDiviso": "Shade pieces",
+      "quantita": "×{n}"
+    },
+    "filamenti": {
+      "paralume": "Shade",
+      "altri": {
+        "terra": "Plinth and other parts",
+        "tavolo": "Base and other parts",
+        "piantana": "Base, stem and other parts",
+        "sospensione": "Other parts"
+      },
+      "daScegliere": "to be chosen",
+      "grammi": "{g} g",
+      "grammiEuro": "{g} g · €{euro}",
+      "alMassimo": "up to {quantita}",
+      "sistema": "Colour changes with {nome}: purged filament is not counted.",
+      "cambi": "[[cambio-colore-a-quota|Filament changes]], from the plate: {elenco}.",
+      "cambio": "at {mm} mm {nome}",
+      "cambiNelleIstruzioni": "The heights of the [[cambio-colore-a-quota|filament changes]] are in the 3MF file instructions.",
+      "notaMassimo": "“Up to” is for solid parts: with the slicer's infill they weigh less."
+    },
+    "evidenza": {
+      "uscita": "Light coming out",
+      "persa": "Lost in the shade",
+      "colore": "Light colour",
+      "notte": "On the floor, at night",
+      "lm": "{v} lm",
+      "percento": "{v}%",
+      "kelvin": "{v} K",
+      "lux": "{v} lx"
+    },
+    "risultati": {
+      "notte": "At night, living room",
+      "livello": {
+        "sotto": "below the indicative {min}–{max} lx",
+        "dentro": "within the indicative {min}–{max} lx",
+        "sopra": "above the indicative {min}–{max} lx"
+      },
+      "giorno": "By day, at {ora}",
+      "luxPavimento": "{v} lx on the floor",
+      "fld": "[[fattore-di-luce-diurna|Daylight factor]]",
+      "stabilita": "Stability",
+      "stabile": {
+        "stabile": "stable, tips over beyond {gradi}°",
+        "attenzione": "not very stable, tips over beyond {gradi}°",
+        "problema": "unstable, tips over beyond {gradi}°"
+      },
+      "appesa": "hanging, not needed",
+      "nonCalcolata": "not calculated",
+      "calore": "Heat",
+      "caloreValore": "{esito}, wall at about {gradi} °C",
+      "consumo": "Energy in a year",
+      "consumoValore": "{kwh} kWh, {ore} h a day",
+      "consumoEuro": "{kwh} kWh, €{euro} ({ore} h a day)"
+    },
+    "comprare": {
+      "lampadina": "Bulb: {nome}",
+      "lampadinaDaScegliere": "Bulb, to be chosen in step 3",
+      "alimentatore": "Power supply for the LED strip, if not included",
+      "portalampada": "{tipo} lamp holder with M10×1 hole, cord grip and [[marcatura-ce|CE marking]]",
+      "portalampadaGhiera": "{tipo} lamp holder with {filetto} ring and [[marcatura-ce|CE marking]]",
+      "portalampadaBatteria": "{tipo} lamp holder with M10×1 hole, only to hold the bulb",
+      "tubetto": "M10×1 threaded tube with two nuts",
+      "cavo": "Cable with plug and switch",
+      "cavoSospensione": "Cable of at least {m} m and a ceiling rose",
+      "tubo": "⌀ {d} mm tube, cut to {mm} mm",
+      "sabbia": "Dry sand for the base, about {g} g",
+      "colla": "Glue to join the shade pieces"
+    },
+    "stime": "Estimates, ±20–30% without calibration."
+  },
   "tema": {
     "scuro": "Dark theme",
     "aiuto": "Switch between the light and dark theme. The choice stays saved in this browser."

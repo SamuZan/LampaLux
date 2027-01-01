@@ -9,6 +9,7 @@ import { SourceLink } from '../ui/SourceLink.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 import { datiTermici, materialeScelto } from './termicoProgetto.ts';
+import { motiviTermici } from './testiTermici.ts';
 
 const t = testi.passoMateriale.termico;
 
@@ -35,15 +36,6 @@ export function ControlloTermico() {
 
   const { esito } = dati;
   const fontiTg = scelto?.tipo === 'database' ? scelto.filamento.sourceIds : [];
-  const testiMotivi = esito.motivi.map((m) =>
-    formatta(t.motivi[m], {
-      margine: MARGINE_TG_K,
-      temperatura: formattaNumero(dati.lampadina.maxTempC ?? 0, 0),
-      modulo: formattaNumero(dati.modulo?.temperaturaC ?? 0, 0),
-      stima: dati.modulo?.stimata ? t.stimaModulo : '',
-      diffusore: formattaNumero(esito.temperaturaDiffusoreC ?? 0, 0),
-    }),
-  );
 
   return (
     <Richiudibile
@@ -84,7 +76,7 @@ export function ControlloTermico() {
         </p>
       ) : (
         <Warning livello={LIVELLO_AVVISO[esito.livello]} titolo={t.livelli[esito.livello]}>
-          {testiMotivi.map((testo) => (
+          {motiviTermici(dati).map((testo) => (
             <span key={testo} className="termico-motivo">
               <TestoConTermini testo={testo} />
             </span>

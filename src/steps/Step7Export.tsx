@@ -3,7 +3,7 @@
  * In evidenza i file da stampare; sotto le impostazioni di stampa, gli altri file e le istruzioni
  * per lo slicer.
  */
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useApp } from '../store/progetto.ts';
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useMappaParalume } from '../render/useMappaParalume.ts';
@@ -44,6 +44,9 @@ import { TestoRigaGuida } from './TestoRigaGuida.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { FinestraGuidaStampa } from '../app/FinestraGuidaStampa.tsx';
 
+// Porta con sé i calcoli del confronto: si carica solo quando si apre.
+const SchedaLampada = lazy(() => import('../app/SchedaLampada.tsx'));
+
 const mm = (n: number) => formattaNumero(n, 0);
 
 /** Lampadina scelta, anche dell'utente, con i lumen dell'alimentazione in uso; campi nulli se manca. */
@@ -78,6 +81,7 @@ export function Step7Export() {
   // Esito dell'ultimo export STL e nota del PNG, scritti sotto il pulsante (niente alert).
   const [esitoStl, setEsitoStl] = useState('');
   const [notaPng, setNotaPng] = useState('');
+  const [mostraScheda, setMostraScheda] = useState(false);
 
   // Isole sospese: bloccano l'STL.
   const isole = esiti.paralume.errore ? null : (esiti.isole?.numero ?? 0) > 0 ? esiti.isole : null;
@@ -302,6 +306,14 @@ export function Step7Export() {
               {esitoStl}
             </p>
           )}
+        </div>
+        {/* Scheda riepilogativa */}
+        <div className="export-item">
+          <div>
+            <strong>{testi.scheda.apriNome}</strong>
+            <Tooltip argomento={testi.scheda.apriNome}>{testi.scheda.apriAiuto}</Tooltip>
+          </div>
+          <button onClick={() => setMostraScheda(true)}>{testi.scheda.apri}</button>
         </div>
       </section>
 
@@ -533,6 +545,12 @@ export function Step7Export() {
           {testi.passoExport.vediGuida}
         </button>
       </Richiudibile>
+
+      {mostraScheda && (
+        <Suspense fallback={null}>
+          <SchedaLampada onChiudi={() => setMostraScheda(false)} />
+        </Suspense>
+      )}
 
       {/* Finestra guida stampa */}
       {mostraGuida && guida && (

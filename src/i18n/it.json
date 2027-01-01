@@ -3088,7 +3088,7 @@
     },
     "risultati": {
       "titolo": "Risultati",
-      "introduzione": "Stime calcolate dal modello fisico di Lampalux con la lampadina, la forma e il materiale scelti. Si aggiornano da sole quando cambi qualcosa negli step precedenti.",
+      "introduzione": "Stime per la lampadina, la forma e il materiale scelti.",
       "campoNonValido": "Numero non valido",
       "luce": {
         "titolo": "Luce",
@@ -3164,10 +3164,7 @@
     },
     "luceStanza": {
       "titolo": "Luce nella stanza",
-      "introduzione": {
-        "notte": "Quanta luce porta la lampada nella stanza, punto per punto, con la luce che rimbalza su pareti, soffitto e pavimento.",
-        "giorno": "Quanta luce arriva su pavimento, piano di lavoro e pareti dalla lampada e dalla luce del giorno, punto per punto, con la luce che rimbalza su pareti, soffitto e pavimento."
-      },
+      "introduzione": "Quanta luce arriva in ogni punto, contando anche quella che rimbalza su pareti, soffitto e pavimento.",
       "heatmap": {
         "etichetta": "Mostra la heatmap dei lux",
         "aiuto": {
@@ -3227,7 +3224,8 @@
         "superficie": "Superficie",
         "lampada": "Lampada",
         "giorno": "Luce del giorno",
-        "totale": "Totale"
+        "totale": "Totale",
+        "titoloBreve": "Lampada e luce del giorno"
       },
       "livelli": {
         "titolo": "Confronto con i livelli indicativi",
@@ -3254,7 +3252,7 @@
       }
     },
     "giorno": {
-      "titolo": "Giorno",
+      "titolo": "Sole e luce del giorno",
       "introduzione": "Quanta luce entra da finestre e porte, dal cielo e dal sole, a un'ora e in un giorno scelti. Con la lampada accesa i lux sono la somma delle due luci.",
       "modalita": {
         "legenda": "Simula",
@@ -3277,23 +3275,24 @@
         "doppia": "Quel giorno l'orologio segna quest'ora due volte (fine dell'ora legale): il sole è calcolato la prima volta, ancora con l'ora legale."
       },
       "animazione": {
+        "titolo": "Animazione e video",
+        "inCorso": "in corso",
         "avvia": "Avvia l'animazione dell'ora",
         "ferma": "Ferma l'animazione",
         "velocita": "Velocità",
         "velocitaValore": "{minuti} min al secondo"
       },
       "cielo": {
-        "legenda": "Cielo ([[cielo-cie|modello CIE]])",
         "legendaTesto": "Cielo",
         "sereno": "Sereno",
         "coperto": "Coperto",
-        "aiuto": "Con il cielo sereno entra anche il sole diretto; con il cielo coperto solo la luce del cielo."
+        "aiuto": "Con il cielo sereno entra anche il sole diretto, con quello coperto no ([[cielo-cie|modello CIE]])."
       },
       "lampada": {
         "etichettaTesto": "Lampada accesa di giorno",
         "aiuto": "Spenta, i lux sono solo quelli della luce del giorno."
       },
-      "senzaLuogo": "Per la luce del giorno serve il luogo della stanza (step 5, «Dove si trova»). Senza, si calcola solo il [[fattore-di-luce-diurna|fattore di luce diurna]].",
+      "senzaLuogo": "Senza il luogo della stanza (step 5, «Luogo e orientamento») la luce del sole e del cielo non è nei lux: si calcola solo il [[fattore-di-luce-diurna|fattore di luce diurna]].",
       "notteFuori": "Il sole è sotto l'orizzonte: fuori è buio.",
       "fld": {
         "titolo": "[[fattore-di-luce-diurna|Fattore di luce diurna]] sul piano di lavoro",
@@ -3319,7 +3318,8 @@
         "orario": "{ore}:{minuti}",
         "sullaLampada": "Ore di sole diretto sulla lampada (cielo sereno)",
         "intervallo": "dalle {da} alle {a}",
-        "maiSullaLampada": "Il sole diretto non arriva sulla lampada in questo giorno"
+        "maiSullaLampada": "Il sole diretto non arriva sulla lampada in questo giorno",
+        "riassunto": "sole {da}–{a}"
       },
       "video": {
         "titolo": "Registra video",
@@ -3339,7 +3339,7 @@
           "registratore": "Questo browser non sa registrare video (manca MediaRecorder). Prova con Chrome, Edge o Firefox.",
           "tela": "Questo browser non sa riprendere l'anteprima 3D (manca captureStream). Prova con Chrome, Edge o Firefox.",
           "webm": "Questo browser non sa registrare video in formato [[webm|WebM]]. Prova con Chrome, Edge o Firefox.",
-          "luogo": "Per sapere quando sorge e tramonta il sole serve il luogo della stanza (step 5, «Dove si trova»).",
+          "luogo": "Per sapere quando sorge e tramonta il sole serve il luogo della stanza (step 5, «Luogo e orientamento»).",
           "realistica": "Si registra solo la vista veloce: torna alla vista veloce dell'anteprima.",
           "anteprima": "L'anteprima 3D non è ancora pronta."
         },
@@ -3348,7 +3348,9 @@
           "vistaCambiata": "La vista dell'anteprima è cambiata durante la registrazione: riprova senza cambiarla.",
           "registratore": "Il browser ha interrotto la registrazione. Riprova, magari con una risoluzione più bassa."
         }
-      }
+      },
+      "luogoMancante": "Manca il luogo della stanza",
+      "indicaLuogo": "Indica il luogo"
     },
     "circadiano": {
       "titolo": "Luce e ritmo circadiano",

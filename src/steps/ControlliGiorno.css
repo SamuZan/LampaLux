@@ -6,6 +6,10 @@
   margin-bottom: 1.5rem;
 }
 
+.controlli-giorno + .avviso {
+  margin-bottom: 1.5rem;
+}
+
 .controlli-giorno p {
   margin: 0;
 }
@@ -36,6 +40,11 @@
 
 .controlli-giorno__ora {
   font-variant-numeric: tabular-nums;
+}
+
+/* L'ora si legge accanto all'etichetta («Ora 21:00»): i minuti dalla mezzanotte non dicono niente. */
+.controlli-giorno .slider-numero {
+  display: none;
 }
 
 .controlli-giorno__animazione {

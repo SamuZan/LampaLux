@@ -3088,7 +3088,7 @@
     },
     "risultati": {
       "titolo": "Results",
-      "introduzione": "Estimates calculated by the Lampalux physical model with the chosen bulb, shape and material. They update themselves when you change something in the previous steps.",
+      "introduzione": "Estimates for the chosen bulb, shape and material.",
       "campoNonValido": "Invalid number",
       "luce": {
         "titolo": "Light",
@@ -3164,10 +3164,7 @@
     },
     "luceStanza": {
       "titolo": "Light in the room",
-      "introduzione": {
-        "notte": "How much light the lamp brings into the room, point by point, with the light bouncing off walls, ceiling and floor.",
-        "giorno": "How much light reaches the floor, the work plane and the walls from the lamp and from daylight, point by point, with the light bouncing off walls, ceiling and floor."
-      },
+      "introduzione": "How much light reaches each point, including what bounces off walls, ceiling and floor.",
       "heatmap": {
         "etichetta": "Show the lux heatmap",
         "aiuto": {
@@ -3227,7 +3224,8 @@
         "superficie": "Surface",
         "lampada": "Lamp",
         "giorno": "Daylight",
-        "totale": "Total"
+        "totale": "Total",
+        "titoloBreve": "Lamp and daylight"
       },
       "livelli": {
         "titolo": "Comparison with indicative levels",
@@ -3254,7 +3252,7 @@
       }
     },
     "giorno": {
-      "titolo": "Daytime",
+      "titolo": "Sun and daylight",
       "introduzione": "How much light comes in through windows and doors, from the sky and the sun, at a chosen time and day. With the lamp on, the lux are the sum of the two lights.",
       "modalita": {
         "legenda": "Simulate",
@@ -3277,23 +3275,24 @@
         "doppia": "On that day the clock shows this hour twice (end of daylight saving time): the sun is calculated the first time, still in daylight saving time."
       },
       "animazione": {
+        "titolo": "Animation and video",
+        "inCorso": "running",
         "avvia": "Start the time animation",
         "ferma": "Stop the animation",
         "velocita": "Speed",
         "velocitaValore": "{minuti} min per second"
       },
       "cielo": {
-        "legenda": "Sky ([[cielo-cie|CIE model]])",
         "legendaTesto": "Sky",
         "sereno": "Clear",
         "coperto": "Overcast",
-        "aiuto": "With a clear sky direct sunlight comes in too; with an overcast sky only skylight."
+        "aiuto": "With a clear sky direct sunlight comes in too, with an overcast one it does not ([[cielo-cie|CIE model]])."
       },
       "lampada": {
         "etichettaTesto": "Lamp on during the day",
         "aiuto": "When off, the lux are only those of daylight."
       },
-      "senzaLuogo": "Daylight needs the room's location (step 5, “Where it is”). Without it, only the [[fattore-di-luce-diurna|daylight factor]] is calculated.",
+      "senzaLuogo": "Without the room's location (step 5, “Location and orientation”), light from the sun and sky is not in the lux: only the [[fattore-di-luce-diurna|daylight factor]] is calculated.",
       "notteFuori": "The sun is below the horizon: it is dark outside.",
       "fld": {
         "titolo": "[[fattore-di-luce-diurna|Daylight factor]] on the work plane",
@@ -3319,7 +3318,8 @@
         "orario": "{ore}:{minuti}",
         "sullaLampada": "Hours of direct sun on the lamp (clear sky)",
         "intervallo": "from {da} to {a}",
-        "maiSullaLampada": "Direct sun does not reach the lamp on this day"
+        "maiSullaLampada": "Direct sun does not reach the lamp on this day",
+        "riassunto": "sun {da}–{a}"
       },
       "video": {
         "titolo": "Record video",
@@ -3339,7 +3339,7 @@
           "registratore": "This browser cannot record video (MediaRecorder is missing). Try Chrome, Edge or Firefox.",
           "tela": "This browser cannot capture the 3D preview (captureStream is missing). Try Chrome, Edge or Firefox.",
           "webm": "This browser cannot record video in [[webm|WebM]] format. Try Chrome, Edge or Firefox.",
-          "luogo": "To know when the sun rises and sets, the room's location is needed (step 5, “Where it is”).",
+          "luogo": "To know when the sun rises and sets, the room's location is needed (step 5, “Location and orientation”).",
           "realistica": "Only the fast view is recorded: go back to the preview's fast view.",
           "anteprima": "The 3D preview is not ready yet."
         },
@@ -3348,7 +3348,9 @@
           "vistaCambiata": "The preview view changed during the recording: try again without changing it.",
           "registratore": "The browser stopped the recording. Try again, perhaps with a lower resolution."
         }
-      }
+      },
+      "luogoMancante": "The room's location is missing",
+      "indicaLuogo": "Set the location"
     },
     "circadiano": {
       "titolo": "Light and circadian rhythm",

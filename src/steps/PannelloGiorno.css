@@ -1,9 +1,8 @@
 /* Parte «Giorno» dello step 6 (compito 6.3) */
 
-.pannello-giorno {
+.pannello-giorno > .richiudibile-corpo > .richiudibile-contenuto {
   display: grid;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
 }
 
 .pannello-giorno h3,

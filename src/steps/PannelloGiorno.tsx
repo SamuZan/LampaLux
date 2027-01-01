@@ -6,10 +6,12 @@ import { quotaSopraSoglia, statisticheFattoreLuceDiurna } from '../physics/riepi
 import { albaTramonto, intervalliSoleSuPunto } from '../physics/sole.ts';
 import { apertureSole } from '../render/ingressoStanza.ts';
 import { useIlluminamento } from '../store/illuminamento.ts';
-import { useApp } from '../store/progetto.ts';
+import { ID_STEP, useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
+import { Warning } from '../ui/Warning.tsx';
 import { formattaOra } from './formattaOra.ts';
 import './PannelloGiorno.css';
 
@@ -107,7 +109,29 @@ function SoleDelGiorno({ latitudine, longitudine }: { latitudine: number; longit
   );
 }
 
-/** Parte «Giorno» dello step 6 (compito 6.3): fattore di luce diurna, alba e tramonto, sole sulla lampada. */
+/** Ciò che spiega i risultati di giorno, sempre in vista: manca il luogo, o fuori è buio. */
+export function AvvisiGiorno() {
+  const luogo = useLuogo();
+  const risultato = useIlluminamento((s) => s.risultato);
+  const vaiAStep = useApp((s) => s.vaiAStep);
+  if (luogo === null)
+    return (
+      <Warning livello="attenzione" titolo={t.luogoMancante}>
+        <p>
+          <TestoConTermini testo={t.senzaLuogo} />
+        </p>
+        <div className="base-azioni">
+          <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('stanza'))}>
+            {t.indicaLuogo}
+          </button>
+        </div>
+      </Warning>
+    );
+  const buioFuori = risultato?.giorno?.esternoOrizzontaleLx.totale === 0;
+  return buioFuori ? <p className="nota">{t.notteFuori}</p> : null;
+}
+
+/** «Sole e luce del giorno» (compito 6.3): fattore di luce diurna, alba e tramonto, sole sulla lampada. */
 export function PannelloGiorno({ livello }: { livello: LivelloLuce }) {
   const luogo = useLuogo();
   const { risultato, inCorso } = useIlluminamento();
@@ -121,19 +145,24 @@ export function PannelloGiorno({ livello }: { livello: LivelloLuce }) {
     () => (risultato ? quotaSopraSoglia([risultato.pavimento], sogliaLux) : null),
     [risultato, sogliaLux],
   );
-  const buioFuori = risultato?.giorno?.esternoOrizzontaleLx.totale === 0;
+  const data = useApp((s) => s.progetto.simulazione.data);
+  const latitudine = luogo?.latitudine ?? null;
+  const longitudine = luogo?.longitudine ?? null;
+  const ore = useMemo(() => {
+    if (latitudine === null || longitudine === null) return undefined;
+    const { alba, tramonto } = albaTramonto(data, latitudine, longitudine);
+    if (alba === null || tramonto === null) return undefined;
+    return formatta(t.sole.riassunto, { da: formattaOra(alba), a: formattaOra(tramonto) });
+  }, [data, latitudine, longitudine]);
 
   return (
-    <div className="pannello-giorno">
-      <h3>{t.titolo}</h3>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri pannello-giorno"
+      titolo={t.titolo}
+      riassunto={ore}
+    >
       <p className="nota">{t.introduzione}</p>
-
-      {luogo === null && (
-        <p className="nota">
-          <TestoConTermini testo={t.senzaLuogo} />
-        </p>
-      )}
-      {luogo !== null && buioFuori && <p className="nota">{t.notteFuori}</p>}
 
       <h4>
         <TestoConTermini testo={t.fld.titolo} />
@@ -181,6 +210,6 @@ export function PannelloGiorno({ livello }: { livello: LivelloLuce }) {
       )}
 
       {luogo !== null && <SoleDelGiorno {...luogo} />}
-    </div>
+    </Richiudibile>
   );
 }

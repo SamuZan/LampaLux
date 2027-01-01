@@ -13,6 +13,7 @@ import {
 } from '../store/azioniSimulazione.ts';
 import { useApp } from '../store/progetto.ts';
 import { Interruttore } from '../ui/Interruttore.tsx';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
 import { Slider } from '../ui/Slider.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
@@ -86,7 +87,7 @@ function ControlliOra() {
         }
         etichettaTesto={t.ora.etichettaTesto}
         unita={t.ora.unita}
-        aiuto={t.ora.aiuto}
+        aiuto={`${t.ora.aiuto} ${fuso ? formatta(t.ora.fuso, { fuso }) : t.ora.fusoSconosciuto}`}
         valore={ora}
         min={limiti.min}
         max={limiti.max}
@@ -98,30 +99,10 @@ function ControlliOra() {
           impostaOra(v);
         }}
       />
-      <p className="nota">{fuso ? formatta(t.ora.fuso, { fuso }) : t.ora.fusoSconosciuto}</p>
       <p className="nota controlli-giorno__avviso" role="status">
         {tipoOra === 'inesistente' ? t.ora.inesistente : tipoOra === 'doppia' ? t.ora.doppia : ''}
       </p>
 
-      <div className="controlli-giorno__animazione">
-        <button type="button" aria-pressed={animazione} onClick={() => setAnimazione((a) => !a)}>
-          {animazione ? t.animazione.ferma : t.animazione.avvia}
-        </button>
-        <SceltaOpzioni
-          legenda={t.animazione.velocita}
-          aspetto="compatta"
-          valore={velocita}
-          onCambia={setVelocita}
-          opzioni={VELOCITA.map((v) => ({
-            valore: v,
-            etichetta: formatta(t.animazione.velocitaValore, { minuti: v }),
-          }))}
-        />
-      </div>
-
-      <p className="controlli-giorno__termine">
-        <TestoConTermini testo={t.cielo.legenda} />
-      </p>
       <SceltaOpzioni
         legenda={t.cielo.legendaTesto}
         aspetto="compatta"
@@ -132,7 +113,9 @@ function ControlliOra() {
           { valore: 'coperto', etichetta: t.cielo.coperto },
         ]}
       />
-      <p className="nota">{t.cielo.aiuto}</p>
+      <p className="nota">
+        <TestoConTermini testo={t.cielo.aiuto} />
+      </p>
 
       <Interruttore
         etichetta={t.lampada.etichettaTesto}
@@ -141,7 +124,30 @@ function ControlliOra() {
         aiuto={t.lampada.aiuto}
       />
 
-      <RegistraVideo onInizio={() => setAnimazione(false)} />
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={t.animazione.titolo}
+        riassunto={animazione ? t.animazione.inCorso : undefined}
+      >
+        <div className="controlli-giorno__animazione">
+          <button type="button" aria-pressed={animazione} onClick={() => setAnimazione((a) => !a)}>
+            {animazione ? t.animazione.ferma : t.animazione.avvia}
+          </button>
+          <SceltaOpzioni
+            legenda={t.animazione.velocita}
+            aspetto="compatta"
+            valore={velocita}
+            onCambia={setVelocita}
+            opzioni={VELOCITA.map((v) => ({
+              valore: v,
+              etichetta: formatta(t.animazione.velocitaValore, { minuti: v }),
+            }))}
+          />
+        </div>
+
+        <RegistraVideo onInizio={() => setAnimazione(false)} />
+      </Richiudibile>
     </>
   );
 }

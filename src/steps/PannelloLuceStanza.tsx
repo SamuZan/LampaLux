@@ -169,7 +169,7 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
   return (
     <div className="pannello-luce">
       <h3>{t.titolo}</h3>
-      <p className="nota">{t.introduzione[modalita]}</p>
+      <p className="nota">{t.introduzione}</p>
 
       <Interruttore
         etichetta={t.heatmap.etichetta}
@@ -248,26 +248,6 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
           <p className="nota pannello-luce__stato" role="status">
             {inCorso ? t.calcolo : ''}
           </p>
-          {separati && (
-            <div className="pannello-luce__tabella">
-              <table>
-                <caption>{s.titolo}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{s.superficie}</th>
-                    <th scope="col">{s.lampada}</th>
-                    <th scope="col">{s.giorno}</th>
-                    <th scope="col">{s.totale}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <RigaSeparata nome={r.pavimento} medi={separati.pavimento} />
-                  <RigaSeparata nome={nomePianoLavoro} medi={separati.pianoLavoro} />
-                  <RigaSeparata nome={r.pareti} medi={separati.pareti} />
-                </tbody>
-              </table>
-            </div>
-          )}
           <div className="pannello-luce__tabella">
             <table>
               <caption>{r.titolo[modalita]}</caption>
@@ -295,6 +275,29 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
             onCambia={onCambiaLivello}
             stat={livello.superficie === 'pavimento' ? riepilogo.pavimento : riepilogo.pianoLavoro}
           />
+
+          {separati && (
+            <Richiudibile livello={4} className="gruppo-parametri" titolo={s.titoloBreve}>
+              <div className="pannello-luce__tabella">
+                <table>
+                  <caption>{s.titolo}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{s.superficie}</th>
+                      <th scope="col">{s.lampada}</th>
+                      <th scope="col">{s.giorno}</th>
+                      <th scope="col">{s.totale}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <RigaSeparata nome={r.pavimento} medi={separati.pavimento} />
+                    <RigaSeparata nome={nomePianoLavoro} medi={separati.pianoLavoro} />
+                    <RigaSeparata nome={r.pareti} medi={separati.pareti} />
+                  </tbody>
+                </table>
+              </div>
+            </Richiudibile>
+          )}
 
           <Richiudibile livello={4} className="gruppo-parametri" titolo={t.perdite.titolo}>
             <dl className="risultati-elenco">

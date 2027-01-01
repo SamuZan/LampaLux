@@ -23,7 +23,15 @@
 
 :root {
   color-scheme: light dark;
+}
 
+/*
+ * I colori si ridefiniscono anche nelle zone sempre scure (color-scheme: dark): la build traduce
+ * light-dark() per i browser che non lo conoscono, e lì una variabile ereditata dal root resterebbe
+ * del tema della pagina. Una nuova zona scura va aggiunta qui (tests/tema-zone-scure.test.ts).
+ */
+:root,
+:where(.inizio-barra, .vetrina, .inizio-luce, .pulsante-lingua--fisso, .anteprima--notte) {
   /* Giorno: carta e inchiostro. Notte: nero caldo e testo avorio. */
   --sfondo: light-dark(#ecece9, #0b0b0d);
   --superficie: light-dark(#f7f7f5, #141417);
@@ -48,7 +56,9 @@
   --alone: 255 181 71;
   /* Ombre e veli: inchiostro della notte (stessa tinta dei fondi), mai nero puro sui fondi colorati. */
   --ombra: 10 10 12;
+}
 
+:root {
   /* Tipografia: scala classica (14 · 16 · 18 · 21 · 24 · 36 px). */
   --carattere-testo: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --carattere-titoli: 'Marcellus', 'Times New Roman', serif;

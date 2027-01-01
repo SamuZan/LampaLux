@@ -191,7 +191,7 @@ function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geome
       )}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[Math.max(0.4, raggio * 3), 48]} />
-        <meshStandardMaterial color="#8a8494" roughness={0.95} />
+        <meshStandardMaterial color="#888683" roughness={0.95} />
       </mesh>
     </>
   );

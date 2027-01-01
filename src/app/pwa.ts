@@ -7,6 +7,8 @@ import {
 import { richiediPersistenza } from '../store/spazio.ts';
 import { inDesktop } from './desktop.ts';
 
+const INTERVALLO_CONTROLLO_MS = 10 * 60_000;
+
 /**
  * App installabile e offline (compito 8.1a): registra il service worker generato da
  * vite-plugin-pwa e collega gli eventi del browser allo store `usePwa`.
@@ -52,13 +54,16 @@ export function avviaPwa(): void {
         if (navigator.serviceWorker.controller) usePwa.getState().segnaOfflinePronto();
         if (!registrazione) return;
         // Cerca una nuova versione quando si torna sulla scheda o si ritrova la rete: chi tiene
-        // l'app aperta per giorni non resterebbe altrimenti alla versione vecchia.
+        // l'app aperta per giorni non resterebbe altrimenti alla versione vecchia. E anche ogni
+        // dieci minuti: GitHub Pages può servire il file vecchio per altrettanto dopo una
+        // pubblicazione, e chi ha aperto l'app in quel momento non avrebbe altri controlli.
         const controlla = () => {
           if (document.visibilityState === 'visible' && navigator.onLine)
             registrazione.update().catch(() => {});
         };
         document.addEventListener('visibilitychange', controlla);
         window.addEventListener('online', controlla);
+        window.setInterval(controlla, INTERVALLO_CONTROLLO_MS);
       },
       onRegisterError: (errore) => console.warn('Service worker non registrato', errore),
     });

@@ -253,6 +253,8 @@ export type Occupato =
       centro: Vertice;
       /** Lungo l'uscita, di lato, in altezza. */
       misure: Vertice;
+      /** Cilindro coricato lungo l'uscita, invece della scatola (cavo fuori dalla base). */
+      tondo?: true;
       gradi: number;
     };
 
@@ -306,6 +308,11 @@ export function postoPortalampada(
   return { parti, senzaPosto: false, alzaMm: null, spostaMm };
 }
 
+/** Diametro esterno massimo del cavo H03VV-F 2 × 0,75 mm² (fonte nexans-h03vv-f-2x075). */
+const DIAMETRO_CAVO_MM = 6.3;
+/** Pezzo di cavo disegnato fuori dalla base: fa vedere da che lato esce. Scelta di disegno. */
+const CAVO_FUORI_MM = 50;
+
 /** Cavo e power bank di una lampada appoggiata (coordinate della lampada, z dal piano). */
 export function occupatoDallaBase(
   lampada: ParametriLampada,
@@ -333,6 +340,16 @@ export function occupatoDallaBase(
       forma: 'scatola',
       centro: [(c * lungo) / 2, (s * lungo) / 2, alto / 2],
       misure: [lungo, passacavo, alto],
+      gradi,
+    });
+    const diametro = Math.min(DIAMETRO_CAVO_MM, passacavo);
+    const meta = lungo + CAVO_FUORI_MM / 2;
+    occupato.push({
+      tipo: 'cavo',
+      forma: 'scatola',
+      centro: [c * meta, s * meta, diametro / 2],
+      misure: [CAVO_FUORI_MM, diametro, diametro],
+      tondo: true,
       gradi,
     });
   }

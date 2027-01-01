@@ -241,11 +241,13 @@ describe('spazi già occupati', () => {
     }
   });
 
-  it('con il filo c’è il cavo fino al bordo, con il power bank la sua scatola', () => {
+  it('con il filo c’è il cavo fino al bordo e un pezzo fuori, con il power bank la sua scatola', () => {
     const tavolo = { ...lampada, tipo: 'tavolo' as const };
     const filo = occupatoDallaBase({ ...tavolo, alimentazione: { tipo: 'filo' } }, supporto);
-    expect(filo.map((o) => o.tipo)).toEqual(['cavo', 'cavo']);
+    expect(filo.map((o) => o.tipo)).toEqual(['cavo', 'cavo', 'cavo']);
     expect(filo[1]).toMatchObject({ centro: [45, 0, 6], misure: [90, 8, 12] });
+    // Fuori: dal bordo in poi, appoggiato al piano.
+    expect(filo[2]).toMatchObject({ centro: [115, 0, 3.15], misure: [50, 6.3, 6.3], tondo: true });
     const alimentazione = {
       tipo: 'power_bank' as const,
       misureMm: { l: 60, w: 100, h: 20 },

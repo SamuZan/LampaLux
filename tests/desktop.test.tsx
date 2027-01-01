@@ -60,6 +60,25 @@ describe('service worker', () => {
     expect(ascoltati).toContain('beforeinstallprompt');
   });
 
+  it('ricontrolla la versione ogni dieci minuti mentre la pagina è aperta', async () => {
+    fingiProtocollo('https:');
+    await avviaInProduzione();
+    const opzioni = (registerSW.mock.calls as unknown[][])[0]?.[0] as {
+      onRegisteredSW: (url: string, r: { update: () => Promise<void> }) => void;
+    };
+    vi.useFakeTimers();
+    try {
+      const update = vi.fn(() => Promise.resolve());
+      opzioni.onRegisteredSW('/sw.js', { update });
+      vi.advanceTimersByTime(9 * 60_000);
+      expect(update).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(60_000);
+      expect(update).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('nel desktop non si registra e beforeinstallprompt non si ascolta', async () => {
     fingiProtocollo('app:');
     const ascoltati = await avviaInProduzione();

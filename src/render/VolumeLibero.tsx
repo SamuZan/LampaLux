@@ -149,7 +149,13 @@ export function VolumeOccupato({ parte, tema }: { parte: Occupato; tema: 'light'
       const [x, y, z] = parte.centro;
       const [lungo, largo, alto] = parte.misure;
       // Dalle coordinate del generatore alla scena: (x, y, z) → (x, z, −y), come geometriaScena.ts.
-      corpo = new BoxGeometry(lungo * MM, alto * MM, largo * MM)
+      corpo = (
+        parte.tondo
+          ? new CylinderGeometry((alto / 2) * MM, (alto / 2) * MM, lungo * MM, 24).rotateZ(
+              Math.PI / 2,
+            )
+          : new BoxGeometry(lungo * MM, alto * MM, largo * MM)
+      )
         .rotateY((parte.gradi * Math.PI) / 180)
         .translate(x * MM, z * MM, -y * MM);
     }

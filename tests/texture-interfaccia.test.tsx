@@ -86,7 +86,7 @@ describe('sezione nello step 1', () => {
     useApp.setState({ progetto: p });
     render(<Step1Tipo />);
     const pulsanti = screen.queryAllByRole('button', { name: /^Texture d/ });
-    expect(pulsanti.map((b) => b.textContent)).toEqual(titolo ? [titolo] : []);
+    expect(pulsanti.map((b) => b.textContent)).toEqual(titolo ? [`${titolo}: Nessuna`] : []);
   });
 
   it('chiusa non crea le miniature; aperta le immagini si caricano quando servono', () => {
@@ -264,7 +264,8 @@ describe('controlli e aiuti', () => {
     fireEvent.change(document.querySelector('input[type=file]') as HTMLInputElement, {
       target: { files: [new File(['x'], nome, { type: 'image/png' })] },
     });
-    fireEvent.click(await screen.findByRole('radio', { name: /^Disegno/ }));
+    // L'editor si carica a parte: con il computer occupato ci mette più di un secondo.
+    fireEvent.click(await screen.findByRole('radio', { name: /^Disegno/ }, { timeout: 10_000 }));
     fireEvent.click(screen.getByRole('button', { name: t.editor.salva }));
     await waitFor(() => expect(base().texture.sorgente.tipo).toBe('immagine'));
     expect(base().texture.sorgente).toEqual({

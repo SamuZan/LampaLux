@@ -303,6 +303,16 @@ describe('ColorWheel', () => {
 });
 
 describe('Richiudibile', () => {
+  it('il riassunto si legge anche a sezione chiusa ed è nel nome del pulsante', () => {
+    render(
+      <Richiudibile titolo="Misure" riassunto="⌀ 150 × 200 mm">
+        Contenuto
+      </Richiudibile>,
+    );
+    screen.getByRole('button', { name: /^Misure: ?⌀ 150 × 200 mm$/, expanded: false });
+    expect(screen.queryByText('Contenuto')).toBeNull();
+  });
+
   it('pulsante disclosure: aria-expanded e aria-controls, contenuto creato alla prima apertura', async () => {
     const utente = userEvent.setup();
     render(<Richiudibile titolo="Misure">Contenuto</Richiudibile>);

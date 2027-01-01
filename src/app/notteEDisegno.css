@@ -47,8 +47,29 @@
   background: none;
 }
 
+/* Un filo, il titolo, un altro filo: lo spazio in fondo c'è solo a sezione aperta. */
+.app .gruppo-parametri.richiudibile {
+  margin-bottom: 0;
+}
+
+.app .gruppo-parametri > .richiudibile-corpo > .richiudibile-contenuto > :last-child {
+  margin-bottom: 1.5rem;
+}
+
 .app .gruppo-parametri > .richiudibile-titolo {
   font-size: var(--t-grande);
+}
+
+/* Un riquadro tra due sezioni: staccato dal filo di quella che segue. */
+.app .step > .gruppo.richiudibile {
+  margin-block: 0.75rem 1.25rem;
+}
+
+/* Sui telefoni stretti un titolo più piccolo lascia posto al valore accanto. */
+@media (max-width: 24rem) {
+  .app .gruppo-parametri > .richiudibile-titolo {
+    font-size: var(--t-medio);
+  }
 }
 
 .app .slider-numero {

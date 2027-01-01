@@ -6,6 +6,17 @@
   margin-bottom: 1.5rem;
 }
 
+.pannello-luce.richiudibile,
+.pannello-luce > .richiudibile {
+  display: block;
+  margin-block: 0;
+}
+
+.pannello-luce > .richiudibile-corpo > .richiudibile-contenuto {
+  display: grid;
+  gap: 0.75rem;
+}
+
 .pannello-luce h3,
 .pannello-luce h4,
 .pannello-luce p {

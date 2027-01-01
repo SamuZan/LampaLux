@@ -167,9 +167,9 @@ export function Step4Filamento({ children }: { children?: ReactNode }) {
         livello={3}
         className="gruppo-parametri"
         titolo={t.elenco.titolo}
+        riassunto={filamento?.brand}
         apertoIniziale
       >
-        <p className="nota">{t.elenco.introduzione}</p>
         {filamento && (
           <p className="filamento-scelto">
             <span className="colore-preview" style={{ backgroundColor: filamento.hex }} />

@@ -323,6 +323,7 @@ export function Step7Export() {
         livello={3}
         className="gruppo-parametri"
         titolo={testi.passoExport.titoloStampa}
+        riassunto={nomeStampante}
       >
         <p className="nota">{testi.passoExport.introduzioneStampa}</p>
 

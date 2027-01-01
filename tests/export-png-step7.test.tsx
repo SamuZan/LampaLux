@@ -68,7 +68,7 @@ describe('step 7, file da stampare e guida', () => {
     ).toBe(true);
     screen.getByRole('button', { name: testi.progetto.esportaStl });
     for (const t of ['titoloStampa', 'titoloDownload', 'titoloSlicer'] as const)
-      fireEvent.click(screen.getByRole('button', { name: testi.passoExport[t] }));
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${testi.passoExport[t]}`) }));
     for (const b of document.querySelectorAll('button'))
       expect(b.textContent || b.getAttribute('aria-label')).toBeTruthy();
   });

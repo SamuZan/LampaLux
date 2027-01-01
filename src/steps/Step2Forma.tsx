@@ -48,6 +48,17 @@ import { ModelloImportato } from './ModelloImportato.tsx';
 import { NotaStampa } from './NotaStampa.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { InsertoModulo } from './InsertoModulo.tsx';
+import {
+  riassuntoAttacco,
+  riassuntoDecorazioni,
+  riassuntoDiffusore,
+  riassuntoFori,
+  riassuntoMisure,
+  riassuntoParete,
+  riassuntoProfilo,
+  riassuntoSezione,
+  riassuntoStampa,
+} from './riassunti.ts';
 import { SezioneDiffusore } from './SezioneDiffusore.tsx';
 import {
   AVVISI_DIFFUSORE,
@@ -178,7 +189,7 @@ export function Step2Forma() {
           vaseMode ? AVVISI_SPIEGATI_VASE : p.modello ? [] : AVVISI_DIFFUSORE
         }
       />
-      <ModelloImportato />
+      {p.modello && <ModelloImportato />}
 
       {/* Con un modello importato la forma parametrica non si usa: le sue impostazioni restano salvate. */}
       {!p.modello && (
@@ -188,7 +199,7 @@ export function Step2Forma() {
             livello={3}
             className="gruppo-parametri"
             titolo={t.stampa.titolo}
-            apertoIniziale
+            riassunto={riassuntoStampa(p)}
           >
             <p className="nota">{t.stampa.introduzione}</p>
             <SceltaOpzioni
@@ -213,7 +224,13 @@ export function Step2Forma() {
           </Richiudibile>
 
           {/* Misure */}
-          <Richiudibile livello={3} className="gruppo-parametri" titolo={t.misure} apertoIniziale>
+          <Richiudibile
+            livello={3}
+            className="gruppo-parametri"
+            titolo={t.misure}
+            riassunto={riassuntoMisure(p)}
+            apertoIniziale
+          >
             <SliderParametro
               definizione={MISURE_PARALUME.altezza}
               valori={{ altezzaParalumeMm: p.altezzaMm }}
@@ -239,6 +256,7 @@ export function Step2Forma() {
             livello={3}
             className="gruppo-parametri"
             titolo={t.profilo.titolo}
+            riassunto={riassuntoProfilo(p)}
             apertoIniziale
           >
             <SceltaOpzioni
@@ -280,7 +298,12 @@ export function Step2Forma() {
           </Richiudibile>
 
           {/* Sezione */}
-          <Richiudibile livello={3} className="gruppo-parametri" titolo={t.sezione.titolo}>
+          <Richiudibile
+            livello={3}
+            className="gruppo-parametri"
+            titolo={t.sezione.titolo}
+            riassunto={riassuntoSezione(p)}
+          >
             <SceltaOpzioni
               aspetto="compatta"
               legenda={t.sezione.legenda}
@@ -303,7 +326,12 @@ export function Step2Forma() {
           </Richiudibile>
 
           {/* Decorazioni */}
-          <Richiudibile livello={3} className="gruppo-parametri" titolo={t.decorazioni.titolo}>
+          <Richiudibile
+            livello={3}
+            className="gruppo-parametri"
+            titolo={t.decorazioni.titolo}
+            riassunto={riassuntoDecorazioni(p)}
+          >
             <p className="nota">{t.decorazioni.intro}</p>
             {MODIFICATORI_DISPONIBILI.map((tipo) => {
               const voce = p.modificatori.find((m) => m.tipo === tipo);
@@ -336,7 +364,12 @@ export function Step2Forma() {
           {!vaseMode && (
             <>
               {/* Fori */}
-              <Richiudibile livello={3} className="gruppo-parametri" titolo={t.fori.titolo}>
+              <Richiudibile
+                livello={3}
+                className="gruppo-parametri"
+                titolo={t.fori.titolo}
+                riassunto={riassuntoFori(p)}
+              >
                 <SceltaOpzioni<SceltaFori>
                   aspetto="compatta"
                   legenda={t.fori.legenda}
@@ -386,7 +419,12 @@ export function Step2Forma() {
               </Richiudibile>
 
               {/* Parete: spessore e rilievo */}
-              <Richiudibile livello={3} className="gruppo-parametri" titolo={t.parete.titolo}>
+              <Richiudibile
+                livello={3}
+                className="gruppo-parametri"
+                titolo={t.parete.titolo}
+                riassunto={riassuntoParete(p)}
+              >
                 <SceltaOpzioni
                   aspetto="compatta"
                   legenda={t.parete.ugello.legenda}
@@ -457,7 +495,12 @@ export function Step2Forma() {
               </Richiudibile>
 
               {/* Attacco */}
-              <Richiudibile livello={3} className="gruppo-parametri" titolo={t.attacco.titolo}>
+              <Richiudibile
+                livello={3}
+                className="gruppo-parametri"
+                titolo={t.attacco.titolo}
+                riassunto={riassuntoAttacco(p)}
+              >
                 <Interruttore
                   etichetta={t.attacco.integrato}
                   aiuto={t.attacco.aiutoIntegrato}
@@ -545,7 +588,12 @@ export function Step2Forma() {
               </Richiudibile>
 
               {/* Diffusore: si incastra sulla guida dell'attacco (compito 9.2c). */}
-              <Richiudibile livello={3} className="gruppo-parametri" titolo={t.diffusore.titolo}>
+              <Richiudibile
+                livello={3}
+                className="gruppo-parametri"
+                titolo={t.diffusore.titolo}
+                riassunto={riassuntoDiffusore(p)}
+              >
                 <SezioneDiffusore
                   paralume={p}
                   lampadina={lampadina}
@@ -555,6 +603,9 @@ export function Step2Forma() {
               </Richiudibile>
             </>
           )}
+
+          {/* In fondo: serve solo a chi ha già disegnato il paralume altrove. */}
+          <ModelloImportato />
         </>
       )}
     </section>

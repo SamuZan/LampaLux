@@ -31,8 +31,8 @@
   justify-self: start;
 }
 
-.base-modelli .scelta-opzioni {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+.base-modelli .scelta--schede .scelta-opzioni {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
 }
 
 .base-crea .scelta-illustrazione svg.base-miniatura-pianta {

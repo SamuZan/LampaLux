@@ -22,6 +22,7 @@ import { useApp } from '../store/progetto.ts';
 import { Interruttore } from '../ui/Interruttore.tsx';
 import { LegendaLux } from '../ui/LegendaLux.tsx';
 import { formattaNumero } from '../ui/numeri.ts';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SceltaOpzioni } from '../ui/SceltaOpzioni.tsx';
 import { Slider } from '../ui/Slider.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
@@ -205,6 +206,7 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
               />
             </>
           )}
+          <LegendaLux scala={scalaHeatmap(modalita, heatmapGiorno)} />
         </>
       )}
 
@@ -224,8 +226,6 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
           impostaAltezzaPianoLavoro(v);
         }}
       />
-
-      <LegendaLux scala={scalaHeatmap(modalita, heatmapGiorno)} />
 
       {senzaLampada && (
         <p className="nota">
@@ -296,39 +296,40 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
             stat={livello.superficie === 'pavimento' ? riepilogo.pavimento : riepilogo.pianoLavoro}
           />
 
-          <h4>{t.perdite.titolo}</h4>
-          <dl className="risultati-elenco">
-            {!senzaLampada && (
-              <div className="risultato-riga">
-                <dt>{t.perdite.finestre}</dt>
-                <dd>{perdita(riepilogo.lumenPersiFinestre)}</dd>
-              </div>
-            )}
-            {!senzaLampada && riepilogo.lumenPersiPorte > 0 && (
-              <div className="risultato-riga">
-                <dt>{t.perdite.porte}</dt>
-                <dd>{perdita(riepilogo.lumenPersiPorte)}</dd>
-              </div>
-            )}
-            {luceGiorno && (
-              <div className="risultato-riga">
-                <dt>{t.perdite.giorno}</dt>
-                <dd>
-                  {formatta(t.perdite.valoreGiorno, {
-                    lumen: formattaNumero(luceGiorno.lumenUsciti, 0),
-                    percento: formattaNumero(
-                      entratiGiorno > 0 ? (luceGiorno.lumenUsciti / entratiGiorno) * 100 : 0,
-                      0,
-                    ),
-                    entrati: formattaNumero(entratiGiorno, 0),
-                  })}
-                </dd>
-              </div>
-            )}
-          </dl>
-          <p className="nota">
-            <TestoConTermini testo={t.perdite.nota} />
-          </p>
+          <Richiudibile livello={4} className="gruppo-parametri" titolo={t.perdite.titolo}>
+            <dl className="risultati-elenco">
+              {!senzaLampada && (
+                <div className="risultato-riga">
+                  <dt>{t.perdite.finestre}</dt>
+                  <dd>{perdita(riepilogo.lumenPersiFinestre)}</dd>
+                </div>
+              )}
+              {!senzaLampada && riepilogo.lumenPersiPorte > 0 && (
+                <div className="risultato-riga">
+                  <dt>{t.perdite.porte}</dt>
+                  <dd>{perdita(riepilogo.lumenPersiPorte)}</dd>
+                </div>
+              )}
+              {luceGiorno && (
+                <div className="risultato-riga">
+                  <dt>{t.perdite.giorno}</dt>
+                  <dd>
+                    {formatta(t.perdite.valoreGiorno, {
+                      lumen: formattaNumero(luceGiorno.lumenUsciti, 0),
+                      percento: formattaNumero(
+                        entratiGiorno > 0 ? (luceGiorno.lumenUsciti / entratiGiorno) * 100 : 0,
+                        0,
+                      ),
+                      entrati: formattaNumero(entratiGiorno, 0),
+                    })}
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <p className="nota">
+              <TestoConTermini testo={t.perdite.nota} />
+            </p>
+          </Richiudibile>
         </>
       )}
     </div>

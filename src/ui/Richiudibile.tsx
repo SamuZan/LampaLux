@@ -4,6 +4,8 @@ export interface RichiudibileProps {
   /** Testo del pulsante, sempre visibile. */
   titolo: ReactNode;
   children: ReactNode;
+  /** Il valore della sezione in poche parole, accanto al titolo: si legge anche da chiusa. */
+  riassunto?: ReactNode;
   className?: string;
   /**
    * Con un livello il titolo è un'intestazione (h3 / h4) con il pulsante dentro: si usa per le
@@ -38,6 +40,7 @@ const senzaAnimazioni = () =>
 export function Richiudibile({
   titolo,
   children,
+  riassunto,
   className,
   livello,
   apertoIniziale = false,
@@ -82,6 +85,13 @@ export function Richiudibile({
       title={typeof titolo === 'string' ? titolo : undefined}
     >
       <span className="richiudibile-testo">{titolo}</span>
+      {riassunto && (
+        <>
+          {/* Per i lettori di schermo: «Misure: ⌀ 150 × 200 mm», non due parole attaccate. */}
+          <span className="solo-lettori">: </span>
+          <span className="richiudibile-riassunto">{riassunto}</span>
+        </>
+      )}
     </button>
   );
 

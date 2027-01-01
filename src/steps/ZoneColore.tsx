@@ -209,6 +209,7 @@ export function ZoneColore() {
       livello={3}
       className="gruppo-parametri"
       titolo={t.titolo}
+      riassunto={attive ? formatta(testi.riassunti.fasce, { n: zone.length }) : testi.riassunti.no}
       apertoIniziale={attive}
     >
       <p className="nota">

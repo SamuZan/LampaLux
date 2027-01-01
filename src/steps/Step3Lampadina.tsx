@@ -39,6 +39,7 @@ import {
 import { FormLampadina } from './FormLampadina.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
 import { MenuFiltri } from './MenuFiltri.tsx';
+import { riassuntoLuce } from './riassunti.ts';
 import { SchedaLampadina } from './SchedaLampadina.tsx';
 import './Step3Lampadina.css';
 
@@ -143,9 +144,9 @@ export function Step3Lampadina() {
         livello={3}
         className="gruppo-parametri"
         titolo={t.elenco.titolo}
+        riassunto={scelta?.brand}
         apertoIniziale
       >
-        <p className="nota">{t.elenco.introduzione}</p>
         {scelta && (
           <p className="lampadina-scelta">
             {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
@@ -269,7 +270,12 @@ export function Step3Lampadina() {
         )}
       </Richiudibile>
 
-      <Richiudibile livello={3} className="gruppo-parametri" titolo={t.luce.titolo} apertoIniziale>
+      <Richiudibile
+        livello={3}
+        className="gruppo-parametri"
+        titolo={t.luce.titolo}
+        riassunto={riassuntoLuce(stato)}
+      >
         {scelta ? (
           <>
             <ComeSiAccende lampadina={scelta} />

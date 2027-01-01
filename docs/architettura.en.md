@@ -137,7 +137,7 @@ Live examples: `npm run dev`, then http://localhost:5173/#esempi-ui (`src/pages/
 
 **Glossary** (`src/data/glossary.it.json`, validated by `src/data/glossario.ts`): `{ "voci": [{ "id": "kebab-case", "termine", "categoria", "definizione" (max 3 sentences), "esempio", "correlati": [id…] }] }`. `categoria` is one of the themes in `CATEGORIE_GLOSSARIO` (light, colour, bulbs, materials, printing, room, simulation; labels in `it.json` → `glossario.categorie`): the panel shows the list grouped by theme, alphabetical within each theme, also while searching.
 
-**Terms inside it.json texts**: write `[[id|word]]` (or `[[id]]` to show the glossary term) and show the text with `<TestoConTermini testo={…} />` (`src/ui/TestoConTermini.tsx`, parser in `src/ui/termini.ts`). A test checks that every id exists in the glossary. Step headers use `src/steps/IntestazioneStep.tsx` (title + introduction from `it.json` → `step.<id>`).
+**Terms inside it.json texts**: write `[[id|word]]` (or `[[id]]` to show the glossary term) and show the text with `<TestoConTermini testo={…} />` (`src/ui/TestoConTermini.tsx`, parser in `src/ui/termini.ts`). A test checks that every id exists in the glossary. Step headers use `src/steps/IntestazioneStep.tsx` (title + one-line `breve`; `introduzione`, the full text, opens from the "?"; from `it.json` → `step.<id>`). Next to each section title is its current value ("Dimensions  ⌀ 150 × 200 mm"): `riassunto` prop of `src/ui/Richiudibile.tsx`, texts computed in `src/steps/riassunti.ts`. Only essential sections, and those with a problem, start open.
 
 ## Credits and sources: infrastructure
 

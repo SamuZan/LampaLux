@@ -42,7 +42,8 @@ export function ControlloTermico() {
       livello={3}
       className="gruppo-parametri controllo-termico"
       titolo={t.titolo}
-      apertoIniziale
+      riassunto={testi.riassunti.termico[esito.livello]}
+      apertoIniziale={esito.livello !== 'ok' || Boolean(dati.diffusore?.tocca)}
     >
       <dl className="termico-valori">
         <div>

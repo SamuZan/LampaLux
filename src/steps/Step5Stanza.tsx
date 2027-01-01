@@ -52,6 +52,13 @@ import { Warning } from '../ui/Warning.tsx';
 import { ControlliLuce } from './ControlliLuce.tsx';
 import { coordinateDaIndirizzoOsm, indirizzoRicercaOsm } from './coordinateOsm.ts';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
+import {
+  riassuntoAperture,
+  riassuntoArredi,
+  riassuntoLuce,
+  riassuntoLuogo,
+  riassuntoStanza,
+} from './riassunti.ts';
 
 const t = testi.passoStanza;
 
@@ -120,7 +127,7 @@ function SezioneMisure() {
       livello={3}
       className="gruppo-parametri stanza-sezione"
       titolo={t.misure.titolo}
-      apertoIniziale
+      riassunto={riassuntoStanza(stanza)}
     >
       {MISURE.map((chiave) => (
         <Slider
@@ -399,6 +406,7 @@ function SezioneFinestrePorte() {
       livello={3}
       className="gruppo-parametri stanza-sezione"
       titolo={t.aperture.titolo}
+      riassunto={riassuntoAperture(stanza)}
     >
       <p>{t.aperture.introduzione}</p>
       {aperture.length === 0 ? (
@@ -519,7 +527,8 @@ function SchedaArredo({ arredo: a, indice, aperto, onCambia }: SchedaArredoProps
 
 function SezioneArredi() {
   const id = useId();
-  const arredi = useApp((s) => s.progetto.stanza.arredi);
+  const stanza = useApp((s) => s.progetto.stanza);
+  const { arredi } = stanza;
   // Una scheda aperta alla volta: l'elenco resta corto anche con molti mobili.
   const [apertoId, setApertoId] = useState<string | null>(null);
 
@@ -530,7 +539,12 @@ function SezioneArredi() {
   };
 
   return (
-    <Richiudibile livello={3} className="gruppo-parametri stanza-sezione" titolo={t.arredi.titolo}>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri stanza-sezione"
+      titolo={t.arredi.titolo}
+      riassunto={riassuntoArredi(stanza)}
+    >
       <p>{t.arredi.introduzione}</p>
 
       <div className="stanza-aggiungi" role="group" aria-labelledby={`${id}-aggiungi`}>
@@ -622,7 +636,8 @@ function SezionePosizioneLampada() {
 
 /** Le regolazioni della luce dello step 3, per provarle direttamente nella stanza. */
 function SezioneLuce() {
-  const scelta = lampadinaScelta(useApp((s) => s.progetto.lampadina));
+  const luce = useApp((s) => s.progetto.lampadina);
+  const scelta = lampadinaScelta(luce);
   const vaiAStep = useApp((s) => s.vaiAStep);
   const l = testi.passoLampadina.luce;
 
@@ -631,6 +646,7 @@ function SezioneLuce() {
       livello={3}
       className="gruppo-parametri stanza-sezione"
       titolo={t.lampada.luce.titolo}
+      riassunto={riassuntoLuce(luce)}
     >
       {scelta ? (
         <>
@@ -864,6 +880,7 @@ function SezioneGeo() {
       livello={3}
       className="gruppo-parametri stanza-sezione"
       titolo={t.geo.titolo}
+      riassunto={riassuntoLuogo({ geo })}
       aperto={aperta}
       onCambia={imposta}
     >

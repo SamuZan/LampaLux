@@ -11,6 +11,7 @@ import { ediOcchi, rapportoMelanopico, type EdiOcchi } from '../physics/melanopi
 import { useIlluminamento } from '../store/illuminamento.ts';
 import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
@@ -60,8 +61,12 @@ export function PannelloCircadiano({ luce }: PannelloCircadianoProps) {
   const fontiSoglie = SOGLIE_MELANOPICHE.sourceIds;
 
   return (
-    <div className="pannello-luce">
-      <h3>{t.titolo}</h3>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri pannello-luce"
+      titolo={t.titolo}
+      riassunto={!giorno && giudizio ? t.giudizio[giudizio] : undefined}
+    >
       <p className="nota">
         <TestoConTermini testo={t.introduzione} />
       </p>
@@ -157,6 +162,6 @@ export function PannelloCircadiano({ luce }: PannelloCircadianoProps) {
         </>
       )}
       <Warning livello="attenzione">{t.nonMedico}</Warning>
-    </div>
+    </Richiudibile>
   );
 }

@@ -4,6 +4,7 @@ import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
+import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { Warning } from '../ui/Warning.tsx';
 
@@ -56,8 +57,13 @@ export function ModelloImportato() {
   };
 
   return (
-    <div className="gruppo-parametri modello-importato">
-      <h3>{t.titolo}</h3>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri modello-importato"
+      titolo={t.titolo}
+      riassunto={modello?.nomeFile}
+      apertoIniziale={modello !== null}
+    >
       {modello ? (
         <>
           <p>
@@ -100,6 +106,6 @@ export function ModelloImportato() {
         {stato.tipo === 'lettura' && <p>{t.lettura}</p>}
         {stato.tipo === 'errore' && <Warning livello="problema">{stato.testo}</Warning>}
       </div>
-    </div>
+    </Richiudibile>
   );
 }

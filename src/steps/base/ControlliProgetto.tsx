@@ -15,6 +15,7 @@ import { useEsitoGeometria } from '../../store/esitoGeometria.ts';
 import { ID_STEP, useApp } from '../../store/progetto.ts';
 import type { Alimentazione, Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
+import { Richiudibile } from '../../ui/Richiudibile.tsx';
 import { TestoConTermini } from '../../ui/TestoConTermini.tsx';
 import { calcolaStabilita } from '../stabilitaProgetto.ts';
 import { ID_STABILITA, PARTI_BASE } from './contestoBase.ts';
@@ -161,66 +162,77 @@ export function ControlliProgetto({ contesto }: { contesto: ContestoBase }) {
   const vaiAllaStabilita = () => {
     const pannello = document.getElementById(ID_STABILITA);
     pannello?.scrollIntoView({ block: 'start' });
-    pannello?.querySelector('button')?.focus({ preventScroll: true });
+    const pulsante = pannello?.querySelector('button');
+    if (pulsante?.getAttribute('aria-expanded') === 'false') pulsante.click();
+    pulsante?.focus({ preventScroll: true });
   };
+
+  // In vista solo ciò che chiede attenzione; il resto è una riga da aprire.
+  const daVedere = righe.filter((r) => r.esito !== 'ok');
+  const aPosto = righe.filter((r) => r.esito === 'ok');
+  const voce = ({ id, esito, testo, siSistema, adatta }: (typeof righe)[number]) => (
+    <li key={id} className={`base-controllo base-controllo--${esito}`} data-regola={id}>
+      <span className="base-controllo-icona" aria-hidden="true">
+        {ICONE[esito]}
+      </span>
+      <div>
+        <p>
+          <strong>{nomeRegola(id, lampada)}</strong>
+          <span className="base-controllo-esito">{t.esiti[esito]}</span>
+        </p>
+        <p>
+          <TestoConTermini testo={testo} />
+        </p>
+        {esito !== 'ok' && (siSistema || CON_USCITA.includes(id)) && (
+          <div className="base-azioni">
+            {(siSistema || adatta) && (
+              <button
+                type="button"
+                aria-label={
+                  adatta
+                    ? undefined
+                    : formatta(t.sistemaEtichetta, { regola: nomeRegola(id, lampada) })
+                }
+                onClick={() => sistema(id)}
+              >
+                {adatta ? t.cambiaAlimentazione[adatta] : t.sistema}
+              </button>
+            )}
+            {id === 'luce' && (
+              <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('lampadina'))}>
+                {t.cambiaLampadina}
+              </button>
+            )}
+            {/* Se basta allargare la base c'è già «Sistema»: il paralume non c'entra. */}
+            {id === 'batteria' && !siSistema && (
+              <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('forma'))}>
+                {t.vaiForma}
+              </button>
+            )}
+            {id === 'stabilita' && (
+              <button type="button" onClick={vaiAllaStabilita}>
+                {t.vaiStabilita}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </li>
+  );
 
   return (
     <section className="base-controlli" aria-labelledby="titolo-controlli-base">
       <h4 id="titolo-controlli-base" ref={titolo} tabIndex={-1}>
         {t.titolo}
       </h4>
-      <p className="nota">{t.introduzione}</p>
-      <ul>
-        {righe.map(({ id, esito, testo, siSistema, adatta }) => (
-          <li key={id} className={`base-controllo base-controllo--${esito}`} data-regola={id}>
-            <span className="base-controllo-icona" aria-hidden="true">
-              {ICONE[esito]}
-            </span>
-            <div>
-              <p>
-                <strong>{nomeRegola(id, lampada)}</strong>
-                <span className="base-controllo-esito">{t.esiti[esito]}</span>
-              </p>
-              <p>
-                <TestoConTermini testo={testo} />
-              </p>
-              {esito !== 'ok' && (siSistema || CON_USCITA.includes(id)) && (
-                <div className="base-azioni">
-                  {(siSistema || adatta) && (
-                    <button
-                      type="button"
-                      aria-label={
-                        adatta
-                          ? undefined
-                          : formatta(t.sistemaEtichetta, { regola: nomeRegola(id, lampada) })
-                      }
-                      onClick={() => sistema(id)}
-                    >
-                      {adatta ? t.cambiaAlimentazione[adatta] : t.sistema}
-                    </button>
-                  )}
-                  {id === 'luce' && (
-                    <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('lampadina'))}>
-                      {t.cambiaLampadina}
-                    </button>
-                  )}
-                  {/* Se basta allargare la base c'è già «Sistema»: il paralume non c'entra. */}
-                  {id === 'batteria' && !siSistema && (
-                    <button type="button" onClick={() => vaiAStep(ID_STEP.indexOf('forma'))}>
-                      {t.vaiForma}
-                    </button>
-                  )}
-                  {id === 'stabilita' && (
-                    <button type="button" onClick={vaiAllaStabilita}>
-                      {t.vaiStabilita}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {daVedere.length > 0 && <ul>{daVedere.map(voce)}</ul>}
+      {aPosto.length > 0 && (
+        <Richiudibile
+          titolo={aPosto.length === 1 ? t.unoAPosto : formatta(t.aPosto, { n: aPosto.length })}
+        >
+          <ul>{aPosto.map(voce)}</ul>
+        </Richiudibile>
+      )}
       {righe.some((r) => r.esito === 'corretta') && <p className="nota">{t.notaCorretta}</p>}
       <p role="status" className="nota">
         {fatto}

@@ -136,36 +136,43 @@
     "tipo": {
       "nome": "Type",
       "titolo": "What lamp do you want to build?",
+      "breve": "This sets the height, the base and how the shade is held.",
       "introduzione": "Choose whether the lamp will stand on the floor, on a stand, on a table or hang from the ceiling. This choice sets the height, the base and how the shade is held. Lampalux also checks that the lamp will not tip over by calculating its [[baricentro|centre of gravity]]."
     },
     "forma": {
       "nome": "Shape",
       "titolo": "The shape of the shade",
+      "breve": "It decides how the lamp looks when off and the shadows it casts when on.",
       "introduzione": "Draw the shade by choosing the profile, the cross-section, the decorations and any holes. The shape decides how the lamp looks when off and the shadows it casts when on: holes let direct light through, walls filter it. Lampalux checks that it can be printed on your printer, for example that there are no [[sbalzo|overhangs]] that are too steep."
     },
     "lampadina": {
       "nome": "Bulb",
       "titolo": "The bulb",
+      "breve": "Real bulbs, with data from the official datasheets. You can also add your own.",
       "introduzione": "Choose the bulb from the database or enter your own. Its [[lumen|lumens]] tell you how much light it produces and the [[cct|colour temperature]] tells you whether it is warm or cool. Together with the shade, they are the starting point of the whole simulation."
     },
     "materiale": {
       "nome": "Material",
       "titolo": "The shade material",
+      "breve": "Real filaments: colour and thickness decide how much light comes out.",
       "introduzione": "Choose the filament you will print the shade with. The colour, the thickness and the [[trasmissione|transmission]] of the material decide how much light comes out and in what colour. Lampalux also checks that the bulb's heat will not deform the plastic, comparing it with its [[tg|Tg]]."
     },
     "stanza": {
       "nome": "Room",
       "titolo": "The room",
+      "breve": "Light walls send back more light; windows are used for daylight.",
       "introduzione": "Describe the room where you will put the lamp: size, wall colours, windows, doors and main furniture. Light walls send more light back into the room ([[riflettanza|reflectance]]), and the windows are used to simulate daylight."
     },
     "simulazione": {
       "nome": "Simulation",
       "titolo": "Light by day and by night",
+      "breve": "The numbers are estimates: without calibrating the material the error can be as much as 20–30%.",
       "introduzione": "See how the lamp lights the room at night and how the sun comes in by day, with the shadows cast by the shade. The numbers, such as the [[lux|lux]] on the table top, are estimates: without material calibration the error can be roughly 20–30%."
     },
     "export": {
       "nome": "Export",
       "titolo": "Export and print",
+      "breve": "The files for the printer, the summary sheet and the project to reopen later.",
       "introduzione": "Download the files to print the shade and the other parts, with printing instructions, and the project to reopen later. You can also export an [[ies|IES]] file with the light distribution, for use in lighting design software."
     }
   },
@@ -358,7 +365,6 @@
     },
     "filtri": {
       "titolo": "Filters",
-      "aiuto": "Choose one filter at a time: the next one appears afterwards. The options depend on the ones already chosen.",
       "scegli": "Choose…",
       "tutti": "All",
       "azzera": "Clear filters"
@@ -1391,7 +1397,6 @@
       },
       "controlli": {
         "titolo": "Design checks",
-        "introduzione": "Lampalux checks the base while you draw it.",
         "esiti": {
           "ok": "Fine",
           "corretta": "Corrected by Lampalux",
@@ -1473,7 +1478,9 @@
           "base": "The power bank does not fit in a base {valore} mm wide: at least {limite} are needed. Until it fits, the compartment is not made.",
           "paralume": "In the floor lamp the power bank sits under the shade, which is {valore} mm wide at the bottom: about {limite} are needed. Widen it in step 2. Until it fits, the compartment is not made.",
           "troppoGrande": "The power bank does not fit in any base that can be suggested: check its dimensions."
-        }
+        },
+        "unoAPosto": "1 check passed",
+        "aPosto": "{n} checks passed"
       },
       "fianchi": {
         "dritto": "Straight",
@@ -2065,8 +2072,7 @@
   },
   "passoLampadina": {
     "elenco": {
-      "titolo": "Bulbs in the database",
-      "introduzione": "Real bulbs, with values taken from the official datasheets. Choose one to see its datasheet and adjust its light.",
+      "titolo": "Bulbs",
       "conteggio": "{n} bulbs",
       "conteggioUna": "1 bulb",
       "nessuna": "No bulbs with these filters.",
@@ -2567,8 +2573,7 @@
   },
   "passoMateriale": {
     "elenco": {
-      "titolo": "Filaments in the database",
-      "introduzione": "Real filaments, with values taken from the official databases. Choose one to see its datasheet and use its physical values.",
+      "titolo": "Filaments",
       "conteggio": "{n} filaments",
       "nessuna": "No filaments with these filters.",
       "trovati": "Filaments found",
@@ -4101,5 +4106,42 @@
       "vai": "See them on the start page"
     },
     "indice": "Guide contents"
+  },
+  "riassunti": {
+    "mm": "{v} mm",
+    "tondo": "⌀ {d} × {h} mm",
+    "alta": "{v} mm high",
+    "largaAlta": "{l} wide, {h} mm high",
+    "nessuna": "None",
+    "nessuno": "None",
+    "si": "Yes",
+    "no": "No",
+    "conRilievo": "{spessore}, with relief",
+    "spenta": "Off",
+    "lumen": "{lumen} lm",
+    "lumenCct": "{lumen} lm, {cct} K",
+    "stanza": "{l} × {p} × {h} m",
+    "finestra": "1 window",
+    "finestre": "{n} windows",
+    "porta": "1 door",
+    "porte": "{n} doors",
+    "daIndicare": "Not set",
+    "fasce": "{n} bands",
+    "stabilita": {
+      "stabile": "Stable",
+      "attenzione": "Not very stable",
+      "problema": "Unstable"
+    },
+    "stampa": {
+      "spessore": "With thickness",
+      "vase_mode": "Single wall"
+    },
+    "termico": {
+      "ok": "Safe",
+      "attenzione": "Caution",
+      "problema": "May deform",
+      "sconosciuto": "Incomplete"
+    },
+    "indicato": "Set"
   }
 }

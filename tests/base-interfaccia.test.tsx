@@ -35,7 +35,13 @@ const radio = (legenda: string, valore: string) => {
 const inizio = (v: 'pronta' | 'crea') => radio(t.inizio.legenda, v);
 const modello = (id: string) => radio(t.legendaModelli, id);
 const pulsante = (name: string) => screen.getByRole('button', { name });
+/** I controlli riusciti stanno in un elenco chiuso: si apre prima di leggerli. */
+const mostraAPosto = () => {
+  const b = screen.queryByRole('button', { name: /controll[oi] a posto$/ });
+  if (b?.getAttribute('aria-expanded') === 'false') fireEvent.click(b);
+};
 const regola = (id: string) => {
+  mostraAPosto();
   const riga = document.querySelector<HTMLElement>(`[data-regola="${id}"]`);
   if (!riga) throw new Error(`Regola assente: ${id}`);
   return riga;
@@ -106,6 +112,7 @@ describe('base pronta', () => {
         fireEvent.click(modello(m.id));
         expect(base()).toMatchObject({ modo: 'personalizzata', ...m.misure[tipo] });
         expect(modello(m.id).checked).toBe(true);
+        mostraAPosto();
         expect(document.querySelectorAll('.base-controllo--ok').length).toBeGreaterThan(4);
         expect(document.querySelectorAll('.base-controllo:not(.base-controllo--ok)')).toHaveLength(
           0,
@@ -301,7 +308,7 @@ describe('texture sul fianco disegnato', () => {
     p.lampada.base.texture.sorgente = { tipo: 'motivo', id: 'godronatura', parametri: {} };
     useApp.setState({ progetto: p });
     render(<SezioneTexture />);
-    fireEvent.click(screen.getByRole('button', { name: testi.passoTipo.texture.titolo }));
+    fireEvent.click(screen.getByRole('button', { name: /^Texture d/ }));
     expect(screen.getByText(testi.passoTipo.texture.ripiani)).toBeTruthy();
     expect(screen.queryByText(testi.passoTipo.texture.sbalzi)).toBeNull();
   });

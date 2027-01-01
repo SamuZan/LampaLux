@@ -132,6 +132,7 @@ describe('step 3', () => {
     expect(screen.queryByRole('button', { name: passaggio.allarga })).toBeNull();
     fireEvent.click(pulsante(c.power_bank));
     expect(lampada().alimentazione.tipo).toBe('power_bank');
+    fireEvent.click(screen.getByRole('button', { name: /^Regola la luce/ }));
     expect(screen.getByText(/Autonomia stimata/)).toBeTruthy();
     fireEvent.click(pulsante(passaggio.allarga));
     expect(screen.queryByRole('button', { name: passaggio.allarga })).toBeNull();

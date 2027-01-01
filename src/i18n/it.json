@@ -136,36 +136,43 @@
     "tipo": {
       "nome": "Tipo",
       "titolo": "Che lampada vuoi costruire?",
+      "breve": "Da qui dipendono l'altezza, la base e il modo in cui il paralume si regge.",
       "introduzione": "Scegli se la lampada starà a terra, su una piantana, su un tavolo o appesa al soffitto. Da questa scelta dipendono l'altezza, la base e il modo in cui il paralume si regge. Lampalux controlla anche che la lampada non si ribalti, calcolando il suo [[baricentro|baricentro]]."
     },
     "forma": {
       "nome": "Forma",
       "titolo": "La forma del paralume",
+      "breve": "Decide l'aspetto da spenta e le ombre da accesa.",
       "introduzione": "Disegna il paralume scegliendo il profilo, la sezione, le decorazioni e gli eventuali fori. La forma decide l'aspetto della lampada spenta e le ombre che proietta da accesa: i fori lasciano passare la luce diretta, le pareti la filtrano. Lampalux controlla che si possa stampare con la tua stampante, per esempio che non ci siano [[sbalzo|sbalzi]] troppo inclinati."
     },
     "lampadina": {
       "nome": "Lampadina",
       "titolo": "La lampadina",
+      "breve": "Lampadine vere, con i dati delle schede ufficiali. Puoi aggiungere anche la tua.",
       "introduzione": "Scegli la lampadina dal database o inseriscine una tua. I suoi [[lumen|lumen]] dicono quanta luce produce e la [[cct|temperatura di colore]] dice se è calda o fredda. Insieme al paralume, sono il punto di partenza di tutta la simulazione."
     },
     "materiale": {
       "nome": "Materiale",
       "titolo": "Il materiale del paralume",
+      "breve": "Filamenti veri: colore e spessore decidono quanta luce esce.",
       "introduzione": "Scegli il filamento con cui stamperai il paralume. Il colore, lo spessore e la [[trasmissione|trasmissione]] del materiale decidono quanta luce esce e di che colore. Lampalux controlla anche che il calore della lampadina non deformi la plastica, confrontandolo con la sua [[tg|Tg]]."
     },
     "stanza": {
       "nome": "Stanza",
       "titolo": "La stanza",
+      "breve": "Le pareti chiare rimandano più luce; le finestre servono per il giorno.",
       "introduzione": "Descrivi la stanza in cui metterai la lampada: misure, colori delle pareti, finestre, porte e mobili principali. Le pareti chiare rimandano più luce nella stanza ([[riflettanza|riflettanza]]), e le finestre servono a simulare la luce del giorno."
     },
     "simulazione": {
       "nome": "Simulazione",
       "titolo": "Luce di giorno e di notte",
+      "breve": "I numeri sono stime: senza calibrare il materiale l'errore può arrivare al 20–30%.",
       "introduzione": "Guarda come la lampada illumina la stanza di notte e come entra il sole di giorno, con le ombre proiettate dal paralume. I numeri, come i [[lux|lux]] sul piano del tavolo, sono stime: senza calibrazione del materiale l'errore può arrivare indicativamente al 20–30%."
     },
     "export": {
       "nome": "Esporta",
       "titolo": "Esporta e stampa",
+      "breve": "I file per la stampante, la scheda riepilogativa e il progetto da riaprire.",
       "introduzione": "Scarica i file per stampare il paralume e le altre parti, con le istruzioni di stampa, e il progetto da riaprire più tardi. Puoi anche esportare un file [[ies|IES]] con la distribuzione della luce, da usare nei programmi di progettazione dell'illuminazione."
     }
   },
@@ -358,7 +365,6 @@
     },
     "filtri": {
       "titolo": "Filtri",
-      "aiuto": "Scegli un filtro alla volta: il successivo compare dopo. Le opzioni dipendono da quelli già scelti.",
       "scegli": "Scegli…",
       "tutti": "Tutti",
       "azzera": "Azzera i filtri"
@@ -1391,7 +1397,6 @@
       },
       "controlli": {
         "titolo": "Controlli di progetto",
-        "introduzione": "Lampalux controlla la base mentre la disegni.",
         "esiti": {
           "ok": "A posto",
           "corretta": "Corretto da Lampalux",
@@ -1473,7 +1478,9 @@
           "base": "Il power bank non entra in una base larga {valore} mm: ne servono almeno {limite}. Finché non entra, il vano non viene fatto.",
           "paralume": "Nella lampada da terra il power bank sta sotto il paralume, che in basso è largo {valore} mm: ne servono circa {limite}. Allargalo nello step 2. Finché non entra, il vano non viene fatto.",
           "troppoGrande": "Il power bank non entra in nessuna base che si possa proporre: controlla le sue misure."
-        }
+        },
+        "unoAPosto": "1 controllo a posto",
+        "aPosto": "{n} controlli a posto"
       },
       "fianchi": {
         "dritto": "Dritto",
@@ -2065,8 +2072,7 @@
   },
   "passoLampadina": {
     "elenco": {
-      "titolo": "Lampadine del database",
-      "introduzione": "Lampadine vere, con i valori presi dalle schede tecniche ufficiali. Scegline una per vederne la scheda e regolarne la luce.",
+      "titolo": "Lampadine",
       "conteggio": "{n} lampadine",
       "conteggioUna": "1 lampadina",
       "nessuna": "Nessuna lampadina con questi filtri.",
@@ -2567,8 +2573,7 @@
   },
   "passoMateriale": {
     "elenco": {
-      "titolo": "Filamenti del database",
-      "introduzione": "Filamenti veri, con i valori presi dai database ufficiali. Scegline uno per vederne la scheda e usare i suoi valori fisici.",
+      "titolo": "Filamenti",
       "conteggio": "{n} filamenti",
       "nessuna": "Nessun filamento con questi filtri.",
       "trovati": "Filamenti trovati",
@@ -4101,5 +4106,42 @@
       "vai": "Guardale nella pagina di inizio"
     },
     "indice": "Indice della guida"
+  },
+  "riassunti": {
+    "mm": "{v} mm",
+    "tondo": "⌀ {d} × {h} mm",
+    "alta": "alta {v} mm",
+    "largaAlta": "larga {l}, alta {h} mm",
+    "nessuna": "Nessuna",
+    "nessuno": "Nessuno",
+    "si": "Sì",
+    "no": "No",
+    "conRilievo": "{spessore}, con rilievo",
+    "spenta": "Spenta",
+    "lumen": "{lumen} lm",
+    "lumenCct": "{lumen} lm, {cct} K",
+    "stanza": "{l} × {p} × {h} m",
+    "finestra": "1 finestra",
+    "finestre": "{n} finestre",
+    "porta": "1 porta",
+    "porte": "{n} porte",
+    "daIndicare": "Da indicare",
+    "fasce": "{n} fasce",
+    "stabilita": {
+      "stabile": "Stabile",
+      "attenzione": "Poco stabile",
+      "problema": "Instabile"
+    },
+    "stampa": {
+      "spessore": "Con spessore",
+      "vase_mode": "Parete singola"
+    },
+    "termico": {
+      "ok": "Sicuro",
+      "attenzione": "Attenzione",
+      "problema": "Può deformarsi",
+      "sconosciuto": "Incompleto"
+    },
+    "indicato": "Indicato"
   }
 }

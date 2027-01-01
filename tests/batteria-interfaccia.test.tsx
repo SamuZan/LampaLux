@@ -25,7 +25,15 @@ const alimentazione = (v: 'filo' | 'batteria') => {
   if (!radio) throw new Error(`manca ${v}`);
   return radio;
 };
-const regola = (id: string) => document.querySelector<HTMLElement>(`[data-regola="${id}"]`);
+/** I controlli riusciti stanno in un elenco chiuso: si apre prima di leggerli. */
+const mostraAPosto = () => {
+  const b = screen.queryByRole('button', { name: /controll[oi] a posto$/ });
+  if (b?.getAttribute('aria-expanded') === 'false') fireEvent.click(b);
+};
+const regola = (id: string) => {
+  mostraAPosto();
+  return document.querySelector<HTMLElement>(`[data-regola="${id}"]`);
+};
 
 function prepara(modifica: (p: Progetto) => void) {
   const p = creaProgettoPredefinito('Prova');
@@ -148,6 +156,7 @@ describe('step 3', () => {
     fireEvent.click(pulsante(c.cambiaAlimentazione.lampadina_ricaricabile));
     expect(lampada().alimentazione.tipo).toBe('lampadina_ricaricabile');
     expect(screen.queryByText(luce.alimentazione.soloBatteria)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Regola la luce/ }));
     expect(screen.getByText(/Autonomia dichiarata: 6 ore/)).toBeTruthy();
     cleanup();
     prepara((p) => {

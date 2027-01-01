@@ -95,7 +95,13 @@ export function PannelloStabilita() {
   }
 
   return (
-    <Richiudibile livello={3} className="gruppo-parametri" titolo={t.titolo} apertoIniziale>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri"
+      titolo={t.titolo}
+      riassunto={r.stato === 'calcolato' ? testi.riassunti.stabilita[r.livello] : undefined}
+      apertoIniziale={r.stato === 'calcolato' && r.livello !== 'stabile'}
+    >
       <p className="nota">
         <TestoConTermini testo={t.introduzione} />
       </p>

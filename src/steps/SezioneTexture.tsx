@@ -12,6 +12,7 @@ import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { fiancoSenzaRilievo } from './base/baseProgetto.ts';
 import { MISURE_LAMPADA } from './misure.ts';
 import { NotaStampa } from './NotaStampa.tsx';
+import { riassuntoTexture } from './riassunti.ts';
 import { SceltaTexture } from './SceltaTexture.tsx';
 import { SliderParametro } from './SliderParametro.tsx';
 import { cambiaTexture } from './textureProgetto.ts';
@@ -53,6 +54,7 @@ export function SezioneTexture() {
       livello={3}
       className="gruppo-parametri"
       titolo={zoccolo ? t.titoloZoccolo : t.titolo}
+      riassunto={riassuntoTexture(lampada)}
     >
       <p className="nota">
         <TestoConTermini testo={t.introduzione} />

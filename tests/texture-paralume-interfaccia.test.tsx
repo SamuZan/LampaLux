@@ -27,7 +27,7 @@ function apri(iniziali: LivelloTexture[] = []) {
   p.paralume.parete.rilievo = { attivo: true, profonditaMm: 1.5, livelli: iniziali };
   useApp.setState({ progetto: p });
   render(<Step2Forma />);
-  fireEvent.click(screen.getByRole('button', { name: testi.passoForma.parete.titolo }));
+  fireEvent.click(screen.getByRole('button', { name: /^Parete:/ }));
 }
 const premi = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 

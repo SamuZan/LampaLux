@@ -68,7 +68,6 @@ export function MenuFiltri<C extends string>({
       aperto={aperto}
       onCambia={onCambiaAperto}
     >
-      <p className="nota">{t.aiuto}</p>
       <div className="filtri">
         {campi.slice(0, tendineVisibili(campi, scelte)).map((campo) => (
           <Tendina

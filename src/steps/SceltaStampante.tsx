@@ -14,6 +14,7 @@ import { Richiudibile } from '../ui/Richiudibile.tsx';
 import { formattaNumero } from '../ui/numeri.ts';
 import { Slider } from '../ui/Slider.tsx';
 import { SourceLink } from '../ui/SourceLink.tsx';
+import { nomeStampante, riassuntoStampante } from './riassunti.ts';
 
 const t = testi.passoTipo.stampante;
 
@@ -24,10 +25,6 @@ const PER_MARCA = [...new Set(STAMPANTI.map((s) => s.marca))].map((marca) => ({
 }));
 
 const mm = (n: number) => formattaNumero(n, 0);
-
-/** «Bambu Lab A1», ma «Original Prusa MK4S» invece di «Prusa Research Original Prusa MK4S». */
-const nomeStampante = (s: { marca: string; modello: string }) =>
-  s.modello.includes(s.marca.split(' ')[0] ?? s.marca) ? s.modello : `${s.marca} ${s.modello}`;
 
 /**
  * Scelta della stampante: il volume di stampa decide se i pezzi entrano o vanno divisi, l'ugello
@@ -61,7 +58,12 @@ export function SceltaStampanteGruppo() {
   const personalizzata = scelta.id === STAMPANTE_PERSONALIZZATA;
 
   return (
-    <Richiudibile livello={3} className="gruppo-parametri" titolo={t.titolo}>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri"
+      titolo={t.titolo}
+      riassunto={riassuntoStampante(scelta.id)}
+    >
       <p className="nota">{t.introduzione}</p>
       <div className="campo-stampante">
         <label htmlFor={id}>{t.etichetta}</label>

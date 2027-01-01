@@ -11,6 +11,7 @@ import { contestoBase, ID_STABILITA, PARTI_BASE } from './base/contestoBase.ts';
 import { SezioneBase } from './base/SezioneBase.tsx';
 import { IllustrazioneTipo } from './IllustrazioneTipo.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
+import { riassuntoCavo, riassuntoStelo } from './riassunti.ts';
 import { SceltaStampanteGruppo } from './SceltaStampante.tsx';
 import { MISURE_LAMPADA } from './misure.ts';
 import { PannelloStabilita } from './PannelloStabilita.tsx';
@@ -84,6 +85,7 @@ export function Step1Tipo() {
           livello={3}
           className="gruppo-parametri"
           titolo={t.stelo.titolo}
+          riassunto={riassuntoStelo(lampada)}
           apertoIniziale
         >
           <SliderParametro
@@ -112,6 +114,7 @@ export function Step1Tipo() {
           livello={3}
           className="gruppo-parametri"
           titolo={t.sospensione.titolo}
+          riassunto={riassuntoCavo(lampada)}
           apertoIniziale
         >
           <SliderParametro

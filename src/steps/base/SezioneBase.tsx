@@ -5,6 +5,7 @@ import { useApp } from '../../store/progetto.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { Richiudibile } from '../../ui/Richiudibile.tsx';
 import { SceltaOpzioni } from '../../ui/SceltaOpzioni.tsx';
+import { riassuntoBase } from '../riassunti.ts';
 import { conModello } from './baseProgetto.ts';
 import { useContestoBase } from './contestoBase.ts';
 import { ControlliProgetto } from './ControlliProgetto.tsx';
@@ -59,7 +60,13 @@ export function SezioneBase() {
   };
 
   return (
-    <Richiudibile livello={3} className="gruppo-parametri" titolo={t.titolo} apertoIniziale>
+    <Richiudibile
+      livello={3}
+      className="gruppo-parametri"
+      titolo={t.titolo}
+      riassunto={riassuntoBase(lampada)}
+      apertoIniziale
+    >
       <SceltaOpzioni
         legenda={t.inizio.legenda}
         valore={crea ? 'crea' : 'pronta'}

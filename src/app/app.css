@@ -848,7 +848,25 @@ button.pericolo {
   font-size: var(--t-titolo);
 }
 
+/* Il «?» (1,5rem) sta nello spazio che il titolo tiene libero dopo l'ultima parola: così vanno a
+   capo insieme, mai il «?» da solo. */
+.step-titolo {
+  margin-bottom: 0.35rem;
+}
+
+.step .step-titolo h2 {
+  display: inline;
+  margin: 0;
+  padding-right: 2.25rem;
+}
+
+.step-titolo .tooltip {
+  margin-left: -1.6rem;
+  vertical-align: 0.3em;
+}
+
 .step-introduzione {
+  margin: 0 0 1rem;
   color: var(--testo-tenue);
   line-height: 1.6;
 }

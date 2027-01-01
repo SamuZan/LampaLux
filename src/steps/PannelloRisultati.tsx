@@ -229,7 +229,15 @@ export function PannelloRisultati({ luceParalume }: PannelloRisultatiProps) {
         )}
       </Richiudibile>
 
-      <Richiudibile livello={4} className="gruppo-parametri" titolo={t.energia.titolo}>
+      <Richiudibile
+        livello={4}
+        className="gruppo-parametri"
+        titolo={t.energia.titolo}
+        riassunto={
+          r.energia &&
+          formatta(t.energia.valoreKwh, { valore: formattaNumero(r.energia.kwhAnno, 1) })
+        }
+      >
         <Slider
           etichetta={t.energia.ore}
           etichettaTesto={t.energia.ore}

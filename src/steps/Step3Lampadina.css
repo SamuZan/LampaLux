@@ -75,10 +75,14 @@
   gap: 0.15rem;
   width: 100%;
   text-align: left;
+  white-space: normal;
 }
 
-.step .lampadina-scegli[aria-pressed='true'] {
+/* La scelta si vede dal bordo della scheda: il pulsante dentro non si riempie di nero. */
+.app .step .lampadina-scegli[aria-pressed='true'] {
   border-color: var(--accento);
+  background: none;
+  color: inherit;
 }
 
 /* Badge e pulsante «Scheda» sulla stessa riga. */

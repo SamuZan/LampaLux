@@ -111,6 +111,26 @@ export function applicaPreset(l: Lampadina, preset: PresetLuce): Partial<StatoLu
   };
 }
 
+/**
+ * Colore e luminosità dalla ruota. Un colore nuovo si vede subito: la quota di bianco torna a zero
+ * (si rimette con «Dal colore al bianco»). Cambiare la sola luminosità non la tocca.
+ */
+export function scegliColore(
+  { colore }: StatoLuce,
+  h: number,
+  s: number,
+  intensita: number,
+): Partial<StatoLuce> {
+  const nuovo = h !== colore.h || s !== colore.s;
+  return { colore: { h, s, v: 1 }, intensita, ...(nuovo ? { bianco: 0 } : {}) };
+}
+
+/** Temperatura del bianco: se si vedeva solo il colore, torna la luce bianca. */
+export const scegliCct = (stato: StatoLuce, r: Regolazioni, cctK: number): Partial<StatoLuce> => ({
+  cctK,
+  ...(r.bianco && stato.bianco === 0 ? { bianco: 1 } : {}),
+});
+
 // ── Lumen con un colore ──────────────────────────────────────────────────────────────────────
 
 /** Colore HSV (tonalità in gradi, saturazione e valore 0–1) → RGB sRGB codificato 0–1. */

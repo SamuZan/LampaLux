@@ -5,6 +5,7 @@ import type {
   MeshIndicizzata,
   RisultatoGeometria,
   RisultatoSupporto,
+  TipoParte,
   VolumeZona,
 } from '../../geometry/tipi.ts';
 import { formatta } from '../../i18n/formatta.ts';
@@ -135,6 +136,30 @@ export function cambiDelPezzo(
   return { inizio, cambi };
 }
 
+/** Filamenti del file, nell'ordine degli slot: fasce dal basso, altre parti, diffusore. */
+function idFilamenti(progetto: Progetto, parti: readonly { tipo: TipoParte }[]): (string | null)[] {
+  const { materiale } = progetto;
+  const modo = modoColore(progetto);
+  const elenco = tratti(materiale);
+  const ids: (string | null)[] =
+    modo === 'uno' ? [materiale.filamentId ?? elenco[0]?.filamentId ?? null] : [];
+  for (const t of elenco) if (modo !== 'uno' && !ids.includes(t.filamentId)) ids.push(t.filamentId);
+  const principale = materiale.filamentId ?? ids[0] ?? null;
+  if (parti.some((p) => p.tipo !== 'diffusore') && !ids.includes(principale)) ids.push(principale);
+  const idDiffusore = filamentoDiffusore(progetto);
+  if (parti.some((p) => p.tipo === 'diffusore') && !ids.includes(idDiffusore))
+    ids.push(idDiffusore);
+  return ids;
+}
+
+/** Gli stessi filamenti prima di creare il file, per le istruzioni dello step 7. */
+export const filamentiProgetto = (
+  progetto: Progetto,
+  parti: readonly { tipo: TipoParte }[],
+  database: readonly Filamento[] = FILAMENTI,
+): Filamento3mf[] =>
+  idFilamenti(progetto, parti).map((id) => filamento3mf(id, progetto.materiale, database));
+
 export interface Ingresso3mf {
   progetto: Progetto;
   /** Paralume a qualità «stampa», con i pezzi e i volumi delle zone se servono. */
@@ -203,18 +228,13 @@ export function contenuto3mf({
   const vase = progetto.paralume.parete.modalita === 'vase_mode';
   const altezzaStratoMm = materiale.stampa.altezzaStratoMm;
 
-  // Filamenti: quelli delle fasce dal basso, poi il principale per le altre parti.
-  const ids: (string | null)[] =
-    modo === 'uno' ? [materiale.filamentId ?? elenco[0]?.filamentId ?? null] : [];
-  for (const t of elenco) if (modo !== 'uno' && !ids.includes(t.filamentId)) ids.push(t.filamentId);
-  const principale = materiale.filamentId ?? ids[0] ?? null;
   const parti = supporto?.parti ?? [];
-  if (parti.some((p) => p.tipo !== 'diffusore') && !ids.includes(principale)) ids.push(principale);
+  const ids = idFilamenti(progetto, parti);
+  const principale = materiale.filamentId ?? ids[0] ?? null;
   // Il diffusore (compito 9.2c) è un oggetto con il suo filamento e, se può, in vase mode su un
   // piatto suo, come solido pieno (diffusore.ts).
   const conDiffusore = parti.some((p) => p.tipo === 'diffusore');
   const idDiffusore = filamentoDiffusore(progetto);
-  if (conDiffusore && !ids.includes(idDiffusore)) ids.push(idDiffusore);
   const diffusoreVase = diffusoreInVase(progetto);
   const filamenti = ids.map((id) => filamento3mf(id, materiale, database));
   const indice = (id: string | null) => Math.max(0, ids.indexOf(id));

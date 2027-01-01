@@ -1243,6 +1243,8 @@
     "orientamento": "The parts are already turned the way they should be printed and placed on the plate.",
     "controlla": "Before printing look at the slicer's layer preview: colours, heights and settings.",
     "sezioneFile": "Files to open in the slicer",
+    "fileDaScaricare": "Download the 3MF file with the button above: the ZIP contains the .3mf files to open, one per plate, and “istruzioni.txt”.",
+    "fileParalume": "Shade file",
     "sezioneCambi": "Filament changes (heights from the plate, rounded to the layer height)",
     "sezionePrecauzioni": "Precautions",
     "finestraTitolo": "How to print “{nome}”",
@@ -2078,6 +2080,13 @@
       "nessuna": "No bulbs with these filters.",
       "scegli": "Choose {nome}",
       "trovate": "Bulbs found",
+      "adatte": "Suitable bulbs, brightest first",
+      "libero": "Clear space around it: {mm} mm",
+      "nessunaAdatta": {
+        "titolo": "No bulb fits well",
+        "spazio": "With this shape none leaves {minimo} mm clear. Below are the ones that leave the most space: to use them, widen the shade in step 2.",
+        "attacco": "No bulb in the list has the socket and power supply of this lamp. Change them in steps 1 and 2, or switch off “Only those that suit your lamp”."
+      },
       "primaDeiFiltri": "Choose a manufacturer, or “All”, to see the bulbs."
     },
     "filtri": {
@@ -2089,6 +2098,8 @@
       "no": "No",
       "lumenMin": "Minimum flux",
       "lumenMax": "Maximum flux",
+      "adatte": "Only those that suit your lamp",
+      "aiutoAdatte": "Shows the bulbs with the right socket and power supply that leave at least {minimo} mm clear of the wall, the distance chosen in step 2. The brightest come first.",
       "ricaricabili": "Rechargeable only",
       "aiutoRicaricabili": "Shows only [[lampadina-ricaricabile|rechargeable bulbs]], with the battery inside.",
       "usb": "5 V USB lights only",

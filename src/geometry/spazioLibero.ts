@@ -308,6 +308,63 @@ export function postoPortalampada(
   return { parti, senzaPosto: false, alzaMm: null, spostaMm };
 }
 
+/** Le superfici calcolate del paralume che servono per la misura. */
+export interface SuperficiParalume {
+  pareteFisica: PareteFisica | null;
+  pareteDiffusore?: PareteFisica | null;
+  modello?: MeshIndicizzata;
+}
+
+export interface MisuraSpazio {
+  spazio: SpazioLibero;
+  /** Ciò che sta più vicino alla lampadina e a che distanza (mm); null se non si può misurare. */
+  vicino: { cosa: 'parete' | 'diffusore'; distanzaMm: number } | null;
+  /** Con il portalampada la lampadina non entra nel paralume. */
+  senzaPosto: boolean;
+  /** Di quanto alzare il paralume perché ci stia (mm); null se non si sa. */
+  alzaMm: number | null;
+  /** Il portalampada sposta la lampadina dal centro (mm) verso l'alto (1) o il basso (−1). */
+  sposta: { mm: number; verso: 1 | -1 } | null;
+  occupato: boolean;
+  /** Portalampada, nelle coordinate del paralume. */
+  nelParalume: Occupato[];
+}
+
+/** Quanto spazio resta intorno a una lampadina in questo paralume; null senza le sue misure. */
+export function misuraSpazio(
+  paralume: ParametriParalume,
+  superfici: SuperficiParalume | null,
+  lampadina: Parameters<typeof spazioLibero>[1],
+): MisuraSpazio | null {
+  const spazio = spazioLibero(paralume, lampadina);
+  if (!spazio) return null;
+  const { posizione } = paralume.attacco;
+  const { pareteFisica, pareteDiffusore, modello } = superfici ?? {};
+  const parete = pareteFisica
+    ? distanzaParete(spazio, pareteFisica, true)
+    : modello
+      ? distanzaModello(spazio, modello, posizione)
+      : Infinity;
+  const diffusore = pareteDiffusore ? distanzaParete(spazio, pareteDiffusore, false) : Infinity;
+  const distanzaMm = Math.min(parete, diffusore);
+  const posto = postoPortalampada(paralume, spazio);
+  const senzaPosto = posto?.senzaPosto ?? false;
+  return {
+    spazio,
+    vicino: Number.isFinite(distanzaMm)
+      ? { cosa: diffusore < parete ? 'diffusore' : 'parete', distanzaMm }
+      : null,
+    senzaPosto,
+    alzaMm: posto?.alzaMm ?? null,
+    sposta:
+      posto && !senzaPosto && posto.spostaMm >= 1
+        ? { mm: posto.spostaMm, verso: posizione === 'basso' ? 1 : -1 }
+        : null,
+    occupato: senzaPosto || distanzaMm < spazio.minimoMm - 0.05,
+    nelParalume: posto?.parti ?? [],
+  };
+}
+
 /** Diametro esterno massimo del cavo H03VV-F 2 × 0,75 mm² (fonte nexans-h03vv-f-2x075). */
 const DIAMETRO_CAVO_MM = 6.3;
 /** Pezzo di cavo disegnato fuori dalla base: fa vedere da che lato esce. Scelta di disegno. */

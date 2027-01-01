@@ -1243,6 +1243,8 @@
     "orientamento": "I pezzi sono già girati come vanno stampati e appoggiati sul piatto.",
     "controlla": "Prima di stampare guarda l'anteprima a strati dello slicer: colori, quote e impostazioni.",
     "sezioneFile": "File da aprire nello slicer",
+    "fileDaScaricare": "Scarica il file 3MF con il pulsante qui sopra: dentro lo ZIP ci sono i file .3mf da aprire, uno per piatto, e «istruzioni.txt».",
+    "fileParalume": "File del paralume",
     "sezioneCambi": "Cambi di filamento (quote dal piatto, arrotondate all'altezza dello strato)",
     "sezionePrecauzioni": "Precauzioni",
     "finestraTitolo": "Come stampare «{nome}»",
@@ -2078,6 +2080,13 @@
       "nessuna": "Nessuna lampadina con questi filtri.",
       "scegli": "Scegli {nome}",
       "trovate": "Lampadine trovate",
+      "adatte": "Lampadine adatte, dalla più luminosa",
+      "libero": "Spazio libero intorno: {mm} mm",
+      "nessunaAdatta": {
+        "titolo": "Nessuna lampadina ci sta bene",
+        "spazio": "Con questa forma nessuna lascia {minimo} mm liberi. Qui sotto ci sono quelle che lasciano più spazio: per usarle allarga il paralume nello step 2.",
+        "attacco": "Nessuna lampadina dell'elenco ha l'attacco e l'alimentazione di questa lampada. Cambiali negli step 1 e 2, oppure spegni «Solo adatte alla tua lampada»."
+      },
       "primaDeiFiltri": "Scegli un produttore, oppure «Tutti», per vedere le lampadine."
     },
     "filtri": {
@@ -2089,6 +2098,8 @@
       "no": "No",
       "lumenMin": "Flusso minimo",
       "lumenMax": "Flusso massimo",
+      "adatte": "Solo adatte alla tua lampada",
+      "aiutoAdatte": "Mostra le lampadine con l'attacco e l'alimentazione giusti che lasciano almeno {minimo} mm liberi dalla parete, la distanza scelta nello step 2. Le più luminose vengono prima.",
       "ricaricabili": "Solo ricaricabili",
       "aiutoRicaricabili": "Mostra solo le [[lampadina-ricaricabile|lampadine ricaricabili]], con la batteria dentro.",
       "usb": "Solo luci USB a 5 V",

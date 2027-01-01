@@ -211,7 +211,7 @@
   }
 
   .app .anteprima:has(.anteprima-spazio) .anteprima-scena {
-    top: 6rem;
+    bottom: 3.5rem;
   }
 
   .app .anteprima-salva,
@@ -265,14 +265,21 @@
   }
 }
 
-/* Quanto spazio resta intorno alla lampadina: sotto i pulsanti, lontano dalle quote. */
+/* Quanto spazio resta intorno alla lampadina: in basso, dove non sposta i pulsanti. */
 .anteprima-spazio {
-  margin: 0 0 0 auto;
-  padding: 0.3rem 0.6rem;
-  border-left: 3px solid var(--successo);
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: 1rem;
+  max-width: min(26rem, calc(100% - 2 * var(--gutter)));
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bordo-campo);
+  border-left: 5px solid var(--successo);
   background: var(--velo-anteprima);
   color: var(--testo-anteprima);
-  font-size: var(--t-piccolo);
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .anteprima-spazio--occupato {
@@ -281,11 +288,23 @@
 
 .anteprima-spazio-parti,
 .anteprima-spazio-sposta {
+  display: block;
   color: var(--testo-tenue);
+  font-size: var(--t-piccolo);
+  font-weight: 400;
 }
 
 /* Sul telefono la vista è piccola: resta la misura, i volumi grigi li spiega la Guida. */
 @media (max-width: 720px) {
+  /* A sinistra resta il posto per «?». */
+  .anteprima-spazio {
+    bottom: 0.5rem;
+    max-width: calc(100% - 2 * var(--gutter) - 3.25rem);
+    padding: 0.6rem 0.75rem;
+    font-size: var(--t-piccolo);
+    line-height: 1.4;
+  }
+
   .anteprima-spazio-parti {
     display: none;
   }

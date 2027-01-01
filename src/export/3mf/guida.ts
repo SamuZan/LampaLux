@@ -92,7 +92,8 @@ export function guidaStampa({
     },
   ];
 
-  const file: RigaGuida[] = [];
+  // Nello step 7 le istruzioni si leggono prima di creare i file: i nomi non ci sono ancora.
+  const file: RigaGuida[] = piatti.length === 0 ? [riga(t3.fileDaScaricare)] : [];
   if (piatti.length > 1) file.push(riga(formatta(t3.piuPiatti, { n: piatti.length })));
   for (const p of piatti) {
     const pezzi = p.piatto.oggetti
@@ -119,13 +120,21 @@ export function guidaStampa({
 
   // Impostazioni consigliate (le stesse per tutti i piatti tranne il vase mode).
   const stampa = progetto.materiale.stampa;
-  const scritte = piatti.every((p) => p.scritto.impostazioniNelFile);
+  const scritte =
+    piatti.length > 0
+      ? piatti.every((p) => p.scritto.impostazioniNelFile)
+      : progetto.export.slicer === 'prusaslicer';
+  const inVase = progetto.paralume.parete.modalita === 'vase_mode';
   sezioni.push({
     titolo: t3.impostazioni,
     righe: [
       riga(formatta(t3.strato, { mm: mm(stampa.altezzaStratoMm) })),
-      // Con più piatti uguali basta una riga sola.
-      ...(piatti.length > 1 && piatti.every((p) => !p.piatto.impostazioni.vaseMode)
+      ...(piatti.length === 0 && inVase
+        ? [riga(formatta(t3.vaseMode, { file: t3.fileParalume }))]
+        : []),
+      // Con più piatti uguali, o prima di crearli, basta una riga sola.
+      ...((piatti.length > 1 && piatti.every((p) => !p.piatto.impostazioni.vaseMode)) ||
+      (piatti.length === 0 && !inVase)
         ? [riga(formatta(t3.pareti, { file: t3.tuttiIFile, n: stampa.pareti }))]
         : piatti.map((p) =>
             riga(

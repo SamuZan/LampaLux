@@ -9,6 +9,8 @@ import {
   lumenStimati,
   presetDisponibili,
   regolazioni,
+  scegliCct,
+  scegliColore,
   SOGLIA_AVVISO_COLORE,
   type StatoLuce,
 } from '../store/luce.ts';
@@ -101,9 +103,7 @@ export function ControlliLuce({ lampadina: l }: { lampadina: Lampadina }) {
             etichetta={t.colore}
             colore={{ ...stato.colore, v: stato.intensita }}
             disabilitato={disattivo}
-            onCambia={({ h, s: saturazione, v }) =>
-              cambia({ colore: { h, s: saturazione, v: 1 }, intensita: v })
-            }
+            onCambia={({ h, s: saturazione, v }) => cambia(scegliColore(stato, h, saturazione, v))}
           />
         </div>
       )}
@@ -138,7 +138,7 @@ export function ControlliLuce({ lampadina: l }: { lampadina: Lampadina }) {
           passo={100}
           unita="K"
           disabilitato={disattivo}
-          onCambia={(cctK) => cambia({ cctK })}
+          onCambia={(cctK) => cambia(scegliCct(stato, r, cctK))}
         />
       )}
 

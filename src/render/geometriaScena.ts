@@ -17,15 +17,14 @@ export function posizioniPerScena(posizioni: Float32Array): Float32Array {
   return scena;
 }
 
-/** Geometria per la scena; uv con v = quota relativa, per la texture a fasce del paralume. */
+/**
+ * Paralume per la scena: come gli altri pezzi, con uv dove v = quota relativa, per la texture a
+ * fasce. Intorno ai fori gli spigoli restano vivi, senza striature sulla parete.
+ */
 export function creaGeometriaScena(mesh: MeshIndicizzata): BufferGeometry {
-  const geometria = new BufferGeometry();
-  const posizioni = posizioniPerScena(mesh.posizioni);
-  geometria.setAttribute('position', new BufferAttribute(posizioni, 3));
+  const geometria = creaGeometriaParte(mesh);
+  const posizioni = geometria.getAttribute('position').array;
   geometria.setAttribute('uv', new BufferAttribute(uvAltezza(posizioni), 2));
-  geometria.setIndex(new BufferAttribute(mesh.indici, 1));
-  geometria.computeVertexNormals();
-  geometria.computeBoundingBox();
   return geometria;
 }
 
@@ -33,7 +32,7 @@ export function creaGeometriaScena(mesh: MeshIndicizzata): BufferGeometry {
 const SPIGOLO_VIVO_DEG = 40;
 
 /**
- * Base, zoccolo, stelo e gli altri pezzi pieni. Nella mesh del generatore i vertici sono condivisi:
+ * Base, zoccolo, stelo e paralume. Nella mesh del generatore i vertici sono condivisi:
  * con le normali medie la luce «cola» oltre gli spigoli, seguendo la forma dei triangoli. Qui ogni
  * angolo di triangolo fa la media solo con le facce vicine meno inclinate di SPIGOLO_VIVO_DEG.
  */

@@ -10,6 +10,7 @@ import {
   type FiltroAlimentazione,
 } from '../store/alimentazione.ts';
 import { statoIniziale } from '../store/luce.ts';
+import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useApp } from '../store/progetto.ts';
 import { formattaNumero } from '../ui/numeri.ts';
 import { Interruttore } from '../ui/Interruttore.tsx';
@@ -38,6 +39,7 @@ import {
 } from './filtriLampadine.ts';
 import { FormLampadina } from './FormLampadina.tsx';
 import { IntestazioneStep } from './IntestazioneStep.tsx';
+import { lampadineAdatte } from './lampadineAdatte.ts';
 import { MenuFiltri } from './MenuFiltri.tsx';
 import { riassuntoLuce } from './riassunti.ts';
 import { SchedaLampadina } from './SchedaLampadina.tsx';
@@ -84,18 +86,41 @@ export function Step3Lampadina() {
     const inUso = alimentazioneInUso(lampada);
     return inUso === 'filo' ? null : inUso;
   });
+  // Forma già calcolata: si sa quanto spazio resta intorno a ogni lampadina.
+  const paralume = useApp((s) => s.progetto.paralume);
+  const superfici = useEsitoGeometria((s) => s.datiParalume);
+  const misurabile = Boolean(superfici?.pareteFisica ?? superfici?.modello);
+  const [soloAdatte, setSoloAdatte] = useState(true);
+  const filtroAdatte = soloAdatte && misurabile;
+
   const tutte = useMemo<Lampadina[]>(() => [...personalizzate, ...LAMPADINE], [personalizzate]);
-  const disponibili = useMemo(
+  const perAlimentazione = useMemo(
     () => (solo ? tutte.filter((l) => alimentazioniLampadina(l).includes(solo)) : tutte),
     [tutte, solo],
   );
+  const misurate = useMemo(
+    () =>
+      filtroAdatte && superfici
+        ? lampadineAdatte(perAlimentazione, { lampada, paralume }, superfici)
+        : null,
+    [filtroAdatte, superfici, perAlimentazione, lampada, paralume],
+  );
+  // Se nessuna ci sta si mostrano le più vicine a starci, dicendolo.
+  const nessunaAdatta = misurate !== null && misurate.adatte.length === 0;
+  const mostrate = misurate && (nessunaAdatta ? misurate.strette.slice(0, 3) : misurate.adatte);
+  const disponibili = mostrate ? mostrate.map((m) => m.lampadina) : perAlimentazione;
+  const distanza = (l: Lampadina): number | null => {
+    const m = mostrate?.find((x) => x.lampadina === l)?.misura;
+    return m && !m.senzaPosto ? (m.vicino?.distanzaMm ?? null) : null;
+  };
   const [filtri, setFiltri] = useState<FiltriLampadine>(filtriVuoti);
-  const [menuAperto, setMenuAperto] = useState(true);
+  // Con la forma pronta l'elenco parte già dalle lampadine che ci stanno: i filtri restano chiusi.
+  const [menuAperto, setMenuAperto] = useState(!misurabile);
   const [schedaAperta, setSchedaAperta] = useState<string | null>(null);
   const cambiaLumen = (modifiche: Partial<FiltriLampadine>) =>
     setFiltri((f) => ({ ...f, ...modifiche }));
 
-  const elenco = useMemo(() => filtraLampadine(disponibili, filtri), [disponibili, filtri]);
+  const elenco = filtraLampadine(disponibili, filtri);
   // Limite dei cursori: la lampadina più potente fra quelle che passano le tendine.
   const massimo = lumenMassimi(
     filtraLampadine(disponibili, { ...filtri, lumenMin: 0, lumenMax: Number.POSITIVE_INFINITY }),
@@ -151,6 +176,20 @@ export function Step3Lampadina() {
           <p className="lampadina-scelta">
             {formatta(t.luce.lampadinaScelta, { nome: `${scelta.brand} ${scelta.model}` })}
           </p>
+        )}
+        {misurabile && (
+          <Interruttore
+            etichetta={t.filtri.adatte}
+            aiuto={formatta(t.filtri.aiutoAdatte, {
+              minimo: formattaNumero(paralume.attacco.distanzaMinimaMm, 0),
+            })}
+            attivo={soloAdatte}
+            onCambia={(attivo) => {
+              setSoloAdatte(attivo);
+              setFiltri(filtriVuoti());
+              setMenuAperto(!attivo);
+            }}
+          />
         )}
         {FILTRI_ALIMENTAZIONE.map(({ tipo, etichetta, aiuto }) => (
           <Interruttore
@@ -209,11 +248,22 @@ export function Step3Lampadina() {
           )}
         </MenuFiltri>
 
-        {!solo && !elencoVisibile(filtri) ? (
+        {nessunaAdatta && (
+          <Warning livello="attenzione" titolo={t.elenco.nessunaAdatta.titolo}>
+            {elenco.length === 0
+              ? t.elenco.nessunaAdatta.attacco
+              : formatta(t.elenco.nessunaAdatta.spazio, {
+                  minimo: formattaNumero(paralume.attacco.distanzaMinimaMm, 0),
+                })}
+          </Warning>
+        )}
+        {!solo && !filtroAdatte && !elencoVisibile(filtri) ? (
           <p className="nota">{t.elenco.primaDeiFiltri}</p>
         ) : (
           <>
-            <h4 className="titolo-trovate">{t.elenco.trovate}</h4>
+            <h4 className="titolo-trovate">
+              {filtroAdatte && !nessunaAdatta ? t.elenco.adatte : t.elenco.trovate}
+            </h4>
             <p className="nota" aria-live="polite">
               {elenco.length === 0
                 ? t.elenco.nessuna
@@ -226,6 +276,7 @@ export function Step3Lampadina() {
                 const nome = `${l.brand} ${l.model}`;
                 const aperta = schedaAperta === l.id;
                 const idScheda = `${prefisso}-scheda-${l.id}`;
+                const libero = distanza(l);
                 return (
                   <li
                     key={l.id}
@@ -245,6 +296,11 @@ export function Step3Lampadina() {
                         {formattaNumero(l.watt, l.watt % 1 ? 1 : 0)} W · {etichettaAttacco(l.base)}{' '}
                         · {t.controlli[l.control]}
                       </span>
+                      {libero !== null && (
+                        <span className="lampadina-dati">
+                          {formatta(t.elenco.libero, { mm: formattaNumero(libero, 0) })}
+                        </span>
+                      )}
                     </button>
                     <div className="lampadina-azioni">
                       <BadgeLampadina lampadina={l} />

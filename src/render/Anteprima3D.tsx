@@ -404,23 +404,27 @@ export default function Anteprima3D() {
         )}
         <VistaRealtaAumentata geometriaParalume={geometria} supporto={supporto} />
         <PulsantiImmagine realisticaPossibile={vista === 'stanza' && !pianta} />
-        {spazio && (
-          <p
-            className={`anteprima-spazio${spazio.occupato ? ' anteprima-spazio--occupato' : ''}`}
-            role="status"
-          >
-            {testoSpazio(spazio)}
-            {testoSposta(spazio) && (
-              <span className="anteprima-spazio-sposta"> {testoSposta(spazio)}</span>
-            )}
-            {testoOccupato(spazio) && (
-              <span className="anteprima-spazio-parti"> {testoOccupato(spazio)}</span>
-            )}
-          </p>
-        )}
         {/* Dentro la colonna dei pulsanti: su smartphone, quando vanno a capo, resta sotto. */}
-        {realistica && <RiquadroRealistica />}
+        {realistica && (
+          <div className="anteprima-riga">
+            <RiquadroRealistica />
+          </div>
+        )}
       </div>
+      {spazio && (
+        <p
+          className={`anteprima-spazio${spazio.occupato ? ' anteprima-spazio--occupato' : ''}`}
+          role="status"
+        >
+          {testoSpazio(spazio)}
+          {testoSposta(spazio) && (
+            <span className="anteprima-spazio-sposta"> {testoSposta(spazio)}</span>
+          )}
+          {testoOccupato(spazio) && (
+            <span className="anteprima-spazio-parti"> {testoOccupato(spazio)}</span>
+          )}
+        </p>
+      )}
       {heatmap && (
         <div className="anteprima-legenda">
           {lux.risultato ? (

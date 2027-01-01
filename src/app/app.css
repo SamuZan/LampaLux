@@ -781,11 +781,17 @@ button.pericolo {
   font-size: var(--t-piccolo);
 }
 
+/* Riga intera sotto i pulsanti: ciò che compare non li sposta e non li allunga. */
+.anteprima-riga {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: flex-end;
+}
+
 /* Motivo per cui un pulsante dell'anteprima è disattivato, o conferma del salvataggio. */
 .anteprima-motivo {
-  flex-basis: 100%;
   max-width: 22rem;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0.3rem 0.55rem;
   border-radius: var(--raggio);
   background: var(--velo-anteprima);
@@ -797,11 +803,9 @@ button.pericolo {
 /* Riquadro della vista realistica (compito 7.3): ultima voce della colonna dei pulsanti. */
 .anteprima-realistica {
   display: grid;
-  flex-basis: 100%;
   gap: 0.35rem;
   max-width: 22rem;
   max-height: 60svh;
-  margin-left: auto;
   overflow-y: auto;
   padding: 0.5rem 0.65rem;
   border-radius: var(--raggio);

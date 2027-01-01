@@ -90,14 +90,18 @@ export function PulsantiImmagine({ realisticaPossibile }: { realisticaPossibile:
         {t.salva}
       </button>
       {realisticaPossibile && motivoRealistica && (
-        <p id={idMotivo} className="anteprima-motivo">
-          {motivoRealistica}
-        </p>
+        <div className="anteprima-riga">
+          <p id={idMotivo} className="anteprima-motivo">
+            {motivoRealistica}
+          </p>
+        </div>
       )}
       {messaggio && (
-        <p className="anteprima-motivo" role="status">
-          {messaggio}
-        </p>
+        <div className="anteprima-riga">
+          <p className="anteprima-motivo" role="status">
+            {messaggio}
+          </p>
+        </div>
       )}
     </>
   );

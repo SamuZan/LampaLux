@@ -33,6 +33,14 @@
   cursor: pointer;
   padding: 0;
   width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+
+/* La scelta si vede dal bordo della scheda: il pulsante dentro non si riempie di nero. */
+.app .filamento-scegli[aria-pressed='true'] {
+  background: none;
+  color: inherit;
 }
 
 .filamento-colore {
@@ -54,10 +62,9 @@
 .filamento-nome {
   font-size: 0.9rem;
   font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 120px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  width: 110px;
 }
 
 .filamento-dati {

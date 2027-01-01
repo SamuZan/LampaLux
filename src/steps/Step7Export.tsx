@@ -15,6 +15,7 @@ import {
 import { nomeFamiglia, nomeSistema } from '../i18n/nomiMultimateriale.ts';
 import { stampantePerId, STAMPANTI, UGELLO_SE_NON_DICHIARATO_MM } from '../data/stampante.ts';
 import { guidaStampa } from '../export/3mf/guida.ts';
+import { filamentiProgetto, modoColore } from '../export/3mf/index.ts';
 import { vaniFatti } from '../export/alimentazione.ts';
 import { scaricaFile } from '../export/scarica.ts';
 import { baseNomeFile } from '../store/fileProgetto.ts';
@@ -243,8 +244,8 @@ export function Step7Export() {
     // Usa guidaStampa con i parametri attuali.
     return guidaStampa({
       progetto,
-      modo: 'uno',
-      filamenti: [],
+      modo: modoColore(progetto),
+      filamenti: filamentiProgetto(progetto, datiSupporto?.parti ?? []),
       piatti: [],
       lunghezzaTuboMm: null,
       capovolta: progetto.lampada.tipo === 'sospensione' || progetto.lampada.tipo === 'piantana',

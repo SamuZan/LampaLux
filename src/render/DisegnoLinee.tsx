@@ -30,7 +30,8 @@ import { LIVELLO_VOLUME } from './VolumeLibero.tsx';
 /**
  * Disegno a linee della lampada, sulla geometria vera. Due passaggi: la scena scrive normali e
  * profondità in una texture, poi si traccia una linea dove la profondità fa un salto (contorni) o
- * la normale cambia di colpo (spigoli). Le linee nascoste spariscono da sole. Le quote stanno in
+ * la normale cambia di colpo (spigoli), con sotto un'ombra leggera presa dalla normale: fa vedere
+ * texture e forme ondulate anche a lampada spenta. Le linee nascoste spariscono da sole. Le quote stanno in
  * un svg sopra la tela, aggiornato a ogni fotogramma perché segue la camera.
  */
 
@@ -73,6 +74,8 @@ const creaUniformi = () => ({
   inchiostro: { value: grezzo(INCHIOSTRO.light) },
   carta: { value: grezzo(CARTA) },
   opaca: { value: 0 },
+  // Inchiostro chiaro su fondo scuro: si schiariscono le parti in luce, non quelle in ombra.
+  chiaro: { value: 0 },
 });
 
 const materialeLinee = (uniforms: ReturnType<typeof creaUniformi>) =>
@@ -94,7 +97,42 @@ const materialeLinee = (uniforms: ReturnType<typeof creaUniformi>) =>
       uniform vec3 inchiostro;
       uniform vec3 carta;
       uniform float opaca;
+      uniform float chiaro;
       varying vec2 vUv;
+
+      // Ombreggiatura a matita: luce radente dall'alto a sinistra, così si leggono le superfici
+      // curve e i rilievi bassi, che da soli non fanno né un contorno né uno spigolo.
+      const vec3 LUCE = vec3(-0.64, 0.51, 0.57);
+      const float FORZA_RILIEVO = 2.5;
+
+      // Quanto la superficie devia da quella che ha intorno (pochi pixel): zero su un cilindro
+      // liscio, diverso da zero su una texture. Contano solo i punti della stessa superficie.
+      vec3 rilievo(vec2 uv) {
+        vec4 c = texture2D(mappa, uv);
+        if (c.w <= 0.0) return vec3(0.0);
+        vec3 somma = vec3(0.0);
+        float quanti = 0.0;
+        for (int i = 0; i < 12; i++) {
+          float angolo = float(i) * 0.5235988;
+          float raggio = (i % 2 == 0 ? 5.0 : 10.0) * spessore;
+          vec2 passo = vec2(cos(angolo), sin(angolo)) * raggio * pixel;
+          vec4 a = texture2D(mappa, uv + passo);
+          vec4 b = texture2D(mappa, uv - passo);
+          // A coppie opposte: la curvatura della forma si annulla.
+          if (min(a.w, b.w) < c.w * 0.97 || max(a.w, b.w) > c.w * 1.03) continue;
+          if (min(dot(a.xyz, c.xyz), dot(b.xyz, c.xyz)) < 0.3) continue;
+          somma += a.xyz + b.xyz;
+          quanti += 2.0;
+        }
+        return quanti > 0.0 ? (c.xyz - somma / quanti) * FORZA_RILIEVO : vec3(0.0);
+      }
+
+      float ombra(vec2 uv, vec3 scarto) {
+        vec4 c = texture2D(mappa, uv);
+        if (c.w <= 0.0) return 0.0;
+        float luce = clamp(dot(normalize(c.xyz + scarto), LUCE) * 0.5 + 0.5, 0.0, 1.0);
+        return 0.42 * mix(pow(1.0 - luce, 1.3), pow(luce, 2.0), chiaro);
+      }
 
       float piega(vec4 c, vec4 v) {
         return v.w > 0.0 ? 1.0 - dot(c.xyz, v.xyz) : 0.0;
@@ -119,6 +157,10 @@ const materialeLinee = (uniforms: ReturnType<typeof creaUniformi>) =>
         vec2 q = pixel * 0.25;
         float a = 0.25 * (segno(vUv + vec2(q.x, q.y)) + segno(vUv + vec2(-q.x, q.y))
           + segno(vUv + vec2(q.x, -q.y)) + segno(vUv - q));
+        vec3 r = rilievo(vUv);
+        float o = 0.25 * (ombra(vUv + vec2(q.x, q.y), r) + ombra(vUv + vec2(-q.x, q.y), r)
+          + ombra(vUv + vec2(q.x, -q.y), r) + ombra(vUv - q, r));
+        a = a + (1.0 - a) * o;
         // Colori già pronti per lo schermo e alfa premoltiplicato, come li vuole la tela.
         vec4 linea = vec4(inchiostro * a, a);
         gl_FragColor = linea + vec4(carta, 1.0) * opaca * (1.0 - a);
@@ -171,6 +213,7 @@ function creaPennello() {
       // L'immagine salvata è inchiostro su carta anche col tema scuro: si legge su ogni fondo.
       u.inchiostro.value = grezzo(INCHIOSTRO[opaca ? 'light' : tema]);
       u.opaca.value = opaca ? 1 : 0;
+      u.chiaro.value = !opaca && tema === 'dark' ? 1 : 0;
 
       const materialePrima = scena.overrideMaterial;
       const alfaPrima = gl.getClearAlpha();

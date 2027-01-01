@@ -10,14 +10,14 @@
 
 <img src="docs/immagini/bandiera-gb.svg" alt="" height="12" /> <b>English</b> &nbsp;|&nbsp; <a href="README.it.md"><img src="docs/immagini/bandiera-it.svg" alt="" height="12" /> Italiano</a>
 
-[![Latest release](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffb547)](https://github.com/SamuZan/LampaLux/releases/latest)
-![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffb547)
-![Platforms: web and Windows](https://img.shields.io/badge/platform-web%20%7C%20Windows-2b2a4a)
-![Interface: English and Italian](https://img.shields.io/badge/interface-English%20%7C%20Italiano-a8a5ca)
+[![Latest release](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffd9a3)](https://github.com/SamuZan/LampaLux/releases/latest)
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-ffd9a3)
+![Platforms: web and Windows](https://img.shields.io/badge/platform-web%20%7C%20Windows-0b0b0d)
+![Interface: English and Italian](https://img.shields.io/badge/interface-English%20%7C%20Italiano-55555b)
 
-<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Download Lampalux for Windows" height="40" /></a>
+<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Download%20for%20Windows-ffd9a3?style=for-the-badge&logo=windows&logoColor=0b0b0d&labelColor=ffd9a3&color=ffd9a3" alt="Download Lampalux for Windows" height="40" /></a>
 &nbsp;
-<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Try%20it%20online-ffb547?style=for-the-badge&logo=googlechrome&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Try Lampalux online" height="40" /></a>
+<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Try%20it%20online-ffd9a3?style=for-the-badge&logo=googlechrome&logoColor=0b0b0d&labelColor=ffd9a3&color=ffd9a3" alt="Try Lampalux online" height="40" /></a>
 
 </div>
 
@@ -37,15 +37,19 @@ The story behind the project is in [How Lampalux came about](docs/HOW_IT_STARTED
 
 | Area | What you get |
 |---|---|
-| **7-step wizard** | lamp type, shade shape, bulb, material and colours, the room at night, the room by day, export |
+| **7-step wizard** | lamp type, shade shape, bulb, material and colours, the room, simulation by night and by day, export |
+| **Ready-made examples** | ten lamps to start from, from the Voronoi cylinder to the cordless star, each shown lit on the start page |
+| **Drawing and light** | the preview shows the lamp as a technical drawing with its dimensions, or switched on; light and dark theme |
 | **Parametric shapes** | profiles, sections, patterns, lithophane layers, threads and bayonets, base and stand, circular LED kits and diffuser |
 | **Custom base** | five ready-made models or a base you draw yourself, with checks that keep it printable; powered by cable, by a rechargeable bulb or by a power bank in a compartment under the base |
 | **Relief textures** | bricks, wood, stone, weaves and geometric motifs on the side of the base or inside the shade; an editor turns your own photo into a texture, and it stays on your device |
 | **Real bulbs and filaments** | a database where every value has a source (EPREL, manufacturer data sheets); you can add your own bulb |
 | **Room at night** | light through the shade, shadows on the walls (gobo), illuminance map in lux, optional realistic rendering |
 | **Room by day** | sun position for your place and date, CIE sky, light from windows |
-| **Safety checks** | heat near the bulb versus the filament's softening temperature, lamp stability |
+| **Safety checks** | heat near the bulb versus the filament's softening temperature, lamp stability, and the space to keep clear around the bulb, lamp holder and cable |
 | **Ready to print** | STL, multi-material 3MF for the common slicers (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, a printing and assembly guide |
+| **Summary sheet** | one A4 page to print or save as PDF: dimensions, bulb, light, parts, filaments with grams and cost, things to buy |
+| **Built-in help** | an illustrated guide to the seven steps and a glossary that explains the technical terms |
 | **Extras** | A/B comparison, project link, circadian indicator, "recreate the shadow", augmented reality, video of the day |
 | **Works offline** | installable web app; after the first visit it also works without internet |
 
@@ -53,16 +57,24 @@ The reference printer is a Bambu Lab A1 with AMS Lite, but other printers and mu
 
 ## Screenshots
 
-All screenshots show the "Voronoi cylinder" example, with the interface in English.
+The interface is in English, in the light and dark themes. The lamp is the "Voronoi cylinder" example, except in the Material step, which shows the "Two-colour wavy hourglass".
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Shape: the shade in 3D, with print checks" /><br /><sub>Shape: the shade in 3D, with print checks</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Shape: the shade as a drawing with its dimensions, with print checks" /><br /><sub>Shape: the shade as a drawing with its dimensions, with print checks</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/base.png" alt="Your own base: drag the points to draw its side" /><br /><sub>Your own base: drag the points to draw its side</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/materiale.png" alt="Material: the lamp switched on, in the colours of the filaments" /><br /><sub>Material: the lamp switched on, in the colours of the filaments</sub></td>
     <td width="50%"><img src="docs/immagini/screenshot/stanza-notte.png" alt="Room at night: the shade casts its pattern on the walls" /><br /><sub>Room at night: the shade casts its pattern on the walls</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/stanza-giorno.png" alt="Room by day: sun and sky light from the windows" /><br /><sub>Room by day: sun and sky light from the windows</sub></td>
     <td width="50%"><img src="docs/immagini/screenshot/mappa-lux.png" alt="Illuminance map in lux, seen from above" /><br /><sub>Illuminance map in lux, seen from above</sub></td>
-    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: STL, 3MF, IES, LDT, PNG and project file" /><br /><sub>Export: STL, 3MF, IES, LDT, PNG and project file</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: 3MF, STL and the other files" /><br /><sub>Export: 3MF, STL and the other files</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/scheda.png" alt="Summary sheet to print or save as PDF" /><br /><sub>Summary sheet to print or save as PDF</sub></td>
   </tr>
 </table>
 
@@ -92,7 +104,7 @@ Open **[https://samuzan.github.io/LampaLux/](https://samuzan.github.io/LampaLux/
 - **Your projects stay in that browser.** To take them to another browser, computer or to the Windows program, use **Project → Export project file (.json)** and then **Import project file (.json)**.
 - **Privacy**: the app sends no data anywhere. The page is served by GitHub Pages, which, like any web server, logs visits (including the IP address): see [GitHub Pages, data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-The online version is the same as the latest release you can download for Windows.
+The online version can be newer than the latest release for Windows: some of the features described here may reach the Windows program with the next release.
 
 ### Web app, from the source code
 
@@ -142,13 +154,14 @@ Open http://localhost:5173. To try it from a phone on the same network: `npm run
 src/
   app/        wizard, header, example gallery
   steps/      one component per step (Step1Tipo … Step7Export) and the results panels
-  pages/      Credits, Data sources
+  pages/      start page, Guide, Install the app, Credits, Data sources
   ui/         reusable components (Slider, Tooltip, GlossaryTerm, ColorWheel, SourceLink…)
   geometry/   shade, patterns, fittings, base and stand (in a Web Worker, with manifold-3d)
   physics/    photometry, transmission, colour, room, sun and sky (pure functions, with tests)
   render/     Three.js scene, gobo, heatmap, realistic rendering
+  confronto/  A/B comparison of two projects
   import/     reading IES and EULUMDAT files
-  export/     STL, ZIP, 3MF, IES, LDT, PNG
+  export/     STL, ZIP, 3MF, IES, LDT, PNG, summary sheet
   data/       bulbs, filaments, printers, multi-material systems, sources, glossary, examples
   store/      Zustand state, project archive, migrations
   i18n/       interface texts (it.json, en.json)

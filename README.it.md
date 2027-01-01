@@ -10,14 +10,14 @@ Paralumi da stampare in 3D, con la luce simulata nella tua stanza, di giorno e d
 
 <a href="README.md"><img src="docs/immagini/bandiera-gb.svg" alt="" height="12" /> English</a> &nbsp;|&nbsp; <img src="docs/immagini/bandiera-it.svg" alt="" height="12" /> <b>Italiano</b>
 
-[![Ultima versione](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffb547)](https://github.com/SamuZan/LampaLux/releases/latest)
-![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-ffb547)
-![Piattaforme: web e Windows](https://img.shields.io/badge/piattaforma-web%20%7C%20Windows-2b2a4a)
-![Interfaccia: italiano e inglese](https://img.shields.io/badge/interfaccia-Italiano%20%7C%20English-a8a5ca)
+[![Ultima versione](https://img.shields.io/github/v/release/SamuZan/LampaLux?label=release&color=ffd9a3)](https://github.com/SamuZan/LampaLux/releases/latest)
+![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-ffd9a3)
+![Piattaforme: web e Windows](https://img.shields.io/badge/piattaforma-web%20%7C%20Windows-0b0b0d)
+![Interfaccia: italiano e inglese](https://img.shields.io/badge/interfaccia-Italiano%20%7C%20English-55555b)
 
-<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Scarica%20per%20Windows-ffb547?style=for-the-badge&logo=windows&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Scarica Lampalux per Windows" height="40" /></a>
+<a href="https://github.com/SamuZan/LampaLux/releases/latest"><img src="https://img.shields.io/badge/Scarica%20per%20Windows-ffd9a3?style=for-the-badge&logo=windows&logoColor=0b0b0d&labelColor=ffd9a3&color=ffd9a3" alt="Scarica Lampalux per Windows" height="40" /></a>
 &nbsp;
-<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Provala%20online-ffb547?style=for-the-badge&logo=googlechrome&logoColor=2b2a4a&labelColor=ffb547&color=ffb547" alt="Prova Lampalux online" height="40" /></a>
+<a href="https://samuzan.github.io/LampaLux/"><img src="https://img.shields.io/badge/Provala%20online-ffd9a3?style=for-the-badge&logo=googlechrome&logoColor=0b0b0d&labelColor=ffd9a3&color=ffd9a3" alt="Prova Lampalux online" height="40" /></a>
 
 </div>
 
@@ -37,15 +37,19 @@ La storia del progetto è in [How Lampalux came about](docs/HOW_IT_STARTED.md) (
 
 | Area | Cosa trovi |
 |---|---|
-| **Wizard in 7 step** | tipo di lampada, forma del paralume, lampadina, materiale e colori, stanza di notte, stanza di giorno, export |
+| **Wizard in 7 step** | tipo di lampada, forma del paralume, lampadina, materiale e colori, stanza, simulazione di notte e di giorno, export |
+| **Esempi pronti** | dieci lampade da cui partire, dal cilindro Voronoi alla stella senza fili, mostrate accese nella pagina iniziale |
+| **Disegno e luce** | l'anteprima mostra la lampada come disegno tecnico con le misure, oppure accesa; tema chiaro e scuro |
 | **Forme parametriche** | profili, sezioni, pattern, litofania a livelli, filetti e baionette, base e piantana, kit LED circolari e diffusore |
 | **Base su misura** | cinque modelli pronti o una base disegnata da te, con controlli che la tengono stampabile; a filo, con una lampadina ricaricabile o con un power bank in un vano sotto la base |
 | **Texture a rilievo** | mattoni, legno, pietra, intrecci e motivi geometrici sul fianco della base o dentro il paralume; un editor crea una texture da una tua foto, che resta sul dispositivo |
 | **Lampadine e filamenti veri** | un database in cui ogni valore ha una fonte (EPREL, schede dei produttori); puoi aggiungere la tua lampadina |
 | **Stanza di notte** | luce attraverso il paralume, ombre sulle pareti (gobo), mappa dell'illuminamento in lux, rendering realistico facoltativo |
 | **Stanza di giorno** | posizione del sole per il tuo luogo e la data, cielo CIE, luce dalle finestre |
-| **Controlli di sicurezza** | calore vicino alla lampadina rispetto alla temperatura di rammollimento del filamento, stabilità della lampada |
+| **Controlli di sicurezza** | calore vicino alla lampadina rispetto alla temperatura di rammollimento del filamento, stabilità della lampada e spazio da lasciare libero intorno a lampadina, portalampada e cavo |
 | **Pronta da stampare** | STL, 3MF multimateriale per gli slicer più diffusi (Bambu Studio, OrcaSlicer, PrusaSlicer), IES/LDT, PNG, guida alla stampa e al montaggio |
+| **Scheda riepilogativa** | un foglio A4 da stampare o salvare in PDF: misure, lampadina, luce, pezzi, filamenti con grammi e costo, cose da comprare |
+| **Aiuto nell'app** | una guida illustrata ai sette passi e un glossario che spiega i termini tecnici |
 | **Extra** | confronto A/B, link del progetto, indicatore circadiano, «ricrea l'ombra», realtà aumentata, video del giorno |
 | **Funziona offline** | app installabile; dopo la prima apertura funziona anche senza internet |
 
@@ -53,16 +57,24 @@ La stampante di riferimento è una Bambu Lab A1 con AMS Lite, ma sono supportate
 
 ## Immagini
 
-Tutte le immagini mostrano l'esempio «Voronoi cylinder», con l'interfaccia in inglese.
+L'interfaccia è in inglese, con il tema chiaro e quello scuro. La lampada è l'esempio «Cilindro Voronoi», tranne nel passo Materiale, che mostra la «Clessidra a onde in due colori».
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Forma: il paralume in 3D, con i controlli di stampa" /><br /><sub>Forma: il paralume in 3D, con i controlli di stampa</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/forma.png" alt="Forma: il paralume come disegno quotato, con i controlli di stampa" /><br /><sub>Forma: il paralume come disegno quotato, con i controlli di stampa</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/base.png" alt="Base su misura: trascina i punti per disegnare il fianco" /><br /><sub>Base su misura: trascina i punti per disegnare il fianco</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/materiale.png" alt="Materiale: la lampada accesa, con i colori dei filamenti" /><br /><sub>Materiale: la lampada accesa, con i colori dei filamenti</sub></td>
     <td width="50%"><img src="docs/immagini/screenshot/stanza-notte.png" alt="Stanza di notte: il paralume disegna il suo motivo sulle pareti" /><br /><sub>Stanza di notte: il paralume disegna il suo motivo sulle pareti</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/stanza-giorno.png" alt="Stanza di giorno: sole e luce del cielo dalle finestre" /><br /><sub>Stanza di giorno: sole e luce del cielo dalle finestre</sub></td>
     <td width="50%"><img src="docs/immagini/screenshot/mappa-lux.png" alt="Mappa dell'illuminamento in lux, vista dall'alto" /><br /><sub>Mappa dell'illuminamento in lux, vista dall'alto</sub></td>
-    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: STL, 3MF, IES, LDT, PNG e file del progetto" /><br /><sub>Export: STL, 3MF, IES, LDT, PNG e file del progetto</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/immagini/screenshot/export.png" alt="Export: 3MF, STL e gli altri file" /><br /><sub>Export: 3MF, STL e gli altri file</sub></td>
+    <td width="50%"><img src="docs/immagini/screenshot/scheda.png" alt="Scheda riepilogativa da stampare o salvare in PDF" /><br /><sub>Scheda riepilogativa da stampare o salvare in PDF</sub></td>
   </tr>
 </table>
 
@@ -92,7 +104,7 @@ Apri **[https://samuzan.github.io/LampaLux/](https://samuzan.github.io/LampaLux/
 - **I progetti restano in quel browser.** Per portarli in un altro browser, su un altro computer o nel programma per Windows usa **Progetto → Esporta file progetto (.json)** e poi **Importa file progetto (.json)**.
 - **Privacy**: l'app non manda dati da nessuna parte. La pagina è servita da GitHub Pages, che come ogni server web registra le visite (indirizzo IP compreso): vedi [GitHub Pages, raccolta dei dati](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) e l'[informativa sulla privacy di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (in inglese).
 
-La versione online è la stessa dell'ultima release che si scarica per Windows.
+La versione online può essere più recente dell'ultima release per Windows: alcune delle funzioni descritte qui possono arrivare nel programma per Windows con la release successiva.
 
 ### App web, dal codice sorgente
 
@@ -142,13 +154,14 @@ Apri http://localhost:5173. Per provarla dal telefono sulla stessa rete: `npm ru
 src/
   app/        wizard, intestazione, galleria di esempi
   steps/      un componente per step (Step1Tipo … Step7Export) e i pannelli dei risultati
-  pages/      Crediti, Fonti dei dati
+  pages/      pagina di inizio, Guida, Installa l'app, Crediti, Fonti dei dati
   ui/         componenti riutilizzabili (Slider, Tooltip, GlossaryTerm, ColorWheel, SourceLink…)
   geometry/   paralume, pattern, attacchi, base e piantana (in Web Worker, con manifold-3d)
   physics/    fotometria, trasmissione, colore, stanza, sole e cielo (funzioni pure, con test)
   render/     scena Three.js, gobo, heatmap, rendering realistico
+  confronto/  confronto A/B di due progetti
   import/     lettura di file IES ed EULUMDAT
-  export/     STL, ZIP, 3MF, IES, LDT, PNG
+  export/     STL, ZIP, 3MF, IES, LDT, PNG, scheda riepilogativa
   data/       lampadine, filamenti, stampanti, sistemi multimateriale, fonti, glossario, esempi
   store/      stato Zustand, archivio dei progetti, migrazioni
   i18n/       testi dell'interfaccia (it.json, en.json)

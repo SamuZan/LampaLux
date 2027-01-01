@@ -32,6 +32,7 @@ import {
 } from '../src/geometry/texture/editor/toni.ts';
 import { MOTIVI } from '../src/geometry/texture/index.ts';
 import type { MappaGrigi } from '../src/geometry/tipi.ts';
+import { limiteTempoMs } from './limiteTempo.ts';
 
 /** Compito 13.5a: funzioni dell'editor delle texture, su immagini sintetiche. */
 
@@ -395,9 +396,7 @@ describe('ricetta', () => {
   it.each(['sfuma', 'specchio'] as const)('512 × 512 con «%s» entro il tempo massimo', (tipo) => {
     const originale = foto(512, 512);
     const r: RicettaTexture = tipo === 'sfuma' ? TUTTO : { ...TUTTO, ripetizione: { tipo } };
-    // 200 ms è il requisito su un computer normale. Le macchine di GitHub (CI) sono più lente e
-    // condivise: lì il limite è triplo, e ferma solo un rallentamento vero.
-    const limiteMs = process.env['CI'] ? 600 : 200;
+    const limiteMs = limiteTempoMs(200);
     // Conta la prova migliore, fino a venti: gli altri test in parallelo non devono falsare la misura.
     let migliore = Infinity;
     for (let i = 0; i < 20 && migliore >= limiteMs; i++) {

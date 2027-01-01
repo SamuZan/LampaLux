@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 /**
  * Tema chiaro / scuro. Senza una scelta vale quello del sistema (`prefers-color-scheme`); il
@@ -59,4 +59,16 @@ export function cambiaTema() {
 /** Tema attuale (scelto o del sistema) e funzione per passare all'altro. */
 export function useTema(): [Tema, () => void] {
   return [useSyncExternalStore(iscrivi, temaAttuale), cambiaTema];
+}
+
+/** --sfondo di src/app/app.css, giorno e notte. */
+const SFONDO: Record<Tema, string> = { light: '#ecece9', dark: '#0b0b0d' };
+
+/** Barra del browser (e della finestra dell'app installata) del colore della pagina. */
+export function useColoreBarra(sempreScura: boolean) {
+  const [tema] = useTema();
+  const colore = SFONDO[sempreScura ? 'dark' : tema];
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colore);
+  }, [colore]);
 }

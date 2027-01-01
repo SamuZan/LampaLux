@@ -3426,7 +3426,11 @@
       "sfera-esagoni": "Hexagon sphere",
       "clessidra-onde": "Two-colour wavy hourglass",
       "litofania": "Night lithophane",
-      "piantana-segmenti": "Segmented stand lamp"
+      "piantana-segmenti": "Segmented stand lamp",
+      "stella-senza-fili": "Cordless star",
+      "botte-spirale": "Spiral barrel",
+      "fiore-sospeso": "Hanging flower",
+      "lumino-griglia": "Little grid lamp"
     },
     "descrizioni": {
       "cilindro-voronoi": "Cylindrical table lamp with irregular-cell holes (Voronoi) that draw patches of light on the walls. Warm light bulb, white PLA.",
@@ -3434,7 +3438,11 @@
       "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down, with the mount at the top resting on the plate.",
       "clessidra-onde": "Hourglass table lamp on a dome-shaped base, with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
       "litofania": "Table [[litofania|lithophane]]: a night landscape with the moon and the word “Buonanotte” (goodnight) appear when the lamp is on. Image drawn by Lampalux, no photos.",
-      "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base, with raised round ribs and room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together."
+      "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base, with raised round ribs and room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together.",
+      "stella-senza-fili": "Table lamp with no cable: the bulb has a battery inside and recharges over USB. Eight soft points that turn 45° as they rise. Warm white PLA.",
+      "botte-spirale": "Rounded table lamp with twelve rows of drop-shaped holes that spiral upwards and draw trails of light on the walls. Stepped base, wheat-coloured recycled PLA.",
+      "fiore-sospeso": "Bell-shaped pendant with ten petals and closed sides: the light falls on the table and the red glows. Tunable white bulb, warm here.",
+      "lumino-griglia": "Small bedside lamp with an E14 fitting, square with soft corners and a grid of drop-shaped holes. Six-sided base, sky blue PLA that turns teal in warm light."
     }
   },
   "inizio": {
@@ -3954,7 +3962,7 @@
     },
     "esempi": {
       "titolo": "The examples",
-      "intro": "Six ready-made lamps to open and change as you like.",
+      "intro": "Ten ready-made lamps to open and change as you like.",
       "vai": "See them on the start page"
     },
     "indice": "Guide contents"

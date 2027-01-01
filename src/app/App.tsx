@@ -20,6 +20,7 @@ import { AvvisoModificaB } from './AvvisoModificaB.tsx';
 import { NavigazioneStep } from './NavigazioneStep.tsx';
 import { NotaAnteprima } from './NotaAnteprima.tsx';
 import { AvvisoAggiornamento } from '../ui/AvvisoAggiornamento.tsx';
+import { useColoreBarra } from './tema.ts';
 import './app.css';
 import '../ui/ui.css';
 import './notteEDisegno.css';
@@ -69,6 +70,7 @@ export function App() {
   const primoRender = useRef(true);
   const galleriaAperta = useGalleria((s) => s.aperta);
   const rotta = leggiRotta(useSyncExternalStore(iscrivitiHash, leggiHash));
+  useColoreBarra(rotta.pagina === 'inizio');
 
   useEffect(() => {
     // L'ultimo progetto si riapre subito: serve a chi ricarica la pagina dentro il wizard

@@ -3426,7 +3426,11 @@
       "sfera-esagoni": "Sfera a esagoni",
       "clessidra-onde": "Clessidra a onde in due colori",
       "litofania": "Litofania notturna",
-      "piantana-segmenti": "Piantana a segmenti"
+      "piantana-segmenti": "Piantana a segmenti",
+      "stella-senza-fili": "Stella senza fili",
+      "botte-spirale": "Botte a spirale",
+      "fiore-sospeso": "Fiore sospeso",
+      "lumino-griglia": "Lumino a griglia"
     },
     "descrizioni": {
       "cilindro-voronoi": "Lampada da tavolo cilindrica con fori a celle irregolari (Voronoi) che disegnano macchie di luce sulle pareti. Lampadina a luce calda, PLA bianco.",
@@ -3434,7 +3438,11 @@
       "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta, con l’attacco in alto appoggiato sul piatto.",
       "clessidra-onde": "Clessidra da tavolo su una base a cupola, con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
       "litofania": "[[litofania|Litofania]] da tavolo: un paesaggio notturno con la luna e la scritta «Buonanotte» appaiono quando la lampada è accesa. Immagine disegnata da Lampalux, nessuna foto.",
-      "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base, con coste tonde a rilievo e lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare."
+      "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base, con coste tonde a rilievo e lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare.",
+      "stella-senza-fili": "Lampada da tavolo senza cavo: la lampadina ha la batteria dentro e si ricarica con l’USB. Otto punte morbide che girano di 45° salendo. PLA bianco caldo.",
+      "botte-spirale": "Lampada da tavolo panciuta, con dodici file di fori a goccia che salgono a spirale e disegnano scie di luce sulle pareti. Base a gradini, PLA riciclato color grano.",
+      "fiore-sospeso": "Sospensione a campana con dieci petali, chiusa sui lati: la luce scende sul tavolo e il rosso si accende. Lampadina a bianco regolabile, qui calda.",
+      "lumino-griglia": "Lampada piccola da comodino con attacco E14, quadrata con gli angoli morbidi e fori a goccia in griglia. Base a sei lati, PLA azzurro che con la luce calda diventa verde acqua."
     }
   },
   "inizio": {
@@ -3954,7 +3962,7 @@
     },
     "esempi": {
       "titolo": "Gli esempi",
-      "intro": "Sei lampade già pronte, da aprire e cambiare come vuoi.",
+      "intro": "Dieci lampade già pronte, da aprire e cambiare come vuoi.",
       "vai": "Guardale nella pagina di inizio"
     },
     "indice": "Indice della guida"

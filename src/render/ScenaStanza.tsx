@@ -98,7 +98,7 @@ const COLORE_ARREDO: Record<Arredo['tipo'], string> = {
   scrivania: '#8a6f55',
   divano: '#6b7a8f',
   letto: '#d8d2c4',
-  poltrona: '#7d6b8f',
+  poltrona: '#7c7f6a',
   sedia: '#8a6f55',
   armadio: '#9b7b5c',
   mobile_basso: '#6f5a47',

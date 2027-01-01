@@ -18,6 +18,7 @@ import {
   type TextureBase,
 } from '../src/store/schema.ts';
 import { manifoldLocale } from './aiuti/calcolatoriLocali.ts';
+import { limiteTempoMs } from './limiteTempo.ts';
 
 /** Texture sul fianco della base personalizzata, che cambia raggio (compito 14.2b). */
 
@@ -320,9 +321,9 @@ describe('tempi', () => {
   it('base da 360 × 80 mm: anteprima sotto 300 ms, stampa sotto 3 s e sotto il tetto', () => {
     const scelte: Scelte = { base: { diametroMm: 360, altezzaMm: 80 } };
     const tempi = [0, 1, 2].map(() => genera(CUPOLA, scacchi, scelte).tempoMs);
-    expect(Math.min(...tempi)).toBeLessThan(300);
+    expect(Math.min(...tempi)).toBeLessThan(limiteTempoMs(300));
     const stampa = genera(CUPOLA, scacchi, { ...scelte, qualita: 'stampa' });
-    expect(stampa.tempoMs).toBeLessThan(3000);
+    expect(stampa.tempoMs).toBeLessThan(limiteTempoMs(3000));
     expect(stampa.parte.indici.length / 3).toBeLessThan(
       PASSO_TEXTURE.stampa.triangoliMassimi * 1.05,
     );

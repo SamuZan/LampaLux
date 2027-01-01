@@ -29,10 +29,10 @@ const perId = (id: string): Esempio => {
 };
 
 describe('file degli esempi', () => {
-  it('sei esempi con id unici e nome e descrizione in it.json per ciascuno', () => {
+  it('dieci esempi con id unici e nome e descrizione in it.json per ciascuno', () => {
     const ids = ESEMPI.map((e) => e.id);
-    expect(ids).toHaveLength(6);
-    expect(new Set(ids).size).toBe(6);
+    expect(ids).toHaveLength(10);
+    expect(new Set(ids).size).toBe(10);
     expect(Object.keys(testi.galleria.descrizioni).sort()).toEqual([...ids].sort());
     expect(Object.keys(testi.galleria.nomi).sort()).toEqual([...ids].sort());
     // I nomi in it.json sono quelli del file: in italiano l'esempio non cambia.
@@ -105,10 +105,24 @@ describe('file degli esempi', () => {
     expect(rilievo.livelli.map((l) => l.tipo).sort()).toEqual(['immagine', 'testo']);
     expect(p('piantana-segmenti').lampada.tipo).toBe('piantana');
     expect(p('piantana-segmenti').lampada.piantana.stelo).toMatch(/^segmenti_/);
-    // Un solo esempio con una base pronta della fase 14 (14.3), mai cambiata dal modello.
-    const conBase = ESEMPI.filter((e) => e.progetto.lampada.base.modo === 'personalizzata');
-    expect(conBase.map((e) => e.id)).toEqual(['clessidra-onde']);
-    expect(modelloDi(p('clessidra-onde').lampada.base.personalizzata)?.id).toBe('cupola');
+    // Basi pronte della fase 14 (14.3), mai cambiate dal modello.
+    const basi = ESEMPI.filter((e) => e.progetto.lampada.base.modo === 'personalizzata').map(
+      (e) => [e.id, modelloDi(e.progetto.lampada.base.personalizzata)?.id],
+    );
+    expect(Object.fromEntries(basi)).toEqual({
+      'clessidra-onde': 'cupola',
+      'stella-senza-fili': 'disco',
+      'botte-spirale': 'gradini',
+      'lumino-griglia': 'prisma',
+    });
+    // Senza fili solo con una lampadina che ha la batteria dentro.
+    const senzaFili = ESEMPI.filter(
+      (e) => e.progetto.lampada.alimentazione.tipo === 'lampadina_ricaricabile',
+    );
+    expect(senzaFili.map((e) => e.id)).toEqual(['stella-senza-fili']);
+    for (const e of senzaFili)
+      expect(lampadinaScelta(e.progetto.lampadina)?.ricaricabile).not.toBeNull();
+    expect(p('fiore-sospeso').lampada.tipo).toBe('sospensione');
     // Un solo esempio con la texture a rilievo sulla base (13.3).
     const conTexture = ESEMPI.filter(
       (e) => e.progetto.lampada.base.texture.sorgente.tipo !== 'nessuna',

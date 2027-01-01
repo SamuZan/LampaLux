@@ -49,9 +49,9 @@ export default defineConfig({
         // i tre valori restano `/`, come prima di 12.1 (identità dell'app già installata).
         ...campiManifestBase(base),
         display: 'standalone',
-        // Colori del tema chiaro in src/app/app.css: barra = --superficie, sfondo = --sfondo.
-        theme_color: '#ffffff',
-        background_color: '#f2f0f7',
+        // --sfondo di notte (src/app/app.css): l'app si apre sulla pagina di inizio, sempre scura.
+        theme_color: '#0b0b0d',
+        background_color: '#0b0b0d',
         icons: [
           { src: 'icone/icona-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icone/icona-512.png', sizes: '512x512', type: 'image/png' },

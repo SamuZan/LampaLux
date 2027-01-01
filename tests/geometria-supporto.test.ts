@@ -8,6 +8,7 @@ import type { ParametriLampada, ParteSupporto, TipoParte } from '../src/geometry
 import testi from '../src/i18n/it.json';
 import { leggiProgetto } from '../src/store/fileProgetto.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
+import { limiteTempoMs } from './limiteTempo.ts';
 
 /**
  * Base, zoccolo e stelo (compito 2.6b). Il genus conta i buchi passanti di ogni parte: un tubo ha
@@ -227,7 +228,7 @@ describe('piantana', () => {
 
   it('a qualità anteprima resta veloce', () => {
     const r = genera(lampada({ tipo: 'piantana' }), 'anteprima');
-    expect(r.tempoMs).toBeLessThan(3000);
+    expect(r.tempoMs).toBeLessThan(limiteTempoMs(3000));
   });
 });
 

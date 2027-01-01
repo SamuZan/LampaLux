@@ -545,13 +545,30 @@
             "zavorra": "nessuna",
             "modo": "personalizzata",
             "personalizzata": {
-              "pianta": { "tipo": "cerchio", "parametri": {}, "proporzione": 1, "rotazioneDeg": 0 },
+              "pianta": {
+                "tipo": "cerchio",
+                "parametri": {},
+                "proporzione": 1,
+                "rotazioneDeg": 0
+              },
               "fianco": {
                 "punti": [
-                  { "h": 0, "r": 1 },
-                  { "h": 0.4, "r": 0.97 },
-                  { "h": 0.75, "r": 0.88 },
-                  { "h": 1, "r": 0.72 }
+                  {
+                    "h": 0,
+                    "r": 1
+                  },
+                  {
+                    "h": 0.4,
+                    "r": 0.97
+                  },
+                  {
+                    "h": 0.75,
+                    "r": 0.88
+                  },
+                  {
+                    "h": 1,
+                    "r": 0.72
+                  }
                 ],
                 "raccordo": "curva"
               },
@@ -959,7 +976,11 @@
             "altezzaMm": 30,
             "zavorra": "cavita_sabbia",
             "texture": {
-              "sorgente": { "tipo": "motivo", "id": "millerighe", "parametri": {} },
+              "sorgente": {
+                "tipo": "motivo",
+                "id": "millerighe",
+                "parametri": {}
+              },
               "profonditaMm": 1.2,
               "ripetizioneMm": 10,
               "ruotata": false,
@@ -1094,6 +1115,818 @@
         "simulazione": {
           "modalita": "notte",
           "data": "2026-11-07",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    {
+      "id": "stella-senza-fili",
+      "progetto": {
+        "versioneSchema": 4,
+        "meta": {
+          "id": "esempio-stella-senza-fili",
+          "nome": "Stella senza fili",
+          "creatoIl": "2027-01-01T12:00:00.000Z",
+          "modificatoIl": "2027-01-01T12:00:00.000Z"
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 220,
+            "altezzaMm": 18,
+            "zavorra": "nessuna",
+            "modo": "personalizzata",
+            "personalizzata": {
+              "pianta": {
+                "tipo": "cerchio",
+                "parametri": {},
+                "proporzione": 1,
+                "rotazioneDeg": 0
+              },
+              "fianco": {
+                "punti": [
+                  {
+                    "h": 0,
+                    "r": 0.98
+                  },
+                  {
+                    "h": 0.15,
+                    "r": 1
+                  },
+                  {
+                    "h": 0.85,
+                    "r": 1
+                  },
+                  {
+                    "h": 1,
+                    "r": 0.98
+                  }
+                ],
+                "raccordo": "spigolo"
+              },
+              "uscitaCavoDeg": 0
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          },
+          "alimentazione": {
+            "tipo": "lampadina_ricaricabile"
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 250,
+          "diametroMm": 215,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "stella",
+            "parametri": {
+              "punte": 8,
+              "rientranza": 0.8
+            }
+          },
+          "modificatori": [
+            {
+              "id": "torsione-1",
+              "tipo": "torsione",
+              "attivo": true,
+              "parametri": {
+                "gradi": 45
+              }
+            }
+          ],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          }
+        },
+        "lampadina": {
+          "bulbId": "newgarden-lapera-e27",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": 3000,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-vanilla-white",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2027-01-01",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    {
+      "id": "botte-spirale",
+      "progetto": {
+        "versioneSchema": 4,
+        "meta": {
+          "id": "esempio-botte-spirale",
+          "nome": "Botte a spirale",
+          "creatoIl": "2027-01-01T12:00:00.000Z",
+          "modificatoIl": "2027-01-01T12:00:00.000Z"
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 210,
+            "altezzaMm": 36,
+            "zavorra": "nessuna",
+            "modo": "personalizzata",
+            "personalizzata": {
+              "pianta": {
+                "tipo": "cerchio",
+                "parametri": {},
+                "proporzione": 1,
+                "rotazioneDeg": 0
+              },
+              "fianco": {
+                "punti": [
+                  {
+                    "h": 0,
+                    "r": 1
+                  },
+                  {
+                    "h": 0.38,
+                    "r": 1
+                  },
+                  {
+                    "h": 0.4,
+                    "r": 0.88
+                  },
+                  {
+                    "h": 0.68,
+                    "r": 0.88
+                  },
+                  {
+                    "h": 0.7,
+                    "r": 0.76
+                  },
+                  {
+                    "h": 1,
+                    "r": 0.76
+                  }
+                ],
+                "raccordo": "spigolo"
+              },
+              "uscitaCavoDeg": 0
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          },
+          "alimentazione": {
+            "tipo": "filo"
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 210,
+          "diametroMm": 185,
+          "profilo": {
+            "tipo": "botte",
+            "parametri": {
+              "estremi": 0.75
+            },
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "spirale",
+            "parametri": {
+              "bracci": 12,
+              "giri": 0.35,
+              "costolaMm": 2.4,
+              "margineMm": 16
+            },
+            "densitaBasso": 0.6,
+            "densitaAlto": 0.6,
+            "immagineDataUrl": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          }
+        },
+        "lampadina": {
+          "bulbId": "ledvance-classic-a60-p-8-5w-827-e27",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": null,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-rpla-corn-pigment",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2027-01-01",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    {
+      "id": "fiore-sospeso",
+      "progetto": {
+        "versioneSchema": 4,
+        "meta": {
+          "id": "esempio-fiore-sospeso",
+          "nome": "Fiore sospeso",
+          "creatoIl": "2027-01-01T12:00:00.000Z",
+          "modificatoIl": "2027-01-01T12:00:00.000Z"
+        },
+        "lampada": {
+          "tipo": "sospensione",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 235,
+            "altezzaMm": 20,
+            "zavorra": "nessuna"
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          },
+          "alimentazione": {
+            "tipo": "filo"
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 200,
+          "diametroMm": 235,
+          "profilo": {
+            "tipo": "cono",
+            "parametri": {
+              "rapportoAlto": 0.66
+            },
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "cerchio",
+            "parametri": {}
+          },
+          "modificatori": [
+            {
+              "id": "onde_orizzontali-1",
+              "tipo": "onde_orizzontali",
+              "attivo": true,
+              "parametri": {
+                "ampiezza": 9,
+                "lobi": 10
+              }
+            }
+          ],
+          "pattern": {
+            "tipo": "nessuno",
+            "parametri": {},
+            "densitaBasso": 0.5,
+            "densitaAlto": 0.5,
+            "immagineDataUrl": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E27",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "alto",
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          }
+        },
+        "lampadina": {
+          "bulbId": "hue-wa-a60-e27-1100",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": 2700,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 0,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-lipstick-red",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2027-01-01",
+          "minutiDelGiorno": 1260,
+          "cielo": "sereno",
+          "rendering": "veloce",
+          "heatmap": false,
+          "altezzaPianoLavoroM": 0.75,
+          "costi": {
+            "oreUsoGiorno": 4,
+            "prezzoEnergiaEuroKwh": null,
+            "prezzoFilamentoEuroKg": null
+          }
+        },
+        "export": {
+          "dividiInParti": true,
+          "impostazioniBambuStudio": true,
+          "stampante": {
+            "id": "bambu-a1",
+            "personalizzata": {
+              "volumeMm": {
+                "x": 256,
+                "y": 256,
+                "z": 256
+              },
+              "ugelloMm": 0.4
+            }
+          },
+          "sistemaMultimateriale": "bambu-ams-lite",
+          "slicer": "bambu_orca"
+        }
+      }
+    },
+    {
+      "id": "lumino-griglia",
+      "progetto": {
+        "versioneSchema": 4,
+        "meta": {
+          "id": "esempio-lumino-griglia",
+          "nome": "Lumino a griglia",
+          "creatoIl": "2027-01-01T12:00:00.000Z",
+          "modificatoIl": "2027-01-01T12:00:00.000Z"
+        },
+        "lampada": {
+          "tipo": "tavolo",
+          "base": {
+            "forma": "rotonda",
+            "diametroMm": 170,
+            "altezzaMm": 24,
+            "zavorra": "nessuna",
+            "modo": "personalizzata",
+            "personalizzata": {
+              "pianta": {
+                "tipo": "poligono",
+                "parametri": {
+                  "lati": 6
+                },
+                "proporzione": 1,
+                "rotazioneDeg": 30
+              },
+              "fianco": {
+                "punti": [
+                  {
+                    "h": 0,
+                    "r": 1
+                  },
+                  {
+                    "h": 1,
+                    "r": 0.85
+                  }
+                ],
+                "raccordo": "spigolo"
+              },
+              "uscitaCavoDeg": 0
+            }
+          },
+          "piantana": {
+            "altezzaSteloMm": 1200,
+            "diametroSteloMm": 20,
+            "stelo": "segmenti_filetto"
+          },
+          "sospensione": {
+            "lunghezzaCavoMm": 800
+          },
+          "parametri": {},
+          "stabilita": {
+            "massaLampadinaG": null,
+            "massaPortalampadaG": null,
+            "riempimentoBasePercento": 40
+          },
+          "alimentazione": {
+            "tipo": "filo"
+          }
+        },
+        "paralume": {
+          "modello": null,
+          "altezzaMm": 170,
+          "diametroMm": 136,
+          "profilo": {
+            "tipo": "cilindro",
+            "parametri": {},
+            "puntiControllo": []
+          },
+          "sezione": {
+            "tipo": "superellisse",
+            "parametri": {
+              "esponente": 5
+            }
+          },
+          "modificatori": [],
+          "pattern": {
+            "tipo": "griglia",
+            "parametri": {
+              "passoMm": 16,
+              "costolaMm": 2.8,
+              "margineMm": 14
+            },
+            "densitaBasso": 0.7,
+            "densitaAlto": 0.7,
+            "immagineDataUrl": null
+          },
+          "parete": {
+            "modalita": "spessore",
+            "spessoreMm": 1.6,
+            "rilievo": {
+              "attivo": false,
+              "profonditaMm": 0,
+              "livelli": []
+            }
+          },
+          "attacco": {
+            "tipo": "E14",
+            "integrato": true,
+            "fissaggio": "raccordo",
+            "posizione": "basso",
+            "parametri": {},
+            "passacavo": true,
+            "aerazione": true,
+            "distanzaMinimaMm": 30
+          }
+        },
+        "lampadina": {
+          "bulbId": "hue-wca-sferetta-e14",
+          "acceso": true,
+          "intensita": 1,
+          "cctK": 2700,
+          "colore": {
+            "h": 30,
+            "s": 0,
+            "v": 1
+          },
+          "bianco": 1,
+          "preset": null,
+          "personalizzate": []
+        },
+        "materiale": {
+          "filamentId": "prusament-pla-azure-blue",
+          "zone": [],
+          "stampa": {
+            "altezzaStratoMm": 0.2,
+            "pareti": 2
+          },
+          "personalizzati": []
+        },
+        "stanza": {
+          "preset": null,
+          "larghezzaM": 4,
+          "profonditaM": 4,
+          "altezzaM": 2.7,
+          "superfici": {
+            "pareti": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "soffitto": {
+              "colore": "#f2f0eb",
+              "riflettanza": 0.8,
+              "presetId": "pittura-bianca"
+            },
+            "pavimento": {
+              "colore": "#c9a77c",
+              "riflettanza": 0.35,
+              "presetId": "legno-chiaro"
+            }
+          },
+          "aperture": [],
+          "arredi": [],
+          "lampada": {
+            "xM": 2,
+            "yM": 2,
+            "zM": 0,
+            "rotazioneDeg": 0
+          },
+          "geo": {
+            "citta": "",
+            "latitudine": null,
+            "longitudine": null,
+            "orientamentoNordDeg": 0
+          }
+        },
+        "simulazione": {
+          "modalita": "notte",
+          "data": "2027-01-01",
           "minutiDelGiorno": 1260,
           "cielo": "sereno",
           "rendering": "veloce",

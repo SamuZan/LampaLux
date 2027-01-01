@@ -18,6 +18,7 @@ import type {
   Punto2,
 } from '../src/geometry/tipi.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
+import { limiteTempoMs } from './limiteTempo.ts';
 
 /**
  * Test del compito 2.5: profilo a curva libera, pattern di fori, rilievo (spessore variabile) e
@@ -299,7 +300,7 @@ describe('fori nella parete', () => {
     const p = paralume({ pattern: { ...paralume().pattern, tipo: 'esagoni' } });
     const r = generaParalume(wasm, p, 'anteprima');
     expect(r.numeroFori).toBeGreaterThan(50);
-    expect(r.tempoMs).toBeLessThan(5000);
+    expect(r.tempoMs).toBeLessThan(limiteTempoMs(5000));
   });
 });
 

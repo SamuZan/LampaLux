@@ -349,7 +349,8 @@
 }
 
 .vetrina-striscia li {
-  flex: 1 0 7.5rem;
+  flex: 1 0 6.25rem;
+  min-width: 0;
   scroll-snap-align: start;
 }
 
@@ -367,6 +368,7 @@
   font-size: var(--t-piccolo);
   line-height: 1.25;
   text-align: center;
+  white-space: normal;
 }
 
 .vetrina-striscia button:hover {

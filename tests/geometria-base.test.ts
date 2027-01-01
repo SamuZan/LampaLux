@@ -33,6 +33,7 @@ import { miniaturaEsempio } from '../src/app/miniaturaEsempio.ts';
 import { baseProvvisoria } from '../src/render/misureLampada.ts';
 import { raggioIngombroLampada } from '../src/render/stanza.ts';
 import { manifoldLocale } from './aiuti/calcolatoriLocali.ts';
+import { limiteTempoMs } from './limiteTempo.ts';
 
 /** Corpo della base personalizzata (compito 14.2a). */
 
@@ -501,7 +502,7 @@ describe('qualità di stampa e tempi', () => {
       });
       // Il minimo di tre: gli altri test girano insieme a questo.
       const tempi = [0, 1, 2].map(() => genera(l).tempoMs);
-      expect(Math.min(...tempi), tipo).toBeLessThan(300);
+      expect(Math.min(...tempi), tipo).toBeLessThan(limiteTempoMs(300));
     }
   });
 });

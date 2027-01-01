@@ -1137,6 +1137,14 @@ button.pericolo {
   vector-effect: non-scaling-stroke;
 }
 
+.galleria-pieghe {
+  fill: none;
+  stroke: var(--testo-tenue);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
 .galleria-supporto {
   fill: var(--testo-tenue);
 }

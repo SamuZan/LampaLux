@@ -267,7 +267,7 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
                   if (m) materialiPezzi.current.add(m);
                   else materialiPezzi.current.clear();
                 }}
-                color="#7d7a76"
+                color="#d8d3c9"
                 roughness={0.6}
                 emissive={coloreParete}
                 emissiveIntensity={0}

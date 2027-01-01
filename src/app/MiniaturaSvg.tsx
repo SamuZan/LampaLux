@@ -47,6 +47,7 @@ export function MiniaturaSvg({ esempio, classe }: { esempio: Esempio; classe?: s
           <rect x="-10000" y="-10000" width="20000" height="20000" fill={`url(#rilievo-${id})`} />
         )}
       </g>
+      {m.pieghe && <path d={m.pieghe} className="galleria-pieghe" />}
       <path d={m.sagoma} className="galleria-contorno" />
     </svg>
   );

@@ -150,7 +150,28 @@ describe('file degli esempi', () => {
       expect(numeri.every(Number.isFinite), id).toBe(true);
       expect(m.sagoma).toMatch(/^M.*Z$/);
       expect(m.fasce).toHaveLength(Math.max(1, progetto.materiale.zone.length));
+      expect(`${m.sagoma}${m.pieghe}`, id).not.toMatch(/NaN|Infinity/);
+      // Tutto il paralume sta dentro il riquadro.
+      const [x0 = 0, y0 = 0, larghezza = 0, altezza = 0] = numeri;
+      for (const [x = 0, y = 0] of [...m.sagoma.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((c) =>
+        c.slice(1).map(Number),
+      )) {
+        expect(x >= x0 && x <= x0 + larghezza && y >= y0 && y <= y0 + altezza, id).toBe(true);
+      }
     }
+  });
+
+  it('nelle miniature si vedono punte, spigoli e petali; i paralumi tondi restano lisci', () => {
+    const conPieghe = ESEMPI.filter((e) => miniaturaEsempio(e.progetto).pieghe !== '').map(
+      (e) => e.id,
+    );
+    expect(conPieghe).toEqual([
+      'cono-torsione',
+      'piantana-segmenti',
+      'stella-senza-fili',
+      'fiore-sospeso',
+      'lumino-griglia',
+    ]);
   });
 });
 

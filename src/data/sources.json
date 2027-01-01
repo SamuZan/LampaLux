@@ -14,6 +14,58 @@
       "note": "Tabella di 101 filamenti Prusament (PLA, rPLA, PETG, PVB, ASA, PC, PA11, PP, TPU, Woodfill, PEI), riletta riga per riga il 2026-11-03 sulla pagina inglese. 23 righe hanno solo il codice HEX, senza TD; alcuni HEX sono scritti con 8 cifre (RGB + trasparenza) e si usano le prime 6. L'asterisco segna i colori «Inconsistent color». La pagina non dice come è stato misurato il TD."
     },
     {
+      "id": "prusament-tds-pla",
+      "categoria": "filamenti",
+      "titolo": "Technical datasheet – Prusament PLA by Prusa Polymers, versione 1.1 (16-02-2022)",
+      "editore": "Prusa Polymers a.s.",
+      "url": "https://prusament.com/wp-content/uploads/2022/10/PLA_Prusament_TDS_2021_10_EN.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2027-01-01",
+      "licenzaOTermini": "Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso).",
+      "datiUsati": "Densità 1,24 g/cm³ (ISO 1183)",
+      "affidabilita": "alta",
+      "note": "Il nome commerciale sulla scheda è «Prusament PLA/PLA (Blend)»: vale per le linee PLA e PLA Blend. Valore tipico dichiarato dal produttore."
+    },
+    {
+      "id": "prusament-tds-petg",
+      "categoria": "filamenti",
+      "titolo": "Technical datasheet – Prusament PETG by Prusa Polymers, versione 1.1 (16-02-2022)",
+      "editore": "Prusa Polymers a.s.",
+      "url": "https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2027-01-01",
+      "licenzaOTermini": "Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso).",
+      "datiUsati": "Densità 1,27 g/cm³ (ISO 1183)",
+      "affidabilita": "alta",
+      "note": "Vale per la linea PETG. Non usata per PETG Recycled, V0 e per i PETG caricati. Valore tipico dichiarato dal produttore."
+    },
+    {
+      "id": "prusament-tds-rpla",
+      "categoria": "filamenti",
+      "titolo": "Technical datasheet – Prusament rPLA Natural Pigments by Prusa Polymers, versione 1.0 (21-11-2023)",
+      "editore": "Prusa Polymers a.s.",
+      "url": "https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/11/0eaa8597-prusament-rpla-natural-pigments-technical-data-sheet.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2027-01-01",
+      "licenzaOTermini": "Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso).",
+      "datiUsati": "Densità 1,24 g/cm³ (ISO 1183)",
+      "affidabilita": "alta",
+      "note": "PDF collegato dalla pagina https://prusament.com/materials/prusament-rpla/. La scheda è della linea «rPLA Natural Pigments», ma alla voce colore cita solo «Algae»: il valore è usato per tutti e quattro i pigmenti della linea. Valore tipico dichiarato dal produttore."
+    },
+    {
+      "id": "prusament-tds-pvb",
+      "categoria": "filamenti",
+      "titolo": "Technical datasheet – Prusament PVB by Prusa Polymers, versione 1.1 (16-02-2022)",
+      "editore": "Prusa Polymers a.s.",
+      "url": "https://prusament.com/wp-content/uploads/2022/10/PVB_Prusament_TDS_2021_10_EN.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2027-01-01",
+      "licenzaOTermini": "Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso).",
+      "datiUsati": "Densità 1,10 g/cm³ (metodo Prusa Polymers)",
+      "affidabilita": "alta",
+      "note": "Valore tipico dichiarato dal produttore."
+    },
+    {
       "id": "vimar-portalampada-e27-02107",
       "categoria": "componenti_stampa",
       "titolo": "Scheda prodotto Vimar 02107 – Portalampada E27 M10x1 camicia filettata",

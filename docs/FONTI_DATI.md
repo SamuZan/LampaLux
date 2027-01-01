@@ -12,7 +12,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 185 (affidabilità alta 158, media 15, bassa 12)
+- Fonti registrate: 189 (affidabilità alta 162, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
 - Fonti non ancora usate da nessuna voce: 9
 
@@ -1364,6 +1364,66 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | Tabella dati, colonna Matte: densità 1,37 g/cm³ a 23 °C, rammollimento Vicat 62 °C (ISO 306) |
 | Voci che la usano | 2 |
 | Note | PDF collegato («Download TDS PDF») dalla pagina della wiki Polymaker «Technical Data Sheets › PLA › Panchroma™ PLA». La scheda non riporta la temperatura di transizione vetrosa. |
+
+### <a id="fonte-prusament-tds-petg"></a>Technical datasheet – Prusament PETG by Prusa Polymers, versione 1.1 (16-02-2022)
+
+| Campo | Valore |
+|---|---|
+| Id | `prusament-tds-petg` |
+| Editore | Prusa Polymers a.s. |
+| Link | <https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2027-01-01 |
+| Licenza o termini | Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso). |
+| Dati usati | Densità 1,27 g/cm³ (ISO 1183) |
+| Voci che la usano | 23 |
+| Note | Vale per la linea PETG. Non usata per PETG Recycled, V0 e per i PETG caricati. Valore tipico dichiarato dal produttore. |
+
+### <a id="fonte-prusament-tds-pla"></a>Technical datasheet – Prusament PLA by Prusa Polymers, versione 1.1 (16-02-2022)
+
+| Campo | Valore |
+|---|---|
+| Id | `prusament-tds-pla` |
+| Editore | Prusa Polymers a.s. |
+| Link | <https://prusament.com/wp-content/uploads/2022/10/PLA_Prusament_TDS_2021_10_EN.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2027-01-01 |
+| Licenza o termini | Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso). |
+| Dati usati | Densità 1,24 g/cm³ (ISO 1183) |
+| Voci che la usano | 33 |
+| Note | Il nome commerciale sulla scheda è «Prusament PLA/PLA (Blend)»: vale per le linee PLA e PLA Blend. Valore tipico dichiarato dal produttore. |
+
+### <a id="fonte-prusament-tds-pvb"></a>Technical datasheet – Prusament PVB by Prusa Polymers, versione 1.1 (16-02-2022)
+
+| Campo | Valore |
+|---|---|
+| Id | `prusament-tds-pvb` |
+| Editore | Prusa Polymers a.s. |
+| Link | <https://prusament.com/wp-content/uploads/2022/10/PVB_Prusament_TDS_2021_10_EN.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2027-01-01 |
+| Licenza o termini | Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso). |
+| Dati usati | Densità 1,10 g/cm³ (metodo Prusa Polymers) |
+| Voci che la usano | 6 |
+| Note | Valore tipico dichiarato dal produttore. |
+
+### <a id="fonte-prusament-tds-rpla"></a>Technical datasheet – Prusament rPLA Natural Pigments by Prusa Polymers, versione 1.0 (21-11-2023)
+
+| Campo | Valore |
+|---|---|
+| Id | `prusament-tds-rpla` |
+| Editore | Prusa Polymers a.s. |
+| Link | <https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/11/0eaa8597-prusament-rpla-natural-pigments-technical-data-sheet.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2027-01-01 |
+| Licenza o termini | Da verificare – singoli valori citati (la parte letta della scheda non indica condizioni d'uso). |
+| Dati usati | Densità 1,24 g/cm³ (ISO 1183) |
+| Voci che la usano | 4 |
+| Note | PDF collegato dalla pagina https://prusament.com/materials/prusament-rpla/. La scheda è della linea «rPLA Natural Pigments», ma alla voce colore cita solo «Algae»: il valore è usato per tutti e quattro i pigmenti della linea. Valore tipico dichiarato dal produttore. |
 
 ## Fisica e colore
 

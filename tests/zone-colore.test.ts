@@ -385,7 +385,7 @@ describe('grammi e costo per filamento', () => {
   });
 
   it('senza prezzo niente costo; senza densità niente grammi per quel filamento', () => {
-    const z = [zona('a', 0, 0.5), zona('b', 0.5, 1, 'prusament-pla-pristine-white')];
+    const z = [zona('a', 0, 0.5), zona('b', 0.5, 1, 'elegoo-pla-translucent-red')];
     const f = calcolaRisultati(progetto(z, null), dati, null).filamento;
     expect(f?.perFilamento?.[0]?.costoEuro).toBeNull();
     expect(f?.perFilamento?.[1]?.grammi).toBeNull();

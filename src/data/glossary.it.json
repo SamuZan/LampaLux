@@ -193,6 +193,14 @@
       "correlati": ["lrv", "riflettanza"]
     },
     {
+      "id": "brim",
+      "termine": "Brim (bordo di adesione)",
+      "categoria": "stampa",
+      "definizione": "Bordo sottile, alto un solo strato, che lo slicer aggiunge intorno alla base di un pezzo. Allarga l'appoggio sul piatto, così un pezzo alto e stretto non si stacca mentre cresce. A fine stampa si toglie con le dita o con una lametta.",
+      "esempio": "Un segmento dello stelo di una piantana è molto più alto che largo: con il brim resta fermo fino all'ultimo strato.",
+      "correlati": ["slicer", "altezza-strato"]
+    },
+    {
       "id": "isola-sospesa",
       "termine": "Isola sospesa (floating region)",
       "categoria": "stampa",

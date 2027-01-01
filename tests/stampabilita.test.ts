@@ -4,7 +4,12 @@ import { PROFILO_PREDEFINITO } from '../src/data/stampante.ts';
 import { SOVRAPPOSIZIONE_MM } from '../src/geometry/divisione.ts';
 import { verificaVarieta } from '../src/geometry/mesh.ts';
 import { generaParalume } from '../src/geometry/pipeline.ts';
-import { analizzaStampa } from '../src/geometry/stampabilita.ts';
+import {
+  altoEStretto,
+  analizzaStampa,
+  AREA_SBALZI_TOLLERATA_MM2,
+  avvisoSbalzi,
+} from '../src/geometry/stampabilita.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import type { MeshIndicizzata, ParametriParalume } from '../src/geometry/tipi.ts';
 import testi from '../src/i18n/it.json';
@@ -88,6 +93,25 @@ describe('sbalzi', () => {
     ).toBe(0);
   });
 
+  it('tanti sbalzi piccoli e separati non sono uno sbalzo grande', () => {
+    // Nove funghetti: 0,9 cm² in tutto, ma ogni cappello sporge per meno di 50 mm².
+    const funghi = Array.from({ length: 9 }, (_, i) =>
+      wasm.Manifold.cylinder(5, 1, 1, 16)
+        .add(wasm.Manifold.cylinder(2, 2.1, 2.1, 16).translate([0, 0, 5]))
+        .translate([(i % 3) * 10, Math.floor(i / 3) * 10, 0]),
+    );
+    const s = analizzaStampa(mesh(wasm.Manifold.union(funghi)), false, PROFILO_PREDEFINITO);
+    expect(s.areaSbalziMm2).toBeGreaterThan(AREA_SBALZI_TOLLERATA_MM2);
+    expect(s.sbalzoMaggioreMm2).toBeCloseTo(s.areaSbalziMm2 / 9, 3);
+    expect(avvisoSbalzi(s)).toBe('sbalzi_piccoli');
+    expect(avvisoSbalzi(analizzaStampa(fungo(), false, PROFILO_PREDEFINITO))).toBe('sbalzi');
+  });
+
+  it('alto e stretto: il segmento di uno stelo sì, una base no', () => {
+    expect(altoEStretto([mesh(wasm.Manifold.cylinder(250, 12, 12, 32))])).toBe(true);
+    expect(altoEStretto([mesh(wasm.Manifold.cylinder(20, 90, 90, 32))])).toBe(false);
+  });
+
   it('il sotto di un fungo è uno sbalzo; capovolto no', () => {
     const area = analizzaStampa(fungo(), false, PROFILO_PREDEFINITO).areaSbalziMm2;
     // Anello tra il raggio 20 e il raggio 5 (poligoni a 32 lati).
@@ -124,14 +148,16 @@ describe('controlli sul paralume', () => {
     expect(r.avvisi).toContain('parete_troppo_sottile');
   });
 
-  it('i fori esagonali con la punta in alto hanno i lati sopra a 60°: sbalzi', () => {
+  it('i fori esagonali con la punta in alto hanno i lati sopra a 60°: sbalzi piccoli', () => {
     const base = paralume();
     const r = generaParalume(
       wasm,
       paralume({ pattern: { ...base.pattern, tipo: 'esagoni' } }),
       qualita,
     );
-    expect(r.avvisi).toContain('sbalzi');
+    expect(r.avvisi).toContain('sbalzi_piccoli');
+    expect(r.avvisi).not.toContain('sbalzi');
+    expect(r.stampa.sbalzoMaggioreMm2).toBeLessThanOrEqual(AREA_SBALZI_TOLLERATA_MM2);
   });
 
   it('con l attacco in alto si stampa capovolto, crociera sul piatto', () => {

@@ -7,6 +7,7 @@ import { FILAMENTI } from '../src/data/filamenti.ts';
 import { LAMPADINE } from '../src/data/lampadine.ts';
 import { profiloStampa } from '../src/data/stampante.ts';
 import { mappaRilievo, sviluppoParalume, type Contesto2D } from '../src/geometry/livelli.ts';
+import { verificaVarieta } from '../src/geometry/mesh.ts';
 import { generaParalume, REGISTRI } from '../src/geometry/pipeline.ts';
 import { spostamentoLampadinaMm } from '../src/geometry/attacco.ts';
 import { distanzaParete, spazioLibero } from '../src/geometry/spazioLibero.ts';
@@ -291,6 +292,8 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
         },
       );
       expect(r.isoleSospese?.numero).toBe(0);
+      for (const m of r.pezzi.length > 0 ? r.pezzi : [r])
+        expect(verificaVarieta(m).manifold).toBe(true);
       expect(r.avvisi).not.toContain('non_entra_nel_piatto');
       expect(r.avvisi).not.toContain('giunzioni_omesse');
       expect(r.avvisi).not.toContain('immagine_mancante');
@@ -319,7 +322,12 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
     expect(s.texture !== null).toBe(lampada.base.texture.sorgente.tipo !== 'nessuna');
     expect(s.avvisi).not.toContain('non_entra_nel_piatto');
     expect(s.avvisi).not.toContain('stelo_troppo_sottile');
-    for (const parte of s.parti) expect(parte.stampa.entraNelPiatto, parte.tipo).toBe(true);
+    for (const parte of s.parti) {
+      expect(parte.stampa.entraNelPiatto, parte.tipo).toBe(true);
+      expect(verificaVarieta(parte).manifold, parte.tipo).toBe(true);
+    }
+    // Nessuna parte della base o dello stelo ha bisogno di supporti.
+    expect(s.avvisi).not.toContain('sbalzi');
     if (progetto.lampada.tipo !== 'sospensione') expect(s.parti.length).toBeGreaterThan(0);
     if (progetto.lampada.tipo === 'piantana')
       expect(s.parti.some((p) => p.tipo === 'segmento_stelo')).toBe(true);

@@ -52,7 +52,8 @@ export const filamentoSchema = z.object({
   tgC: temperatura,
   /** Temperatura di rammollimento Vicat (°C, ISO 306). */
   vicatC: temperatura,
-  densityGcm3: z.number().min(0.8).max(3).nullable(),
+  // Fino a 5: il PETG caricato al 75% di tungsteno arriva a 4 g/cm³.
+  densityGcm3: z.number().min(0.8).max(5).nullable(),
   note: z.string().optional(),
   sourceIds: z.array(z.string().min(1)).min(1),
   verified: z.boolean(),

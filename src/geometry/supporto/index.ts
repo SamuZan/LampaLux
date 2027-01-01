@@ -12,7 +12,7 @@ import {
 import { avvisiStampaDiffusore, solidoDiffusore } from '../diffusore.ts';
 import { PASSO_TEXTURE, QUALITA, REGISTRI } from '../pipeline.ts';
 import { improntaAppoggio, proprietaSolido, type Punto3 } from '../stabilita.ts';
-import { analizzaStampa, AREA_SBALZI_TOLLERATA_MM2 } from '../stampabilita.ts';
+import { analizzaStampa, avvisoSbalzi } from '../stampabilita.ts';
 import { punto, superficieEsterna } from '../superficie.ts';
 import { estrudiConTexture } from '../texture/rilievo.ts';
 import type { TextureRisolta } from '../texture/sorgente.ts';
@@ -631,7 +631,8 @@ export function generaSupporto(
       };
       const analisi = analizzaStampa(finale, capovolta, stampa);
       if (!analisi.entraNelPiatto) avvisi.add('non_entra_nel_piatto');
-      if (analisi.areaSbalziMm2 > AREA_SBALZI_TOLLERATA_MM2) avvisi.add('sbalzi');
+      const sbalzi = avvisoSbalzi(analisi);
+      if (sbalzi) avvisi.add(sbalzi);
       return {
         tipo,
         ...finale,

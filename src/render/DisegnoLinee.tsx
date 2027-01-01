@@ -19,6 +19,7 @@ import {
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import type { Tema } from '../app/tema.ts';
 import { telaInPng } from '../export/png.ts';
+import { copiaTela, immagineGrande } from './immagineGrande.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { registraCattura } from '../store/realistica.ts';
@@ -265,12 +266,9 @@ const QUOTE_IMMAGINE = { linee: '#55555b', testo: '#17171a', altezzaTestoPx: 15 
 
 /** Tela con il disegno e, sopra, le quote dell'svg: per l'immagine salvata. */
 function conQuote(tela: HTMLCanvasElement, svg: SVGSVGElement): HTMLCanvasElement {
-  const copia = document.createElement('canvas');
-  copia.width = tela.width;
-  copia.height = tela.height;
+  const copia = copiaTela(tela);
   const c = copia.getContext('2d');
-  if (!c || svg.clientWidth === 0) return tela;
-  c.drawImage(tela, 0, 0);
+  if (!c || svg.clientWidth === 0) return copia;
   const scala = tela.width / svg.clientWidth;
   c.scale(scala, scala);
   c.strokeStyle = QUOTE_IMMAGINE.linee;
@@ -304,9 +302,13 @@ export function DisegnoLinee({ tema, quote }: DisegnoLineeProps) {
 
   useEffect(() => {
     registraCattura(() => {
-      pennello.disegna(gl, scena, camera, tema, true);
       const elemento = svg?.current;
-      return telaInPng(elemento ? conQuote(gl.domElement, elemento) : gl.domElement);
+      const tela = immagineGrande(
+        gl,
+        () => pennello.disegna(gl, scena, camera, tema, true),
+        elemento ? (t) => conQuote(t, elemento) : undefined,
+      );
+      return telaInPng(tela);
     });
     return () => registraCattura(null);
   }, [pennello, gl, scena, camera, tema, svg]);

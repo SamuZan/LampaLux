@@ -3,7 +3,7 @@ import { PROFILO_PREDEFINITO } from '../data/stampante.ts';
 import { decodificaMesh } from '../import/stl.ts';
 import { solidoDaMesh } from './solido.ts';
 import { isoleSospese } from './isole.ts';
-import { analizzaStampa, AREA_SBALZI_TOLLERATA_MM2 } from './stampabilita.ts';
+import { analizzaStampa, avvisoSbalzi } from './stampabilita.ts';
 import type {
   CodiceAvviso,
   MeshIndicizzata,
@@ -55,7 +55,8 @@ export function paralumeDaModello(
     };
     const profilo = opzioni.stampa ?? PROFILO_PREDEFINITO;
     const stampa = analizzaStampa(finale, false, profilo);
-    if (stampa.areaSbalziMm2 > AREA_SBALZI_TOLLERATA_MM2) avvisi.add('sbalzi');
+    const sbalzi = avvisoSbalzi(stampa);
+    if (sbalzi) avvisi.add(sbalzi);
     const isole = opzioni.controllaIsole ? isoleSospese(solido, false, profilo) : null;
     if (isole && isole.numero > 0) avvisi.add('isole_sospese');
     if (!stampa.entraNelPiatto) avvisi.add('modello_non_entra');

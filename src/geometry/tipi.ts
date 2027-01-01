@@ -246,6 +246,7 @@ export type CodiceAvviso =
   | 'sabbia_non_entra'
   | 'stelo_troppo_sottile'
   | 'sbalzi'
+  | 'sbalzi_piccoli'
   | 'isole_sospese'
   | 'parete_troppo_sottile'
   | 'non_entra_nel_piatto'
@@ -368,6 +369,8 @@ export interface AnalisiStampa {
   entraNelPiatto: boolean;
   /** Area delle superfici a sbalzo oltre il limite (mm²). */
   areaSbalziMm2: number;
+  /** Area della zona a sbalzo più grande (facce che si toccano). */
+  sbalzoMaggioreMm2: number;
 }
 
 export interface SchemaDivisione {

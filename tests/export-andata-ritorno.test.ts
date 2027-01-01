@@ -10,6 +10,7 @@ import { generaParalume } from '../src/geometry/pipeline.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
 import type { MeshIndicizzata } from '../src/geometry/tipi.ts';
+import testi from '../src/i18n/it.json';
 import { codificaMesh, leggiStl } from '../src/import/stl.ts';
 import { ESEMPI, progettoDaEsempio } from '../src/store/esempi.ts';
 import { progettoDaFile, progettoDaJson, progettoInJson } from '../src/store/fileProgetto.ts';
@@ -143,6 +144,11 @@ describe('ZIP', () => {
     const stl = [...letti.entries()].filter(([nome]) => nome.endsWith('.stl'));
     expect(stl).toHaveLength(voci.length);
     expect(voci.length).toBeGreaterThan(1);
+    // I segmenti dello stelo sono alti e stretti: l'elenco consiglia il brim, per loro e basta.
+    const testo = new TextDecoder().decode(letti.get(testi.esportazione.nomeElenco));
+    const brim = testo.split('\r\n').find((r) => r.includes('brim'));
+    expect(brim).toContain(testi.geometria.parti.segmento_stelo);
+    expect(brim).not.toContain(testi.geometria.parti.base);
     stl.forEach(([, dati], i) => {
       const voce = voci[i];
       if (!voce) throw new Error('voce mancante');

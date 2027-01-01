@@ -6,7 +6,7 @@ import type {
 } from '../geometry/tipi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import testi from '../i18n/testi.ts';
-import { sezioniInRighe, type SezioneGuida } from './3mf/guida.ts';
+import { consiglioBrim, senzaMarcatori, sezioniInRighe, type SezioneGuida } from './3mf/guida.ts';
 import { meshInStlBinario } from './stl.ts';
 import { creaZip, type FileZip } from './zip.ts';
 
@@ -122,6 +122,9 @@ export function zipDaStampare(
     righe.push('', formatta(t.tubo, { mm: Math.round(supporto.lunghezzaTuboMm) }));
   }
   righe.push('', t.orientamento);
+  // L'altezza e la larghezza non cambiano capovolgendo il pezzo.
+  const brim = consiglioBrim(voci.map((v) => ({ nome: v.nome, volumi: [v.mesh] })));
+  for (const { testo } of brim) righe.push('', senzaMarcatori(testo));
   righe.push(...sezioniInRighe(sezioni));
   // Con il BOM anche i Blocco note più vecchi riconoscono l'UTF-8 (lettere accentate).
   const elenco = String.fromCharCode(0xfeff) + righe.join('\r\n');

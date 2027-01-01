@@ -16,6 +16,7 @@ import { formatta } from '../i18n/formatta.ts';
 import { useTema } from '../app/tema.ts';
 import { aperturaPerVistaDaFuori, impostaVistaDaFuori } from '../store/azioniSimulazione.ts';
 import { telaInPng } from '../export/png.ts';
+import { immagineGrande } from './immagineGrande.ts';
 import { useIlluminamento } from '../store/illuminamento.ts';
 import { registraCattura, useRealistica } from '../store/realistica.ts';
 import { ID_STEP, useApp } from '../store/progetto.ts';
@@ -83,10 +84,7 @@ function CatturaVeloce({ disegno }: { disegno: boolean }) {
   const realistica = useRealistica((s) => s.modalita === 'realistica');
   useEffect(() => {
     if (realistica || disegno) return;
-    registraCattura(() => {
-      gl.render(scena, camera);
-      return telaInPng(gl.domElement);
-    });
+    registraCattura(() => telaInPng(immagineGrande(gl, () => gl.render(scena, camera))));
     return () => registraCattura(null);
   }, [gl, scena, camera, realistica, disegno]);
   return null;

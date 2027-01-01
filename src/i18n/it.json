@@ -981,6 +981,7 @@
       "sabbia_non_entra": "Nella base non resta posto per la sabbia: la cavità non è stata fatta. Allarga la base o togli la zavorra.",
       "stelo_troppo_sottile": "Lo stelo è troppo sottile per un incastro con il passacavo: allargalo, riduci il passacavo o usa un tubo commerciale. Lo stelo non è stato generato.",
       "sbalzi": "Alcune superfici pendono più di 45° verso il basso: senza supporti potrebbero venire male. Attiva i supporti nello slicer o cambia la forma.",
+      "sbalzi_piccoli": "I bordi alti dei fori si stampano sopra il vuoto per pochi millimetri: di solito vengono bene senza supporti. Prima di stampare guarda l’anteprima a strati dello [[slicer|slicer]].",
       "isole_sospese": "Stampandolo strato per strato, {dove} il paralume comincerebbe a mezz’aria ([[isola-sospesa|isole sospese]]), il più basso a circa {quota} mm dal piatto: la stampa fallirebbe, quindi il file STL non si può esportare. Di solito succede quando le costole tra i fori sono troppo sottili, soprattutto con una torsione forte. Allarga la costola tra i fori, riduci la torsione o usa più celle.",
       "parete_troppo_sottile": "La parete è più sottile di due passate dell'ugello (0,8 mm): potrebbe stamparsi con dei buchi.",
       "non_entra_nel_piatto": "Una parte non entra nel piatto della stampante scelta ({x} × {y} × {z} mm): riduci le misure, attiva la divisione in pezzi oppure scegli un'altra stampante nello step 1.",
@@ -1212,6 +1213,7 @@
     "strato": "Altezza dello strato: {mm} mm",
     "vaseMode": "{file}: vase mode (spirale) attivo, 1 parete, 0 strati di fondo e 0 di coperchio (il paralume resta aperto)",
     "pareti": "{file}: vase mode spento, {n} pareti",
+    "tuttiIFile": "Tutti i file",
     "impostazioniNelFile": "Sono già scritte nei file: controllale nello slicer prima di stampare.",
     "impostazioniAManoSlicer": "Non sono scritte nel file, così lo slicer usa i tuoi profili di stampante e filamento: impostale a mano prima di stampare (in vase mode lo slicer può chiederti di cambiare anche riempimento e supporti: rispondi sì).",
     "impostazioniAMano": "Questo formato non le salva: impostale a mano nello slicer.",
@@ -1236,6 +1238,7 @@
     "fori": "Il bordo superiore di ogni foro si stampa sopra il vuoto: con fori larghi può incurvarsi un po'. Prima di stampare guarda l'anteprima a strati dello [[slicer|slicer]].",
     "spessore": "Con l'ugello da {ugello} mm questo spessore corrisponde a circa {linee} linee affiancate: nello [[slicer|slicer]] imposta abbastanza pareti da riempirlo.",
     "capovolto": "Con l'attacco in alto il paralume si stampa capovolto, con l'attacco appoggiato sul piatto: i file esportati sono già girati così.",
+    "brim": "Questi pezzi sono alti e stretti: {pezzi}. Nello [[slicer|slicer]] attiva il [[brim|brim]], così non si staccano dal piatto durante la stampa.",
     "pezzi": "Il paralume è diviso in pezzi: si uniscono con le linguette e vanno incollati dopo la stampa.",
     "texture": "Il fianco con la texture si stampa senza supporti: gli [[sbalzo|sbalzi]] del rilievo sono già limitati a 45°. Se lo slicer li mette lì, toglili dal fianco.",
     "textureStrato": "Il rilievo del fianco è sottile: per vederlo meglio usa un'[[altezza-strato|altezza dello strato]] più piccola, fino a {mm} mm. La stampa dura di più."
@@ -3435,7 +3438,7 @@
     "descrizioni": {
       "cilindro-voronoi": "Lampada da tavolo cilindrica con fori a celle irregolari (Voronoi) che disegnano macchie di luce sulle pareti. Lampadina a luce calda, PLA bianco.",
       "cono-torsione": "Lampada da terra a cono con otto facce ruotate di 90° dalla base al bordo: gli spigoli girano come una spirale. Lampadina a bianco regolabile, PETG bianco.",
-      "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta, con l’attacco in alto appoggiato sul piatto.",
+      "sfera-esagoni": "Sospensione a sfera con fori esagonali, da appendere al soffitto. Si stampa capovolta e ha bisogno dei supporti, perché in cima e in fondo la sfera è quasi piatta.",
       "clessidra-onde": "Clessidra da tavolo su una base a cupola, con onde in altezza e quattro fasce in due colori, bianco e azzurro, stampate con un [[sistema-multimateriale]] o con il [[cambio-colore-a-quota]].",
       "litofania": "[[litofania|Litofania]] da tavolo: un paesaggio notturno con la luna e la scritta «Buonanotte» appaiono quando la lampada è accesa. Immagine disegnata da Lampalux, nessuna foto.",
       "piantana-segmenti": "Piantana alta con lo stelo stampato in segmenti avvitati e la base, con coste tonde a rilievo e lo spazio per la sabbia. Il paralume è più largo del piatto: Lampalux lo divide in pezzi da incastrare.",

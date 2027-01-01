@@ -182,7 +182,7 @@ describe('energia e filamento', () => {
 
   it('senza densità dichiarata non si inventano grammi', () => {
     const p = progetto();
-    p.materiale.filamentId = 'elegoo-pla-translucent-red';
+    p.materiale.filamentId = 'prusament-pla-premium-mystic-green';
     expect(calcolaRisultati(p, DATI, null).filamento).toBeNull();
   });
 });

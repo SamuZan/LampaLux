@@ -3,6 +3,8 @@ import { formatta } from '../../i18n/formatta.ts';
 import testi from '../../i18n/testi.ts';
 import type { Progetto } from '../../store/schema.ts';
 import { formattaNumero } from '../../ui/numeri.ts';
+import { altoEStretto } from '../../geometry/stampabilita.ts';
+import type { MeshIndicizzata } from '../../geometry/tipi.ts';
 import { analizzaTesto } from '../../ui/termini.ts';
 import { guidaAlimentazione, type VaniFatti } from '../alimentazione.ts';
 import { guidaDiffusore } from '../diffusore.ts';
@@ -120,13 +122,16 @@ export function guidaStampa({
     titolo: t3.impostazioni,
     righe: [
       riga(formatta(t3.strato, { mm: mm(stampa.altezzaStratoMm) })),
-      ...piatti.map((p) =>
-        riga(
-          p.piatto.impostazioni.vaseMode
-            ? formatta(t3.vaseMode, { file: p.nomeFile })
-            : formatta(t3.pareti, { file: p.nomeFile, n: stampa.pareti }),
-        ),
-      ),
+      // Con più piatti uguali basta una riga sola.
+      ...(piatti.length > 1 && piatti.every((p) => !p.piatto.impostazioni.vaseMode)
+        ? [riga(formatta(t3.pareti, { file: t3.tuttiIFile, n: stampa.pareti }))]
+        : piatti.map((p) =>
+            riga(
+              p.piatto.impostazioni.vaseMode
+                ? formatta(t3.vaseMode, { file: p.nomeFile })
+                : formatta(t3.pareti, { file: p.nomeFile, n: stampa.pareti }),
+            ),
+          )),
       riga(
         scritte
           ? t3.impostazioniNelFile
@@ -178,6 +183,13 @@ export function guidaStampa({
   if (piatti.some((p) => p.piatto.impostazioni.vaseMode)) precauzioni.push(riga(tp.vaseMode));
   if (capovolta) precauzioni.push(riga(tp.capovolto));
   if (diviso) precauzioni.push(riga(tp.pezzi));
+  precauzioni.push(
+    ...consiglioBrim(
+      piatti.flatMap((p) =>
+        p.piatto.oggetti.map((o) => ({ nome: o.nome, volumi: o.volumi.map((v) => v.mesh) })),
+      ),
+    ),
+  );
   precauzioni.push(...precauzioniTexture(progetto));
   if (lunghezzaTuboMm) {
     precauzioni.push(riga(formatta(testi.esportazione.tubo, { mm: Math.round(lunghezzaTuboMm) })));
@@ -194,6 +206,14 @@ function precauzioniTexture({ lampada, materiale }: Progetto): RigaGuida[] {
   if (lampada.tipo === 'sospensione' || sorgente.tipo === 'nessuna') return [];
   const strato = consiglioStrato(profonditaMm, materiale.stampa.altezzaStratoMm);
   return [riga(tp.texture), ...(strato ? [riga(strato)] : [])];
+}
+
+/** Brim per i pezzi alti e stretti (segmenti dello stelo), che poggiano su poco piatto. */
+export function consiglioBrim(
+  pezzi: readonly { nome: string; volumi: readonly MeshIndicizzata[] }[],
+): RigaGuida[] {
+  const nomi = [...new Set(pezzi.filter((p) => altoEStretto(p.volumi)).map((p) => p.nome))];
+  return nomi.length > 0 ? [riga(formatta(tp.brim, { pezzi: nomi.join(', ') }))] : [];
 }
 
 /** Consiglio sull'altezza dello strato per un rilievo sottile; null se non serve. */

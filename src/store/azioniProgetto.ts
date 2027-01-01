@@ -30,6 +30,7 @@ import {
   progettoInJson,
   type EsitoLettura,
 } from './fileProgetto.ts';
+import { passoRicordato } from './passoRicordato.ts';
 import { useApp } from './progetto.ts';
 import type { Progetto } from './schema.ts';
 
@@ -47,7 +48,10 @@ export async function ripristinaUltimoProgetto(): Promise<boolean> {
     const progetto = await caricaUltimoProgetto();
     // Se nel frattempo l'utente ha già iniziato a modificare, non sovrascrivere.
     if (progetto && useApp.getState().statoSalvataggio === 'nuovo') {
+      // Chi ricarica la pagina torna al passo in cui era (letto prima: aprire lo azzera).
+      const passo = passoRicordato(progetto.meta.id);
       useApp.getState().apriProgetto(progetto, 'salvato');
+      useApp.getState().vaiAStep(passo);
     }
     return !progetto && (await archivioVuoto());
   } catch (errore) {

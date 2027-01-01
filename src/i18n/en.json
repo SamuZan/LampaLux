@@ -981,6 +981,7 @@
       "sabbia_non_entra": "There is no room for sand in the base: the cavity has not been made. Widen the base or remove the ballast.",
       "stelo_troppo_sottile": "The stem is too thin for a joint with the cable passage: widen it, reduce the cable passage or use a commercial tube. The stem has not been generated.",
       "sbalzi": "Some surfaces slope down more than 45°: without supports they may come out badly. Enable supports in the slicer or change the shape.",
+      "sbalzi_piccoli": "The top edges of the holes print over empty space for a few millimetres: they usually come out fine without supports. Before printing, check the layer preview in the [[slicer|slicer]].",
       "isole_sospese": "Printed layer by layer, {dove} the shade would start in mid-air ([[isola-sospesa|floating islands]]), the lowest about {quota} mm above the plate: the print would fail, so the STL file cannot be exported. It usually happens when the ribs between the holes are too thin, especially with a strong twist. Widen the rib between the holes, reduce the twist or use more cells.",
       "parete_troppo_sottile": "The wall is thinner than two nozzle passes (0.8 mm): it may print with holes.",
       "non_entra_nel_piatto": "A part does not fit on the chosen printer's plate ({x} × {y} × {z} mm): reduce the dimensions, enable splitting into parts or choose another printer in step 1.",
@@ -1212,6 +1213,7 @@
     "strato": "Layer height: {mm} mm",
     "vaseMode": "{file}: vase mode (spiral) on, 1 wall, 0 bottom and 0 top layers (the shade stays open)",
     "pareti": "{file}: vase mode off, {n} walls",
+    "tuttiIFile": "All files",
     "impostazioniNelFile": "They are already written in the files: check them in the slicer before printing.",
     "impostazioniAManoSlicer": "They are not written in the file, so the slicer uses your printer and filament profiles: set them by hand before printing (in vase mode the slicer may ask you to change infill and supports too: answer yes).",
     "impostazioniAMano": "This format does not save them: set them by hand in the slicer.",
@@ -1236,6 +1238,7 @@
     "fori": "The top edge of each hole is printed over empty space: with wide holes it may sag a little. Before printing look at the [[slicer|slicer]]'s layer preview.",
     "spessore": "With the {ugello} mm nozzle this thickness corresponds to about {linee} lines side by side: in the [[slicer|slicer]] set enough walls to fill it.",
     "capovolto": "With the mount at the top the shade is printed upside down, with the mount resting on the plate: the exported files are already turned this way.",
+    "brim": "These parts are tall and narrow: {pezzi}. In the [[slicer|slicer]] turn on the [[brim|brim]], so they do not come off the plate while printing.",
     "pezzi": "The shade is split into parts: they join with the tabs and must be glued after printing.",
     "texture": "The textured side prints without supports: the relief's [[sbalzo|overhangs]] are already limited to 45°. If the slicer puts any there, remove them from the side.",
     "textureStrato": "The relief on the side is thin: to see it better use a smaller [[altezza-strato|layer height]], down to {mm} mm. Printing takes longer."
@@ -3435,7 +3438,7 @@
     "descrizioni": {
       "cilindro-voronoi": "Cylindrical table lamp with irregular-cell holes (Voronoi) that draw patches of light on the walls. Warm light bulb, white PLA.",
       "cono-torsione": "Cone-shaped floor lamp with eight faces turned 90° from the base to the rim: the edges wind like a spiral. Tunable white bulb, white PETG.",
-      "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down, with the mount at the top resting on the plate.",
+      "sfera-esagoni": "Spherical pendant with hexagonal holes, to hang from the ceiling. It is printed upside down and needs supports, because the sphere is almost flat at the top and bottom.",
       "clessidra-onde": "Hourglass table lamp on a dome-shaped base, with waves in height and four bands in two colours, white and sky blue, printed with a [[sistema-multimateriale|multi-material system]] or with a [[cambio-colore-a-quota|colour change at height]].",
       "litofania": "Table [[litofania|lithophane]]: a night landscape with the moon and the word “Buonanotte” (goodnight) appear when the lamp is on. Image drawn by Lampalux, no photos.",
       "piantana-segmenti": "Tall stand lamp with the stem printed in screwed segments and the base, with raised round ribs and room for sand. The shade is wider than the plate: Lampalux splits it into parts that fit together.",

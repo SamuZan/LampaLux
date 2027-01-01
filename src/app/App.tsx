@@ -3,6 +3,7 @@ import testi from '../i18n/testi.ts';
 import { Protezione3D } from '../render/Protezione3D.tsx';
 import { avviaAutosalvataggio } from '../store/autosalvataggio.ts';
 import { ripristinaUltimoProgetto } from '../store/azioniProgetto.ts';
+import { ricordaPasso } from '../store/passoRicordato.ts';
 import { useGalleria } from '../store/galleria.ts';
 import { controllaLinkNellIndirizzo } from '../store/linkRicevuto.ts';
 import { FinestraLinkRicevuto } from './FinestraLinkRicevuto.tsx';
@@ -76,7 +77,12 @@ export function App() {
     // L'ultimo progetto si riapre subito: serve a chi ricarica la pagina dentro il wizard
     // (#progetto). La pagina di inizio lascia comunque scegliere un altro progetto.
     void ripristinaUltimoProgetto();
-    return avviaAutosalvataggio();
+    const nonRicordare = ricordaPasso();
+    const nonSalvare = avviaAutosalvataggio();
+    return () => {
+      nonRicordare();
+      nonSalvare();
+    };
   }, []);
 
   // Link di un progetto (#progetto=1.…, src/app/linkProgetto.ts): non è una pagina. Si toglie

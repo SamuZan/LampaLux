@@ -193,6 +193,14 @@
       "correlati": ["lrv", "riflettanza"]
     },
     {
+      "id": "brim",
+      "termine": "Brim",
+      "categoria": "stampa",
+      "definizione": "A thin rim, one layer high, that the slicer adds around the base of a part. It widens the contact with the plate, so a tall, narrow part does not come off while it grows. After printing you remove it with your fingers or a blade.",
+      "esempio": "A segment of a floor lamp's pole is much taller than it is wide: with a brim it stays put until the last layer.",
+      "correlati": ["slicer", "altezza-strato"]
+    },
+    {
       "id": "isola-sospesa",
       "termine": "Floating island (floating region)",
       "categoria": "stampa",

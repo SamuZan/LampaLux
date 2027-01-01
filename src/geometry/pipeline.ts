@@ -17,7 +17,7 @@ import { PATTERN } from './pattern/index.ts';
 import { PROFILI } from './profili/index.ts';
 import { SEZIONI } from './sezioni/index.ts';
 import { solidoDaMesh } from './solido.ts';
-import { analizzaStampa, AREA_SBALZI_TOLLERATA_MM2, pareteMinimaMm } from './stampabilita.ts';
+import { analizzaStampa, avvisoSbalzi, pareteMinimaMm } from './stampabilita.ts';
 import { superficieInterna } from './spessore.ts';
 import { superficieEsterna, type Griglia } from './superficie.ts';
 import {
@@ -277,7 +277,8 @@ export function generaParalume(
     const capovolta =
       !vaseMode && parametri.attacco.integrato && parametri.attacco.posizione === 'alto';
     const stampa = analizzaStampa(finale, capovolta, profilo);
-    if (stampa.areaSbalziMm2 > AREA_SBALZI_TOLLERATA_MM2) avvisi.add('sbalzi');
+    const sbalzi = avvisoSbalzi(stampa);
+    if (sbalzi) avvisi.add(sbalzi);
     // Bloccante per l'export: una parte che parte nel vuoto fa fallire la stampa. È il controllo
     // più lento della pipeline, per questo si fa solo se richiesto (export e worker dei controlli).
     const isole = opzioni.controllaIsole ? isoleSospese(solido, capovolta, profilo) : null;

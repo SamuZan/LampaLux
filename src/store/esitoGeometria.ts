@@ -3,6 +3,7 @@ import type { IsoleSospese } from '../geometry/isole.ts';
 import type {
   CodiceAvviso,
   CodiceErrore,
+  MeshIndicizzata,
   PareteFisica,
   RisultatoSupporto,
   TipoParte,
@@ -26,6 +27,8 @@ export interface DatiParalume {
   pareteFisica: PareteFisica | null;
   /** Diffusore montato (secondo strato della luce, compito 9.2b); assente o null senza. */
   pareteDiffusore?: PareteFisica | null;
+  /** Superficie di un modello importato, che non ha la parete fisica; assente negli altri casi. */
+  modello?: MeshIndicizzata;
 }
 
 /** Dati del supporto per il controllo di stabilità (src/steps/stabilitaProgetto.ts). */

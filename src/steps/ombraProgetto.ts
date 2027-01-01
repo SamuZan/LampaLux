@@ -35,7 +35,8 @@ type Pattern = Paralume['pattern'];
 /**
  * Dove sta la lampadina nella stanza, con lo stesso calcolo di `preparaLux`
  * (src/confronto/calcolaRisultati.ts): posizione della lampada, quota del paralume dal worker del
- * supporto (null finché non ha risposto) e centro a metà altezza del paralume.
+ * supporto (null finché non ha risposto) e sorgente dove la tiene il
+ * portalampada (`quotaSorgenteMm`).
  */
 export function scenaOmbra(
   progetto: Pick<Progetto, 'stanza' | 'lampada' | 'paralume'>,
@@ -48,7 +49,7 @@ export function scenaOmbra(
     lampada,
     paralume,
     { quotaParalumeMm, parti: [], avvisi: [] },
-    quotaSorgenteMm(paralume, modulo),
+    quotaSorgenteMm(paralume, lampadina),
   );
   const posizione = posizioneLampada(
     stanza,

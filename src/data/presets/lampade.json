@@ -388,7 +388,7 @@
         },
         "paralume": {
           "modello": null,
-          "altezzaMm": 200,
+          "altezzaMm": 220,
           "diametroMm": 230,
           "profilo": {
             "tipo": "sfera",
@@ -779,7 +779,7 @@
         },
         "paralume": {
           "modello": null,
-          "altezzaMm": 160,
+          "altezzaMm": 195,
           "diametroMm": 150,
           "profilo": {
             "tipo": "cilindro",

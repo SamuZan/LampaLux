@@ -122,7 +122,14 @@ export default function Guida({ parte }: { parte: string | null }) {
                     <h3>
                       <span className="guida-numero">{i + 1}</span> {testi.step[id].nome}
                     </h3>
-                    <p>{t.percorso.passi[id]}</p>
+                    <p>{t.percorso.passi[id].testo}</p>
+                    <ul>
+                      {t.percorso.passi[id].punti.map((punto) => (
+                        <li key={punto}>
+                          <TestoConTermini testo={punto} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               ))}

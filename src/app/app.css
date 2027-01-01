@@ -100,6 +100,13 @@ summary {
 /* Una tendina larga quanto la sua opzione più lunga non deve allargare la pagina. */
 select {
   max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--bordo-campo);
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: inherit;
+  font: inherit;
 }
 
 button,
@@ -239,7 +246,7 @@ button.pericolo {
 }
 
 .stato-salvataggio {
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
@@ -398,10 +405,10 @@ button.pericolo {
 /* Indicatore «Offline» nell'intestazione (compito 8.1b): vuoto e invisibile quando online. */
 .stato-rete:not(:empty) {
   padding: 0.1rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--raggio);
   background: var(--superficie-2);
   color: var(--testo);
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
   font-weight: 600;
 }
 
@@ -446,13 +453,13 @@ button.pericolo {
 
 .avanzamento-passo {
   margin: 0 0 0.35rem;
-  font-size: 0.8rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
 .avanzamento-traccia {
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--raggio);
   background: var(--superficie-2);
   overflow: hidden;
 }
@@ -496,7 +503,7 @@ button.pericolo {
   height: 1.6rem;
   border: 2px solid var(--bordo);
   border-radius: 50%;
-  font-size: 0.8rem;
+  font-size: var(--t-piccolo);
   font-weight: 600;
 }
 
@@ -613,7 +620,7 @@ button.pericolo {
   padding: 0.3rem 0.55rem;
   border-radius: var(--raggio);
   background: var(--velo-anteprima);
-  font-size: 0.75rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-anteprima);
   pointer-events: none;
 }
@@ -1011,7 +1018,7 @@ button.pericolo {
 .link-campo {
   width: 100%;
   font-family: ui-monospace, monospace;
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
 }
 
 .link-azioni {
@@ -1207,7 +1214,7 @@ button.pericolo {
 }
 
 .nota {
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
@@ -1271,10 +1278,10 @@ button.pericolo {
 
 .etichetta {
   padding: 0 0.4rem;
-  border-radius: 999px;
+  border-radius: var(--raggio);
   background: var(--luce);
   color: var(--su-luce);
-  font-size: 0.75rem;
+  font-size: var(--t-piccolo);
 }
 
 /* «non apribile»: bordo e testo, così si distingue anche senza colori. */
@@ -1308,7 +1315,7 @@ button.pericolo {
   padding: 0 var(--gutter);
   border-top: 1px solid var(--bordo);
   background: var(--superficie);
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
 }
 
 /* Versione per Windows al posto di «Installa l'app» (compito 11.2): testo, non un link. */

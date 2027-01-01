@@ -193,19 +193,22 @@
     top: 6rem;
   }
 
-  .app .anteprima-comandi:has(.anteprima-gira) .anteprima-salva,
+  .app .anteprima-salva,
   .app .anteprima-volume,
   .app .anteprima-nota--chiusa .anteprima-nota__pulsante {
     display: inline-grid;
+    /* Il testo nascosto è una seconda riga alta zero: il segno resta al centro. */
+    place-content: center;
     place-items: center;
     width: 2.75rem;
     min-height: 2.75rem;
     padding: 0;
     font-size: 0;
+    line-height: 1;
     text-decoration: none;
   }
 
-  .app .anteprima-comandi:has(.anteprima-gira) .anteprima-salva::before,
+  .app .anteprima-salva::before,
   .app .anteprima-volume::before,
   .app .anteprima-nota--chiusa .anteprima-nota__pulsante::before {
     content: '↓' / '';
@@ -253,4 +256,67 @@
 
 .anteprima-spazio--occupato {
   border-left-color: var(--pericolo);
+}
+
+.anteprima-spazio-parti,
+.anteprima-spazio-sposta {
+  color: var(--testo-tenue);
+}
+
+/* Sul telefono la vista è piccola: resta la misura, i volumi grigi li spiega la Guida. */
+@media (max-width: 720px) {
+  .anteprima-spazio-parti {
+    display: none;
+  }
+}
+
+/* Telefono: la legenda dei lux sta in basso, con «?» sopra, perché in alto i pulsanti possono
+   occupare due righe. Numeri più piccoli: di giorno arrivano a 20000 e devono starci tutti. */
+@media (max-width: 720px) {
+  .app .anteprima-legenda {
+    top: auto;
+    bottom: 0.5rem;
+  }
+
+  .app .anteprima-legenda .legenda-lux__fascia {
+    font-size: 0.75rem;
+  }
+
+  .app .anteprima:has(.anteprima-legenda) .anteprima-nota--chiusa {
+    bottom: 5.25rem;
+  }
+
+  /* L'aiuto aperto copre l'anteprima e scorre al suo interno, invece di uscirne. */
+  .app .anteprima-nota:not(.anteprima-nota--chiusa) {
+    z-index: 2;
+    max-height: calc(100% - 1rem);
+    overflow-y: auto;
+    background: var(--superficie);
+    color: var(--testo);
+    pointer-events: auto;
+  }
+}
+
+/* Telefoni piccoli: intestazione su due righe e nome del passo intero. */
+@media (max-width: 380px) {
+  .app .intestazione {
+    column-gap: 0.4rem;
+  }
+
+  .app .intestazione > [data-apre-glossario],
+  .app .intestazione > .menu > summary {
+    padding-inline: 0.6rem;
+  }
+
+  .app .anteprima-comandi .anteprima-pianta {
+    padding-inline: 0.6rem;
+  }
+
+  .app .avanzamento-elenco {
+    gap: 0;
+  }
+
+  .app .avanzamento-voce button {
+    gap: 0.25rem;
+  }
 }

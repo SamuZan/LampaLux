@@ -8,6 +8,7 @@ import { LAMPADINE } from '../src/data/lampadine.ts';
 import { profiloStampa } from '../src/data/stampante.ts';
 import { mappaRilievo, sviluppoParalume, type Contesto2D } from '../src/geometry/livelli.ts';
 import { generaParalume, REGISTRI } from '../src/geometry/pipeline.ts';
+import { spostamentoLampadinaMm } from '../src/geometry/attacco.ts';
 import { distanzaParete, spazioLibero } from '../src/geometry/spazioLibero.ts';
 import { generaSupporto } from '../src/geometry/supporto/index.ts';
 import { risolviTexture } from '../src/geometry/texture/sorgente.ts';
@@ -263,6 +264,8 @@ describe.each(ESEMPI.map((e) => [e.id, e] as const))('geometria di «%s»', (_id
       const spazio = lampadina && spazioLibero(progetto.paralume, lampadina);
       if (!spazio || !r.pareteFisica) throw new Error('spazio o parete mancante');
       expect(distanzaParete(spazio, r.pareteFisica, true)).toBeGreaterThanOrEqual(spazio.minimoMm);
+      // E la lampadina sta al centro anche con un portalampada tipico.
+      expect(spostamentoLampadinaMm(progetto.paralume, lampadina.sizeMm?.h)).toBeCloseTo(0, 9);
       if (r.divisione) {
         expect(r.pezzi.length).toBeGreaterThan(1);
         for (const pezzo of r.pezzi) expect(pezzo.stampa.entraNelPiatto).toBe(true);

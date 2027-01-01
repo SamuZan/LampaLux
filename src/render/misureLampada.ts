@@ -65,7 +65,7 @@ export function misureLampada(
   supporto: StatoSupporto,
   /**
    * Quota della sorgente dal fondo del paralume (mm): `quotaSorgenteMm` di src/geometry/attacco.ts
-   * (metà altezza, o la faccia del kit LED piatto).
+   * (dove sta la lampadina, o la faccia del kit LED piatto).
    */
   sorgenteMm: number,
 ): MisureLampada {

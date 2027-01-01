@@ -12,6 +12,7 @@ import {
 } from '../geometry/stabilita.ts';
 import { conCavo } from '../geometry/supporto/regoleBase.ts';
 import type { TipoParte } from '../geometry/tipi.ts';
+import { spostamentoLampadinaMm } from '../geometry/attacco.ts';
 import { lampadinaScelta } from '../render/luceLampadina.ts';
 import type { DatiParalume, DatiSupporto } from '../store/esitoGeometria.ts';
 import type { Progetto } from '../store/schema.ts';
@@ -25,7 +26,7 @@ import { MISURE_LAMPADA } from './misure.ts';
  *
  * Masse: paralume = area × spessore × densità della sua zona (fori esclusi), scalato sul volume
  * del solido; base e zoccolo = volume × densità × riempimento; stelo, adattatore e coperchio
- * pieni; lampadina a metà altezza del paralume (come nell'anteprima), portalampada sulla
+ * pieni; lampadina dove la tiene il portalampada (come nell'anteprima), portalampada sulla
  * crociera, cavo (se c'è) dal portalampada al pavimento lungo l'asse; power bank nel suo vano, anche
  * fuori centro. La cavità della zavorra si considera
  * piena di sabbia.
@@ -179,10 +180,14 @@ export function calcolaStabilita(
 
   const { zMin, zMax } = quoteParete(datiParalume.pareteFisica);
   const zPortalampada = quota + (p.paralume.attacco.posizione === 'alto' ? zMax : zMin);
+  const spostaLampadina = spostamentoLampadinaMm(
+    p.paralume,
+    lampadinaScelta(p.lampadina)?.sizeMm?.h,
+  );
   fisse.push(
     {
       grammi: lampada.stabilita.massaLampadinaG ?? massaLampadinaPredefinita(p.lampadina).grammi,
-      baricentroMm: [0, 0, quota + (zMin + zMax) / 2],
+      baricentroMm: [0, 0, quota + (zMin + zMax) / 2 + spostaLampadina],
     },
     {
       grammi: lampada.stabilita.massaPortalampadaG ?? voceMassa('portalampada').valore,

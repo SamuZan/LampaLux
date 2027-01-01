@@ -111,6 +111,7 @@ describe('luce del paralume nel worker (7.7)', () => {
         modelloImportato: false,
         posizioneAttacco: 'basso',
         modulo: null,
+        spostaLampadinaMm: 0,
       },
       lampadina: null,
       dati: null,

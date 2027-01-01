@@ -33,7 +33,8 @@ const t = testi.passoSimulazione.luceStanza;
 const r = t.riepilogo;
 const s = t.separati;
 
-const lux = (v: number) => formatta(r.valoreLux, { valore: formattaNumero(v, 0) });
+/** Solo il numero: l'unità sta nell'intestazione, così le tabelle entrano in uno smartphone. */
+const lux = (v: number) => formattaNumero(v, 0);
 
 function RigaLux({ nome, stat }: { nome: string; stat: StatisticheLux | null }) {
   return (
@@ -169,11 +170,8 @@ export function PannelloLuceStanza({ livello, onCambiaLivello }: PannelloLuceSta
       <h3>{t.titolo}</h3>
       <p className="nota">{t.introduzione[modalita]}</p>
 
-      <p className="pannello-luce__termine">
-        <TestoConTermini testo={t.heatmap.etichetta} />
-      </p>
       <Interruttore
-        etichetta={t.heatmap.etichettaTesto}
+        etichetta={t.heatmap.etichetta}
         attivo={simulazione.heatmap}
         onCambia={impostaHeatmap}
         aiuto={<TestoConTermini testo={t.heatmap.aiuto[modalita]} />}

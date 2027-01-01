@@ -74,7 +74,7 @@
 }
 
 .ombra-anteprime figcaption {
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
 }
 
 .ombra-tela {

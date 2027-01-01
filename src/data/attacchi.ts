@@ -21,11 +21,22 @@ const filettoSchema = z.object({
   diametroMm: z.number().positive(),
 });
 
+const corpoSchema = z.object({
+  ...voce,
+  /** Portalampada e cappuccio con foro M10×1, uno sull'altro. */
+  altezzeMm: z.array(z.number().positive()).min(1),
+  diametroMm: z.number().positive(),
+  /** Lunghezza dell'attacco della lampadina, che entra tutta nel portalampada (circa). */
+  innestoMm: z.number().positive(),
+});
+
 export const attacchiSchema = z.object({
   descrizione: z.string(),
   attacchi: z.array(
     z.object({
       id: z.enum(['E27', 'E14', 'GU10', 'G9']),
+      /** Ingombro di un portalampada tipico con cappuccio M10×1; null se non si conosce. */
+      corpo: corpoSchema.nullable(),
       /** Tubetto filettato che attraversa la crociera, bloccato da due dadi. */
       raccordo: filettoSchema,
       /** Camicia filettata del portalampada, stretta dalla ghiera; null se non esiste. */

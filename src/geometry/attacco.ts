@@ -1,6 +1,6 @@
 import type { Manifold, ManifoldToplevel } from 'manifold-3d';
 import { ATTACCHI_PORTALAMPADA, DIAMETRO_TUBETTO_MM, type Filetto } from '../data/attacchi.ts';
-import type { ModuloLed } from '../data/schemaLampadina.ts';
+import type { Lampadina, ModuloLed } from '../data/schemaLampadina.ts';
 import {
   misureInserto,
   PARAMETRI_INSERTO,
@@ -315,15 +315,62 @@ export function sorgenteModulo(
   return { quotaMm: quotaFacciaDisco(zInserto, m), verso: m.luce, diametroMm };
 }
 
+/** Parti del paralume da cui dipende dove il portalampada tiene la lampadina. */
+export type ParalumeLampadina = Pick<
+  ParametriParalume,
+  'attacco' | 'altezzaMm' | 'modello' | 'parete'
+>;
+
+/** Mozzo della crociera su cui sta il portalampada (mm); null se la crociera non c'è. */
+export function mozzoPortalampada({ attacco, altezzaMm, modello, parete }: ParalumeLampadina) {
+  if (modello || !attacco.integrato || parete.modalita === 'vase_mode') return null;
+  const filetto = filettoAttacco(attacco, new Set());
+  if (!filetto) return null;
+  const v = risolviParametri(parametriAttacco(attacco.tipo), attacco.parametri);
+  return {
+    raggio: (filetto.diametroMm + (v['giocoMm'] ?? 0)) / 2 + (v['larghezzaAnelloMm'] ?? 6),
+    spessore: Math.min(v['spessoreCrocieraMm'] ?? 4, altezzaMm),
+  };
+}
+
 /**
- * Quota della sorgente di luce dal fondo del paralume (mm): la faccia del disco per un kit LED
- * piatto, altrimenti il centro della lampadina, sull'asse a metà altezza (come la scena).
+ * Portalampada tipico che sta sulla crociera; null se non se ne conoscono le misure o se è stretto
+ * dalla ghiera (attraversa la crociera).
+ */
+export function corpoPortalampada(attacco: ParametriParalume['attacco']) {
+  if (attacco.fissaggio === 'ghiera') return null;
+  return ATTACCHI_PORTALAMPADA.attacchi.find((a) => a.id === attacco.tipo)?.corpo ?? null;
+}
+
+/**
+ * Di quanto il centro della lampadina sta sopra (+) o sotto (−) la metà del paralume (mm). Si
+ * monta al centro, con un tubetto lungo quanto serve; se è troppo lunga per starci con il
+ * portalampada, la porta via dalla crociera il portalampada appoggiato. 0 quando non si può dire.
+ */
+export function spostamentoLampadinaMm(
+  paralume: ParalumeLampadina,
+  altezzaLampadinaMm: number | null | undefined,
+): number {
+  const mozzo = mozzoPortalampada(paralume);
+  const corpo = corpoPortalampada(paralume.attacco);
+  if (!mozzo || !corpo || altezzaLampadinaMm == null) return 0;
+  const altezzaCorpo = corpo.altezzeMm.reduce((somma, h) => somma + h, 0);
+  const piede = mozzo.spessore + altezzaCorpo - corpo.innestoMm;
+  const manca = Math.max(0, piede - (paralume.altezzaMm - altezzaLampadinaMm) / 2);
+  return paralume.attacco.posizione === 'basso' ? manca : 0 - manca;
+}
+
+/**
+ * Quota della sorgente di luce dal fondo del paralume (mm), sull'asse: la faccia del disco per un
+ * kit LED piatto, altrimenti il centro della lampadina dove la tiene il portalampada. È l'unica
+ * regola: la usano scena, gobo, lux, ombre e spazio libero.
  */
 export function quotaSorgenteMm(
-  paralume: Pick<ParametriParalume, 'attacco' | 'altezzaMm'>,
-  modulo: ModuloLed | null,
+  paralume: ParalumeLampadina,
+  lampadina: Pick<Lampadina, 'sizeMm' | 'modulo'> | null,
 ): number {
-  return modulo ? sorgenteModulo(paralume, modulo).quotaMm : paralume.altezzaMm / 2;
+  if (lampadina?.modulo) return sorgenteModulo(paralume, lampadina.modulo).quotaMm;
+  return paralume.altezzaMm / 2 + spostamentoLampadinaMm(paralume, lampadina?.sizeMm?.h);
 }
 
 /** Misure dichiarate della lampadina che servono al diffusore (`sizeMm` del database). */
@@ -336,13 +383,13 @@ export interface IngombroLampadina {
  * Distanza tra la sorgente e il diffusore montato (mm), con la stessa regola della distanza
  * lampadina–parete dello step 2: `vicino` se è sotto `attacco.distanzaMinimaMm` (avviso
  * `diffusore_vicino_lampadina`, da mostrare nell'interfaccia). La sorgente è la lampadina
- * (cilindro di `ingombro` centrato a metà altezza del paralume, come la scena), la colonna della
+ * (cilindro di `ingombro` dove la tiene il portalampada, come la scena), la colonna della
  * striscia LED o la faccia del kit LED piatto (`modulo`). Non controlla se la guida si può fare:
  * quello è l'avviso `diffusore_senza_guida` della geometria. null se il diffusore è spento o se
  * della lampadina non si conoscono le misure.
  */
 export function distanzaLampadinaDiffusore(
-  paralume: Pick<ParametriParalume, 'attacco' | 'altezzaMm' | 'diffusore'>,
+  paralume: ParalumeLampadina & Pick<ParametriParalume, 'diffusore'>,
   ingombro: IngombroLampadina | null,
   modulo: ModuloLed | null,
 ): { distanzaMm: number; vicino: boolean } | null {
@@ -364,7 +411,7 @@ export function distanzaLampadinaDiffusore(
       a: spessore + colonna,
     };
   } else if (ingombro) {
-    const centro = altezzaMm / 2;
+    const centro = dalPiatto(altezzaMm / 2 + spostamentoLampadinaMm(paralume, ingombro.h));
     sorgente = {
       tipo: 'volume',
       raggio: ingombro.d / 2,

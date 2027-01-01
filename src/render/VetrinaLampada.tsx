@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import {
+  Color,
   PerspectiveCamera,
   Vector3,
   DataTexture,
@@ -19,11 +20,13 @@ import { fasceParalume, pixelFasce } from './coloreParalume.ts';
 import { livelloAccensione } from './accensione.ts';
 import { QuoteDisegno } from './ComandiDisegno.tsx';
 import { DisegnoLinee } from './DisegnoLinee.tsx';
-import { creaGeometriaScena } from './geometriaScena.ts';
+import { creaGeometriaParte, creaGeometriaScena } from './geometriaScena.ts';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
 import { coloreBagliore, lampadinaScelta, luceScena, moduloScelto } from './luceLampadina.ts';
 import { lampadinaInUso } from '../store/alimentazione.ts';
 import { BAGLIORE_PARALUME } from './luceParete.ts';
+import { biasOmbra } from './luceBase.ts';
+import { MaterialeBase } from './MaterialeBase.tsx';
 import { MaterialeParalume } from './MaterialeParalume.tsx';
 import { misureLampada } from './misureLampada.ts';
 import type { ParteScena } from './useSupportoLampada.ts';
@@ -40,6 +43,8 @@ import type { ParteScena } from './useSupportoLampada.ts';
 const MM = 0.001;
 /** Fondo del paralume delle sospensioni, sopra il pavimento della vetrina (m). */
 const FONDO_SOSPENSIONE_M = 0.32;
+/** Fin dove arriva la luce della lampadina (m). */
+const PORTATA_LUCE_M = 6;
 /** Tratto di cavo disegnato sopra le sospensioni (m). */
 const CAVO_M = 0.9;
 /** Rotazione della lampada (rad/s): con la luce accesa girano anche le ombre. */
@@ -86,7 +91,7 @@ async function generaGeometrie(progetto: Progetto): Promise<Geometrie | null> {
     parti:
       pronto?.parti.map((p) => ({
         tipo: p.tipo,
-        geometria: creaGeometriaScena(p),
+        geometria: creaGeometriaParte(p),
         quoteMm: p.quoteMontaggioMm,
       })) ?? [],
     quotaParalumeMm: pronto?.quotaParalumeMm ?? null,
@@ -183,7 +188,7 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
     lampada,
     paralume,
     { ...geometrie, avvisi: [] },
-    quotaSorgenteMm(paralume, moduloScelto(progetto.lampadina)),
+    quotaSorgenteMm(paralume, lampadinaScelta(progetto.lampadina)),
   );
   const sospensione = lampada.tipo === 'sospensione';
   const quota = sospensione ? FONDO_SOSPENSIONE_M : misure.quota;
@@ -205,6 +210,12 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
 
   const luce = useRef<PointLight>(null);
   const materialeParalume = useRef<MeshStandardMaterial>(null);
+  /** Materiali dei pezzi: ricevono la luce della parete, che si accende insieme alla lampada. */
+  const materialiPezzi = useRef(new Set<MeshStandardMaterial>());
+  const coloreParete = useMemo(
+    () => new Color(coloreBagliore(colore)).multiply(new Color(fasceParalume(materiale)[0]?.hex)),
+    [colore, materiale],
+  );
   const corpo = useRef<Group>(null);
   const trascorso = useRef(0);
 
@@ -217,6 +228,7 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
     if (luce.current) luce.current.intensity = intensita * livello;
     if (materialeParalume.current)
       materialeParalume.current.emissiveIntensity = BAGLIORE_PARALUME * livello;
+    for (const m of materialiPezzi.current) m.emissiveIntensity = BAGLIORE_PARALUME * livello;
   });
 
   return (
@@ -250,7 +262,19 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
               castShadow
               receiveShadow
             >
-              <meshStandardMaterial color="#7d7a76" roughness={0.6} />
+              <MaterialeBase
+                ref={(m) => {
+                  if (m) materialiPezzi.current.add(m);
+                  else materialiPezzi.current.clear();
+                }}
+                color="#7d7a76"
+                roughness={0.6}
+                emissive={coloreParete}
+                emissiveIntensity={0}
+                raggio={misure.raggio}
+                altezza={misure.altezza}
+                fondo={quota - quotaParte * MM}
+              />
             </mesh>
           )),
         )}
@@ -266,10 +290,10 @@ function Lampada({ progetto, geometrie, accesa, gira, movimento, svg }: LampadaP
         color={colore}
         position={[0, centroLuce, 0]}
         intensity={0}
-        distance={6}
+        distance={PORTATA_LUCE_M}
         castShadow
         shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.002}
+        shadow-bias={biasOmbra(PORTATA_LUCE_M)}
         shadow-camera-near={0.01}
       />
       {!accesa && (

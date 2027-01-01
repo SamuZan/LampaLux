@@ -341,6 +341,7 @@ describe('cubemap nel Web Worker', () => {
       modelloImportato: false,
       posizioneAttacco: p.paralume.attacco.posizione,
       modulo: null,
+      spostaLampadinaMm: 0,
     };
   };
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
-import { moduloScelto } from './luceLampadina.ts';
+import { lampadinaScelta } from './luceLampadina.ts';
 import { preparaLux } from '../confronto/calcolaRisultati.ts';
 import { clienteIlluminamento } from '../physics/clienteIlluminamento.ts';
 import { useIlluminamento } from '../store/illuminamento.ts';
@@ -29,7 +29,7 @@ export function useIlluminamentoStanza(
   const stanza = useApp((s) => s.progetto.stanza);
   const lampada = useApp((s) => s.progetto.lampada);
   const datiParalume = useApp((s) => s.progetto.paralume);
-  const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
+  const scelta = useApp((s) => lampadinaScelta(s.progetto.lampadina));
   const simulazione = useApp((s) => s.progetto.simulazione);
   const altezzaPiano = simulazione.altezzaPianoLavoroM;
   const imposta = useIlluminamento((s) => s.imposta);
@@ -44,7 +44,7 @@ export function useIlluminamentoStanza(
   // Stesso ingresso del confronto A/B (src/confronto/calcolaRisultati.ts). Del paralume contano
   // solo diametro e altezza: gli altri parametri arrivano con la cubemap.
   const { diametroMm, altezzaMm } = datiParalume;
-  const sorgenteMm = quotaSorgenteMm(datiParalume, modulo);
+  const sorgenteMm = quotaSorgenteMm(datiParalume, scelta);
   const quotaParalumeMm = supporto.quotaParalumeMm;
   const preparato = useMemo(
     () =>

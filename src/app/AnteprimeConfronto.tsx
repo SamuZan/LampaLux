@@ -13,9 +13,12 @@ import type { OrbitControls as ControlliOrbita } from 'three-stdlib';
 import type { RisultatiProgetto } from '../confronto/calcolaRisultati.ts';
 import testi from '../i18n/testi.ts';
 import { fasceParalume, pixelFasce } from '../render/coloreParalume.ts';
-import { creaGeometriaScena } from '../render/geometriaScena.ts';
+import { creaGeometriaParte, creaGeometriaScena } from '../render/geometriaScena.ts';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
-import { lampadinaScelta, luceScena, moduloScelto } from '../render/luceLampadina.ts';
+import { biasOmbra, INTENSITA_PER_RAGGIO2 } from '../render/luceBase.ts';
+import { BAGLIORE_PARALUME } from '../render/luceParete.ts';
+import { MaterialeBase } from '../render/MaterialeBase.tsx';
+import { coloreBagliore, lampadinaScelta, luceScena } from '../render/luceLampadina.ts';
 import { lampadinaInUso } from '../store/alimentazione.ts';
 import { misureLampada } from '../render/misureLampada.ts';
 import type { Progetto } from '../store/schema.ts';
@@ -39,6 +42,9 @@ const MM = 0.001;
 const FOV = 35;
 /** Fondo del paralume delle sospensioni sopra il pavimento della vista (m). */
 const FONDO_SOSPENSIONE_M = 0.3;
+/** Fin dove arriva la luce della lampadina (m). */
+const PORTATA_LUCE_M = 4;
+/** Tratto di cavo disegnato sopra le sospensioni (m). */
 const CAVO_DISEGNATO_M = 0.6;
 const RIGHE_FASCE = 256;
 /** Distanza della camera rispetto a quella in cui la lampada riempirebbe la vista. */
@@ -59,7 +65,7 @@ function useGeometrie(risultati: RisultatiProgetto | null): Geometrie | null {
       parti:
         supporto?.parti.map((p, i) => ({
           chiave: `${p.tipo}-${i}`,
-          geometria: creaGeometriaScena(p),
+          geometria: creaGeometriaParte(p),
           quoteMm: p.quoteMontaggioMm,
         })) ?? [],
       quotaParalumeMm: supporto?.quotaParalumeMm ?? null,
@@ -94,7 +100,7 @@ function ingombro(progetto: Progetto, quotaParalumeMm: number | null) {
     progetto.lampada,
     progetto.paralume,
     { parti: [], quotaParalumeMm, avvisi: [] },
-    quotaSorgenteMm(progetto.paralume, moduloScelto(progetto.lampadina)),
+    quotaSorgenteMm(progetto.paralume, lampadinaScelta(progetto.lampadina)),
   );
   const sospensione = progetto.lampada.tipo === 'sospensione';
   const quota = sospensione ? FONDO_SOSPENSIONE_M : misure.quota;
@@ -113,6 +119,13 @@ function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geome
       ),
     [progetto.lampadina, progetto.lampada],
   );
+  const coloreParete = useMemo(
+    () =>
+      new Color(coloreBagliore(colore)).multiply(
+        new Color(fasceParalume(progetto.materiale)[0]?.hex),
+      ),
+    [colore, progetto.materiale],
+  );
   const acceso = progetto.lampadina.acceso && fattore > 0;
   const { quota, altezza, raggio, cima, sospensione, centroLuce } = ingombro(
     progetto,
@@ -124,6 +137,7 @@ function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geome
       <mesh
         position={geometrie.paralume ? [0, quota, 0] : [0, centro, 0]}
         geometry={geometrie.paralume ?? undefined}
+        castShadow
       >
         {!geometrie.paralume && <cylinderGeometry args={[raggio, raggio, altezza, 48, 1, true]} />}
         <meshStandardMaterial
@@ -142,8 +156,18 @@ function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geome
               key={`${parte.chiave}-${copia}`}
               position={[0, q * MM, 0]}
               geometry={parte.geometria}
+              castShadow
+              receiveShadow
             >
-              <meshStandardMaterial color="#9a9187" roughness={0.6} />
+              <MaterialeBase
+                color="#9a9187"
+                roughness={0.6}
+                emissive={coloreParete}
+                emissiveIntensity={acceso ? BAGLIORE_PARALUME * Math.min(1, fattore) : 0}
+                raggio={raggio}
+                altezza={altezza}
+                fondo={quota - q * MM}
+              />
             </mesh>
           )),
         )}
@@ -157,11 +181,15 @@ function Lampada({ progetto, geometrie }: { progetto: Progetto; geometrie: Geome
         <pointLight
           color={colore}
           position={[0, centroLuce, 0]}
-          intensity={0.6 * fattore}
-          distance={4}
+          intensity={INTENSITA_PER_RAGGIO2 * raggio ** 2 * fattore}
+          distance={PORTATA_LUCE_M}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-camera-near={0.01}
+          shadow-bias={biasOmbra(PORTATA_LUCE_M)}
         />
       )}
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[Math.max(0.4, raggio * 3), 48]} />
         <meshStandardMaterial color="#8a8494" roughness={0.95} />
       </mesh>
@@ -296,6 +324,7 @@ export default function AnteprimeConfronto({ lati, tutti }: AnteprimeConfrontoPr
       <Canvas
         className="confronto-anteprime-tela"
         eventSource={contenitore as MutableRefObject<HTMLElement>}
+        shadows="percentage"
         dpr={[1, 1.75]}
         gl={{ antialias: true, alpha: true }}
       >

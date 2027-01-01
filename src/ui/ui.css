@@ -187,14 +187,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.8rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
 .slider-ripristina {
   min-height: 2.75rem;
   padding: 0.15rem 0.75rem;
-  font-size: 0.8rem;
+  font-size: var(--t-piccolo);
 }
 
 /* ── Pannello glossario ──────────────────────────────────────────────── */
@@ -1213,7 +1213,7 @@
   /* Bordo con contrasto ≥ 3:1 su entrambi i temi: il viola della prima fascia e il giallo
      dell'ultima, da soli, quasi spariscono sullo sfondo scuro e su quello chiaro (R5). */
   border: 1px solid var(--bordo-campo);
-  border-radius: 2px;
+  border-radius: var(--raggio);
 }
 
 .legenda-lux--riga .legenda-lux__fasce {
@@ -1230,7 +1230,7 @@
   align-items: stretch;
   gap: 0.1rem;
   padding-right: 0.25rem;
-  font-size: 0.7rem;
+  font-size: var(--t-piccolo);
 }
 
 .legenda-lux--riga .legenda-lux__fascia:not(:last-child) .legenda-lux__colore {

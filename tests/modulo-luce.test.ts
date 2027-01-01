@@ -138,7 +138,7 @@ describe('posizione della sorgente', () => {
 
   it('la scena e i lux mettono la luce sulla faccia del disco', () => {
     const p = progettoKit();
-    const sorgente = quotaSorgenteMm(p.paralume, modulo);
+    const sorgente = quotaSorgenteMm(p.paralume, kit);
     const misure = misureLampada(
       p.lampada,
       p.paralume,
@@ -148,7 +148,7 @@ describe('posizione della sorgente', () => {
     expect(misure.centroLuce).toBeCloseTo(0.3 + sorgente / 1000, 9);
     const s = scenaOmbra(p, 300, kit);
     expect(s.centroLampadaM[2]).toBeCloseTo(p.stanza.lampada.zM + misure.centroLuce, 9);
-    // Lampadine: metà paralume, come prima.
+    // Senza lampadina: metà paralume.
     expect(quotaSorgenteMm(p.paralume, null)).toBe(p.paralume.altezzaMm / 2);
     expect(progettoLuce(creaProgettoPredefinito('E27')).modulo).toBeNull();
   });

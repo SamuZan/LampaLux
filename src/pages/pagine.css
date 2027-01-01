@@ -22,6 +22,7 @@
 
 .pagina-info-nav a {
   display: inline-flex;
+  gap: 0.35rem;
   align-items: center;
   min-height: 2.75rem;
   color: var(--accento);
@@ -41,6 +42,31 @@
 .pagina-info-collegamenti a[aria-current='page'] {
   color: var(--testo);
   font-weight: 600;
+}
+
+/* Quando la barra non sta su una riga resta fisso solo il ritorno al progetto: i collegamenti
+   scorrono via con la pagina. */
+@media (max-width: 760px) {
+  .pagina-info-nav {
+    display: contents;
+  }
+
+  .pagina-info-nav .pagina-info-torna {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    /* Alta quanto il pulsante della lingua (App.tsx) con il suo margine. */
+    min-height: 3.95rem;
+    padding: 0 calc(var(--gutter) + 3.5rem) 0 var(--gutter);
+    border-bottom: 1px solid var(--bordo);
+    background: var(--superficie);
+  }
+
+  .pagina-info-collegamenti {
+    padding: 0.4rem var(--gutter);
+    border-bottom: 1px solid var(--bordo);
+  }
 }
 
 .pagina-info-contenuto {
@@ -119,7 +145,7 @@
 }
 
 .riepilogo dt {
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
@@ -143,7 +169,7 @@
   gap: 0.15rem;
   flex: 1 1 12rem;
   min-width: 0;
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
   color: var(--testo-tenue);
 }
 
@@ -218,8 +244,8 @@
   flex: none;
   padding: 0.05rem 0.5rem;
   border: 1px solid;
-  border-radius: 999px;
-  font-size: 0.78rem;
+  border-radius: var(--raggio);
+  font-size: var(--t-piccolo);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -263,7 +289,7 @@
   padding: 0.6rem;
   border-radius: var(--raggio);
   background: var(--superficie-2);
-  font-size: 0.78rem;
+  font-size: var(--t-piccolo);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -271,7 +297,7 @@
 .elenco-usi {
   margin: 0.3rem 0 0;
   padding-left: 1.25rem;
-  font-size: 0.85rem;
+  font-size: var(--t-piccolo);
 }
 
 /* Link come pulsante (scaricamento delle licenze) */
@@ -377,7 +403,7 @@
 }
 
 .guida h2,
-.guida-passi li {
+.guida-passi > li {
   scroll-margin-top: 5rem;
 }
 
@@ -412,16 +438,23 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
+  align-items: start;
   gap: 1.5rem;
 }
 
 .guida-passi {
   display: grid;
-  gap: 1.5rem;
+  gap: 2.5rem;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.guida-passi ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
 }
 
 .guida-numero {
@@ -447,12 +480,6 @@
 }
 
 @media (max-width: 560px) {
-  /* Qui la barra in alto va su più righe. */
-  .guida h2,
-  .guida-passi li {
-    scroll-margin-top: 11rem;
-  }
-
   .guida-voci,
   .guida-riga {
     grid-template-columns: minmax(0, 1fr);

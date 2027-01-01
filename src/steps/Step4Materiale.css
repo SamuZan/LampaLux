@@ -200,7 +200,7 @@
   top: 50%;
   height: 4px;
   transform: translateY(-50%);
-  border-radius: 2px;
+  border-radius: var(--raggio);
   background: var(--testo);
   box-shadow: 0 0 0 1px var(--superficie);
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { quotaSorgenteMm } from '../geometry/attacco.ts';
 import type { Vec3 } from '../physics/distribuzione.ts';
 import {
   direzioneSoleStanza,
@@ -12,6 +13,7 @@ import {
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useApp } from '../store/progetto.ts';
 import { clienteOmbraSole, type OmbraSole } from './clienteOmbraSole.ts';
+import { lampadinaScelta } from './luceLampadina.ts';
 import { apertureSole } from './ingressoStanza.ts';
 import {
   assiOmbraStanza,
@@ -79,6 +81,9 @@ export function useUniformiSole(
   const uniformi = useMemo(() => creaUniformiSole(), []);
   const materiale = useApp((s) => s.progetto.materiale);
   const modelloImportato = useApp((s) => s.progetto.paralume.modello !== null);
+  const sorgenteMm = useApp(({ progetto: p }) =>
+    quotaSorgenteMm(p.paralume, lampadinaScelta(p.lampadina)),
+  );
   const dati = useEsitoGeometria((s) => s.datiParalume);
   const [ombra, setOmbra] = useState<OmbraSole | null>(null);
 
@@ -105,6 +110,7 @@ export function useUniformiSole(
         progetto: { materiale, modelloImportato },
         dati,
         versoSole,
+        sorgenteMm,
         lato: LATO_OMBRA_SOLE,
       })
       .then((esito) => {
@@ -118,7 +124,7 @@ export function useUniformiSole(
     return () => {
       valido = false;
     };
-  }, [versoSole, materiale, modelloImportato, dati]);
+  }, [versoSole, sorgenteMm, materiale, modelloImportato, dati]);
 
   const texture = useMemo(
     () => (ombra?.ok ? texturaOmbraSole(ombra.rgba, ombra.mappa.lato) : null),

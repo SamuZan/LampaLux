@@ -12,7 +12,7 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 
 ## Riepilogo
 
-- Fonti registrate: 183 (affidabilità alta 156, media 15, bassa 12)
+- Fonti registrate: 185 (affidabilità alta 158, media 15, bassa 12)
 - Consultazione più vecchia: 2026-10-30
 - Fonti non ancora usate da nessuna voce: 9
 
@@ -2031,6 +2031,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Voci che la usano | 1 |
 | Note | Pagina letta nel browser integrato il 2026-11-06 (testo caricato dalla pagina). L'indirizzo reindirizza alla pagina italiana dello store EU. Esiste anche una versione per Centauri Carbon 2 (stampante non nell'elenco). |
 
+### <a id="fonte-vitrite-catalogo-8"></a>Caps, Culots, Sockel – Catalogue No. 8 (IEC lamp cap designation system)
+
+| Campo | Valore |
+|---|---|
+| Id | `vitrite-catalogo-8` |
+| Editore | De Vitrite Fabriek (The Vitrite Works) B.V., gruppo Philips – copia su lamptech.co.uk |
+| Link | <https://www.lamptech.co.uk/Documents/Components/Philips%20-%20Lamp%20Components%20-%20Vitrite%20Caps%20-%20197x.pdf> |
+| Tipo | Documentazione del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-31 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Lunghezza complessiva degli attacchi delle lampadine: E27/27 = 27 mm, E14/25x17 = 25 mm |
+| Voci che la usano | 2 |
+| Note | Catalogo degli anni Settanta. Il numero dopo la barra è la lunghezza complessiva approssimativa. Lampalux la usa come profondità di innesto nel portalampada: è un'approssimazione di qualche millimetro. |
+
 ### <a id="fonte-prusa-help-color-change"></a>Color change
 
 | Campo | Valore |
@@ -2642,6 +2657,21 @@ Ogni numero usato da Lampalux (lumen delle lampadine, trasparenza dei filamenti,
 | Dati usati | «Toolheads Included» 4; «Build Volume» «270mm × 270mm × 270mm»; «Nozzle Diameter» «0.4mm»; «Supported Slicer» «Snapmaker Orca, OrcaSlicer» |
 | Voci che la usano | 2 |
 | Note | Pagina letta da un agente di lettura web il 2026-11-06. |
+
+### <a id="fonte-vossloh-schwabe-standard-2018"></a>Standard Components 2018 – Lampholders for incandescent lamps with base E14 / E27 (catalogo, pagine 23, 25 e 26)
+
+| Campo | Valore |
+|---|---|
+| Id | `vossloh-schwabe-standard-2018` |
+| Editore | Vossloh-Schwabe |
+| Link | <https://www.vossloh-schwabe.com/fileadmin/user_upload/Service_und_Downloads/Literatur/Broschueren_und_Kataloge/Standard-Components_Africa_2018.pdf> |
+| Tipo | Scheda tecnica del produttore |
+| Affidabilità | alta |
+| Consultata il | 2026-12-31 |
+| Licenza o termini | Da verificare – singoli valori citati. |
+| Dati usati | Ingombro dei portalampada con cappuccio M10x1: E27 tipo 64401 (43,8 mm, Ø 38,5) con cappuccio 85070 (17,5 mm); E14 tipo 64001 (42 mm, Ø 26,6) con cappuccio 85075 (14,5 mm) |
+| Voci che la usano | 2 |
+| Note | Quote lette dai disegni. L'altezza montata è la somma di portalampada e cappuccio, che si aggancia sul bordo: il catalogo non la dichiara. Altri modelli e marche hanno misure diverse. |
 
 ### <a id="fonte-tp-link-tl-pb10000-pagina"></a>TL-PB10000 – 10000mAh Power Bank
 

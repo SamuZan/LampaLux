@@ -10,6 +10,7 @@ import {
   type RefObject,
 } from 'react';
 import type { BufferGeometry, Group } from 'three';
+import { LOCALE } from '../i18n/lingua.ts';
 import testi from '../i18n/testi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { useTema } from '../app/tema.ts';
@@ -26,7 +27,8 @@ import { CameraDaTastiera, type Controlli, type EsegueComando } from './CameraDa
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
 import { DisegnoLinee } from './DisegnoLinee.tsx';
 import { ComandiDisegno, QuoteDisegno } from './ComandiDisegno.tsx';
-import { moduloScelto } from './luceLampadina.ts';
+import { lampadinaScelta } from './luceLampadina.ts';
+import { INTENSITA_PER_RAGGIO2 } from './luceBase.ts';
 import { misureLampada } from './misureLampada.ts';
 import { ModelloLampada } from './ModelloLampada.tsx';
 import {
@@ -43,7 +45,7 @@ import { scalaHeatmap } from './scalaLux.ts';
 import { useGeometriaParalume } from './useGeometriaParalume.ts';
 import { useSupportoLampada, type StatoSupporto } from './useSupportoLampada.ts';
 import { useSpazioLibero, type StatoSpazio } from './useSpazioLibero.ts';
-import { VolumeLibero } from './VolumeLibero.tsx';
+import { VolumeLibero, VolumeOccupato } from './VolumeLibero.tsx';
 import { VistaRealtaAumentata } from './VistaRealtaAumentata.tsx';
 
 /**
@@ -140,7 +142,7 @@ interface ScenaLampadaProps {
 /** Rotazione lenta della lampada (rad/s): più svelta nel disegno, quasi ferma da accesa. */
 const GIRO = { disegno: 0.32, luce: 0.16 };
 
-const LUCE_ANTEPRIMA = { intensita: 0.8, distanza: 2, ombre: false };
+const LUCE_ANTEPRIMA = { distanza: 2, ombre: true };
 /** Nell'anteprima della sola lampada il cavo delle sospensioni si disegna accorciato. */
 const CAVO_ANTEPRIMA_M = 0.5;
 /** Nel disegno contano le misure del paralume: il cavo è appena accennato. */
@@ -165,8 +167,8 @@ function ScenaLampada({
   const illuminata = useApp((s) => lampadaIlluminata(s, 'lampada'));
   const ambiente = ambienteScena(illuminata ? 'dark' : tema, 'lampada', acceso);
 
-  const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
-  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
+  const scelta = useApp((s) => lampadinaScelta(s.progetto.lampadina));
+  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, scelta));
   const { raggio, altezza } = misure;
   // Le sospensioni pendono dal rosone: qui il fondo del paralume sta a una lunghezza di cavo
   // dalla griglia, come una lampada appoggiata.
@@ -206,7 +208,7 @@ function ScenaLampada({
             misure={misure}
             geometriaParalume={geometriaParalume}
             supporto={supporto}
-            luce={LUCE_ANTEPRIMA}
+            luce={{ ...LUCE_ANTEPRIMA, intensita: INTENSITA_PER_RAGGIO2 * raggio ** 2 }}
             cavoDisegnatoM={disegno ? CAVO_DISEGNO_M : CAVO_ANTEPRIMA_M}
             paralumeTrasparente={paralumeTrasparente}
             stiraParalume={stira}
@@ -219,8 +221,14 @@ function ScenaLampada({
                 occupato={spazio.occupato}
                 tema={illuminata ? 'dark' : tema}
               />
+              {spazio.nelParalume.map((parte, i) => (
+                <VolumeOccupato key={i} parte={parte} tema={illuminata ? 'dark' : tema} />
+              ))}
             </group>
           )}
+          {spazio?.nellaBase.map((parte, i) => (
+            <VolumeOccupato key={i} parte={parte} tema={illuminata ? 'dark' : tema} />
+          ))}
         </group>
       </Bounds>
 
@@ -249,8 +257,10 @@ function ScenaLampada({
 }
 
 /** A parole, quanto spazio resta intorno alla lampadina. */
-function testoSpazio({ spazio, vicino, occupato }: StatoSpazio): string {
+function testoSpazio({ spazio, vicino, occupato, senzaPosto, alzaMm }: StatoSpazio): string {
   const t = testi.anteprima.spazio;
+  if (alzaMm !== null) return formatta(t.nonCiSta, { mm: formattaNumero(alzaMm, 0) });
+  if (senzaPosto) return t.senzaPosto;
   const minimo = formattaNumero(spazio.minimoMm, 0);
   if (!vicino) return formatta(t.senzaDistanza, { minimo });
   return formatta(occupato ? t.occupato : t.libero, {
@@ -258,6 +268,25 @@ function testoSpazio({ spazio, vicino, occupato }: StatoSpazio): string {
     mm: formattaNumero(vicino.distanzaMm, 0),
     minimo,
   });
+}
+
+/** Il portalampada tipico è più lungo del posto che ha: la lampadina non resta al centro. */
+function testoSposta({ sposta }: StatoSpazio): string | null {
+  if (!sposta) return null;
+  const t = testi.anteprima.spazio;
+  return formatta(sposta.verso === 1 ? t.piuInAlto : t.piuInBasso, {
+    mm: formattaNumero(sposta.mm, 0),
+    alza: formattaNumero(Math.ceil(2 * sposta.mm), 0),
+  });
+}
+
+/** Che cosa sono i volumi grigi; null se non ce ne sono. */
+function testoOccupato({ nelParalume, nellaBase }: StatoSpazio): string | null {
+  const t = testi.anteprima.spazio;
+  const tipi = [...new Set([...nelParalume, ...nellaBase].map((o) => o.tipo))];
+  if (tipi.length === 0) return null;
+  const nomi = new Intl.ListFormat(LOCALE).format(tipi.map((tipo) => t.parti[tipo]));
+  return formatta(t.occupatoDa, { nomi });
 }
 
 export default function Anteprima3D() {
@@ -383,6 +412,12 @@ export default function Anteprima3D() {
             role="status"
           >
             {testoSpazio(spazio)}
+            {testoSposta(spazio) && (
+              <span className="anteprima-spazio-sposta"> {testoSposta(spazio)}</span>
+            )}
+            {testoOccupato(spazio) && (
+              <span className="anteprima-spazio-parti"> {testoOccupato(spazio)}</span>
+            )}
           </p>
         )}
         {/* Dentro la colonna dei pulsanti: su smartphone, quando vanno a capo, resta sotto. */}
@@ -444,7 +479,7 @@ export default function Anteprima3D() {
           dpr={DPR}
           // «percentage» = PCFShadowMap: il predefinito di r3f (PCFSoftShadowMap) non esiste più in
           // three 0.186, che lo sostituiva con PCF scrivendo un avviso in console a ogni aggiornamento.
-          shadows={vista === 'stanza' ? 'percentage' : false}
+          shadows="percentage"
           camera={{ position: [0.55, 0.45, 0.75], fov: 40, near: 0.01, far: 60 }}
           gl={{ antialias: true, alpha: true }}
           // I piani di ritaglio dei riflessi nei vetri (RiflessiVetri.tsx) servono il ritaglio locale.

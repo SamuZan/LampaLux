@@ -26,7 +26,7 @@ import { inquadraturaDaFuori } from './notte.ts';
 import { RiflessiVetri } from './RiflessiVetri.tsx';
 import { MaterialeGobo } from './MaterialeGobo.tsx';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
-import { moduloScelto } from './luceLampadina.ts';
+import { lampadinaScelta } from './luceLampadina.ts';
 import { misureLampada } from './misureLampada.ts';
 import { ModelloLampada } from './ModelloLampada.tsx';
 import {
@@ -434,8 +434,8 @@ function LampadaTrascinabile({
 }: LampadaTrascinabileProps) {
   const lampada = useApp((s) => s.progetto.lampada);
   const paralume = useApp((s) => s.progetto.paralume);
-  const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
-  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
+  const scelta = useApp((s) => lampadinaScelta(s.progetto.lampadina));
+  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, scelta));
   const raggio = raggioIngombroLampada(lampada, paralume);
   const posizione = posizioneLampada(stanza, lampada.tipo, raggio);
   const raggioPresa = Math.max(raggio, RAGGIO_PRESA_MINIMO_M);
@@ -773,8 +773,8 @@ export function ScenaStanza({ registra, geometriaParalume, supporto, pianta }: S
     passoSimulazione && !pianta ? (aperture.find((a) => a.id === idDaFuori) ?? null) : null;
   const mostraHeatmap = passoSimulazione && simulazione.heatmap && risultatoLux !== null;
   const mostraRiflessi = passoSimulazione && simulazione.modalita === 'notte' && acceso;
-  const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
-  const misureLamp = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
+  const scelta = useApp((s) => lampadinaScelta(s.progetto.lampadina));
+  const misureLamp = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, scelta));
   const posLampada = posizioneLampada(
     stanza,
     lampada.tipo,

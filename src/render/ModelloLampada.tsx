@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useContext, useEffect, useMemo } from 'react';
 import {
   Color,
   DataTexture,
@@ -9,10 +9,13 @@ import {
 } from 'three';
 import { versoLuce } from '../geometry/attaccoModulo.ts';
 import { useApp } from '../store/progetto.ts';
+import { GoboContesto } from './goboParalume.ts';
 import { fasceParalume, hexDiffusore, pixelFasce } from './coloreParalume.ts';
 import { coloreBagliore, lampadinaScelta, luceScena } from './luceLampadina.ts';
 import { lampadinaInUso } from '../store/alimentazione.ts';
 import { BAGLIORE_PARALUME } from './luceParete.ts';
+import { biasOmbra } from './luceBase.ts';
+import { MaterialeBase } from './MaterialeBase.tsx';
 import { MaterialeParalume } from './MaterialeParalume.tsx';
 import { MaterialeGobo } from './MaterialeGobo.tsx';
 import { baseProvvisoria, type MisureLampada } from './misureLampada.ts';
@@ -21,6 +24,8 @@ import type { StatoSupporto } from './useSupportoLampada.ts';
 
 const MM = 0.001;
 const RIGHE_FASCE = 256;
+/** Base, zoccolo e stelo: grigio neutro, il filamento non è scelto. */
+const COLORE_PEZZI = '#9a9187';
 
 /** Texture 1 × RIGHE_FASCE con il colore delle zone lungo l'altezza (coloreParalume.ts). */
 function useTexturaFasce(materiale: Parameters<typeof fasceParalume>[0]): DataTexture {
@@ -114,6 +119,28 @@ export function ModelloLampada({
   const altezzaStelo = lampada.tipo === 'piantana' ? lampada.piantana.altezzaSteloMm * MM : 0;
   const supportoPronto = supporto.quotaParalumeMm !== null;
   const provvisoria = baseProvvisoria(lampada.base);
+  // Nella stanza la luce che esce dal paralume la dà il gobo; qui la ferma l'ombra della parete, e
+  // sui pezzi arriva quella della plastica accesa.
+  const nellaStanza = useContext(GoboContesto) !== null;
+  const bagliore = acceso ? BAGLIORE_PARALUME * Math.min(1, fattore) : 0;
+  const coloreParete = useMemo(
+    () => new Color(coloreBagliore(colore)).multiply(new Color(fasceParalume(materiale)[0]?.hex)),
+    [colore, materiale],
+  );
+  const materialePezzo = (origine: number) =>
+    nellaStanza ? (
+      <MaterialeGobo color={COLORE_PEZZI} roughness={0.6} />
+    ) : (
+      <MaterialeBase
+        color={COLORE_PEZZI}
+        roughness={0.6}
+        emissive={coloreParete}
+        emissiveIntensity={bagliore}
+        raggio={raggio}
+        altezza={altezza}
+        fondo={quota - origine}
+      />
+    );
   const cavo = cavoDisegnatoM ?? misure.cavo;
 
   return (
@@ -125,6 +152,7 @@ export function ModelloLampada({
         geometry={geometriaParalume ?? undefined}
         userData={{ realistica: 'paralume' }}
         visible={!paralumeNascosto}
+        castShadow={!nellaStanza && !paralumeTrasparente}
         scale={[stiraParalume[0], stiraParalume[1], stiraParalume[0]]}
       >
         {!geometriaParalume && <cylinderGeometry args={[raggio, raggio, altezza, 64, 1, true]} />}
@@ -139,7 +167,7 @@ export function ModelloLampada({
           map={fasce}
           emissiveMap={fasce}
           emissive={acceso ? coloreBagliore(colore) : '#000000'}
-          emissiveIntensity={acceso ? BAGLIORE_PARALUME * Math.min(1, fattore) : 0}
+          emissiveIntensity={bagliore}
           side={DoubleSide}
           roughness={0.8}
           transparent={paralumeTrasparente}
@@ -162,8 +190,9 @@ export function ModelloLampada({
           intensity={luce.intensita * fattore}
           distance={luce.distanza}
           castShadow={luce.ombre}
-          shadow-mapSize={[512, 512]}
-          shadow-bias={-0.002}
+          shadow-mapSize={nellaStanza ? [512, 512] : [1024, 1024]}
+          shadow-camera-near={0.01}
+          shadow-bias={nellaStanza ? -0.002 : biasOmbra(luce.distanza)}
         />
       )}
 
@@ -174,6 +203,7 @@ export function ModelloLampada({
             position={[0, quotaParte * MM, 0]}
             geometry={parte.geometria}
             castShadow={luce.ombre}
+            receiveShadow={!nellaStanza}
           >
             {parte.tipo === 'diffusore' ? (
               // Il diffusore ha il colore del suo filamento e, acceso, si illumina come il paralume.
@@ -187,7 +217,7 @@ export function ModelloLampada({
                 roughness={0.8}
               />
             ) : (
-              <MaterialeGobo color="#9a9187" roughness={0.6} />
+              materialePezzo(quotaParte * MM)
             )}
           </mesh>
         )),
@@ -201,7 +231,7 @@ export function ModelloLampada({
           <cylinderGeometry
             args={[provvisoria.raggioAlto, provvisoria.raggioBasso, altezzaBase, provvisoria.lati]}
           />
-          <MaterialeGobo color="#9a9187" roughness={0.6} />
+          {materialePezzo(altezzaBase / 2)}
         </mesh>
       )}
       {!supportoPronto && altezzaStelo > 0 && (
@@ -214,7 +244,7 @@ export function ModelloLampada({
               24,
             ]}
           />
-          <MaterialeGobo color="#9a9187" roughness={0.6} />
+          {materialePezzo(altezzaBase + altezzaStelo / 2)}
         </mesh>
       )}
       {lampada.tipo === 'sospensione' && cavo > 0 && (

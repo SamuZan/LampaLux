@@ -330,6 +330,7 @@ describe('ombra del paralume al sole', () => {
         progetto: { materiale: { ...p.materiale, filamentId: null }, modelloImportato: false },
         dati: null,
         versoSole: [0, 0, 1],
+        sorgenteMm: 100,
         lato: 8,
       }),
     ).toEqual({ ok: false, motivo: 'materiale' });

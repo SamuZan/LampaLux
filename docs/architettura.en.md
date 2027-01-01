@@ -10,7 +10,7 @@ The code (identifiers, file names, comments) and the interface texts in `it.json
 - [State schema](#state-schema)
 - [Basic components](#basic-components)
 - [Credits and sources: infrastructure](#credits-and-sources-infrastructure)
-- [Visual system "the room in the evening"](#visual-system-the-room-in-the-evening)
+- [Visual system "Night and drawing"](#visual-system-night-and-drawing)
 - [Geometry generator](#geometry-generator)
 - [Lithophane layer editor](#lithophane-layer-editor)
 - [Room: state and actions](#room-state-and-actions)
@@ -186,40 +186,26 @@ As in the specification (`id, titolo, editore, url, tipo, consultatoIl, licenzaO
 - `npm test` doesn't regenerate the files: if a test asks for `npm run licenses` or `npm run sources`, the data is stale.
 
 
-## Visual system "the room in the evening"
+## Visual system "Night and drawing"
 
-The author's brief: a modern yellow as the main colour, recalling warm, welcoming light; secondary colours that suggest darkness, shadows and night, i.e. the moment the lamp is switched on.
+Chosen by the user on 2026-12-31 in place of "the room in the evening" (amber and violet): a lamp starts as a drawing and ends as light.
 
-**Colours in use** (tokens in `src/app/app.css`; the palette evolved from a first, colder one):
+- **Colours** (`src/app/app.css`): paper `#ecece9` and ink `#17171a` by day, warm black `#0b0b0d` and ivory `#f3f1ed` by night. No tint in the interface, except success, warning and danger. The only colour is that of the light, in the preview and in the showcase.
+- **Shapes** (`src/app/notteEDisegno.css`): 1 px lines, sharp corners, sliders like marks on a ruler, short choices underlined, solid main button.
+- **Typefaces**: Marcellus (a single weight) for headings and the wordmark, Atkinson Hyperlegible Next for text and controls. Bricolage Grotesque remains only among the lithophane fonts.
+- **Lamp preview**: a line drawing with dimensions until it is switched on (`src/render/DisegnoLinee.tsx`, rules in `vistaDisegno.ts`), then the lit view, always in the dark.
+- **Lit shade** (`src/render/luceParete.ts`, `MaterialeParalume.tsx`): stronger glow near the bulb and, with a relief, where the wall is thin. Thickness is read from the mesh, transmission from `bilancioPareteDiffusa` relative to the thinnest point; it is a display scale, not lux.
+- **Glow**: `--alone` takes the colour of the chosen bulb (`aloneLampadina` in `src/render/luceLampadina.ts`).
+- **Light on the parts** (`src/render/MaterialeBase.tsx`, `luceBase.ts`): outside the room view the shade casts the bulb's shadow, and base, plinth and stem receive the light of the glowing wall through an analytic view factor (`vistaParete`). `creaGeometriaParte` computes normals that keep edges above 40° sharp: with the mesh's averaged normals the light bled past the edges along the triangles. In the room the gobo applies.
+- **Space to keep clear** (`src/geometry/spazioLibero.ts`, `src/render/VolumeLibero.tsx`): the size of the source plus the minimum distance of step 2, green if clear and red if the wall or the diffuser is closer. It sits on camera layer 1, which `DisegnoLinee` draws after the lines. Space already taken is grey: lamp holder, cable and power bank. With the M10×1 fitting, for E27 and E14 the lamp holder has the size of a typical model (`corpo` in `src/data/attacchi.json`) and the bulb cap goes inside it; if it is longer than the room it has, the note says how far it moves the bulb from the middle, and turns red if the bulb no longer fits in the shade. Preview, simulation, shadows, lux and stability use the same position (`quotaSorgenteMm` and `spostamentoLampadinaMm` in `src/geometry/attacco.ts`): in the middle if it fits, otherwise where the holder puts it. With the screw ring, and for GU10 and G9, only the place is shown (from the crossbar to the bulb, as wide as the hub). The distance is worked out on whole triangles (subdividing and discarding the far pieces), also for STL models (`DatiParalume.modello`), ignoring whatever lies beyond the fitting.
+- Motion is turned off by the operating system's "reduce motion".
 
-| Token | Night | Day |
-|---|---|---|
-| `--luce` / `--su-luce` | `#ffb547` bulb amber / `#241405` | same |
-| `--accento` | `#ffb547` | `#8a4600` burnt amber |
-| `--sfondo` | `#141127` ink-violet | `#f2f0f7` white-lilac plaster |
-| `--superficie` / `--superficie-2` | `#1d1934` / `#2a2546` | `#ffffff` / `#e7e3f1` |
-| `--bordo` / `--bordo-campo` | `#3b345a` / `#7a719e` | `#cdc7dd` / `#776f93` |
-| `--testo` / `--testo-tenue` | `#f1eef8` / `#aca4c8` | `#1b1730` / `#544c6f` |
-| `--alone` | RGB `255 181 71` | same |
-
-
-**Typography**:
-- Bricolage Grotesque (variable, with width and optical size axes) for headings and the wordmark; the wordmark is condensed to 80% at weight 800.
-- Atkinson Hyperlegible Next (variable) for body text, designed for maximum legibility.
-- Classic scale: 14, 16, 18, 21, 24 and 36 px (`--t-piccolo` … `--t-display`).
-- Both fonts are bundled with the app under the OFL licence, so they work offline too. Credits in `credits.manual.json` → `fontIcone`, "font" badge on the Credits page.
-
-**Principles**:
-1. **The 3D preview is the only light source.** It is always "at night", even in the light theme, with a warm glow around the lamp that disappears when the lamp is off (`anteprima--spenta`). The scene has a faint cold moonlight; the lit shade is the palette's yellow. In future `--alone` may follow the real colour of the chosen bulb.
-2. **Yellow is spent only on what you can do** (main action, moving forward) and on clickable terms; everything else stays in night tones.
-3. **No generic-template decoration**: no upper-case labels (the one on warnings was removed), no rows with a middle dot "A · B" (removed in Credits). Borders only show hierarchy.
-4. Motion is turned off by the operating system's "reduce motion".
-
+**Guide** (`#guida`, `src/pages/Guida.tsx`): the full texts of which the home page shows the short version. Index with `#guida/<part>` addresses; images in `src/pages/immagini/`, captured from the program.
 
 **Home page** (`#`, `src/pages/Inizio.tsx` + `inizio.css`; the wizard is at `#progetto`):
-- Always a night-time showcase (even with the light theme), with a real 3D example (`src/render/VetrinaLampada.tsx`): same geometry as the preview workers, without touching the store; the lamp switches on at opening, rotates slowly and casts the shadows of its holes on floor and wall. Fog and light intensity adapt to the lamp size.
-- The only animated moment: the second line of the title ("Switch it on before you print it.") lights up together with the lamp. With "reduce motion" there is no rotation or gradual switch-on; off-screen the scene stops drawing; without WebGL 2 the SVG silhouette remains.
-- A strip of silhouettes to change example, "Start from this example", "Your projects" (open, delete, download a copy of those that can't be opened, open a .json file), the seven steps in sequence.
+- Always a night-time showcase (even with the light theme), with a real 3D example (`src/render/VetrinaLampada.tsx`): same geometry as the preview workers, without touching the store; the lamp rotates slowly, appears as a line drawing with dimensions, switches on after 2.6 s ("Switch on the lamp / Back to the drawing" leave the choice to the viewer) and casts the shadows of its holes on floor and wall. Fog and light intensity adapt to the lamp size.
+- The second line of the title ("Switch it on before you print it.") lights up together with the lamp. With "reduce motion" there is no rotation or gradual switch-on; off-screen the scene stops drawing; without WebGL 2 the SVG silhouette remains.
+- A strip of silhouettes to change example, "Start from this example", "Your projects" (the four most recent, then "Show all"; open, delete, download a copy of those that can't be opened, open a .json file), the same room in three images from the program (`src/pages/immagini/`: night, day, lux), the seven steps in sequence.
 - If WebGL is missing, or fails after start-up (a graphics card that doesn't initialise), the showcase shows the example's silhouette instead of 3D (`Protezione3D` with `onErrore`).
 
 ## Geometry generator

@@ -269,6 +269,16 @@
       "cosa": {
         "parete": "parete",
         "diffusore": "diffusore"
+      },
+      "senzaPosto": "Non c’è posto per il portalampada: alza il paralume.",
+      "nonCiSta": "Con il portalampada la lampadina non entra: alza il paralume di almeno {mm} mm o scegli una lampadina più corta.",
+      "piuInAlto": "Con un portalampada tipico la lampadina sta {mm} mm sopra il centro: per centrarla alza il paralume di {alza} mm.",
+      "piuInBasso": "Con un portalampada tipico la lampadina sta {mm} mm sotto il centro: per centrarla alza il paralume di {alza} mm.",
+      "occupatoDa": "In grigio: {nomi}.",
+      "parti": {
+        "portalampada": "portalampada",
+        "cavo": "cavo",
+        "power_bank": "power bank"
       }
     }
   },
@@ -3090,7 +3100,7 @@
         },
         "limitiTitolo": "Semplificazioni del calcolo",
         "limiti": {
-          "posizione": "La lampadina è considerata al centro del paralume, sull'asse.",
+          "posizione": "La lampadina è considerata sull'asse del paralume: al centro oppure, se con un portalampada tipico non ci sta, dove la porta il portalampada.",
           "modulo": "La luce del [[modulo-led|kit LED]] parte dal centro del disco, ma il disco è largo {d} mm: le ombre e i disegni dei fori sulle pareti saranno più sfumati di come li vedi nella simulazione (la [[penombra|penombra]] è più larga che con una lampadina)."
         }
       },
@@ -3138,11 +3148,10 @@
         "giorno": "Quanta luce arriva su pavimento, piano di lavoro e pareti dalla lampada e dalla luce del giorno, punto per punto, con la luce che rimbalza su pareti, soffitto e pavimento."
       },
       "heatmap": {
-        "etichetta": "Mostra la [[heatmap|heatmap]] dei lux",
-        "etichettaTesto": "Mostra la heatmap dei lux",
+        "etichetta": "Mostra la heatmap dei lux",
         "aiuto": {
-          "notte": "Colora pareti e pavimento (o il piano di lavoro) secondo i lux che ricevono. La scala è fissa: lo stesso colore vuol dire sempre gli stessi lux.",
-          "giorno": "Colora pareti e pavimento (o il piano di lavoro) secondo i lux o il fattore di luce diurna. Di giorno la scala va da 100 a 20 000 lx: la luce del giorno è molto più forte di quella di una lampada. Le scale sono fisse: lo stesso colore vuol dire sempre lo stesso valore."
+          "notte": "La [[heatmap|heatmap]] colora pareti e pavimento (o il piano di lavoro) secondo i lux che ricevono. La scala è fissa: lo stesso colore vuol dire sempre gli stessi lux.",
+          "giorno": "La [[heatmap|heatmap]] colora pareti e pavimento (o il piano di lavoro) secondo i lux o il fattore di luce diurna. Di giorno la scala va da 100 a 20 000 lx: la luce del giorno è molto più forte di quella di una lampada. Le scale sono fisse: lo stesso colore vuol dire sempre lo stesso valore."
         },
         "grandezza": {
           "legenda": "La heatmap mostra",
@@ -3176,7 +3185,6 @@
         "pavimento": "Pavimento",
         "pianoLavoro": "Piano di lavoro ({altezza} m)",
         "pareti": "Pareti",
-        "valoreLux": "{valore} lx",
         "nessunValore": "—"
       },
       "perdite": {
@@ -3884,13 +3892,64 @@
       "titolo": "Dal disegno alla stampa",
       "intro": "Sette passi, in quest’ordine. Puoi tornare indietro quando vuoi: il progetto si salva da solo.",
       "passi": {
-        "tipo": "Da tavolo, da terra, su piantana o appesa al soffitto.",
-        "forma": "Profilo, decorazioni e fori del paralume.",
-        "lampadina": "Quanta luce fa e di che colore. Il volume verde è lo spazio da lasciare libero intorno alla lampadina: diventa rosso se la parete è troppo vicina.",
-        "materiale": "Il filamento e quanta luce lascia passare.",
-        "stanza": "Misure, pareti, finestre e mobili.",
-        "simulazione": "Come illumina la stanza, di giorno e di notte.",
-        "export": "I file per lo slicer e i pezzi da comprare."
+        "tipo": {
+          "testo": "Decidi dove starà la lampada: da terra, su piantana, su un tavolo o appesa al soffitto.",
+          "punti": [
+            "Scegli la tua stampante: Lampalux controlla che ogni pezzo entri nel piatto e, se serve, lo divide.",
+            "Per le lampade appoggiate scegli la base (una pronta o disegnata da te) e l’alimentazione: cavo, lampadina ricaricabile o power bank.",
+            "Guarda la stabilità: Lampalux stima il [[baricentro|baricentro]] e quanto puoi inclinare la lampada prima che si ribalti."
+          ]
+        },
+        "forma": {
+          "testo": "Disegna il paralume. Il disegno cambia subito, con le misure.",
+          "punti": [
+            "Per prima cosa scegli come lo stamperai: da qui dipende se puoi avere fori e rilievi.",
+            "Poi profilo, forma vista dall’alto, decorazioni, fori e immagini in rilievo, cioè la [[litofania|litofania]].",
+            "Se non vuoi vedere la lampadina accesa dai fori, aggiungi il [[diffusore|diffusore]].",
+            "Hai già un modello? Carica il file .stl al posto della forma di Lampalux."
+          ]
+        },
+        "lampadina": {
+          "testo": "Scegli una lampadina dal database o copia i dati dalla confezione della tua.",
+          "punti": [
+            "I [[lumen|lumen]] dicono quanta luce fa, i kelvin, cioè la [[cct|temperatura di colore]], se è calda o fredda.",
+            "Il volume verde è lo spazio da lasciare libero intorno alla lampadina. Diventa rosso se la parete è troppo vicina: allarga la forma o scegli una lampadina più piccola.",
+            "I volumi grigi sono il posto di portalampada, cavo e power bank. Per E27 ed E14 con il raccordo M10 Lampalux usa le misure di un portalampada tipico: misura il tuo prima di stampare."
+          ]
+        },
+        "materiale": {
+          "testo": "Scegli il filamento: marca e colore cambiano quanta luce attraversa la parete.",
+          "punti": [
+            "Leggi il controllo termico: dice se la plastica regge il calore della lampadina.",
+            "Con più filamenti puoi fare il paralume a fasce di colore.",
+            "I valori del database sono stime. Per numeri più precisi stampa il campione a gradini e misuralo con il telefono."
+          ]
+        },
+        "stanza": {
+          "testo": "Ricostruisci la stanza in cui userai la lampada. Basta partire da un tipo pronto e correggere le misure.",
+          "punti": [
+            "Scegli i materiali di pareti, soffitto e pavimento: la loro [[riflettanza|riflettanza]] conta quanto la lampadina.",
+            "Aggiungi finestre, porte e i mobili principali, poi trascina la lampada al suo posto.",
+            "Indica città e orientamento se vuoi vedere anche la luce del giorno."
+          ]
+        },
+        "simulazione": {
+          "testo": "Guarda la stanza illuminata, di notte e di giorno.",
+          "punti": [
+            "Accendi la [[heatmap|heatmap]] per vedere i [[lux|lux]] punto per punto e confrontali con i livelli indicativi per leggere, lavorare alla scrivania o stare in soggiorno.",
+            "Cambia giorno e ora per vedere da dove entra il sole.",
+            "Per un’immagine come una foto passa alla vista realistica: ci mette un po’ di più.",
+            "Se la luce non ti convince torna indietro, cambia forma o lampadina e guarda di nuovo."
+          ]
+        },
+        "export": {
+          "testo": "Scarica i file e stampa.",
+          "punti": [
+            "Il file [[3mf|3MF]] ha già i pezzi disposti sui piatti; gli STL vanno bene per qualunque programma di stampa.",
+            "Leggi gli avvisi prima di stampare: segnalano parti sospese, sporgenze e pezzi troppo grandi.",
+            "Trovi anche le istruzioni per lo slicer, l’immagine della lampada e i file per chi progetta la luce."
+          ]
+        }
       }
     },
     "esempi": {

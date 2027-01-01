@@ -6,7 +6,7 @@ import { clienteGeometria } from '../geometry/cliente.ts';
 import type { CodiceAvviso, TipoParte } from '../geometry/tipi.ts';
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useApp } from '../store/progetto.ts';
-import { creaGeometriaScena } from './geometriaScena.ts';
+import { creaGeometriaParte } from './geometriaScena.ts';
 import { moduloScelto } from './luceLampadina.ts';
 
 export interface ParteScena {
@@ -58,7 +58,7 @@ export function useSupportoLampada(): StatoSupporto {
         setStato({
           parti: parti.map((p) => ({
             tipo: p.tipo,
-            geometria: creaGeometriaScena(p),
+            geometria: creaGeometriaParte(p),
             quoteMm: p.quoteMontaggioMm,
           })),
           quotaParalumeMm,

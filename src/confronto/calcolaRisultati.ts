@@ -70,6 +70,7 @@ export function datiDaParalume(r: RisultatoGeometria): DatiParalume {
     volumeMm3: r.volumeMm3,
     pareteFisica: r.pareteFisica,
     pareteDiffusore: r.pareteDiffusore,
+    ...(r.pareteFisica ? {} : { modello: { posizioni: r.posizioni, indici: r.indici } }),
   };
 }
 
@@ -111,7 +112,7 @@ export interface ProgettoLux {
 
 /**
  * Ingresso del calcolo dei lux (src/render/useIlluminamentoStanza.ts): sorgente come la luce
- * puntiforme della scena (metà altezza del paralume, o faccia del kit LED piatto), ingombri della lampada, cubemap del
+ * puntiforme della scena (dove il portalampada tiene la lampadina, o faccia del kit LED piatto), ingombri della lampada, cubemap del
  * paralume e luce del giorno. null se non c'è niente da calcolare (lampada che non illumina e
  * notte). `quotaParalumeMm` viene dal worker del supporto (null finché non ha risposto).
  */
@@ -318,7 +319,7 @@ export async function calcolaRisultatiProgetto(
     lampada: p.lampada,
     paralume: p.paralume,
     altezzaPianoLavoroM: p.simulazione.altezzaPianoLavoroM,
-    quotaSorgenteMm: quotaSorgenteMm(p.paralume, moduloScelto(p.lampadina)),
+    quotaSorgenteMm: quotaSorgenteMm(p.paralume, lampadinaScelta(p.lampadina)),
   };
   const quota = supporto?.datiSupporto.quotaParalumeMm ?? null;
   const tipi = tipiAperture(p.stanza.aperture);

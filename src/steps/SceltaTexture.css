@@ -24,7 +24,7 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--raggio);
   background: var(--superficie-2);
 }
 

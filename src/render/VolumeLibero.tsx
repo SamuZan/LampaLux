@@ -1,14 +1,17 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import {
+  BoxGeometry,
   BufferGeometry,
+  CylinderGeometry,
   DoubleSide,
+  EdgesGeometry,
   Float32BufferAttribute,
   LatheGeometry,
   Vector2,
   type Camera,
 } from 'three';
-import { profiloSpazio, type SpazioLibero } from '../geometry/spazioLibero.ts';
+import { profiloSpazio, type Occupato, type SpazioLibero } from '../geometry/spazioLibero.ts';
 
 /**
  * Volume da lasciare libero intorno alla lampadina, sopra la vista della lampada. Sta su un livello
@@ -16,10 +19,10 @@ import { profiloSpazio, type SpazioLibero } from '../geometry/spazioLibero.ts';
  */
 export const LIVELLO_VOLUME = 1;
 
-/** Colori di --successo e --pericolo (src/app/app.css), chiaro e scuro. */
+/** Colori di --successo, --pericolo e --testo (src/app/app.css), chiaro e scuro. */
 const COLORI = {
-  light: { libero: '#1f6b3a', occupato: '#b32527' },
-  dark: { libero: '#7fd39a', occupato: '#ff7b72' },
+  light: { libero: '#1f6b3a', occupato: '#b32527', parti: '#17171a' },
+  dark: { libero: '#7fd39a', occupato: '#ff7b72', parti: '#f3f1ed' },
 };
 
 const MM = 0.001;
@@ -82,14 +85,35 @@ export function VolumeLibero({
     },
     [solido, linee],
   );
-  const colore = COLORI[tema][occupato ? 'occupato' : 'libero'];
+  return (
+    <Velo
+      solido={solido}
+      linee={linee}
+      colore={COLORI[tema][occupato ? 'occupato' : 'libero']}
+      opacita={0.13}
+    />
+  );
+}
+
+/** Solido trasparente con le sue linee, sopra a tutto il resto. */
+function Velo({
+  solido,
+  linee,
+  colore,
+  opacita,
+}: {
+  solido: BufferGeometry;
+  linee: BufferGeometry;
+  colore: string;
+  opacita: number;
+}) {
   return (
     <>
       <mesh geometry={solido} layers={LIVELLO_VOLUME} renderOrder={10}>
         <meshBasicMaterial
           color={colore}
           transparent
-          opacity={0.13}
+          opacity={opacita}
           side={DoubleSide}
           depthTest={false}
           depthWrite={false}
@@ -108,4 +132,35 @@ export function VolumeLibero({
       </lineSegments>
     </>
   );
+}
+
+/** Portalampada, cavo e power bank: spazi che la lampada occupa già (grigi). */
+export function VolumeOccupato({ parte, tema }: { parte: Occupato; tema: 'light' | 'dark' }) {
+  const { solido, linee } = useMemo(() => {
+    let corpo: BufferGeometry;
+    if (parte.forma === 'cilindro') {
+      const alto = (parte.a - parte.da) * MM;
+      corpo = new CylinderGeometry(parte.raggio * MM, parte.raggio * MM, alto, 24).translate(
+        0,
+        parte.da * MM + alto / 2,
+        0,
+      );
+    } else {
+      const [x, y, z] = parte.centro;
+      const [lungo, largo, alto] = parte.misure;
+      // Dalle coordinate del generatore alla scena: (x, y, z) → (x, z, −y), come geometriaScena.ts.
+      corpo = new BoxGeometry(lungo * MM, alto * MM, largo * MM)
+        .rotateY((parte.gradi * Math.PI) / 180)
+        .translate(x * MM, z * MM, -y * MM);
+    }
+    return { solido: corpo, linee: new EdgesGeometry(corpo, 30) };
+  }, [parte]);
+  useEffect(
+    () => () => {
+      solido.dispose();
+      linee.dispose();
+    },
+    [solido, linee],
+  );
+  return <Velo solido={solido} linee={linee} colore={COLORI[tema].parti} opacita={0.2} />;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { spostamentoLampadinaMm } from '../geometry/attacco.ts';
 import type { Lampadina } from '../data/schemaLampadina.ts';
 import {
   motivoSenzaLuce,
@@ -41,6 +42,9 @@ export function useIngressoLuce(): IngressoLuceProgetto {
   const chiaveModulo = JSON.stringify(
     sorgentePiatta({ lampadina: statoLampadina, paralume: { attacco, altezzaMm } }),
   );
+  const spostaLampadinaMm = useApp(({ progetto: p }) =>
+    spostamentoLampadinaMm(p.paralume, lampadinaScelta(p.lampadina)?.sizeMm?.h),
+  );
   const progetto = useMemo(
     (): ProgettoLuce => ({
       lampadina: statoLampadina,
@@ -48,6 +52,7 @@ export function useIngressoLuce(): IngressoLuceProgetto {
       modelloImportato,
       posizioneAttacco,
       modulo: JSON.parse(chiaveModulo) as ProgettoLuce['modulo'],
+      spostaLampadinaMm,
       filamentoDiffusore,
     }),
     [
@@ -56,6 +61,7 @@ export function useIngressoLuce(): IngressoLuceProgetto {
       modelloImportato,
       posizioneAttacco,
       chiaveModulo,
+      spostaLampadinaMm,
       filamentoDiffusore,
     ],
   );

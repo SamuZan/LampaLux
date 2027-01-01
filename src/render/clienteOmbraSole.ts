@@ -17,6 +17,8 @@ export interface IngressoOmbraSole {
   dati: DatiParalume | null;
   /** Versore verso il sole nel sistema del paralume (z in alto, senza la rotazione della lampada). */
   versoSole: Vec3;
+  /** Quota della sorgente dal fondo del paralume (`quotaSorgenteMm`): l'origine dell'ombra. */
+  sorgenteMm: number;
   lato: number;
 }
 
@@ -37,6 +39,7 @@ export function calcolaOmbraSole({
   progetto,
   dati,
   versoSole,
+  sorgenteMm,
   lato,
 }: IngressoOmbraSole): OmbraSole {
   const parete = pareteLuce(progetto, dati);
@@ -45,7 +48,7 @@ export function calcolaOmbraSole({
     parete.triangoli,
     parete.materiali,
     versoSole,
-    parete.centroMm,
+    [0, 0, sorgenteMm],
     lato,
   );
   const filtro = filtroRgbMappa({ lato, bande }, SPETTRO_UNIFORME);

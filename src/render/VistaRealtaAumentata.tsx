@@ -6,7 +6,8 @@ import testi from '../i18n/testi.ts';
 import { useApp } from '../store/progetto.ts';
 import { TestoConTermini } from '../ui/TestoConTermini.tsx';
 import { quotaSorgenteMm } from '../geometry/attacco.ts';
-import { moduloScelto } from './luceLampadina.ts';
+import { lampadinaScelta } from './luceLampadina.ts';
+import { INTENSITA_PER_RAGGIO2 } from './luceBase.ts';
 import { misureLampada } from './misureLampada.ts';
 import { ModelloLampada } from './ModelloLampada.tsx';
 import { Protezione3D } from './Protezione3D.tsx';
@@ -26,7 +27,7 @@ import type { StatoSupporto } from './useSupportoLampada.ts';
  */
 
 const t = testi.anteprima.realtaAumentata;
-const LUCE_AR = { intensita: 0.8, distanza: 2, ombre: false };
+const LUCE_AR = { distanza: 2, ombre: true };
 
 interface ScenaARProps {
   sessione: XRSession;
@@ -40,8 +41,8 @@ function ScenaAR({ sessione, geometriaParalume, supporto, onAppoggiata }: ScenaA
   const lampada = useApp((s) => s.progetto.lampada);
   const paralume = useApp((s) => s.progetto.paralume);
   const altezzaStanzaM = useApp((s) => s.progetto.stanza.altezzaM);
-  const modulo = useApp((s) => moduloScelto(s.progetto.lampadina));
-  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, modulo));
+  const scelta = useApp((s) => lampadinaScelta(s.progetto.lampadina));
+  const misure = misureLampada(lampada, paralume, supporto, quotaSorgenteMm(paralume, scelta));
   const origine = quotaOrigineAR(lampada.tipo, misure, altezzaStanzaM);
 
   // Le sospensioni si misurano dal pavimento: per loro i punti sui mobili non servono.
@@ -135,7 +136,7 @@ function ScenaAR({ sessione, geometriaParalume, supporto, onAppoggiata }: ScenaA
             misure={misure}
             geometriaParalume={geometriaParalume}
             supporto={supporto}
-            luce={LUCE_AR}
+            luce={{ ...LUCE_AR, intensita: INTENSITA_PER_RAGGIO2 * misure.raggio ** 2 }}
             sempreAccesa
           />
         </group>
@@ -216,6 +217,7 @@ export function VistaRealtaAumentata({ geometriaParalume, supporto }: VistaRealt
             <Protezione3D>
               <Canvas
                 className="realta-aumentata-tela"
+                shadows="percentage"
                 gl={{ alpha: true, antialias: true }}
                 camera={{ near: 0.01, far: 40 }}
                 aria-hidden="true"

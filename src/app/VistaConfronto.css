@@ -91,8 +91,7 @@
   position: relative;
   height: clamp(16rem, 40svh, 26rem);
   border: 1px solid var(--bordo);
-  /* Raggio piccolo: il canvas fisso disegna il riquadro intero, gli angoli non si ritagliano. */
-  border-radius: 4px;
+  border-radius: var(--raggio);
   background: var(--notte-anteprima);
 }
 
@@ -145,7 +144,7 @@
 .confronto-avanzamento-barra {
   flex: 1 1 10rem;
   height: 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--raggio);
   background: var(--superficie-2);
   overflow: hidden;
 }
@@ -204,7 +203,7 @@
   height: 1em;
   margin-right: 0.35em;
   border: 1px solid var(--bordo-campo);
-  border-radius: 3px;
+  border-radius: var(--raggio);
   vertical-align: -0.15em;
 }
 

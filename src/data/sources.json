@@ -79,6 +79,32 @@
       "note": "Stessa serie di catalogo della pagina 184. Il filetto 28×2 della norma IEC 60399 è quello delle ghiere E14: la norma copre solo E14 ed E27."
     },
     {
+      "id": "vossloh-schwabe-standard-2018",
+      "categoria": "componenti_stampa",
+      "titolo": "Standard Components 2018 – Lampholders for incandescent lamps with base E14 / E27 (catalogo, pagine 23, 25 e 26)",
+      "editore": "Vossloh-Schwabe",
+      "url": "https://www.vossloh-schwabe.com/fileadmin/user_upload/Service_und_Downloads/Literatur/Broschueren_und_Kataloge/Standard-Components_Africa_2018.pdf",
+      "tipo": "scheda_tecnica_produttore",
+      "consultatoIl": "2026-12-31",
+      "licenzaOTermini": "Da verificare – singoli valori citati.",
+      "datiUsati": "Ingombro dei portalampada con cappuccio M10x1: E27 tipo 64401 (43,8 mm, Ø 38,5) con cappuccio 85070 (17,5 mm); E14 tipo 64001 (42 mm, Ø 26,6) con cappuccio 85075 (14,5 mm)",
+      "affidabilita": "alta",
+      "note": "Quote lette dai disegni. L'altezza montata è la somma di portalampada e cappuccio, che si aggancia sul bordo: il catalogo non la dichiara. Altri modelli e marche hanno misure diverse."
+    },
+    {
+      "id": "vitrite-catalogo-8",
+      "categoria": "componenti_stampa",
+      "titolo": "Caps, Culots, Sockel – Catalogue No. 8 (IEC lamp cap designation system)",
+      "editore": "De Vitrite Fabriek (The Vitrite Works) B.V., gruppo Philips – copia su lamptech.co.uk",
+      "url": "https://www.lamptech.co.uk/Documents/Components/Philips%20-%20Lamp%20Components%20-%20Vitrite%20Caps%20-%20197x.pdf",
+      "tipo": "documentazione_produttore",
+      "consultatoIl": "2026-12-31",
+      "licenzaOTermini": "Da verificare – singoli valori citati.",
+      "datiUsati": "Lunghezza complessiva degli attacchi delle lampadine: E27/27 = 27 mm, E14/25x17 = 25 mm",
+      "affidabilita": "alta",
+      "note": "Catalogo degli anni Settanta. Il numero dopo la barra è la lunghezza complessiva approssimativa. Lampalux la usa come profondità di innesto nel portalampada: è un'approssimazione di qualche millimetro."
+    },
+    {
       "id": "iec-60399",
       "categoria": "componenti_stampa",
       "titolo": "IEC 60399:2004 – Barrel thread for lampholders with shade holder ring",

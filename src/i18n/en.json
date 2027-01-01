@@ -269,6 +269,16 @@
       "cosa": {
         "parete": "wall",
         "diffusore": "diffuser"
+      },
+      "senzaPosto": "No room for the lamp holder: make the shade taller.",
+      "nonCiSta": "With the lamp holder the bulb doesn’t fit: make the shade at least {mm} mm taller or choose a shorter bulb.",
+      "piuInAlto": "With a typical lamp holder the bulb sits about {mm} mm above the middle. To centre it, make the shade {alza} mm taller.",
+      "piuInBasso": "With a typical lamp holder the bulb sits about {mm} mm below the middle. To centre it, make the shade {alza} mm taller.",
+      "occupatoDa": "In grey: {nomi}.",
+      "parti": {
+        "portalampada": "lamp holder",
+        "cavo": "cable",
+        "power_bank": "power bank"
       }
     }
   },
@@ -3090,7 +3100,7 @@
         },
         "limitiTitolo": "Simplifications in the calculation",
         "limiti": {
-          "posizione": "The bulb is assumed to be at the centre of the shade, on the axis.",
+          "posizione": "The bulb is assumed to be on the axis of the shade: in the middle or, if a typical lamp holder leaves no room for that, where the holder puts it.",
           "modulo": "The light of the [[modulo-led|LED kit]] starts from the centre of the disc, but the disc is {d} mm wide: the shadows and hole patterns on the walls will be softer than you see in the simulation (the [[penombra|penumbra]] is wider than with a bulb)."
         }
       },
@@ -3138,11 +3148,10 @@
         "giorno": "How much light reaches the floor, the work plane and the walls from the lamp and from daylight, point by point, with the light bouncing off walls, ceiling and floor."
       },
       "heatmap": {
-        "etichetta": "Show the lux [[heatmap|heatmap]]",
-        "etichettaTesto": "Show the lux heatmap",
+        "etichetta": "Show the lux heatmap",
         "aiuto": {
-          "notte": "Colours walls and floor (or the work plane) according to the lux they receive. The scale is fixed: the same colour always means the same lux.",
-          "giorno": "Colours walls and floor (or the work plane) according to the lux or the daylight factor. By day the scale goes from 100 to 20,000 lx: daylight is much stronger than a lamp's light. The scales are fixed: the same colour always means the same value."
+          "notte": "The [[heatmap|heatmap]] colours walls and floor (or the work plane) according to the lux they receive. The scale is fixed: the same colour always means the same lux.",
+          "giorno": "The [[heatmap|heatmap]] colours walls and floor (or the work plane) according to the lux or the daylight factor. By day the scale goes from 100 to 20,000 lx: daylight is much stronger than a lamp's light. The scales are fixed: the same colour always means the same value."
         },
         "grandezza": {
           "legenda": "The heatmap shows",
@@ -3176,7 +3185,6 @@
         "pavimento": "Floor",
         "pianoLavoro": "Work plane ({altezza} m)",
         "pareti": "Walls",
-        "valoreLux": "{valore} lx",
         "nessunValore": "—"
       },
       "perdite": {
@@ -3884,13 +3892,64 @@
       "titolo": "From design to print",
       "intro": "Seven steps, in this order. You can go back whenever you like: the project saves itself.",
       "passi": {
-        "tipo": "Table, floor, on a stand or hanging from the ceiling.",
-        "forma": "Profile, decorations and holes of the shade.",
-        "lampadina": "How much light it gives and in what colour. The green volume is the space to keep clear around the bulb: it turns red if the wall is too close.",
-        "materiale": "The filament and how much light it lets through.",
-        "stanza": "Dimensions, walls, windows and furniture.",
-        "simulazione": "How it lights the room, by day and by night.",
-        "export": "The files for the slicer and the parts to buy."
+        "tipo": {
+          "testo": "Decide where the lamp will be: on the floor, on a stand, on a table or hanging from the ceiling.",
+          "punti": [
+            "Choose your printer: Lampalux checks that every part fits the plate and splits it if needed.",
+            "For standing lamps choose the base (a ready-made one or your own) and the power: cable, rechargeable bulb or power bank.",
+            "Check the stability: Lampalux estimates the [[baricentro|centre of gravity]] and how far you can tilt the lamp before it tips over."
+          ]
+        },
+        "forma": {
+          "testo": "Draw the shade. The drawing changes at once, with its dimensions.",
+          "punti": [
+            "First choose how you will print it: holes and reliefs depend on this.",
+            "Then the profile, the shape seen from above, decorations, holes and images in relief, called a [[litofania|lithophane]].",
+            "If you do not want to see the lit bulb through the holes, add the [[diffusore|diffuser]].",
+            "Already have a model? Load the .stl file in place of the Lampalux shape."
+          ]
+        },
+        "lampadina": {
+          "testo": "Choose a bulb from the database or copy the data from the box of your own.",
+          "punti": [
+            "[[lumen|Lumens]] tell you how much light it gives, kelvins, the [[cct|colour temperature]], whether it is warm or cool.",
+            "The green volume is the space to keep clear around the bulb. It turns red if the wall is too close: widen the shape or choose a smaller bulb.",
+            "The grey volumes are the space for the lamp holder, cable and power bank. For E27 and E14 with the M10 fitting Lampalux uses the size of a typical lamp holder: measure yours before printing."
+          ]
+        },
+        "materiale": {
+          "testo": "Choose the filament: brand and colour change how much light passes through the wall.",
+          "punti": [
+            "Read the thermal check: it tells you whether the plastic can take the heat of the bulb.",
+            "With more filaments you can make the shade in bands of colour.",
+            "The database values are estimates. For more precise numbers print the stepped sample and measure it with your phone."
+          ]
+        },
+        "stanza": {
+          "testo": "Rebuild the room where you will use the lamp. Just start from a ready-made type and correct the dimensions.",
+          "punti": [
+            "Choose the materials of walls, ceiling and floor: their [[riflettanza|reflectance]] matters as much as the bulb.",
+            "Add windows, doors and the main furniture, then drag the lamp into place.",
+            "Enter the city and orientation if you also want to see daylight."
+          ]
+        },
+        "simulazione": {
+          "testo": "Look at the lit room, by night and by day.",
+          "punti": [
+            "Turn on the [[heatmap|heatmap]] to see the [[lux|lux]] point by point and compare them with the indicative levels for reading, desk work or the living room.",
+            "Change the day and time to see where the sun comes in.",
+            "For an image like a photo switch to the realistic view: it takes a little longer.",
+            "If you are not happy with the light, go back, change the shape or the bulb and look again."
+          ]
+        },
+        "export": {
+          "testo": "Download the files and print.",
+          "punti": [
+            "The [[3mf|3MF]] file already has the parts laid out on the plates; STL files work with any printing program.",
+            "Read the warnings before printing: they point out floating parts, overhangs and parts that are too large.",
+            "You also find the slicer instructions, the image of the lamp and the files for lighting designers."
+          ]
+        }
       }
     },
     "esempi": {

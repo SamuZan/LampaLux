@@ -16,9 +16,12 @@
   display: none;
 }
 
-/* Su smartphone la tabella scorre da sola, la pagina no. */
+/* Se non basta lo spazio la tabella scorre da sola, la pagina no. */
 .pannello-luce__tabella {
   overflow-x: auto;
+  /* Il segno della fonte ha un'area da toccare più alta della riga: senza spazio la tabella
+     scorrerebbe anche in verticale. */
+  padding-bottom: 0.4rem;
 }
 
 .pannello-luce table {
@@ -53,10 +56,17 @@
   white-space: normal;
 }
 
+/* Su smartphone le tabelle entrano tutte: caratteri più piccoli e intestazioni a capo. */
 @media (max-width: 480px) {
   .pannello-luce th,
   .pannello-luce td {
     padding: 0.35rem 0.15rem;
+    font-size: var(--t-piccolo);
+  }
+
+  .pannello-luce thead .termine-glossario {
+    white-space: normal;
+    text-align: right;
   }
 }
 

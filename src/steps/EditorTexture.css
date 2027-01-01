@@ -108,7 +108,10 @@
   aspect-ratio: var(--proporzione);
 }
 
+/* Riquadro e maniglie stanno sopra un'immagine: ambra, come nell'editor della litofania. */
 .editor-texture-immagine {
+  --luce: #ffb547;
+  --su-luce: #221504;
   position: relative;
   overflow: hidden;
 }

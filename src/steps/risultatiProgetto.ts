@@ -9,7 +9,11 @@ import type { Lampadina } from '../data/schemaLampadina.ts';
 import { lampadinaScelta } from '../render/luceLampadina.ts';
 import { lampadinaInUso } from '../store/alimentazione.ts';
 import { LARGHEZZA_LINEA_MM } from '../geometry/pattern/comune.ts';
-import { sorgenteModulo, type SorgentePiatta } from '../geometry/attacco.ts';
+import {
+  sorgenteModulo,
+  spostamentoLampadinaMm,
+  type SorgentePiatta,
+} from '../geometry/attacco.ts';
 import type { VersoLuce } from '../geometry/attaccoModulo.ts';
 import type { PareteFisica } from '../geometry/tipi.ts';
 import { spettroLampadina } from '../physics/colore.ts';
@@ -208,9 +212,11 @@ export interface ProgettoLuce {
   posizioneAttacco: Progetto['paralume']['attacco']['posizione'];
   /**
    * Kit LED piatto (compito 9.1c): faccia che emette nell'inserto, verso e diametro del disco;
-   * null per le lampadine (sorgente al centro del paralume).
+   * null per le lampadine.
    */
   modulo: SorgentePiatta | null;
+  /** Di quanto il portalampada sposta la lampadina dal centro (`spostamentoLampadinaMm`). */
+  spostaLampadinaMm: number;
   /**
    * Filamento (o materiale calibrato) del diffusore, compito 9.2b; null o assente = quello del
    * paralume. Conta solo se la geometria ha il diffusore montato (`DatiParalume.pareteDiffusore`).
@@ -310,7 +316,7 @@ export function pareteLuce(
 /**
  * Come la lampadina distribuisce la luce, con l'asse in coordinate della lampada (z in alto): dal
  * file IES/LDT della lampadina dell'utente, se c'è, altrimenti dall'angolo del fascio. Lampadina
- * sull'asse, a metà altezza (come nell'anteprima): con l'attacco in basso guarda in alto, con
+ * sull'asse, dove la tiene il portalampada (come nell'anteprima): con l'attacco in basso guarda in alto, con
  * l'attacco in alto guarda in basso. Kit LED piatto (compito 9.1c): emette da una faccia sola,
  * verso `versoModulo` (predefinito: verso l'interno del paralume), con la legge del coseno tagliata
  * al fascio dichiarato; il file IES/LDT, misurato con la faccia verso il basso, si capovolge se la
@@ -363,8 +369,12 @@ export function ingressoLuce(
     diffusore.push(...triangoliParete(dati.pareteDiffusore, () => materiali.length));
     materiali.push(materialeD);
   }
-  // Kit LED piatto: la luce parte dalla faccia del disco nell'inserto, non dal centro del paralume.
-  const posizioneMm: Vec3 = p.modulo ? [0, 0, p.modulo.quotaMm] : parete.centroMm;
+  // La luce parte dalla faccia del disco (kit LED piatto) o da dove il portalampada tiene la
+  // lampadina: di solito al centro del paralume.
+  const [cx, cy, cz] = parete.centroMm;
+  const posizioneMm: Vec3 = p.modulo
+    ? [0, 0, p.modulo.quotaMm]
+    : [cx, cy, cz + p.spostaLampadinaMm];
 
   const r = regolazioni(lampadina.control);
   const spettro = spettroLampadina({
@@ -398,6 +408,7 @@ export function progettoLuce(
     modelloImportato: p.paralume.modello !== null,
     posizioneAttacco: p.paralume.attacco.posizione,
     modulo: sorgentePiatta(p),
+    spostaLampadinaMm: spostamentoLampadinaMm(p.paralume, lampadinaScelta(p.lampadina)?.sizeMm?.h),
     filamentoDiffusore: p.paralume.diffusore.filamentoId,
   };
 }

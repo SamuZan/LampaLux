@@ -137,6 +137,10 @@ function Elenco({ titolo, righe, note = [] }: ElencoProps) {
   );
 }
 
+/** Oltre, l'elenco dei filamenti passa a tutta larghezza; oltre, il nome si scrive più piccolo. */
+const FILAMENTI_IN_COLONNA = 4;
+const NOME_LUNGO = 40;
+
 export function FoglioScheda({
   scheda,
   immagine,
@@ -144,10 +148,37 @@ export function FoglioScheda({
   scheda: Scheda;
   immagine: { url: string; alBuio: boolean } | null;
 }) {
+  // Con molti colori l'elenco non sta in mezza pagina: va sotto, a tutta larghezza e tutto insieme.
+  const tanti = scheda.filamenti.length > FILAMENTI_IN_COLONNA;
+  const filamenti = (
+    <section className={`scheda-filamenti${tanti ? ' scheda-filamenti--larga' : ''}`}>
+      <h3>{t.titoli.filamenti}</h3>
+      <dl>
+        {scheda.filamenti.map((f) => (
+          <div key={`${f.uso}-${f.nome}`}>
+            <dt>
+              <Campione hex={f.hex} />
+              <span>
+                {f.nome}
+                <small>{f.uso}</small>
+              </span>
+            </dt>
+            <dd>
+              {f.quantita}
+              <Fonti ids={f.sourceIds} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <Note testi={scheda.noteFilamenti} />
+    </section>
+  );
   return (
     <article className="scheda-foglio">
       <header>
-        <h2>{scheda.nome}</h2>
+        <h2 className={scheda.nome.length > NOME_LUNGO ? 'scheda-nome--lungo' : undefined}>
+          {scheda.nome}
+        </h2>
         <p>{scheda.sottotitolo}</p>
       </header>
 
@@ -193,27 +224,7 @@ export function FoglioScheda({
               ))}
             </dl>
           </section>
-          <section className="scheda-filamenti">
-            <h3>{t.titoli.filamenti}</h3>
-            <dl>
-              {scheda.filamenti.map((f) => (
-                <div key={`${f.uso}-${f.nome}`}>
-                  <dt>
-                    <Campione hex={f.hex} />
-                    <span>
-                      {f.nome}
-                      <small>{f.uso}</small>
-                    </span>
-                  </dt>
-                  <dd>
-                    {f.quantita}
-                    <Fonti ids={f.sourceIds} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Note testi={scheda.noteFilamenti} />
-          </section>
+          {!tanti && filamenti}
         </div>
         <div>
           <section>
@@ -230,6 +241,7 @@ export function FoglioScheda({
           <Elenco titolo={t.titoli.risultati} righe={scheda.risultati} note={scheda.noteCalore} />
         </div>
       </div>
+      {tanti && filamenti}
 
       <footer>
         <span>{t.stime}</span>

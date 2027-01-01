@@ -1,4 +1,5 @@
-import { FAMIGLIE_SLICER, sistemaPerId } from '../../data/multimateriale.ts';
+import { sistemaPerId } from '../../data/multimateriale.ts';
+import { nomeFamiglia, nomeSistema } from '../../i18n/nomiMultimateriale.ts';
 import { formatta } from '../../i18n/formatta.ts';
 import testi from '../../i18n/testi.ts';
 import type { Progetto } from '../../store/schema.ts';
@@ -76,15 +77,16 @@ export function guidaStampa({
   diffusoreStampato,
   vani,
 }: IngressoGuida): GuidaStampa {
-  const famiglia = FAMIGLIE_SLICER.find((f) => f.id === progetto.export.slicer);
   const sistema = sistemaPerId(progetto.export.sistemaMultimateriale);
   const sezioni: SezioneGuida[] = [
     {
       titolo: null,
       righe: [
-        riga(formatta(t3.slicer, { slicer: famiglia?.nome ?? progetto.export.slicer })),
+        riga(formatta(t3.slicer, { slicer: nomeFamiglia(progetto.export.slicer) })),
         riga(
-          formatta(t3.sistema, { sistema: sistema?.nome ?? progetto.export.sistemaMultimateriale }),
+          formatta(t3.sistema, {
+            sistema: sistema ? nomeSistema(sistema) : progetto.export.sistemaMultimateriale,
+          }),
         ),
       ],
     },

@@ -1,7 +1,7 @@
 ﻿Lampalux – file per lo slicer di «prusa-mmu3-tre-fasce»
 
 Slicer: PrusaSlicer
-Sistema multimateriale: MMU3
+Sistema multimateriale: Prusa Research MMU3
 
 File da aprire nello slicer:
   prusa-mmu3-tre-fasce.3mf: Paralume ×1

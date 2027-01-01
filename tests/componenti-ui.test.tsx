@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Test di rendering dei componenti riutilizzabili di src/ui: ruoli e attributi aria-*, tastiera,
 // valori ai limiti. Il layout (misure, posizioni) non c'è in jsdom e non si prova qui.
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -149,6 +149,22 @@ describe('Tooltip', () => {
 
     await utente.keyboard('{Escape}');
     expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('con Tab si entra nei termini del glossario senza che si chiuda', async () => {
+    const utente = userEvent.setup();
+    render(
+      <Tooltip argomento="Luce">
+        <button type="button">lumen</button>
+      </Tooltip>,
+    );
+    await utente.tab();
+    await utente.tab();
+    // Oltre il ritardo di chiusura del riquadro.
+    await new Promise((r) => setTimeout(r, 250));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'lumen' }));
+    await utente.tab();
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
   });
 
   it('un clic lo fissa aperto (aria-expanded) e un tocco fuori lo chiude', async () => {

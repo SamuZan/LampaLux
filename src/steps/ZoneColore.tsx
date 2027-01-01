@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { sistemaPerId, sistemiPerStampante } from '../data/multimateriale.ts';
 import { formatta } from '../i18n/formatta.ts';
+import { nomeSistema } from '../i18n/nomiMultimateriale.ts';
 import testi from '../i18n/testi.ts';
 import {
   aggiungiFascia,
@@ -201,7 +202,7 @@ export function ZoneColore() {
     [materiale, sistema, altezzaMm, parete],
   );
   const hexDi = (id: string) => descriviFilamento(id, materiale)?.hex ?? '#808080';
-  const nomeSistema = sistema ? [sistema.marca, sistema.nome].filter(Boolean).join(' ') : '';
+  const nomeScelto = sistema ? nomeSistema(sistema) : '';
 
   return (
     <Richiudibile
@@ -222,7 +223,7 @@ export function ZoneColore() {
           onChange={(e) => impostaSistemaMultimateriale(e.target.value)}
         >
           {sistemi.map((s) => {
-            const nome = [s.marca, s.nome].filter(Boolean).join(' ');
+            const nome = nomeSistema(s);
             return (
               <option key={s.id} value={s.id}>
                 {s.numeroMassimoFilamenti === null
@@ -319,7 +320,7 @@ export function ZoneColore() {
       {avvisi.length > 0 && (
         <Warning livello="attenzione" titolo={t.avvisi.titolo}>
           {avvisi.map((a) => (
-            <TestoAvviso key={a.tipo} avviso={a} sistema={nomeSistema} />
+            <TestoAvviso key={a.tipo} avviso={a} sistema={nomeScelto} />
           ))}
         </Warning>
       )}

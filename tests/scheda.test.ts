@@ -1,8 +1,11 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
   calcolaRisultatiProgetto,
   type RisultatiProgetto,
 } from '../src/confronto/calcolaRisultati.ts';
+import { FoglioScheda } from '../src/app/SchedaLampada.tsx';
 import { LAMPADINE } from '../src/data/lampadine.ts';
 import { fontePerId } from '../src/data/registroFonti.ts';
 import { voceGlossario } from '../src/data/glossario.ts';
@@ -41,6 +44,23 @@ const testiDi = (s: Scheda): string[] =>
     .filter(Boolean);
 
 const comprare = (s: Scheda) => s.comprare.map((r) => r.testo).join('\n');
+
+describe('impaginazione dei filamenti', () => {
+  const html = (quanti: number) => {
+    const { s } = esempio('cilindro-voronoi');
+    const [f] = s.filamenti;
+    if (!f) throw new Error('nessun filamento');
+    const filamenti = Array.from({ length: quanti }, (_, i) => ({ ...f, nome: `Filo ${i}` }));
+    return renderToStaticMarkup(
+      createElement(FoglioScheda, { scheda: { ...s, filamenti }, immagine: null }),
+    );
+  };
+  it('con molti colori l’elenco va a tutta larghezza, una volta sola', () => {
+    expect(html(3)).not.toContain('scheda-filamenti--larga');
+    expect(html(9)).toContain('scheda-filamenti--larga');
+    for (const n of [3, 9]) expect(html(n).match(/class="scheda-filamenti/g)).toHaveLength(1);
+  });
+});
 
 describe('scheda dei dieci esempi', () => {
   it.each(ESEMPI.map((e) => e.id))('%s: completa, senza segnaposto né numeri rotti', (id) => {

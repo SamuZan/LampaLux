@@ -173,7 +173,15 @@ export function leggiProgetto(dati: unknown): EsitoLettura {
     return { ok: false, errore: 'versione_futura', dettagli };
   }
 
-  const esito = progettoSchema.safeParse(migra(dati));
+  // Una versione che non esiste (negativa) o una migrazione che fallisce: dati rovinati, non un
+  // errore che ferma chi sta aprendo il file o l'archivio.
+  let migrati: Record<string, unknown>;
+  try {
+    migrati = migra(dati);
+  } catch (errore) {
+    return { ok: false, errore: 'dati_non_validi', dettagli: [String(errore)] };
+  }
+  const esito = progettoSchema.safeParse(migrati);
   if (!esito.success) {
     const dettagli = esito.error.issues.map(
       (problema) => `${problema.path.join('.') || '(radice)'}: ${problema.message}`,

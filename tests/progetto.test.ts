@@ -11,6 +11,8 @@ import {
   progettoDaJson,
   progettoInJson,
 } from '../src/store/fileProgetto.ts';
+import { MISURE_LAMPADA, MISURE_PARALUME } from '../src/steps/misure.ts';
+import { LIMITI_STANZA } from '../src/store/azioniStanza.ts';
 import { creaProgettoPredefinito } from '../src/store/predefiniti.ts';
 import { ID_STEP, NUMERO_STEP, useApp } from '../src/store/progetto.ts';
 import {
@@ -262,5 +264,44 @@ describe('import di un file di progetto', () => {
     const file = new File([progettoInJson(progetto)], 'p.lampalux.json');
     const esito = await progettoDaFile(file);
     expect(esito.ok && esito.progetto.meta.nome).toBe('Da file');
+  });
+});
+
+describe('file rovinati o scritti a mano', () => {
+  const leggiCon = (modifica: (p: ReturnType<typeof creaProgettoPredefinito>) => void) => {
+    const p = creaProgettoPredefinito('Prova');
+    modifica(p);
+    return leggiProgetto(p);
+  };
+
+  it('una versione che non esiste è un dato non valido, non un errore che ferma l’app', () => {
+    for (const versioneSchema of [-1, 0]) {
+      const esito = leggiProgetto({ ...creaProgettoPredefinito('Prova'), versioneSchema });
+      expect(esito).toMatchObject({ ok: false, errore: 'dati_non_validi' });
+    }
+  });
+
+  it('misure impossibili, che esaurirebbero la memoria, si rifiutano', () => {
+    const casi = [
+      leggiCon((p) => (p.paralume.altezzaMm = 1e5)),
+      leggiCon((p) => (p.paralume.diametroMm = 1e300)),
+      leggiCon((p) => (p.lampada.piantana.altezzaSteloMm = 1e6)),
+      leggiCon((p) => (p.stanza.larghezzaM = 1e6)),
+      leggiCon((p) => (p.materiale.stampa.altezzaStratoMm = 1e-6)),
+    ];
+    for (const esito of casi) expect(esito).toMatchObject({ ok: false, errore: 'dati_non_validi' });
+  });
+
+  it('i massimi dei cursori restano validi', () => {
+    const esito = leggiCon((p) => {
+      p.paralume.altezzaMm = MISURE_PARALUME.altezza.max;
+      p.paralume.diametroMm = MISURE_PARALUME.diametro.max;
+      p.lampada.base.diametroMm = MISURE_LAMPADA.diametroBase.max;
+      p.lampada.piantana.altezzaSteloMm = MISURE_LAMPADA.altezzaStelo.max;
+      p.lampada.sospensione.lunghezzaCavoMm = MISURE_LAMPADA.lunghezzaCavo.max;
+      p.stanza.larghezzaM = LIMITI_STANZA.larghezzaM.max;
+      p.stanza.profonditaM = LIMITI_STANZA.profonditaM.max;
+    });
+    expect(esito.ok).toBe(true);
   });
 });

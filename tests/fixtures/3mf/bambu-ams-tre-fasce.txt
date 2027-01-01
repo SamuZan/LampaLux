@@ -1,7 +1,7 @@
 ﻿Lampalux – file per lo slicer di «bambu-ams-tre-fasce»
 
 Slicer: Bambu Studio, OrcaSlicer e derivati
-Sistema multimateriale: AMS lite
+Sistema multimateriale: Bambu Lab AMS lite
 
 File da aprire nello slicer:
   bambu-ams-tre-fasce.3mf: Paralume ×1

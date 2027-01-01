@@ -1,5 +1,6 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { formatta } from '../i18n/formatta.ts';
+import { nomeSistema } from '../i18n/nomiMultimateriale.ts';
 import testi from '../i18n/testi.ts';
 import { useEsitoGeometria } from '../store/esitoGeometria.ts';
 import { useApp } from '../store/progetto.ts';
@@ -338,7 +339,7 @@ export function PannelloRisultati({ luceParalume }: PannelloRisultatiProps) {
                 <p className="nota">
                   <TestoConTermini
                     testo={formatta(t.filamento.notaSpurgo, {
-                      sistema: [sistema.marca, sistema.nome].filter(Boolean).join(' '),
+                      sistema: nomeSistema(sistema),
                     })}
                   />
                 </p>

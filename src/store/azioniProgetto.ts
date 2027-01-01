@@ -81,8 +81,16 @@ export async function creaNuovoProgetto(): Promise<void> {
  */
 export async function salvaEApriProgetto(progetto: Progetto): Promise<void> {
   await salvaSubito();
-  await salvaProgetto(progetto);
-  useApp.getState().apriProgetto(progetto, 'salvato');
+  let stato: 'salvato' | 'errore' = 'salvato';
+  try {
+    await salvaProgetto(progetto);
+  } catch (errore) {
+    // Archivio pieno o bloccato (navigazione privata): il progetto si apre lo stesso e
+    // l'intestazione dice che non è salvato.
+    console.error('Salvataggio non riuscito', errore);
+    stato = 'errore';
+  }
+  useApp.getState().apriProgetto(progetto, stato);
 }
 
 export async function eliminaProgettoSalvato(id: string): Promise<void> {

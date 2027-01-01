@@ -5,6 +5,7 @@ import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource/marcellus/index.css';
 import { App } from './app/App.tsx';
+import { ProtezioneApp } from './app/ProtezioneApp.tsx';
 import { avviaPwa } from './app/pwa.ts';
 import { applicaTemaSalvato } from './app/tema.ts';
 import { LINGUA } from './i18n/lingua.ts';
@@ -21,6 +22,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ProtezioneApp>
+      <App />
+    </ProtezioneApp>
   </StrictMode>,
 );

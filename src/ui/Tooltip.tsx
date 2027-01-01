@@ -113,6 +113,9 @@ export function Tooltip({ children, argomento }: TooltipProps) {
           role="tooltip"
           onMouseEnter={mostra}
           onMouseLeave={nascondi}
+          // I termini del glossario dentro l'aiuto si raggiungono con Tab: il riquadro resta aperto.
+          onFocus={mostra}
+          onBlur={nascondi}
           className={`tooltip-riquadro${posizione?.sopra ? ' tooltip-riquadro--sopra' : ''}`}
           style={{
             top: posizione?.top ?? 0,

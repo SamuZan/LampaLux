@@ -2,6 +2,13 @@
   "app": {
     "titolo": "Lampalux",
     "caricamento": "Caricamento…",
+    "errore": {
+      "titolo": "Qualcosa si è bloccato",
+      "testo": "Prova a ricaricare la pagina. Se succede ancora, riparti dall’inizio: il progetto resta in «I miei progetti». Scaricane una copia per sicurezza.",
+      "ricarica": "Ricarica la pagina",
+      "inizio": "Riparti dall’inizio",
+      "scarica": "Scarica il progetto"
+    },
     "nomeBreve": "Lampalux",
     "descrizione": "Progetta lampade parametriche stampabili in 3D e simula la luce che producono in una stanza, di giorno e di notte."
   },
@@ -35,7 +42,7 @@
       "json_non_valido": "Il file non è leggibile: non sembra un file di progetto valido.",
       "formato_sconosciuto": "Questo file non è un progetto Lampalux.",
       "versione_futura": "Il progetto è stato creato con una versione più recente di Lampalux. Aggiorna l'app per aprirlo.",
-      "dati_non_validi": "Il file è un progetto Lampalux, ma contiene valori non validi.",
+      "dati_non_validi": "Questo progetto è incompleto o rovinato e non si può aprire. Se hai una copia precedente, prova con quella.",
       "file_troppo_grande": "Il file è troppo grande per essere un progetto Lampalux (massimo 64 MB)."
     },
     "esportaStl": "Esporta i pezzi (.zip di file .stl)",
@@ -108,7 +115,7 @@
           "link_danneggiato": "Il link è incompleto o danneggiato: forse l’app con cui è arrivato lo ha tagliato. Chiedi di mandarti il file di progetto (.json).",
           "formato_sconosciuto": "Il link non contiene un progetto Lampalux.",
           "versione_futura": "Il progetto è stato creato con una versione più recente di Lampalux. Aggiorna l’app per aprirlo.",
-          "dati_non_validi": "Il link contiene un progetto Lampalux, ma con valori non validi."
+          "dati_non_validi": "Il progetto nel link è incompleto o rovinato. Chiedi a chi te l’ha mandato di crearne uno nuovo o di inviarti il file .json."
         }
       }
     },
@@ -1193,6 +1200,12 @@
     }
   },
   "esportazione3mf": {
+    "famiglie": {
+      "bambu_orca": "Bambu Studio, OrcaSlicer e derivati",
+      "prusaslicer": "PrusaSlicer",
+      "3mf_standard": "3MF standard (Cura e altri slicer)"
+    },
+    "cambioManuale": "Cambio manuale a quota",
     "nomeIstruzioni": "istruzioni.txt",
     "titolo": "Lampalux – file per lo slicer di «{nome}»",
     "slicer": "Slicer: {slicer}",
@@ -3685,11 +3698,11 @@
       "funziona": [
         "progettare la lampada, l'anteprima 3D e la simulazione della luce;",
         "salvare, riaprire, esportare e importare i progetti;",
-        "scaricare STL, 3MF, IES e le istruzioni di stampa;",
+        "scaricare STL, 3MF, IES e le istruzioni di stampa, e stampare la scheda riepilogativa;",
         "glossario, crediti e fonti dei dati."
       ],
       "nonFunziona": "Non funzionano solo i link verso altri siti (schede delle fonti, OpenStreetMap): sono segnati con «serve internet per aprire questa pagina». L'app non scarica mai nulla da server di terzi, nemmeno con la rete.",
-      "aggiornamenti": "Quando esce una nuova versione, con la rete attiva compare l'avviso «Nuova versione disponibile»: si aggiorna solo quando premi «Aggiorna», e il progetto aperto viene salvato prima."
+      "aggiornamenti": "Quando esce una nuova versione, con la rete attiva compare l'avviso «Nuova versione di Lampalux disponibile»: si aggiorna solo quando premi «Aggiorna», e il progetto aperto viene salvato prima."
     },
     "spazio": {
       "titolo": "Spazio usato",
@@ -4076,7 +4089,8 @@
           "punti": [
             "Il file [[3mf|3MF]] ha già i pezzi disposti sui piatti; gli STL vanno bene per qualunque programma di stampa.",
             "Leggi gli avvisi prima di stampare: segnalano parti sospese, sporgenze e pezzi troppo grandi.",
-            "Trovi anche le istruzioni per lo slicer, l’immagine della lampada e i file per chi progetta la luce."
+            "Trovi anche le istruzioni per lo slicer, l’immagine della lampada e i file per chi progetta la luce.",
+            "Apri la scheda riepilogativa: una pagina con misure, pezzi, filamenti e cose da comprare, da stampare o salvare in PDF."
           ]
         }
       }

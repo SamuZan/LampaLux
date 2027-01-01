@@ -10,8 +10,9 @@ import { useMappaParalume } from '../render/useMappaParalume.ts';
 import {
   multimaterialeDopoCambioStampante,
   SISTEMI_MULTIMATERIALE,
-  FAMIGLIE_SLICER,
+  FAMIGLIE_3MF,
 } from '../data/multimateriale.ts';
+import { nomeFamiglia, nomeSistema } from '../i18n/nomiMultimateriale.ts';
 import { stampantePerId, STAMPANTI, UGELLO_SE_NON_DICHIARATO_MM } from '../data/stampante.ts';
 import { guidaStampa } from '../export/3mf/guida.ts';
 import { vaniFatti } from '../export/alimentazione.ts';
@@ -96,7 +97,7 @@ export function Step7Export() {
 
   const modello = stampantePerId(stampante.id);
   const nomeStampante = modello ? nomeCompleto(modello) : testi.passoTipo.stampante.personalizzata;
-  const nomeSlicer = FAMIGLIE_SLICER.find((f) => f.id === slicer)?.nome ?? slicer;
+  const nomeSlicer = nomeFamiglia(slicer);
 
   // ── Stampa ──────────────────────────────────────────────────────
 
@@ -377,7 +378,7 @@ export function Step7Export() {
           valore={sistemaMultimateriale}
           opzioni={SISTEMI_MULTIMATERIALE.map((sistema) => ({
             valore: sistema.id,
-            etichetta: sistema.nome,
+            etichetta: nomeSistema(sistema),
             aiuto: sistema.note ?? '',
           }))}
           onCambia={(id: string) =>
@@ -392,7 +393,7 @@ export function Step7Export() {
         <SceltaOpzioni
           legenda={testi.passoExport.slicer}
           valore={slicer}
-          opzioni={FAMIGLIE_SLICER.map((f) => ({ valore: f.id, etichetta: f.nome }))}
+          opzioni={FAMIGLIE_3MF.map((id) => ({ valore: id, etichetta: nomeFamiglia(id) }))}
           onCambia={(val: 'bambu_orca' | 'prusaslicer' | '3mf_standard') =>
             aggiorna('export', { slicer: val })
           }

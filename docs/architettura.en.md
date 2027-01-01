@@ -33,6 +33,7 @@ Source of truth: `src/store/schema.ts` (zod). TypeScript types are derived with 
 | `src/store/progetto.ts` | Zustand store `useApp`: project + interface state + actions; `ID_STEP` |
 | `src/store/fileProgetto.ts` | Validation, migrations, `.json` export/import |
 | `src/store/archivio.ts` | IndexedDB (idb-keyval): save, load, list, delete |
+| `src/app/ProtezioneApp.tsx` | Last line of defence: if the interface fails it shows a message with Reload, Start over and Download the project. The schema maxima stop a file with huge sizes from freezing the browser |
 | `src/store/texturePersonali.ts` | "Mine" textures: collection in IndexedDB (save, rename, delete) and its state |
 | `src/store/autosalvataggio.ts` | Automatic save after an 800 ms pause |
 | `src/store/azioniProgetto.ts` | Interface operations: new, open, delete, export, import, restore at start-up |

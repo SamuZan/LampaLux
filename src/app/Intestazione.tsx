@@ -152,7 +152,13 @@ export function Intestazione() {
           <button type="button" onClick={() => esegui(creaNuovoProgetto)}>
             {testi.progetto.nuovo}
           </button>
-          <button type="button" onClick={() => esegui(() => apriGalleria())}>
+          <button
+            type="button"
+            onClick={() => {
+              menu.current?.querySelector('summary')?.focus();
+              esegui(() => apriGalleria());
+            }}
+          >
             {testi.progetto.nuovoDaEsempio}
           </button>
           <button type="button" onClick={() => esegui(() => setPannelloAperto(true))}>

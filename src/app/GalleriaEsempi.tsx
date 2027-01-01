@@ -22,6 +22,15 @@ export default function GalleriaEsempi() {
   const chiudi = useGalleria((s) => s.chiudi);
   const dialogo = useRef<HTMLDialogElement>(null);
 
+  // Chiudendo, la finestra si smonta e il browser non ridà il focus: lo si rimette dov'era.
+  // Prima dell'effetto che la apre, che lo sposta.
+  useEffect(() => {
+    const prima = document.activeElement;
+    return () => {
+      if (prima instanceof HTMLElement) prima.focus();
+    };
+  }, []);
+
   useEffect(() => {
     const finestra = dialogo.current;
     if (!finestra) return;

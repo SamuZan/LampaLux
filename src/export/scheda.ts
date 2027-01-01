@@ -11,6 +11,7 @@ import { altezzaEffettivaMm } from '../geometry/supporto/regoleBase.ts';
 import type { MeshIndicizzata } from '../geometry/tipi.ts';
 import { formatta } from '../i18n/formatta.ts';
 import { LOCALE } from '../i18n/lingua.ts';
+import { nomeSistema } from '../i18n/nomiMultimateriale.ts';
 import testi from '../i18n/testi.ts';
 import { lampadinaScelta } from '../render/luceLampadina.ts';
 import { FILAMENTI } from '../data/filamenti.ts';
@@ -257,9 +258,7 @@ function filamenti(p: Progetto, r: RisultatiProgetto): Pick<Scheda, 'filamenti' 
   const modo = modoColore(p);
   const sistema = sistemaPerId(p.export.sistemaMultimateriale);
   if (modo === 'volumi' && sistema) {
-    note.push(
-      formatta(m.sistema, { nome: [sistema.marca, sistema.nome].filter(Boolean).join(' ') }),
-    );
+    note.push(formatta(m.sistema, { nome: nomeSistema(sistema) }));
   }
   const geo = r.anteprima.paralume;
   if (modo === 'quote') {

@@ -31,6 +31,7 @@ Fonte di verità: `src/store/schema.ts` (zod). I tipi TypeScript si ricavano con
 | `src/store/progetto.ts` | Store Zustand `useApp`: progetto + stato dell'interfaccia + azioni; `ID_STEP` |
 | `src/store/fileProgetto.ts` | Validazione, migrazioni, export/import `.json` |
 | `src/store/archivio.ts` | IndexedDB (idb-keyval): salva, carica, elenca, elimina |
+| `src/app/ProtezioneApp.tsx` | Ultima difesa: se l'interfaccia cede mostra un messaggio con Ricarica, Riparti dall'inizio e Scarica il progetto. I massimi dello schema evitano che un file con misure enormi blocchi il browser |
 | `src/store/texturePersonali.ts` | «Le mie texture»: raccolta in IndexedDB (salva, rinomina, elimina) e il suo stato |
 | `src/store/autosalvataggio.ts` | Salvataggio automatico dopo 800 ms di pausa |
 | `src/store/azioniProgetto.ts` | Operazioni dell'interfaccia: nuovo, apri, elimina, esporta, importa, ripristino all'avvio |

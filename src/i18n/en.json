@@ -2,6 +2,13 @@
   "app": {
     "titolo": "Lampalux",
     "caricamento": "Loading…",
+    "errore": {
+      "titolo": "Something got stuck",
+      "testo": "Try reloading the page. If it happens again, start over from the beginning: the project stays in “My projects”. Download a copy to be safe.",
+      "ricarica": "Reload the page",
+      "inizio": "Start over",
+      "scarica": "Download the project"
+    },
     "nomeBreve": "Lampalux",
     "descrizione": "Design parametric 3D-printable lamps and simulate the light they cast in a room, by day and by night."
   },
@@ -35,7 +42,7 @@
       "json_non_valido": "The file cannot be read: it does not look like a valid project file.",
       "formato_sconosciuto": "This file is not a Lampalux project.",
       "versione_futura": "The project was created with a newer version of Lampalux. Update the app to open it.",
-      "dati_non_validi": "The file is a Lampalux project, but it contains invalid values.",
+      "dati_non_validi": "This project is incomplete or damaged and cannot be opened. If you have an earlier copy, try that one.",
       "file_troppo_grande": "The file is too large to be a Lampalux project (64 MB at most)."
     },
     "esportaStl": "Export the parts (.zip of .stl files)",
@@ -108,7 +115,7 @@
           "link_danneggiato": "The link is incomplete or damaged: perhaps the app it came through cut it. Ask for the project file (.json) instead.",
           "formato_sconosciuto": "The link does not contain a Lampalux project.",
           "versione_futura": "The project was created with a newer version of Lampalux. Update the app to open it.",
-          "dati_non_validi": "The link contains a Lampalux project, but with invalid values."
+          "dati_non_validi": "The project in the link is incomplete or damaged. Ask whoever sent it to create a new link or to send you the .json file."
         }
       }
     },
@@ -1193,6 +1200,12 @@
     }
   },
   "esportazione3mf": {
+    "famiglie": {
+      "bambu_orca": "Bambu Studio, OrcaSlicer and derivatives",
+      "prusaslicer": "PrusaSlicer",
+      "3mf_standard": "Standard 3MF (Cura and other slicers)"
+    },
+    "cambioManuale": "Colour change at height",
     "nomeIstruzioni": "instructions.txt",
     "titolo": "Lampalux – slicer files for “{nome}”",
     "slicer": "Slicer: {slicer}",
@@ -3685,11 +3698,11 @@
       "funziona": [
         "designing the lamp, the 3D preview and the light simulation;",
         "saving, reopening, exporting and importing projects;",
-        "downloading STL, 3MF, IES and the printing instructions;",
+        "downloading STL, 3MF, IES and the printing instructions, and printing the summary sheet;",
         "glossary, credits and data sources."
       ],
       "nonFunziona": "Only links to other websites (source pages, OpenStreetMap) do not work: they are marked with “you need internet to open this page”. The app never downloads anything from third-party servers, not even with the network on.",
-      "aggiornamenti": "When a new version comes out, with the network on the “New version available” notice appears: it updates only when you press “Update”, and the open project is saved first."
+      "aggiornamenti": "When a new version comes out, with the network on the notice “A new version of Lampalux is available” appears: it updates only when you press “Update”, and the open project is saved first."
     },
     "spazio": {
       "titolo": "Space used",
@@ -4076,7 +4089,8 @@
           "punti": [
             "The [[3mf|3MF]] file already has the parts laid out on the plates; STL files work with any printing program.",
             "Read the warnings before printing: they point out floating parts, overhangs and parts that are too large.",
-            "You also find the slicer instructions, the image of the lamp and the files for lighting designers."
+            "You also find the slicer instructions, the image of the lamp and the files for lighting designers.",
+            "Open the summary sheet: one page with sizes, parts, filaments and things to buy, to print or save as PDF."
           ]
         }
       }

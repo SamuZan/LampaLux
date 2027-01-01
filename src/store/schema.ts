@@ -35,6 +35,18 @@ export const VERSIONE_SCHEMA = 8;
 const frazione = z.number().min(0).max(1);
 const positivo = z.number().positive();
 const nonNegativo = z.number().nonnegative();
+/**
+ * Massimi di sicurezza (scelte di progetto), ben oltre quelli dei cursori (src/steps/misure.ts,
+ * LIMITI_STANZA): un file scritto a mano o rovinato con misure di chilometri creerebbe mesh e
+ * griglie che esauriscono la memoria e chiudono la scheda del browser.
+ */
+const MASSIMO_MM = 5_000;
+const MASSIMO_PARALUME_MM = 1_000;
+const MASSIMO_M = 50;
+const mm = positivo.max(MASSIMO_MM);
+const mmOZero = nonNegativo.max(MASSIMO_MM);
+const metri = positivo.max(MASSIMO_M);
+const metriOZero = nonNegativo.max(MASSIMO_M);
 const angoloDeg = z.number().min(-360).max(360);
 const coloreHex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Colore atteso nel formato #rrggbb');
 const dataIso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data attesa nel formato AAAA-MM-GG');
@@ -108,9 +120,9 @@ export const sorgenteTextureSchema = z.discriminatedUnion('tipo', [
 export const textureBaseSchema = z.object({
   sorgente: sorgenteTextureSchema,
   /** Quanto sporge al massimo il rilievo. */
-  profonditaMm: positivo,
+  profonditaMm: mm,
   /** Larghezza voluta di una ripetizione: quella vera si adatta a un numero intero sul giro. */
-  ripetizioneMm: positivo,
+  ripetizioneMm: mm,
   /** Disegno girato di 90°, l'unica rotazione che chiude sempre il giro. */
   ruotata: z.boolean(),
   invertita: z.boolean(),
@@ -175,7 +187,7 @@ export const basePersonalizzataPredefinita = (): BasePersonalizzata => ({
 
 const datiPowerBankSchema = z.object({
   /** Misure del power bank appoggiato di piatto: lunghezza, larghezza, spessore. */
-  misureMm: z.object({ l: positivo, w: positivo, h: positivo }),
+  misureMm: z.object({ l: mm, w: mm, h: mm }),
   massaG: positivo,
   /**
    * Capacità nominale in uscita scritta sul power bank, in mAh a 5 V; null = non dichiarata. Non
@@ -202,8 +214,8 @@ export const lampadaSchema = z.object({
     modo: z.enum(MODI_BASE),
     /** Solo per `standard`; le altre misure, la zavorra e la texture valgono per i due modi. */
     forma: z.enum(['rotonda', 'quadrata']),
-    diametroMm: positivo,
-    altezzaMm: positivo,
+    diametroMm: mm,
+    altezzaMm: mm,
     zavorra: z.enum(['nessuna', 'cavita_sabbia']),
     /**
      * Texture a rilievo sul fianco di base e zoccolo (compito 13.2). Assente nei progetti salvati
@@ -221,12 +233,12 @@ export const lampadaSchema = z.object({
    */
   powerBank: datiPowerBankSchema.nullable().default(null),
   piantana: z.object({
-    altezzaSteloMm: positivo,
-    diametroSteloMm: positivo,
+    altezzaSteloMm: mm,
+    diametroSteloMm: mm,
     stelo: z.enum(['segmenti_filetto', 'segmenti_baionetta', 'tubo_commerciale']),
   }),
   sospensione: z.object({
-    lunghezzaCavoMm: positivo,
+    lunghezzaCavoMm: mm,
   }),
   /** Parametri di base, zoccolo e stelo (incastri, passacavo…): nomi e limiti in src/geometry/supporto. */
   parametri: parametri.default({}),
@@ -371,17 +383,17 @@ export const ombraSchema = z.object({
    * Centro dell'immagine sulla parete (m): `u` da sinistra a destra vista dall'interno (come
    * `posizioneM` delle aperture), `v` dal pavimento in su.
    */
-  centroM: z.object({ u: nonNegativo, v: nonNegativo }),
+  centroM: z.object({ u: metriOZero, v: metriOZero }),
   /** Larghezza dell'immagine sulla parete; l'altezza segue le proporzioni dell'immagine. */
-  larghezzaM: positivo,
+  larghezzaM: metri,
   /** Grigio (0–1) da cui l'immagine sfocata dalla penombra diventa foro. */
   soglia: frazione,
   /** Immagine bersaglio: chiaro = luce sulla parete. */
   immagineDataUrl: immagineIncorporata,
-  costolaMinimaMm: positivo,
+  costolaMinimaMm: mm,
   /** Collega con ponti le parti di parete piena circondate dai fori. */
   ponti: z.boolean(),
-  larghezzaPontiMm: positivo,
+  larghezzaPontiMm: mm,
 });
 
 export const CHIUSURE_DIFFUSORE = ['aperto', 'disco', 'cupola'] as const;
@@ -390,14 +402,14 @@ export const INCASTRI_DIFFUSORE = ['pressione', 'baionetta'] as const;
 export const diffusoreSchema = z.object({
   attivo: z.boolean(),
   /** Diametro esterno del cilindro (mm). */
-  diametroMm: positivo,
+  diametroMm: mm,
   /** Altezza totale, chiusura compresa, dal bordo che entra nella guida (mm). */
-  altezzaMm: positivo,
-  spessoreMm: positivo,
+  altezzaMm: mm,
+  spessoreMm: mm,
   /** Estremità lontana dalla guida: aperta, disco piatto o cupola conica a 45°. */
   chiusura: z.enum(CHIUSURE_DIFFUSORE),
   /** Gioco radiale tra diffusore e guida, per lato (mm). */
-  giocoMm: nonNegativo,
+  giocoMm: mmOZero,
   /** `pressione`: il bordo entra nella scanalatura della guida; `baionetta`: denti e giro di 30°. */
   incastro: z.enum(INCASTRI_DIFFUSORE),
   /** Solo con `pressione`: dentino sul bordo che scatta in un incavo della guida. */
@@ -421,14 +433,14 @@ export const DIFFUSORE_PREDEFINITO: Diffusore = {
 };
 
 export const paralumeSchema = z.object({
-  altezzaMm: positivo,
+  altezzaMm: mm.max(MASSIMO_PARALUME_MM),
   /** Diametro massimo esterno: il profilo lo modula lungo l'altezza. */
-  diametroMm: positivo,
+  diametroMm: mm.max(MASSIMO_PARALUME_MM),
   profilo: z.object({
     tipo: z.enum(PROFILI),
     parametri,
     /** Solo per `spline`: raggio relativo a diametroMm/2, altezza relativa ad altezzaMm (0 = base). */
-    puntiControllo: z.array(z.object({ r: nonNegativo, h: frazione })),
+    puntiControllo: z.array(z.object({ r: nonNegativo.max(5), h: frazione })),
   }),
   sezione: z.object({
     tipo: z.enum(SEZIONI),
@@ -454,10 +466,10 @@ export const paralumeSchema = z.object({
   }),
   parete: z.object({
     modalita: z.enum(['spessore', 'vase_mode']),
-    spessoreMm: positivo,
+    spessoreMm: mm,
     rilievo: z.object({
       attivo: z.boolean(),
-      profonditaMm: nonNegativo,
+      profonditaMm: mmOZero,
       /** Immagini, testi e texture composti in una sola mappa di grigi (src/geometry/livelli.ts). */
       livelli: livelliRilievoSchema,
     }),
@@ -479,7 +491,7 @@ export const paralumeSchema = z.object({
     parametri: parametri.default({}),
     passacavo: z.boolean(),
     aerazione: z.boolean(),
-    distanzaMinimaMm: nonNegativo,
+    distanzaMinimaMm: mmOZero,
   }),
   /**
    * Diffusore a cilindro cavo stampato a parte, incastrato su una guida circolare dell'attacco
@@ -539,8 +551,8 @@ export const materialeSchema = z.object({
     }),
   ),
   stampa: z.object({
-    altezzaStratoMm: positivo,
-    pareti: z.number().int().min(1),
+    altezzaStratoMm: mm.min(0.01),
+    pareti: z.number().int().min(1).max(100),
   }),
   /** Materiali calibrati dall'utente con il campione a gradini (restano nel progetto). */
   personalizzati: z.array(materialePersonaleSchema).default([]),
@@ -574,10 +586,10 @@ export const aperturaSchema = z.object({
   tipo: z.enum(['finestra', 'porta']),
   parete: z.enum(PARETI),
   /** Distanza del bordo sinistro dall'angolo sinistro della parete, vista dall'interno. */
-  posizioneM: nonNegativo,
-  larghezzaM: positivo,
-  altezzaM: positivo,
-  altezzaDalPavimentoM: nonNegativo,
+  posizioneM: metriOZero,
+  larghezzaM: metri,
+  altezzaM: metri,
+  altezzaDalPavimentoM: metriOZero,
   vetro: z.enum(['nessuno', 'singolo', 'doppio', 'triplo']),
   oscurante: z.object({
     tipo: z.enum(['nessuno', 'tenda', 'tapparella']),
@@ -592,19 +604,19 @@ export const arredoSchema = z.object({
   id: z.string().min(1),
   tipo: z.enum(ARREDI),
   /** Centro del blocco sul pavimento, dall'angolo frontale-sinistro. */
-  xM: nonNegativo,
-  yM: nonNegativo,
+  xM: metriOZero,
+  yM: metriOZero,
   rotazioneDeg: angoloDeg,
-  larghezzaM: positivo,
-  profonditaM: positivo,
-  altezzaM: positivo,
+  larghezzaM: metri,
+  profonditaM: metri,
+  altezzaM: metri,
 });
 
 export const stanzaSchema = z.object({
   preset: z.enum(PRESET_STANZA).nullable(),
-  larghezzaM: positivo,
-  profonditaM: positivo,
-  altezzaM: positivo,
+  larghezzaM: metri,
+  profonditaM: metri,
+  altezzaM: metri,
   superfici: z.object({
     pareti: superficieSchema,
     soffitto: superficieSchema,
@@ -614,9 +626,9 @@ export const stanzaSchema = z.object({
   arredi: z.array(arredoSchema),
   /** Posizione della lampada: x, y sul pavimento; z = quota della base (o del rosone per le sospensioni). */
   lampada: z.object({
-    xM: nonNegativo,
-    yM: nonNegativo,
-    zM: nonNegativo,
+    xM: metriOZero,
+    yM: metriOZero,
+    zM: metriOZero,
     rotazioneDeg: angoloDeg,
   }),
   geo: z.object({
@@ -638,7 +650,7 @@ export const simulazioneSchema = z.object({
   cielo: z.enum(['sereno', 'coperto']),
   rendering: z.enum(['veloce', 'realistica']),
   heatmap: z.boolean(),
-  altezzaPianoLavoroM: nonNegativo,
+  altezzaPianoLavoroM: metriOZero,
   costi: z.object({
     oreUsoGiorno: z.number().min(0).max(24),
     /** null = non impostato dall'utente: l'app non usa prezzi predefiniti. */

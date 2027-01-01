@@ -1487,3 +1487,24 @@ button.pericolo {
   padding: 0.5rem var(--gutter);
   background: var(--superficie-2);
 }
+
+/* Errore non previsto: al posto di tutta l'app (ProtezioneApp.tsx). */
+.errore-app {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  max-width: 60ch;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+}
+
+.errore-app :is(h1, p) {
+  margin: 0;
+}
+
+.errore-app-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

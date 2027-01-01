@@ -81,13 +81,7 @@ function riepilogoApribile({ meta }: Progetto): RiepilogoProgetto {
 
 /** Riepilogo di una voce dell'archivio, validandola per intero. */
 function riepiloga(chiave: string, valore: unknown): RiepilogoProgetto {
-  let esito: ReturnType<typeof leggiProgetto>;
-  try {
-    esito = leggiProgetto(valore);
-  } catch {
-    // Una migrazione che fallisce non deve far sparire l'intero elenco.
-    esito = { ok: false, errore: 'dati_non_validi', dettagli: [] };
-  }
+  const esito = leggiProgetto(valore);
   if (esito.ok) return riepilogoApribile(esito.progetto);
   return {
     id: chiave,
@@ -147,6 +141,11 @@ export async function archivioVuoto(): Promise<boolean> {
 export async function caricaUltimoProgetto(): Promise<Progetto | null> {
   const id = await get<string>(CHIAVE_ULTIMO, impostazioni);
   return id ? caricaProgetto(id) : null;
+}
+
+/** Al prossimo avvio non si riapre nessun progetto; quelli salvati restano nell'archivio. */
+export async function dimenticaUltimoProgetto(): Promise<void> {
+  await del(CHIAVE_ULTIMO, impostazioni);
 }
 
 export async function ricordaUltimoProgetto(id: string): Promise<void> {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import glossarioEn from '../src/data/glossary.en.json';
 import glossarioIt from '../src/data/glossary.it.json';
+import { FAMIGLIE_SLICER, SISTEMA_MANUALE, sistemaPerId } from '../src/data/multimateriale.ts';
 import testiEn from '../src/i18n/en.json';
 import testiIt from '../src/i18n/it.json';
 import { terminiCitati } from '../src/ui/termini.ts';
@@ -64,5 +65,13 @@ describe('lingue dell’interfaccia', () => {
       expect(voce.definizione.length).toBeGreaterThan(0);
       expect(voce.esempio.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('nomi dei dati che cambiano con la lingua', () => {
+  it('l’italiano usa gli stessi nomi del file dei sistemi multimateriale', () => {
+    const famiglie: Record<string, string> = testiIt.esportazione3mf.famiglie;
+    for (const f of FAMIGLIE_SLICER) expect(famiglie[f.id]).toBe(f.nome);
+    expect(testiIt.esportazione3mf.cambioManuale).toBe(sistemaPerId(SISTEMA_MANUALE)?.nome);
   });
 });

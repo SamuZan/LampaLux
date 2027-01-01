@@ -969,6 +969,9 @@ button.pericolo {
   }
 
   .pannello {
+    /* I testi per i soli lettori di schermo sono «absolute»: senza questo uscirebbero dal riquadro
+       che scorre e allungherebbero la pagina, con una seconda barra di scorrimento. */
+    position: relative;
     flex: 1 1 45%;
     max-width: 40rem;
     overflow-y: auto;
